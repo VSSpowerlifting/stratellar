@@ -1,3 +1,11 @@
+## 2026-11-01: Status Sheets — Sheet 1, China suspension expiry (draft, not approved)
+
+- Branch `claude/smpt-analysis-briefs-a83bc8` from `f3df7c0`. Docs only: no `data/seed/*`, code or build change; nothing in `app/`, `lib/` or `scripts/` reads `docs/`.
+- New format, labelled "Analysis — not a database record": as-of date, record IDs, what the record shows, status table, what changes, one labelled Analysis paragraph, unknowns, primary sources only. Kept in `docs/analysis/status-sheets/`; no public route.
+- Sheet 1 ([2026-11-10-china-suspension-expiry.md](docs/analysis/status-sheets/2026-11-10-china-suspension-expiry.md)) covers the 10 November 2026 end of Announcement No. 70's suspension (and No. 72's to 27 November 2026). Source verification against live MOFCOM pages and the methodology audit were done 1 November 2026, and all 16 findings were fixed. validate passes.
+- Open before approval: a human check of MOFCOM releases after 17 October 2026; maintainer notes (No. 72 date of 9 or 10 November; whether 至 includes the end date; the quote's omitted 并将研究细化具体方案 clause; US export-control wording; approval of the format); a prose edit. Refresh after 10 and 27 November 2026.
+- Planned: Sheet 2 (DFARS, January 2027; sourcing open); Sheet 3 (DPA Title III, optional).
+
 ## 2026-10-31: frontend journeys and navigation overhaul (draft PR #183)
 
 - Branch `claude/smpt-frontend-overhaul-335dcc` from `66ad5f5`. Frontend only: no `data/seed/*`, taxonomy, classification, status, review, calculation, API, export or validation change.
