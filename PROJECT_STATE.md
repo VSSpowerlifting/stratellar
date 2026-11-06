@@ -1,3 +1,10 @@
+## 2026-11-06: FI003 JPMorgan / MP Materials research foundation
+
+- Research-only branch `codex/fi003-jpmorgan-financing-research` starts from `b4834d7`; [FI003 packet](research/fi003/README.md) reconciles the original joint commitment's undrawn expiration, equity underwriting, corporate revolver and government contracts through November 6, 2026.
+- Provisional thesis centers on closing assurance, financing replacement and the credit agreement's explicit Defense-payment EBITDA adjustment. Ten reproducible exploratory schedules preserve cash/capacity/accounting distinctions. Exact commitment-cancellation arithmetic and actual covenant application remain unresolved.
+- [Jiho's independent assignment](research/fi003/JIHO_HANDOFF.md) reserves financing, credit and commercial judgment; no conclusions attributed to him. Benjamin retains thesis integration and publication approval. [Verification record](research/fi003/VERIFICATION.md) and [next-phase plan](research/fi003/PUBLICATION_PLAN.md) govern the handoff.
+- No factual corpus, existing publication, application code or production deployment changed. Requested standards/FI002 architecture were consulted at `fe1d5b3` on the existing FI002 branch because they are absent from starting `main`. Publication and final-model work remain separate phases.
+
 ## 2026-11-01: PR closeout; monitoring and evidence-pathway work stopped
 
 - Maintainer decision: stop building monitoring and evidence-pathway infrastructure (EXIM/DOE monitoring, F5 Observatory, F4 amount history) and resolve every open PR.
