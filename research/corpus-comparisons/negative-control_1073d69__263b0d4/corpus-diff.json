@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "smpt-corpus-diff-1",
+  "tool": "scripts/review-corpus-diff.ts",
+  "readOnly": true,
+  "environmentNote": "Each revision's own export code ran from a git archive copy against the current checkout's node_modules, not that revision's lockfile. The integrity checks compare every published collection with the revision's seed files.",
+  "from": {
+    "revision": {
+      "sha": "1073d6973320ef65b004642b284323323bd6a0b0",
+      "short": "1073d69",
+      "commitDate": "2026-11-13T22:02:09-05:00",
+      "subject": "Usability pass: announce filter result counts; one-line replay date bar on phones (#273)",
+      "pullRequest": 273,
+      "seedTree": "257256edbe7271d602011ae681ed0db0a0eb5dd6"
+    },
+    "clocks": {
+      "lastUpdated": "2026-11-12",
+      "legalStatusAsOf": "2026-11-12",
+      "revisedOn": "2026-11-12"
+    },
+    "legalClock": {
+      "date": "2026-11-12",
+      "fallback": false
+    },
+    "researchClock": "2026-11-12",
+    "publishedRule": "in_effect_on_legal_status_date"
+  },
+  "to": {
+    "revision": {
+      "sha": "263b0d45f644fb343d4b16c1ee0609b6b2bcf0cb",
+      "short": "263b0d4",
+      "commitDate": "2026-11-13T23:14:34-05:00",
+      "subject": "Escondida Exhibit 02: mark the figures a scenario change moved (#274)",
+      "pullRequest": 274,
+      "seedTree": "257256edbe7271d602011ae681ed0db0a0eb5dd6"
+    },
+    "clocks": {
+      "lastUpdated": "2026-11-12",
+      "legalStatusAsOf": "2026-11-12",
+      "revisedOn": "2026-11-12"
+    },
+    "legalClock": {
+      "date": "2026-11-12",
+      "fallback": false
+    },
+    "researchClock": "2026-11-12",
+    "publishedRule": "in_effect_on_legal_status_date"
+  },
+  "empty": true,
+  "summary": {
+    "sentence": "No corpus change: every published record is identical between 1073d69 and 263b0d4, and the clocks are unchanged.",
+    "itemCounts": {
+      "new_development": 0,
+      "status_by_clock": 0,
+      "newly_catalogued": 0,
+      "timing_unknown": 0,
+      "correction": 0,
+      "removal": 0,
+      "wording": 0,
+      "metadata": 0
+    },
+    "reviewItems": 0
+  },
+  "clocks": {
+    "rows": [
+      {
+        "field": "lastUpdated",
+        "label": "Curated cutoff (research clock)",
+        "before": "2026-11-12",
+        "after": "2026-11-12",
+        "note": null
+      },
+      {
+        "field": "legalStatusAsOf",
+        "label": "Legal-status date (legal clock)",
+        "before": "2026-11-12",
+        "after": "2026-11-12",
+        "note": null
+      },
+      {
+        "field": "revisedOn",
+        "label": "Displayed revision date",
+        "before": "2026-11-12",
+        "after": "2026-11-12",
+        "note": null
+      },
+      {
+        "field": "publishedRule",
+        "label": "Control status shown as current by the revision's export",
+        "before": "Entry in effect on the legal-status date",
+        "after": "Entry in effect on the legal-status date",
+        "note": null
+      }
+    ],
+    "warnings": []
+  },
+  "items": [],
+  "records": [],
+  "sources": [],
+  "counts": [
+    {
+      "collection": "events",
+      "before": 79,
+      "after": 79,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "framing",
+      "before": 60,
+      "after": 60,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "materials",
+      "before": 20,
+      "after": 20,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "jurisdictions",
+      "before": 10,
+      "after": 10,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "sources",
+      "before": 210,
+      "after": 210,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "financialCommitments",
+      "before": 109,
+      "after": 109,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "controlMeasures",
+      "before": 53,
+      "after": 53,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "organizations",
+      "before": 134,
+      "after": 134,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "projects",
+      "before": 110,
+      "after": 110,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "programmes",
+      "before": 16,
+      "after": 16,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "projectDesignations",
+      "before": 59,
+      "after": 59,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    },
+    {
+      "collection": "projectMilestones",
+      "before": 8,
+      "after": 8,
+      "added": 0,
+      "removed": 0,
+      "modified": 0,
+      "statusByClock": 0,
+      "formattingOnly": 0
+    }
+  ],
+  "crossChecks": {
+    "integrity": [
+      {
+        "side": "from",
+        "name": "events equals data/seed/events.json",
+        "ok": true,
+        "detail": "79 published, 79 in seed, counts.events=79"
+      },
+      {
+        "side": "from",
+        "name": "framing equals data/seed/framing.json",
+        "ok": true,
+        "detail": "60 published, 60 in seed, counts.framing=60"
+      },
+      {
+        "side": "from",
+        "name": "materials equals data/seed/materials.json",
+        "ok": true,
+        "detail": "20 published, 20 in seed, counts.materials=20"
+      },
+      {
+        "side": "from",
+        "name": "jurisdictions equals data/seed/jurisdictions.json",
+        "ok": true,
+        "detail": "10 published, 10 in seed, counts.jurisdictions=10"
+      },
+      {
+        "side": "from",
+        "name": "sources equals data/seed/sources.json",
+        "ok": true,
+        "detail": "210 published, 210 in seed, counts.sources=210"
+      },
+      {
+        "side": "from",
+        "name": "financialCommitments equals data/seed/financial-commitments.json",
+        "ok": true,
+        "detail": "109 published, 109 in seed, counts.financialCommitments=109"
+      },
+      {
+        "side": "from",
+        "name": "controlMeasures equals data/seed/control-measures.json",
+        "ok": true,
+        "detail": "53 published, 53 in seed, counts.controlMeasures=53"
+      },
+      {
+        "side": "from",
+        "name": "organizations equals data/seed/organizations.json",
+        "ok": true,
+        "detail": "134 published, 134 in seed, counts.organizations=134"
+      },
+      {
+        "side": "from",
+        "name": "projects equals data/seed/projects.json",
+        "ok": true,
+        "detail": "110 published, 110 in seed, counts.projects=110"
+      },
+      {
+        "side": "from",
+        "name": "programmes equals data/seed/programmes.json",
+        "ok": true,
+        "detail": "16 published, 16 in seed, counts.programmes=16"
+      },
+      {
+        "side": "from",
+        "name": "projectDesignations equals data/seed/project-designations.json",
+        "ok": true,
+        "detail": "59 published, 59 in seed, counts.projectDesignations=59"
+      },
+      {
+        "side": "from",
+        "name": "projectMilestones equals data/seed/project-milestones.json",
+        "ok": true,
+        "detail": "8 published, 8 in seed, counts.projectMilestones=8"
+      },
+      {
+        "side": "from",
+        "name": "dataset.generatedAt equals site.lastUpdated",
+        "ok": true,
+        "detail": "2026-11-12 / 2026-11-12"
+      },
+      {
+        "side": "to",
+        "name": "events equals data/seed/events.json",
+        "ok": true,
+        "detail": "79 published, 79 in seed, counts.events=79"
+      },
+      {
+        "side": "to",
+        "name": "framing equals data/seed/framing.json",
+        "ok": true,
+        "detail": "60 published, 60 in seed, counts.framing=60"
+      },
+      {
+        "side": "to",
+        "name": "materials equals data/seed/materials.json",
+        "ok": true,
+        "detail": "20 published, 20 in seed, counts.materials=20"
+      },
+      {
+        "side": "to",
+        "name": "jurisdictions equals data/seed/jurisdictions.json",
+        "ok": true,
+        "detail": "10 published, 10 in seed, counts.jurisdictions=10"
+      },
+      {
+        "side": "to",
+        "name": "sources equals data/seed/sources.json",
+        "ok": true,
+        "detail": "210 published, 210 in seed, counts.sources=210"
+      },
+      {
+        "side": "to",
+        "name": "financialCommitments equals data/seed/financial-commitments.json",
+        "ok": true,
+        "detail": "109 published, 109 in seed, counts.financialCommitments=109"
+      },
+      {
+        "side": "to",
+        "name": "controlMeasures equals data/seed/control-measures.json",
+        "ok": true,
+        "detail": "53 published, 53 in seed, counts.controlMeasures=53"
+      },
+      {
+        "side": "to",
+        "name": "organizations equals data/seed/organizations.json",
+        "ok": true,
+        "detail": "134 published, 134 in seed, counts.organizations=134"
+      },
+      {
+        "side": "to",
+        "name": "projects equals data/seed/projects.json",
+        "ok": true,
+        "detail": "110 published, 110 in seed, counts.projects=110"
+      },
+      {
+        "side": "to",
+        "name": "programmes equals data/seed/programmes.json",
+        "ok": true,
+        "detail": "16 published, 16 in seed, counts.programmes=16"
+      },
+      {
+        "side": "to",
+        "name": "projectDesignations equals data/seed/project-designations.json",
+        "ok": true,
+        "detail": "59 published, 59 in seed, counts.projectDesignations=59"
+      },
+      {
+        "side": "to",
+        "name": "projectMilestones equals data/seed/project-milestones.json",
+        "ok": true,
+        "detail": "8 published, 8 in seed, counts.projectMilestones=8"
+      },
+      {
+        "side": "to",
+        "name": "dataset.generatedAt equals site.lastUpdated",
+        "ok": true,
+        "detail": "2026-11-12 / 2026-11-12"
+      }
+    ],
+    "publishedRule": [
+      {
+        "side": "from",
+        "rule": "in_effect_on_legal_status_date",
+        "rowsCompared": 53,
+        "mismatches": []
+      },
+      {
+        "side": "to",
+        "rule": "in_effect_on_legal_status_date",
+        "rowsCompared": 53,
+        "mismatches": []
+      }
+    ],
+    "financingRule": [
+      {
+        "side": "from",
+        "rowsCompared": 109,
+        "mismatches": []
+      },
+      {
+        "side": "to",
+        "rowsCompared": 109,
+        "mismatches": []
+      }
+    ],
+    "summaries": {
+      "changedPaths": 0,
+      "shown": [],
+      "explainedByCorpus": true,
+      "note": "The published derived summaries are identical."
+    }
+  },
+  "formattingOnly": [],
+  "notCompared": [
+    {
+      "area": "app, components and other files",
+      "files": 10,
+      "reason": "Pages, presentation, tests and documents: not corpus records."
+    },
+    {
+      "area": "lib",
+      "files": 1,
+      "reason": "Code. Its effect on the published dataset is covered by the derived-summary and status-rule cross-checks."
+    }
+  ],
+  "steps": {
+    "available": true,
+    "note": "Revisions on the newer revision's first-parent line, descended from the older one, that touched data/seed or lib/site.ts. Steps that changed nothing published are listed as such.",
+    "revisions": [
+      {
+        "revision": {
+          "sha": "263b0d45f644fb343d4b16c1ee0609b6b2bcf0cb",
+          "short": "263b0d4",
+          "commitDate": "2026-11-13T23:14:34-05:00",
+          "subject": "Escondida Exhibit 02: mark the figures a scenario change moved (#274)",
+          "pullRequest": 274,
+          "seedTree": "257256edbe7271d602011ae681ed0db0a0eb5dd6"
+        },
+        "clocks": {
+          "lastUpdated": "2026-11-12",
+          "legalStatusAsOf": "2026-11-12",
+          "revisedOn": "2026-11-12"
+        },
+        "corpusChanged": false,
+        "clocksChanged": false,
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 0,
+          "statusByClock": 0
+        },
+        "items": []
+      }
+    ]
+  }
+}

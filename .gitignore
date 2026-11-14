@@ -111,3 +111,6 @@ data/candidates/*.json
 
 # F5-5 manually preserved source snapshots and private drift-review receipts
 .f5-drift/
+
+# Corpus comparison tool default output (npm run review:corpus-diff)
+.corpus-review/
