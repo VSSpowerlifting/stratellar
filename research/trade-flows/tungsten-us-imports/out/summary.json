@@ -1,0 +1,1883 @@
+{
+  "pilot": "tungsten-us-imports",
+  "question": "Across U.S. tungsten imports, which product categories show a broader set of reported origins, and where does concentration persist?",
+  "retrievedOn": "2026-11-14",
+  "extractManifestSha256": "0fc756e5deb5ca7426447855df1cf66d39864679212bea4b4d32c1f142abc3cc",
+  "definitions": {
+    "flow": "U.S. imports for consumption (Census basis)",
+    "origin": "Reported country of origin as recorded on the entry: not the mine country and not necessarily the processor",
+    "measures": {
+      "w": "Tungsten content, kilograms (Census quantity 2, unit CKG)",
+      "gross": "Quantity, kilograms (Census quantity 1)",
+      "value": "Customs value, US dollars (excludes duty, freight and insurance)"
+    },
+    "effectiveOrigins": "1 / Σ share² of origin shares (inverse Herfindahl–Hirschman index)"
+  },
+  "series": [
+    {
+      "id": "ores-concentrates",
+      "label": "Tungsten ores and concentrates",
+      "short": "Ores and concentrates",
+      "codes": [
+        "2611003000",
+        "2611006000"
+      ],
+      "stage": "Mine output (ore or mineral concentrate)",
+      "wGrossCeiling": 0.64,
+      "ceilingBasis": "Pure scheelite (CaWO₄) is 63.9% W; pure wolframite about 60.5%",
+      "usgsColumn": "ores",
+      "tariffLines": [
+        "2611.00.30.00",
+        "2611.00.60.00"
+      ]
+    },
+    {
+      "id": "apt",
+      "label": "Ammonium tungstates (APT)",
+      "short": "Ammonium tungstates",
+      "codes": [
+        "2841800010"
+      ],
+      "stage": "First chemical intermediate",
+      "wGrossCeiling": 0.71,
+      "ceilingBasis": "Ammonium paratungstate tetrahydrate is about 70.4% W",
+      "usgsColumn": "apt",
+      "tariffLines": [
+        "2841.80.00.10"
+      ]
+    },
+    {
+      "id": "powder",
+      "label": "Tungsten powders",
+      "short": "Tungsten powders",
+      "codes": [
+        "8101100000"
+      ],
+      "stage": "Reduced metal powder",
+      "wGrossCeiling": 1,
+      "ceilingBasis": "Metallic tungsten powder can approach 100% W",
+      "usgsColumn": "powder",
+      "tariffLines": [
+        "8101.10.00.00"
+      ]
+    },
+    {
+      "id": "carbide",
+      "label": "Tungsten carbides",
+      "short": "Tungsten carbides",
+      "codes": [
+        "2849903000"
+      ],
+      "stage": "Carbide (feed for cemented carbide)",
+      "wGrossCeiling": 0.97,
+      "ceilingBasis": "WC is 93.9% W and W₂C 96.8%",
+      "usgsColumn": "carbide",
+      "tariffLines": [
+        "2849.90.30.00"
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "id": "2022",
+      "label": "2022",
+      "year": 2022,
+      "fromMonth": 1,
+      "toMonth": 12,
+      "file": "IMDB2212",
+      "basis": "ytd",
+      "vintage": "Detail file dated 7 March 2025"
+    },
+    {
+      "id": "2023",
+      "label": "2023",
+      "year": 2023,
+      "fromMonth": 1,
+      "toMonth": 12,
+      "file": "IMDB2312",
+      "basis": "ytd",
+      "vintage": "Detail file dated 9 March 2026"
+    },
+    {
+      "id": "2024",
+      "label": "2024",
+      "year": 2024,
+      "fromMonth": 1,
+      "toMonth": 12,
+      "file": "IMDB2412",
+      "basis": "ytd",
+      "vintage": "Detail file dated 9 March 2026"
+    },
+    {
+      "id": "2025",
+      "label": "2025",
+      "year": 2025,
+      "fromMonth": 1,
+      "toMonth": 12,
+      "file": "IMDB2512",
+      "basis": "ytd",
+      "vintage": "Detail file dated 9 March 2026; predates the June 2026 annual revision of 2025 data"
+    },
+    {
+      "id": "2025-jan-sep",
+      "label": "Jan–Sep 2025",
+      "year": 2025,
+      "fromMonth": 1,
+      "toMonth": 9,
+      "file": "IMDB2509",
+      "basis": "ytd",
+      "vintage": "Detail file dated 9 March 2026; predates the June 2026 annual revision of 2025 data"
+    },
+    {
+      "id": "2026-jan-sep",
+      "label": "Jan–Sep 2026",
+      "year": 2026,
+      "fromMonth": 1,
+      "toMonth": 9,
+      "file": "IMDB2609",
+      "basis": "ytd",
+      "vintage": "Detail file dated 21 October 2026; preliminary 2026 data"
+    },
+    {
+      "id": "2025-jan-aug",
+      "label": "Jan–Aug 2025",
+      "year": 2025,
+      "fromMonth": 1,
+      "toMonth": 8,
+      "file": "IMDB2509",
+      "basis": "ytdMinusMonth",
+      "vintage": "Detail file dated 9 March 2026; predates the June 2026 annual revision of 2025 data"
+    },
+    {
+      "id": "2026-jan-aug",
+      "label": "Jan–Aug 2026",
+      "year": 2026,
+      "fromMonth": 1,
+      "toMonth": 8,
+      "file": "IMDB2609",
+      "basis": "ytdMinusMonth",
+      "vintage": "Detail file dated 21 October 2026; preliminary 2026 data"
+    }
+  ],
+  "results": [
+    {
+      "series": "ores-concentrates",
+      "window": "2022",
+      "totals": {
+        "w": 2130420,
+        "gross": 3470891,
+        "value": 63199169,
+        "entries": 176,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 1300664
+      },
+      "concentration": {
+        "w": {
+          "total": 2130420,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "3350",
+            "share": 0.5885083692417458
+          },
+          "top3Share": 0.8599722120520836,
+          "effectiveOrigins": 2.5714922483137643
+        },
+        "gross": {
+          "total": 3470891,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "3350",
+            "share": 0.4936648831668871
+          },
+          "top3Share": 0.8502589104642007,
+          "effectiveOrigins": 3.1822517355465374
+        },
+        "value": {
+          "total": 63199169,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "3350",
+            "share": 0.5399917995757191
+          },
+          "top3Share": 0.851775313691229,
+          "effectiveOrigins": 2.885867335241837
+        }
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "window": "2023",
+      "totals": {
+        "w": 1636392,
+        "gross": 2642301,
+        "value": 50812996,
+        "entries": 172,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 740232
+      },
+      "concentration": {
+        "w": {
+          "total": 1636392,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "3350",
+            "share": 0.538057507003212
+          },
+          "top3Share": 0.7983747170604598,
+          "effectiveOrigins": 2.9385982332639355
+        },
+        "gross": {
+          "total": 2642301,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "3350",
+            "share": 0.47046078399092306
+          },
+          "top3Share": 0.7580888778379148,
+          "effectiveOrigins": 3.527046104843988
+        },
+        "value": {
+          "total": 50812996,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "3350",
+            "share": 0.4702634932213011
+          },
+          "top3Share": 0.7795898513836893,
+          "effectiveOrigins": 3.4075139010906974
+        }
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "window": "2024",
+      "totals": {
+        "w": 1529290,
+        "gross": 2398436,
+        "value": 44376809,
+        "entries": 146,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 887835
+      },
+      "concentration": {
+        "w": {
+          "total": 1529290,
+          "originsReporting": 9,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "3350",
+            "share": 0.6419429931536857
+          },
+          "top3Share": 0.92259414499539,
+          "effectiveOrigins": 2.202915870458091
+        },
+        "gross": {
+          "total": 2398436,
+          "originsReporting": 9,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "3350",
+            "share": 0.5616134847875865
+          },
+          "top3Share": 0.9043943636603186,
+          "effectiveOrigins": 2.629705742405223
+        },
+        "value": {
+          "total": 44376809,
+          "originsReporting": 9,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "3350",
+            "share": 0.5971600616889782
+          },
+          "top3Share": 0.9117848919691365,
+          "effectiveOrigins": 2.443699032559009
+        }
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "window": "2025",
+      "totals": {
+        "w": 1896497,
+        "gross": 2931408,
+        "value": 72514247,
+        "entries": 166,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 1181330
+      },
+      "concentration": {
+        "w": {
+          "total": 1896497,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "3350",
+            "share": 0.5697198571893338
+          },
+          "top3Share": 0.8504326661207479,
+          "effectiveOrigins": 2.691165265429473
+        },
+        "gross": {
+          "total": 2931408,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "3350",
+            "share": 0.5131803556516186
+          },
+          "top3Share": 0.849553183998952,
+          "effectiveOrigins": 3.0119139041817746
+        },
+        "value": {
+          "total": 72514247,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "3350",
+            "share": 0.5428871929125872
+          },
+          "top3Share": 0.8305517948769433,
+          "effectiveOrigins": 2.8893302606525855
+        }
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "window": "2025-jan-sep",
+      "totals": {
+        "w": 1250949,
+        "gross": 2049559,
+        "value": 43310919,
+        "entries": 121,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 705054
+      },
+      "concentration": {
+        "w": {
+          "total": 1250949,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "3350",
+            "share": 0.6275771434327059
+          },
+          "top3Share": 0.9228897421077917,
+          "effectiveOrigins": 2.2786108840839447
+        },
+        "gross": {
+          "total": 2049559,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "3350",
+            "share": 0.5498846337187658
+          },
+          "top3Share": 0.9119566697030923,
+          "effectiveOrigins": 2.664703564406119
+        },
+        "value": {
+          "total": 43310919,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "3350",
+            "share": 0.5900932510806339
+          },
+          "top3Share": 0.9096539373823954,
+          "effectiveOrigins": 2.4953018579249084
+        }
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "window": "2026-jan-sep",
+      "totals": {
+        "w": 3393034,
+        "gross": 4645498,
+        "value": 391975784,
+        "entries": 198,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 2828343
+      },
+      "concentration": {
+        "w": {
+          "total": 3393034,
+          "originsReporting": 16,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "4700",
+            "share": 0.3041561033576439
+          },
+          "top3Share": 0.6809354106089123,
+          "effectiveOrigins": 5.046658162422382
+        },
+        "gross": {
+          "total": 4645498,
+          "originsReporting": 16,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "4700",
+            "share": 0.29325338209165086
+          },
+          "top3Share": 0.6583134897485695,
+          "effectiveOrigins": 5.330072005137314
+        },
+        "value": {
+          "total": 391975784,
+          "originsReporting": 16,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "3350",
+            "share": 0.2559505742324123
+          },
+          "top3Share": 0.6210758162550164,
+          "effectiveOrigins": 5.853538565007488
+        }
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "window": "2025-jan-aug",
+      "totals": {
+        "w": 1109584,
+        "gross": 1825473,
+        "value": 37476399,
+        "entries": 107,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 620824
+      },
+      "concentration": {
+        "w": {
+          "total": 1109584,
+          "originsReporting": 9,
+          "originsAtLeast1Pct": 4,
+          "top1": {
+            "code": "3350",
+            "share": 0.6358355924382472
+          },
+          "top3Share": 0.9478426148899046,
+          "effectiveOrigins": 2.2008181708295345
+        },
+        "gross": {
+          "total": 1825473,
+          "originsReporting": 9,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "3350",
+            "share": 0.5538400184500126
+          },
+          "top3Share": 0.9384460904105402,
+          "effectiveOrigins": 2.568730637619365
+        },
+        "value": {
+          "total": 37476399,
+          "originsReporting": 9,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "3350",
+            "share": 0.5997060710128527
+          },
+          "top3Share": 0.9412198327806256,
+          "effectiveOrigins": 2.3869894162064744
+        }
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "window": "2026-jan-aug",
+      "totals": {
+        "w": 2953832,
+        "gross": 3879761,
+        "value": 299108863,
+        "entries": 157,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 2562405
+      },
+      "concentration": {
+        "w": {
+          "total": 2953832,
+          "originsReporting": 15,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "4700",
+            "share": 0.3155206524947932
+          },
+          "top3Share": 0.6921483686275998,
+          "effectiveOrigins": 4.833518517442753
+        },
+        "gross": {
+          "total": 3879761,
+          "originsReporting": 15,
+          "originsAtLeast1Pct": 9,
+          "top1": {
+            "code": "4700",
+            "share": 0.29752296597651245
+          },
+          "top3Share": 0.675813278189043,
+          "effectiveOrigins": 5.114516031276223
+        },
+        "value": {
+          "total": 299108863,
+          "originsReporting": 15,
+          "originsAtLeast1Pct": 9,
+          "top1": {
+            "code": "3350",
+            "share": 0.25132680538456664
+          },
+          "top3Share": 0.6266147385943559,
+          "effectiveOrigins": 5.742007615997198
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2022",
+      "totals": {
+        "w": 1201921,
+        "gross": 1391647,
+        "value": 49440902,
+        "entries": 146,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 1073360
+      },
+      "concentration": {
+        "w": {
+          "total": 1201921,
+          "originsReporting": 2,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.5881567923349371
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.9397015076078858
+        },
+        "gross": {
+          "total": 1391647,
+          "originsReporting": 2,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.6407098926667467
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.8532295983713796
+        },
+        "value": {
+          "total": 49440902,
+          "originsReporting": 2,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.6953127392376458
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.7352250250283865
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2023",
+      "totals": {
+        "w": 1395652,
+        "gross": 1553833,
+        "value": 52372116,
+        "entries": 155,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 1395259
+      },
+      "concentration": {
+        "w": {
+          "total": 1395652,
+          "originsReporting": 4,
+          "originsAtLeast1Pct": 3,
+          "top1": {
+            "code": "5700",
+            "share": 0.5976217567129914
+          },
+          "top3Share": 0.9999498442305101,
+          "effectiveOrigins": 1.9647348865319199
+        },
+        "gross": {
+          "total": 1553833,
+          "originsReporting": 4,
+          "originsAtLeast1Pct": 3,
+          "top1": {
+            "code": "5700",
+            "share": 0.6347882944949682
+          },
+          "top3Share": 0.9999356430195523,
+          "effectiveOrigins": 1.8941870358599002
+        },
+        "value": {
+          "total": 52372116,
+          "originsReporting": 4,
+          "originsAtLeast1Pct": 3,
+          "top1": {
+            "code": "5700",
+            "share": 0.6383606115895718
+          },
+          "top3Share": 0.9999513099680754,
+          "effectiveOrigins": 1.8837758036150416
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2024",
+      "totals": {
+        "w": 1232754,
+        "gross": 1426096,
+        "value": 44165665,
+        "entries": 142,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 1173186
+      },
+      "concentration": {
+        "w": {
+          "total": 1232754,
+          "originsReporting": 2,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.7295883850305901
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.6517413853790717
+        },
+        "gross": {
+          "total": 1426096,
+          "originsReporting": 2,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.6858535470262872
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.7572126668895593
+        },
+        "value": {
+          "total": 44165665,
+          "originsReporting": 2,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.6697787070567147
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.793240713156089
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2025",
+      "totals": {
+        "w": 1468178,
+        "gross": 1818285,
+        "value": 62582632,
+        "entries": 166,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 1049400
+      },
+      "concentration": {
+        "w": {
+          "total": 1468178,
+          "originsReporting": 4,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.7061139725564611
+          },
+          "top3Share": 0.9998637767355184,
+          "effectiveOrigins": 1.7260064799812562
+        },
+        "gross": {
+          "total": 1818285,
+          "originsReporting": 4,
+          "originsAtLeast1Pct": 3,
+          "top1": {
+            "code": "5700",
+            "share": 0.6348075246729749
+          },
+          "top3Share": 0.9998548082396324,
+          "effectiveOrigins": 1.8909687871350214
+        },
+        "value": {
+          "total": 62582632,
+          "originsReporting": 4,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.6603196874174292
+          },
+          "top3Share": 0.9999041267551675,
+          "effectiveOrigins": 1.8266039514832708
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2025-jan-sep",
+      "totals": {
+        "w": 1138888,
+        "gross": 1395330,
+        "value": 46179767,
+        "entries": 130,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 841187
+      },
+      "concentration": {
+        "w": {
+          "total": 1138888,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.7392842843194414
+          },
+          "top3Share": 0.9999999999999999,
+          "effectiveOrigins": 1.6275447480271055
+        },
+        "gross": {
+          "total": 1395330,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.671028358882845
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.7909047558188544
+        },
+        "value": {
+          "total": 46179767,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.6779981154950392
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.7753064927386584
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2026-jan-sep",
+      "totals": {
+        "w": 903631,
+        "gross": 1103706,
+        "value": 128359595,
+        "entries": 100,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 673369
+      },
+      "concentration": {
+        "w": {
+          "total": 903631,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.8089363910711341
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.447431127588946
+        },
+        "gross": {
+          "total": 1103706,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.7694893386463424
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.5498013272685958
+        },
+        "value": {
+          "total": 128359595,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.8863352131953984
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.2523384162942766
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2025-jan-aug",
+      "totals": {
+        "w": 969928,
+        "gross": 1194490,
+        "value": 38859838,
+        "entries": 113,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 696771
+      },
+      "concentration": {
+        "w": {
+          "total": 969928,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.7378795127060978
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.6311475819878827
+        },
+        "gross": {
+          "total": 1194490,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.6709692002444558
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.7911016919117342
+        },
+        "value": {
+          "total": 38859838,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.671025597173102
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.7908374576575403
+        }
+      }
+    },
+    {
+      "series": "apt",
+      "window": "2026-jan-aug",
+      "totals": {
+        "w": 724714,
+        "gross": 889371,
+        "value": 100803141,
+        "entries": 85,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 570661
+      },
+      "concentration": {
+        "w": {
+          "total": 724714,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.7917978678485582
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.4918999248661433
+        },
+        "gross": {
+          "total": 889371,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.7465669557473765
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.6087938248001472
+        },
+        "value": {
+          "total": 100803141,
+          "originsReporting": 3,
+          "originsAtLeast1Pct": 2,
+          "top1": {
+            "code": "5700",
+            "share": 0.8972492831349372
+          },
+          "top3Share": 1,
+          "effectiveOrigins": 1.2260764011444372
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2022",
+      "totals": {
+        "w": 1992624,
+        "gross": 2081686,
+        "value": 90318609,
+        "entries": 581,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 1992624,
+          "originsReporting": 16,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "5700",
+            "share": 0.27219836757963367
+          },
+          "top3Share": 0.6819545483744048,
+          "effectiveOrigins": 5.412051993703484
+        },
+        "gross": {
+          "total": 2081686,
+          "originsReporting": 16,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "5700",
+            "share": 0.27954744375472573
+          },
+          "top3Share": 0.6774638442108945,
+          "effectiveOrigins": 5.419637346770548
+        },
+        "value": {
+          "total": 90318609,
+          "originsReporting": 16,
+          "originsAtLeast1Pct": 9,
+          "top1": {
+            "code": "5700",
+            "share": 0.2800743421546716
+          },
+          "top3Share": 0.708291455197234,
+          "effectiveOrigins": 5.165980772091446
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2023",
+      "totals": {
+        "w": 1233956,
+        "gross": 1330182,
+        "value": 64996386,
+        "entries": 468,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 1233956,
+          "originsReporting": 17,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "1220",
+            "share": 0.3999121524592449
+          },
+          "top3Share": 0.7625571738376409,
+          "effectiveOrigins": 4.136528833123492
+        },
+        "gross": {
+          "total": 1330182,
+          "originsReporting": 17,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "1220",
+            "share": 0.3893143945715699
+          },
+          "top3Share": 0.7558687457806527,
+          "effectiveOrigins": 4.235596785489094
+        },
+        "value": {
+          "total": 64996386,
+          "originsReporting": 17,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "1220",
+            "share": 0.402227579238021
+          },
+          "top3Share": 0.7630897970234837,
+          "effectiveOrigins": 4.108350212116702
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2024",
+      "totals": {
+        "w": 1143586,
+        "gross": 1204238,
+        "value": 55797473,
+        "entries": 494,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 1143586,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "1220",
+            "share": 0.2849274125426509
+          },
+          "top3Share": 0.7901452098923911,
+          "effectiveOrigins": 4.464510730910204
+        },
+        "gross": {
+          "total": 1204238,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 8,
+          "top1": {
+            "code": "1220",
+            "share": 0.2837171721868933
+          },
+          "top3Share": 0.7800393277740779,
+          "effectiveOrigins": 4.5407347528772135
+        },
+        "value": {
+          "total": 55797473,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "1220",
+            "share": 0.2644009881952898
+          },
+          "top3Share": 0.7364830840995255,
+          "effectiveOrigins": 4.728584961591665
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2025",
+      "totals": {
+        "w": 1255844,
+        "gross": 1297022,
+        "value": 67569254,
+        "entries": 449,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 1255844,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "5800",
+            "share": 0.26636747876328587
+          },
+          "top3Share": 0.7347568647061259,
+          "effectiveOrigins": 4.943520819987991
+        },
+        "gross": {
+          "total": 1297022,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "5800",
+            "share": 0.2591698521690457
+          },
+          "top3Share": 0.7164890032705691,
+          "effectiveOrigins": 5.099469667262028
+        },
+        "value": {
+          "total": 67569254,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "5800",
+            "share": 0.2805026972770781
+          },
+          "top3Share": 0.7362583283811301,
+          "effectiveOrigins": 4.9448172326112445
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2025-jan-sep",
+      "totals": {
+        "w": 1069294,
+        "gross": 1103065,
+        "value": 55695361,
+        "entries": 373,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 1069294,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "5800",
+            "share": 0.2950694570436194
+          },
+          "top3Share": 0.7533653045841461,
+          "effectiveOrigins": 4.667149886434781
+        },
+        "gross": {
+          "total": 1103065,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "5800",
+            "share": 0.28751614818709686
+          },
+          "top3Share": 0.7355423297811099,
+          "effectiveOrigins": 4.832867937265507
+        },
+        "value": {
+          "total": 55695361,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "5800",
+            "share": 0.31147188362779443
+          },
+          "top3Share": 0.7398908860649993,
+          "effectiveOrigins": 4.767136121072022
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2026-jan-sep",
+      "totals": {
+        "w": 353700,
+        "gross": 366348,
+        "value": 70225555,
+        "entries": 223,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 353700,
+          "originsReporting": 15,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "1220",
+            "share": 0.4901583262651965
+          },
+          "top3Share": 0.8981792479502403,
+          "effectiveOrigins": 3.0090628261323213
+        },
+        "gross": {
+          "total": 366348,
+          "originsReporting": 15,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "1220",
+            "share": 0.4982803236267156
+          },
+          "top3Share": 0.8955255658554161,
+          "effectiveOrigins": 2.9775121114089664
+        },
+        "value": {
+          "total": 70225555,
+          "originsReporting": 15,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "1220",
+            "share": 0.46701576085799534
+          },
+          "top3Share": 0.915146387949515,
+          "effectiveOrigins": 2.8983809234902176
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2025-jan-aug",
+      "totals": {
+        "w": 992380,
+        "gross": 1025914,
+        "value": 50620838,
+        "entries": 338,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 992380,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "5800",
+            "share": 0.2998407867953808
+          },
+          "top3Share": 0.7416372760434511,
+          "effectiveOrigins": 4.713465082391722
+        },
+        "gross": {
+          "total": 1025914,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "5800",
+            "share": 0.2916316572344271
+          },
+          "top3Share": 0.7229494869940365,
+          "effectiveOrigins": 4.887287028354049
+        },
+        "value": {
+          "total": 50620838,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "5800",
+            "share": 0.3173677014197197
+          },
+          "top3Share": 0.7272883155351952,
+          "effectiveOrigins": 4.785503008255366
+        }
+      }
+    },
+    {
+      "series": "powder",
+      "window": "2026-jan-aug",
+      "totals": {
+        "w": 332652,
+        "gross": 345034,
+        "value": 62490276,
+        "entries": 202,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 0
+      },
+      "concentration": {
+        "w": {
+          "total": 332652,
+          "originsReporting": 14,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "1220",
+            "share": 0.49585753279703715
+          },
+          "top3Share": 0.898440412202542,
+          "effectiveOrigins": 2.9896480580040126
+        },
+        "gross": {
+          "total": 345034,
+          "originsReporting": 14,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "1220",
+            "share": 0.5041561121512662
+          },
+          "top3Share": 0.8957812853226058,
+          "effectiveOrigins": 2.955210522434858
+        },
+        "value": {
+          "total": 62490276,
+          "originsReporting": 14,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "1220",
+            "share": 0.48177228405904304
+          },
+          "top3Share": 0.9137237768000896,
+          "effectiveOrigins": 2.885114344020932
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2022",
+      "totals": {
+        "w": 2007525,
+        "gross": 2146911,
+        "value": 99993013,
+        "entries": 811,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 791944
+      },
+      "concentration": {
+        "w": {
+          "total": 2007525,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 4,
+          "top1": {
+            "code": "5700",
+            "share": 0.47203596468288067
+          },
+          "top3Share": 0.958933512658622,
+          "effectiveOrigins": 2.765252747420594
+        },
+        "gross": {
+          "total": 2146911,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 4,
+          "top1": {
+            "code": "5700",
+            "share": 0.49231663538917075
+          },
+          "top3Share": 0.9555989978159317,
+          "effectiveOrigins": 2.724719940468289
+        },
+        "value": {
+          "total": 99993013,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 4,
+          "top1": {
+            "code": "5700",
+            "share": 0.4866724138015523
+          },
+          "top3Share": 0.9482014508353699,
+          "effectiveOrigins": 2.7438040012391167
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2023",
+      "totals": {
+        "w": 1615489,
+        "gross": 1752680,
+        "value": 76531301,
+        "entries": 693,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 911974
+      },
+      "concentration": {
+        "w": {
+          "total": 1615489,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "5700",
+            "share": 0.5610239376436484
+          },
+          "top3Share": 0.9303746419814681,
+          "effectiveOrigins": 2.5789667678305963
+        },
+        "gross": {
+          "total": 1752680,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "5700",
+            "share": 0.5811585685920989
+          },
+          "top3Share": 0.9262101467466965,
+          "effectiveOrigins": 2.490367616853168
+        },
+        "value": {
+          "total": 76531301,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "5700",
+            "share": 0.5570021081962268
+          },
+          "top3Share": 0.9238187653441301,
+          "effectiveOrigins": 2.603572448515484
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2024",
+      "totals": {
+        "w": 1429184,
+        "gross": 1509066,
+        "value": 69181776,
+        "entries": 633,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 684209
+      },
+      "concentration": {
+        "w": {
+          "total": 1429184,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "5700",
+            "share": 0.41924972571761226
+          },
+          "top3Share": 0.8445903396623528,
+          "effectiveOrigins": 3.527830916016666
+        },
+        "gross": {
+          "total": 1509066,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "5700",
+            "share": 0.43152652037750505
+          },
+          "top3Share": 0.8395636771353937,
+          "effectiveOrigins": 3.486959324223247
+        },
+        "value": {
+          "total": 69181776,
+          "originsReporting": 11,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "5700",
+            "share": 0.4279050743074303
+          },
+          "top3Share": 0.8278504009495218,
+          "effectiveOrigins": 3.5153428010879475
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2025",
+      "totals": {
+        "w": 1086891,
+        "gross": 1141539,
+        "value": 55942869,
+        "entries": 629,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 716173
+      },
+      "concentration": {
+        "w": {
+          "total": 1086891,
+          "originsReporting": 14,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "4330",
+            "share": 0.325499981138863
+          },
+          "top3Share": 0.8035709192550127,
+          "effectiveOrigins": 4.1116151109455625
+        },
+        "gross": {
+          "total": 1141539,
+          "originsReporting": 14,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "4330",
+            "share": 0.31204803340052334
+          },
+          "top3Share": 0.7934104748063797,
+          "effectiveOrigins": 4.2151469819007135
+        },
+        "value": {
+          "total": 55942869,
+          "originsReporting": 14,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "4330",
+            "share": 0.33571764079529065
+          },
+          "top3Share": 0.7894687167367123,
+          "effectiveOrigins": 4.025415023035873
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2025-jan-sep",
+      "totals": {
+        "w": 832281,
+        "gross": 878922,
+        "value": 40158116,
+        "entries": 430,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 529541
+      },
+      "concentration": {
+        "w": {
+          "total": 832281,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "4330",
+            "share": 0.37192486672169617
+          },
+          "top3Share": 0.8023528111298949,
+          "effectiveOrigins": 3.9508018461790217
+        },
+        "gross": {
+          "total": 878922,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "4330",
+            "share": 0.3544899319848633
+          },
+          "top3Share": 0.7938451876275711,
+          "effectiveOrigins": 4.029854014131806
+        },
+        "value": {
+          "total": 40158116,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 4,
+          "top1": {
+            "code": "4330",
+            "share": 0.38479033727578255
+          },
+          "top3Share": 0.7695770638244085,
+          "effectiveOrigins": 3.891726940251061
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2026-jan-sep",
+      "totals": {
+        "w": 1468434,
+        "gross": 1665223,
+        "value": 100601292,
+        "entries": 434,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 32325
+      },
+      "concentration": {
+        "w": {
+          "total": 1468434,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "4330",
+            "share": 0.4295024495482943
+          },
+          "top3Share": 0.8163172468085049,
+          "effectiveOrigins": 3.698914618652119
+        },
+        "gross": {
+          "total": 1665223,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "4330",
+            "share": 0.41776506810198993
+          },
+          "top3Share": 0.8087607485604029,
+          "effectiveOrigins": 3.7981750586339658
+        },
+        "value": {
+          "total": 100601292,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "4330",
+            "share": 0.4028202937990101
+          },
+          "top3Share": 0.8197978908660537,
+          "effectiveOrigins": 3.8830396827808005
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2025-jan-aug",
+      "totals": {
+        "w": 766108,
+        "gross": 808286,
+        "value": 37331313,
+        "entries": 382,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 500785
+      },
+      "concentration": {
+        "w": {
+          "total": 766108,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "4330",
+            "share": 0.394131114673127
+          },
+          "top3Share": 0.8041176961994914,
+          "effectiveOrigins": 3.803485127366788
+        },
+        "gross": {
+          "total": 808286,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "4330",
+            "share": 0.376004285611776
+          },
+          "top3Share": 0.7953756467389017,
+          "effectiveOrigins": 3.8941285517433095
+        },
+        "value": {
+          "total": 37331313,
+          "originsReporting": 13,
+          "originsAtLeast1Pct": 5,
+          "top1": {
+            "code": "4330",
+            "share": 0.4013394331991484
+          },
+          "top3Share": 0.7858215166447534,
+          "effectiveOrigins": 3.775387996146285
+        }
+      }
+    },
+    {
+      "series": "carbide",
+      "window": "2026-jan-aug",
+      "totals": {
+        "w": 1268736,
+        "gross": 1433609,
+        "value": 84988628,
+        "entries": 389,
+        "rowsValueNoW": 0,
+        "wAboveCeiling": 34901
+      },
+      "concentration": {
+        "w": {
+          "total": 1268736,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "4330",
+            "share": 0.4429195671912833
+          },
+          "top3Share": 0.8172590672921711,
+          "effectiveOrigins": 3.5929837738546233
+        },
+        "gross": {
+          "total": 1433609,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 6,
+          "top1": {
+            "code": "4330",
+            "share": 0.4327700230676565
+          },
+          "top3Share": 0.8122765691342618,
+          "effectiveOrigins": 3.6571983525320135
+        },
+        "value": {
+          "total": 84988628,
+          "originsReporting": 12,
+          "originsAtLeast1Pct": 7,
+          "top1": {
+            "code": "4330",
+            "share": 0.45121046076893956
+          },
+          "top3Share": 0.8326903806471615,
+          "effectiveOrigins": 3.51328279362655
+        }
+      }
+    }
+  ],
+  "robustness": [
+    {
+      "series": "ores-concentrates",
+      "comparison": "ytd",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": false,
+      "earlierLeader": "3350",
+      "earlierLeaderShareDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      },
+      "effectiveOriginsDirection": {
+        "w": 1,
+        "gross": 1,
+        "value": 1
+      }
+    },
+    {
+      "series": "ores-concentrates",
+      "comparison": "annual",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": true,
+      "earlierLeader": "3350",
+      "earlierLeaderShareDirection": {
+        "w": -1,
+        "gross": 1,
+        "value": 1
+      },
+      "effectiveOriginsDirection": {
+        "w": 1,
+        "gross": -1,
+        "value": 1
+      }
+    },
+    {
+      "series": "apt",
+      "comparison": "ytd",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": true,
+      "earlierLeader": "5700",
+      "earlierLeaderShareDirection": {
+        "w": 1,
+        "gross": 1,
+        "value": 1
+      },
+      "effectiveOriginsDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      }
+    },
+    {
+      "series": "apt",
+      "comparison": "annual",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": true,
+      "earlierLeader": "5700",
+      "earlierLeaderShareDirection": {
+        "w": 1,
+        "gross": -1,
+        "value": -1
+      },
+      "effectiveOriginsDirection": {
+        "w": -1,
+        "gross": 1,
+        "value": 1
+      }
+    },
+    {
+      "series": "powder",
+      "comparison": "ytd",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": true,
+      "earlierLeader": "5800",
+      "earlierLeaderShareDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      },
+      "effectiveOriginsDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      }
+    },
+    {
+      "series": "powder",
+      "comparison": "annual",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": true,
+      "earlierLeader": "5700",
+      "earlierLeaderShareDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      },
+      "effectiveOriginsDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      }
+    },
+    {
+      "series": "carbide",
+      "comparison": "ytd",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": true,
+      "earlierLeader": "4330",
+      "earlierLeaderShareDirection": {
+        "w": 1,
+        "gross": 1,
+        "value": 1
+      },
+      "effectiveOriginsDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      }
+    },
+    {
+      "series": "carbide",
+      "comparison": "annual",
+      "sameLeaderFrom": true,
+      "sameLeaderTo": true,
+      "earlierLeader": "5700",
+      "earlierLeaderShareDirection": {
+        "w": -1,
+        "gross": -1,
+        "value": -1
+      },
+      "effectiveOriginsDirection": {
+        "w": 1,
+        "gross": 1,
+        "value": 1
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "window": "2022",
+      "selectedW_kg": 7332490,
+      "allContentLinesW_kg": 13354038,
+      "selectedShare": 0.5490841047479421
+    },
+    {
+      "window": "2023",
+      "selectedW_kg": 5881489,
+      "allContentLinesW_kg": 10668269,
+      "selectedShare": 0.5513067771350723
+    },
+    {
+      "window": "2024",
+      "selectedW_kg": 5334814,
+      "allContentLinesW_kg": 9390391,
+      "selectedShare": 0.568114149879382
+    },
+    {
+      "window": "2025",
+      "selectedW_kg": 5707410,
+      "allContentLinesW_kg": 11367094,
+      "selectedShare": 0.502099305240196
+    },
+    {
+      "window": "2025-jan-sep",
+      "selectedW_kg": 4291412,
+      "allContentLinesW_kg": 8570992,
+      "selectedShare": 0.5006902351559773
+    },
+    {
+      "window": "2026-jan-sep",
+      "selectedW_kg": 6118799,
+      "allContentLinesW_kg": 11828135,
+      "selectedShare": 0.5173088572289715
+    },
+    {
+      "window": "2025-jan-aug",
+      "selectedW_kg": 3838000,
+      "allContentLinesW_kg": 7659891,
+      "selectedShare": 0.5010515162683125
+    },
+    {
+      "window": "2026-jan-aug",
+      "selectedW_kg": 5279934,
+      "allContentLinesW_kg": 9924464,
+      "selectedShare": 0.5320120058876732
+    }
+  ],
+  "reconciliation": {
+    "checks": 120,
+    "allMatch": true
+  },
+  "nameChanges": [
+    {
+      "code": "6862",
+      "names": [
+        "NAURU",
+        "NAOERO"
+      ]
+    },
+    {
+      "code": "7630",
+      "names": [
+        "CONGO (BRAZZAVILLE)",
+        "CONGO"
+      ]
+    },
+    {
+      "code": "7660",
+      "names": [
+        "CONGO (KINSHASA)",
+        "DEMOCRATIC REPUBLIC OF THE CONGO"
+      ]
+    }
+  ]
+}

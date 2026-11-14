@@ -1,0 +1,2191 @@
+{
+  "crosswalk": [
+    {
+      "code": "2611003000",
+      "dotted": "2611.00.30.00",
+      "series": "ores-concentrates",
+      "excludedReason": null,
+      "censusDescription": "TUNGSTEN ORES",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Ores",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "Free",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "2611006000",
+      "dotted": "2611.00.60.00",
+      "series": "ores-concentrates",
+      "excludedReason": null,
+      "censusDescription": "TUNGSTEN CONCENTRATES",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Concentrates",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "37.5¢/kg on tungsten content",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "2825903000",
+      "dotted": "2825.90.30.00",
+      "series": null,
+      "excludedReason": "A tungsten-only line with W content, but USGS reports it inside \"Other\", so no product-level second extract exists; its origin data are reported in the outputs.",
+      "censusDescription": "TUNGSTEN OXIDES",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Tungsten oxides",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "2841800010",
+      "dotted": "2841.80.00.10",
+      "series": "apt",
+      "excludedReason": null,
+      "censusDescription": "TUNGSTATES (WOLFRAMATES) OF AMMONIUM (TUNGSTEN CONTENT)",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9902.01.67."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Of ammonium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "2841800020",
+      "dotted": "2841.80.00.20",
+      "series": null,
+      "excludedReason": "Small, and grouped by USGS under \"Other\".",
+      "censusDescription": "TUNGSTATES (WOLFRAMATES) OF CALCIUM (TUNGSTEN CNT)",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9902.01.67."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Of calcium",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "2841800050",
+      "dotted": "2841.80.00.50",
+      "series": null,
+      "excludedReason": "Mixed chemistry (any tungstate except ammonium and calcium).",
+      "censusDescription": "TUNGSTATES (WOLFRAMATES), EXCEPT OF AMMONIUM AND CALCIUM (TUNGSTEN CONTENT), NESOI",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9902.01.67."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "2849903000",
+      "dotted": "2849.90.30.00",
+      "series": "carbide",
+      "excludedReason": null,
+      "censusDescription": "CARBIDES, WHETHER OR NOT CHEMICALLY DEFINED, OF TUNGSTEN",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Of tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.5%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "3824300000",
+      "dotted": "3824.30.00.00",
+      "series": null,
+      "excludedReason": "Mixed code (not only tungsten carbide), gross kilograms only.",
+      "censusDescription": "NONAGGLOMERATED METAL CARBIDES MIXED TOGETHER OR WITH METALLIC BINDERS",
+      "censusUnits": "KG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.6%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "7202800000",
+      "dotted": "7202.80.00.00",
+      "series": null,
+      "excludedReason": "Two alloys in one line, and volumes of about 20–50 t W a year.",
+      "censusDescription": "FERROTUNGSTEN AND FERROSILICON TUNGSTEN",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Ferrotungsten and ferrosilicon tungsten",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "5.6%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "8101100000",
+      "dotted": "8101.10.00.00",
+      "series": "powder",
+      "excludedReason": null,
+      "censusDescription": "TUNGSTEN (WOLFRAM) POWDERS",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": [
+            "See 9903.91.01."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Powders",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "7%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "8101940000",
+      "dotted": "8101.94.00.00",
+      "series": null,
+      "excludedReason": "Gross kilograms only, so it cannot join a tungsten-content denominator.",
+      "censusDescription": "UNWROUGHT TUNGSTEN, INCLUDING BARS AND RODS OBTAINED SIMPLY BY SINTERING",
+      "censusUnits": "KG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": [
+            "See 9902.15.11."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.6%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "8101960000",
+      "dotted": "8101.96.00.00",
+      "series": null,
+      "excludedReason": "Gross kilograms only; a fabricated product.",
+      "censusDescription": "TUNGSTEN WIRE",
+      "censusUnits": "KG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Wire",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.4%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "8101970000",
+      "dotted": "8101.97.00.00",
+      "series": null,
+      "excludedReason": "Secondary feed of mixed grade; the largest W flow, reported separately by USGS.",
+      "censusDescription": "TUNGSTEN WASTE AND SCRAP",
+      "censusUnits": "KG / CKG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Waste and scrap",
+          "units": [
+            "kg",
+            "W kg"
+          ],
+          "generalRate": "2.8%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "8101991000",
+      "dotted": "8101.99.10.00",
+      "series": null,
+      "excludedReason": "Gross kilograms only; a fabricated product.",
+      "censusDescription": "TUNGSTEN ( WOLFRAM ) BARS AND RODS, OTHER THAN THOSE OBTAINED SIMPLY BY SINTERING, PROFILES, PLATES, SHEETS, STRIP AND FOIL",
+      "censusUnits": "KG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "6.5%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "8101998000",
+      "dotted": "8101.99.80.00",
+      "series": null,
+      "excludedReason": "Gross kilograms only; a fabricated product.",
+      "censusDescription": "TUNGSTEN, WROUGHT, NESOI",
+      "censusUnits": "KG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": []
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": [
+            "See 9903.91.11."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Other",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "3.7%",
+          "footnotes": []
+        }
+      ]
+    },
+    {
+      "code": "8209000030",
+      "dotted": "8209.00.00.30",
+      "series": null,
+      "excludedReason": "Finished articles of mixed composition (carbide and cobalt binder), gross kilograms only.",
+      "censusDescription": "PLATES, STICKS, TIPS AND THE LIKE FOR TOOLS, UNMOUNTED, OF SINTERED METAL CARBIDES",
+      "censusUnits": "KG",
+      "unchangedAcrossEditions": true,
+      "editions": [
+        {
+          "edition": "hts_2022_basic_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": [
+            "See 9903.88.33 and 9903.88.34.",
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2022_revision_12_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2023_basic_edition_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2024_basic_edition_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_basic_edition_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2025_revision_32_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_basic_edition_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": [
+            "See 9903.88.03."
+          ]
+        },
+        {
+          "edition": "hts_2026_revision_23_json",
+          "present": true,
+          "description": "Of sintered metal carbides",
+          "units": [
+            "kg"
+          ],
+          "generalRate": "4.6%",
+          "footnotes": []
+        }
+      ]
+    }
+  ],
+  "chapter99From2025Basic": [
+    {
+      "htsno": "9903.91.01",
+      "general": "The duty provided in the applicable subheading + 25%",
+      "description": "Effective with respect to entries on or after September 27, 2024, articles the product of China, as provided for in subdivision (b) of U.S. note 31 to this subchapter"
+    },
+    {
+      "htsno": "9903.91.11",
+      "general": "The duty provided in the applicable subheading + 25%",
+      "description": "Effective with respect to entries on or after January 1, 2025, articles the product of China, as provided for in subdivision (j) of U.S. note 31 to this subchapter"
+    }
+  ],
+  "censusConcordance": {
+    "2611003000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN ORES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN ORES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN ORES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN ORES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN ORES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN ORES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "2611006000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN CONCENTRATES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN CONCENTRATES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN CONCENTRATES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN CONCENTRATES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN CONCENTRATES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN CONCENTRATES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "2825903000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN OXIDES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN OXIDES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN OXIDES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN OXIDES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN OXIDES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN OXIDES",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "2841800010": {
+      "IMDB2212": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF AMMONIUM (TUNGSTEN CONTENT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF AMMONIUM (TUNGSTEN CONTENT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF AMMONIUM (TUNGSTEN CONTENT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF AMMONIUM (TUNGSTEN CONTENT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF AMMONIUM (TUNGSTEN CONTENT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF AMMONIUM (TUNGSTEN CONTENT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "2841800020": {
+      "IMDB2212": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF CALCIUM (TUNGSTEN CNT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF CALCIUM (TUNGSTEN CNT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF CALCIUM (TUNGSTEN CNT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF CALCIUM (TUNGSTEN CNT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF CALCIUM (TUNGSTEN CNT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTATES (WOLFRAMATES) OF CALCIUM (TUNGSTEN CNT)",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "2841800050": {
+      "IMDB2212": {
+        "description": "TUNGSTATES (WOLFRAMATES), EXCEPT OF AMMONIUM AND CALCIUM (TUNGSTEN CONTENT), NESOI",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTATES (WOLFRAMATES), EXCEPT OF AMMONIUM AND CALCIUM (TUNGSTEN CONTENT), NESOI",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTATES (WOLFRAMATES), EXCEPT OF AMMONIUM AND CALCIUM (TUNGSTEN CONTENT), NESOI",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTATES (WOLFRAMATES), EXCEPT OF AMMONIUM AND CALCIUM (TUNGSTEN CONTENT), NESOI",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTATES (WOLFRAMATES), EXCEPT OF AMMONIUM AND CALCIUM (TUNGSTEN CONTENT), NESOI",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTATES (WOLFRAMATES), EXCEPT OF AMMONIUM AND CALCIUM (TUNGSTEN CONTENT), NESOI",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "2849903000": {
+      "IMDB2212": {
+        "description": "CARBIDES, WHETHER OR NOT CHEMICALLY DEFINED, OF TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "CARBIDES, WHETHER OR NOT CHEMICALLY DEFINED, OF TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "CARBIDES, WHETHER OR NOT CHEMICALLY DEFINED, OF TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "CARBIDES, WHETHER OR NOT CHEMICALLY DEFINED, OF TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "CARBIDES, WHETHER OR NOT CHEMICALLY DEFINED, OF TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "CARBIDES, WHETHER OR NOT CHEMICALLY DEFINED, OF TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "3824300000": {
+      "IMDB2212": {
+        "description": "NONAGGLOMERATED METAL CARBIDES MIXED TOGETHER OR WITH METALLIC BINDERS",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2312": {
+        "description": "NONAGGLOMERATED METAL CARBIDES MIXED TOGETHER OR WITH METALLIC BINDERS",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2412": {
+        "description": "NONAGGLOMERATED METAL CARBIDES MIXED TOGETHER OR WITH METALLIC BINDERS",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2509": {
+        "description": "NONAGGLOMERATED METAL CARBIDES MIXED TOGETHER OR WITH METALLIC BINDERS",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2512": {
+        "description": "NONAGGLOMERATED METAL CARBIDES MIXED TOGETHER OR WITH METALLIC BINDERS",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2609": {
+        "description": "NONAGGLOMERATED METAL CARBIDES MIXED TOGETHER OR WITH METALLIC BINDERS",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      }
+    },
+    "7202800000": {
+      "IMDB2212": {
+        "description": "FERROTUNGSTEN AND FERROSILICON TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "FERROTUNGSTEN AND FERROSILICON TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "FERROTUNGSTEN AND FERROSILICON TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "FERROTUNGSTEN AND FERROSILICON TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "FERROTUNGSTEN AND FERROSILICON TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "FERROTUNGSTEN AND FERROSILICON TUNGSTEN",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "8101100000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN (WOLFRAM) POWDERS",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN (WOLFRAM) POWDERS",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN (WOLFRAM) POWDERS",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN (WOLFRAM) POWDERS",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN (WOLFRAM) POWDERS",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN (WOLFRAM) POWDERS",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "8101940000": {
+      "IMDB2212": {
+        "description": "UNWROUGHT TUNGSTEN, INCLUDING BARS AND RODS OBTAINED SIMPLY BY SINTERING",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2312": {
+        "description": "UNWROUGHT TUNGSTEN, INCLUDING BARS AND RODS OBTAINED SIMPLY BY SINTERING",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2412": {
+        "description": "UNWROUGHT TUNGSTEN, INCLUDING BARS AND RODS OBTAINED SIMPLY BY SINTERING",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2509": {
+        "description": "UNWROUGHT TUNGSTEN, INCLUDING BARS AND RODS OBTAINED SIMPLY BY SINTERING",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2512": {
+        "description": "UNWROUGHT TUNGSTEN, INCLUDING BARS AND RODS OBTAINED SIMPLY BY SINTERING",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2609": {
+        "description": "UNWROUGHT TUNGSTEN, INCLUDING BARS AND RODS OBTAINED SIMPLY BY SINTERING",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      }
+    },
+    "8101960000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN WIRE",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN WIRE",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN WIRE",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN WIRE",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN WIRE",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN WIRE",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      }
+    },
+    "8101970000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN WASTE AND SCRAP",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN WASTE AND SCRAP",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN WASTE AND SCRAP",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN WASTE AND SCRAP",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN WASTE AND SCRAP",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN WASTE AND SCRAP",
+        "unitQy1": "KG",
+        "unitQy2": "CKG"
+      }
+    },
+    "8101991000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN ( WOLFRAM ) BARS AND RODS, OTHER THAN THOSE OBTAINED SIMPLY BY SINTERING, PROFILES, PLATES, SHEETS, STRIP AND FOIL",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN ( WOLFRAM ) BARS AND RODS, OTHER THAN THOSE OBTAINED SIMPLY BY SINTERING, PROFILES, PLATES, SHEETS, STRIP AND FOIL",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN ( WOLFRAM ) BARS AND RODS, OTHER THAN THOSE OBTAINED SIMPLY BY SINTERING, PROFILES, PLATES, SHEETS, STRIP AND FOIL",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN ( WOLFRAM ) BARS AND RODS, OTHER THAN THOSE OBTAINED SIMPLY BY SINTERING, PROFILES, PLATES, SHEETS, STRIP AND FOIL",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN ( WOLFRAM ) BARS AND RODS, OTHER THAN THOSE OBTAINED SIMPLY BY SINTERING, PROFILES, PLATES, SHEETS, STRIP AND FOIL",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN ( WOLFRAM ) BARS AND RODS, OTHER THAN THOSE OBTAINED SIMPLY BY SINTERING, PROFILES, PLATES, SHEETS, STRIP AND FOIL",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      }
+    },
+    "8101998000": {
+      "IMDB2212": {
+        "description": "TUNGSTEN, WROUGHT, NESOI",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2312": {
+        "description": "TUNGSTEN, WROUGHT, NESOI",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2412": {
+        "description": "TUNGSTEN, WROUGHT, NESOI",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2509": {
+        "description": "TUNGSTEN, WROUGHT, NESOI",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2512": {
+        "description": "TUNGSTEN, WROUGHT, NESOI",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2609": {
+        "description": "TUNGSTEN, WROUGHT, NESOI",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      }
+    },
+    "8209000030": {
+      "IMDB2212": {
+        "description": "PLATES, STICKS, TIPS AND THE LIKE FOR TOOLS, UNMOUNTED, OF SINTERED METAL CARBIDES",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2312": {
+        "description": "PLATES, STICKS, TIPS AND THE LIKE FOR TOOLS, UNMOUNTED, OF SINTERED METAL CARBIDES",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2412": {
+        "description": "PLATES, STICKS, TIPS AND THE LIKE FOR TOOLS, UNMOUNTED, OF SINTERED METAL CARBIDES",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2509": {
+        "description": "PLATES, STICKS, TIPS AND THE LIKE FOR TOOLS, UNMOUNTED, OF SINTERED METAL CARBIDES",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2512": {
+        "description": "PLATES, STICKS, TIPS AND THE LIKE FOR TOOLS, UNMOUNTED, OF SINTERED METAL CARBIDES",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      },
+      "IMDB2609": {
+        "description": "PLATES, STICKS, TIPS AND THE LIKE FOR TOOLS, UNMOUNTED, OF SINTERED METAL CARBIDES",
+        "unitQy1": "KG",
+        "unitQy2": ""
+      }
+    }
+  }
+}

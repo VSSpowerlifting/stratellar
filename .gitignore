@@ -111,3 +111,8 @@ data/candidates/*.json
 
 # F5-5 manually preserved source snapshots and private drift-review receipts
 .f5-drift/
+
+# Full raw downloads behind research/trade-flows pilots (Census IMDB ZIPs, USITC HTS
+# JSON, USGS workbooks). Pinned by SHA-256 in each pilot's sources manifest; only the
+# small verbatim extracts in research/trade-flows/*/extract/ are kept in the tree.
+.trade-raw/

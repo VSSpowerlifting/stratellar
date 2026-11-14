@@ -1,0 +1,489 @@
+[
+  {
+    "name": "T1",
+    "rows": [
+      {
+        "r": 1,
+        "cells": {
+          "A": "Table 1. U.S. salient tungsten statistics."
+        }
+      },
+      {
+        "r": 2,
+        "cells": {
+          "A": "[Data are rounded to no more than three significant digits; may not add to totals shown. Data are in metric tons, tungsten content. W, withheld to avoid disclosing company proprietary data.]"
+        }
+      },
+      {
+        "r": 3,
+        "cells": {
+          "A": "Period",
+          "B": "Concentrate",
+          "E": "Intermediate products"
+        }
+      },
+      {
+        "r": 4,
+        "cells": {
+          "B": "Consumption",
+          "C": "Imports for consumption",
+          "D": "Stocks, end of period1, 2",
+          "E": "Net production3",
+          "F": "Stocks, end of period4"
+        }
+      },
+      {
+        "r": 5,
+        "cells": {
+          "A": "2024"
+        }
+      },
+      {
+        "r": 6,
+        "cells": {
+          "A": "January",
+          "B": "W",
+          "C": "114",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 7,
+        "cells": {
+          "A": "February",
+          "B": "W",
+          "C": "172",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 8,
+        "cells": {
+          "A": "March",
+          "B": "W",
+          "C": "146",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 9,
+        "cells": {
+          "A": "April",
+          "B": "W",
+          "C": "150",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 10,
+        "cells": {
+          "A": "May",
+          "B": "W",
+          "C": "114",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 11,
+        "cells": {
+          "A": "June",
+          "B": "W",
+          "C": "87",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 12,
+        "cells": {
+          "A": "July",
+          "B": "W",
+          "C": "58",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 13,
+        "cells": {
+          "A": "August",
+          "B": "W",
+          "C": "130",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 14,
+        "cells": {
+          "A": "September",
+          "B": "W",
+          "C": "167",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 15,
+        "cells": {
+          "A": "October",
+          "B": "W",
+          "C": "231",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 16,
+        "cells": {
+          "A": "November",
+          "B": "W",
+          "C": "132",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 17,
+        "cells": {
+          "A": "December",
+          "B": "W",
+          "C": "145",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 18,
+        "cells": {
+          "A": "January–December",
+          "B": "W",
+          "C": "1650",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 19,
+        "cells": {
+          "A": "2025"
+        }
+      },
+      {
+        "r": 20,
+        "cells": {
+          "A": "January",
+          "B": "W",
+          "C": "166",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 21,
+        "cells": {
+          "A": "1Consumer stocks."
+        }
+      },
+      {
+        "r": 22,
+        "cells": {
+          "A": "2U.S. Government National Defense Stockpile inventory statistics are no longer available."
+        }
+      },
+      {
+        "r": 23,
+        "cells": {
+          "A": "3Net production of tungsten metal powder and tungsten carbide powder."
+        }
+      },
+      {
+        "r": 24,
+        "cells": {
+          "A": "4Producer stocks of tungsten metal powder and tungsten carbide powder."
+        }
+      }
+    ]
+  },
+  {
+    "name": "T2",
+    "rows": [
+      {
+        "r": 1,
+        "cells": {
+          "A": "Table 2. U.S. imports for consumption of tungsten, by country or locality."
+        }
+      },
+      {
+        "r": 2,
+        "cells": {
+          "A": "[Data are rounded to no more than three significant digits; may not add to totals shown. Data are in metric tons, tungsten content. Note: Imports of waste and scrap in January 2025 totaled 226 metric tons, tungsten content. Source: U.S. Census Bureau (https://usatrade.census.gov/).]"
+        }
+      },
+      {
+        "r": 3,
+        "cells": {
+          "A": "Period and country or locality of origin",
+          "B": "Ores and concentrates",
+          "C": "Ammonium tungstates",
+          "D": "Ferro-tungsten",
+          "E": "Metal powder",
+          "F": "Tungsten carbide powder",
+          "G": "Other1",
+          "H": "Total"
+        }
+      },
+      {
+        "r": 4,
+        "cells": {
+          "A": "2024 "
+        }
+      },
+      {
+        "r": 5,
+        "cells": {
+          "A": "Total",
+          "B": "1650",
+          "C": "1230",
+          "D": "36",
+          "E": "1140",
+          "F": "1410",
+          "G": "2090",
+          "H": "7550"
+        }
+      },
+      {
+        "r": 6,
+        "cells": {
+          "A": "2025, January"
+        }
+      },
+      {
+        "r": 7,
+        "cells": {
+          "A": "Austria",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "16",
+          "F": "75",
+          "G": "41",
+          "H": "131"
+        }
+      },
+      {
+        "r": 8,
+        "cells": {
+          "A": "Bolivia",
+          "B": "119",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "0",
+          "H": "119"
+        }
+      },
+      {
+        "r": 9,
+        "cells": {
+          "A": "Canada",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "43",
+          "F": "26",
+          "G": "(2)",
+          "H": "69"
+        }
+      },
+      {
+        "r": 10,
+        "cells": {
+          "A": "China",
+          "B": "3",
+          "C": "56",
+          "D": "0",
+          "E": "29",
+          "F": "40",
+          "G": "69",
+          "H": "196"
+        }
+      },
+      {
+        "r": 11,
+        "cells": {
+          "A": "Germany",
+          "B": "0",
+          "C": "12",
+          "D": "0",
+          "E": "0",
+          "F": "5",
+          "G": "(2)",
+          "H": "17"
+        }
+      },
+      {
+        "r": 12,
+        "cells": {
+          "A": "India",
+          "B": "11",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "23",
+          "H": "35"
+        }
+      },
+      {
+        "r": 13,
+        "cells": {
+          "A": "Israel",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "20",
+          "F": "4",
+          "G": "0",
+          "H": "25"
+        }
+      },
+      {
+        "r": 14,
+        "cells": {
+          "A": "Japan",
+          "B": "(2)",
+          "C": "0",
+          "D": "0",
+          "E": "2",
+          "F": "0",
+          "G": "9",
+          "H": "11"
+        }
+      },
+      {
+        "r": 15,
+        "cells": {
+          "A": "Korea, Republic of",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "44",
+          "F": "0",
+          "G": "1",
+          "H": "44"
+        }
+      },
+      {
+        "r": 16,
+        "cells": {
+          "A": "Philippines",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "15",
+          "H": "15"
+        }
+      },
+      {
+        "r": 17,
+        "cells": {
+          "A": "Spain",
+          "B": "34",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "0",
+          "H": "34"
+        }
+      },
+      {
+        "r": 18,
+        "cells": {
+          "A": "Taiwan",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "35",
+          "H": "35"
+        }
+      },
+      {
+        "r": 19,
+        "cells": {
+          "A": "Vietnam",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "19",
+          "F": "0",
+          "G": "62",
+          "H": "81"
+        }
+      },
+      {
+        "r": 20,
+        "cells": {
+          "A": "Other",
+          "B": "0",
+          "C": "0",
+          "D": "(2)",
+          "E": "(2)",
+          "F": "2",
+          "G": "3",
+          "H": "6"
+        }
+      },
+      {
+        "r": 21,
+        "cells": {
+          "A": "Total",
+          "B": "166",
+          "C": "67",
+          "D": "(2)",
+          "E": "173",
+          "F": "152",
+          "G": "258",
+          "H": "816"
+        }
+      },
+      {
+        "r": 22,
+        "cells": {
+          "A": "1Includes other unwrought tungsten, wrought tungsten, calcium and other tungstates, tungsten oxides, tungsten chlorides, other tungsten compounds, ash and residues containing mainly tungsten, mixtures of tungsten, and other mixtures of inorganic compounds containing tungsten. Tungsten content estimated in part."
+        }
+      },
+      {
+        "r": 23,
+        "cells": {
+          "A": "2Less than ½ unit."
+        }
+      }
+    ]
+  }
+]

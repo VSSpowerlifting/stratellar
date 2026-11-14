@@ -1,0 +1,801 @@
+{
+  "pilot": "tungsten-us-imports",
+  "retrievedOn": "2026-11-14",
+  "rawDirectory": ".trade-raw",
+  "raw": [
+    {
+      "kind": "census-imdb",
+      "file": "census-imdb/IMDB2212.ZIP",
+      "url": "https://www.census.gov/trade/downloads/2022/Merch/im_m/IMDB2212.ZIP",
+      "bytes": 170935295,
+      "sha256": "f3725a5cf34572abf7db9bfc6001cd23a88da58331977847c7db336d91b69e63",
+      "lastModified": "Tue, 30 Jun 2026 19:21:18 GMT",
+      "members": [
+        {
+          "bytes": 1717014630,
+          "modified": "03-07-2025 11:38",
+          "crc32": "70defcc5",
+          "name": "IMP_DETL.txt"
+        },
+        {
+          "bytes": 13614232,
+          "modified": "03-07-2025 18:52",
+          "crc32": "2312a1c6",
+          "name": "IMP_COMM.txt"
+        },
+        {
+          "bytes": 4682646,
+          "modified": "03-10-2025 06:52",
+          "crc32": "89f1506e",
+          "name": "CONCORD.txt"
+        },
+        {
+          "bytes": 14994,
+          "modified": "03-10-2025 06:52",
+          "crc32": "0f0429e0",
+          "name": "COUNTRY.txt"
+        }
+      ]
+    },
+    {
+      "kind": "census-imdb",
+      "file": "census-imdb/IMDB2312.ZIP",
+      "url": "https://www.census.gov/trade/downloads/2023/Merch/im_m/IMDB2312.ZIP",
+      "bytes": 167953446,
+      "sha256": "6b29da2c27288487d8cbf1613f4910eac762fcdec0ed88b984ead54a0c2a5eef",
+      "lastModified": "Tue, 30 Jun 2026 19:17:56 GMT",
+      "members": [
+        {
+          "bytes": 1682212410,
+          "modified": "03-09-2026 16:58",
+          "crc32": "0387d991",
+          "name": "IMP_DETL.txt"
+        },
+        {
+          "bytes": 13635518,
+          "modified": "03-10-2026 06:57",
+          "crc32": "78beb20e",
+          "name": "IMP_COMM.txt"
+        },
+        {
+          "bytes": 4711323,
+          "modified": "03-10-2026 09:19",
+          "crc32": "d06ed606",
+          "name": "CONCORD.txt"
+        },
+        {
+          "bytes": 14994,
+          "modified": "03-10-2026 09:19",
+          "crc32": "0f0429e0",
+          "name": "COUNTRY.txt"
+        }
+      ]
+    },
+    {
+      "kind": "census-imdb",
+      "file": "census-imdb/IMDB2412.ZIP",
+      "url": "https://www.census.gov/trade/downloads/2024/Merch/im_m/IMDB2412.ZIP",
+      "bytes": 174664430,
+      "sha256": "92646690747882900a3747b9548d5d72d55e6f002c758aad134002740ab404df",
+      "lastModified": "Tue, 30 Jun 2026 19:14:15 GMT",
+      "members": [
+        {
+          "bytes": 1769368380,
+          "modified": "03-09-2026 18:06",
+          "crc32": "4dccf04e",
+          "name": "IMP_DETL.txt"
+        },
+        {
+          "bytes": 13723598,
+          "modified": "03-10-2026 07:08",
+          "crc32": "65bce6de",
+          "name": "IMP_COMM.txt"
+        },
+        {
+          "bytes": 4734786,
+          "modified": "03-10-2026 09:19",
+          "crc32": "7bbb09c7",
+          "name": "CONCORD.txt"
+        },
+        {
+          "bytes": 14994,
+          "modified": "03-10-2026 09:19",
+          "crc32": "63d2f945",
+          "name": "COUNTRY.txt"
+        }
+      ]
+    },
+    {
+      "kind": "census-imdb",
+      "file": "census-imdb/IMDB2509.ZIP",
+      "url": "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2509.ZIP",
+      "bytes": 273226744,
+      "sha256": "8d84ce467c4613d1c1d40a64b9c206cd126a65a1f93907cbe0efa585f5352df9",
+      "lastModified": "Tue, 30 Jun 2026 18:55:25 GMT",
+      "members": [
+        {
+          "bytes": 2189110560,
+          "modified": "03-09-2026 18:51",
+          "crc32": "d79310bc",
+          "name": "IMP_DETL.txt"
+        },
+        {
+          "bytes": 13715524,
+          "modified": "03-10-2026 07:15",
+          "crc32": "3f26261e",
+          "name": "IMP_COMM.txt"
+        },
+        {
+          "bytes": 4755168,
+          "modified": "03-10-2026 09:19",
+          "crc32": "b8ad6685",
+          "name": "CONCORD.txt"
+        },
+        {
+          "bytes": 14994,
+          "modified": "03-10-2026 09:19",
+          "crc32": "63d2f945",
+          "name": "COUNTRY.txt"
+        }
+      ]
+    },
+    {
+      "kind": "census-imdb",
+      "file": "census-imdb/IMDB2512.ZIP",
+      "url": "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2512.ZIP",
+      "bytes": 292255561,
+      "sha256": "c6f1c92d5c6fc35ac1957db788276b6112a169545415338b3a0d045ed9125480",
+      "lastModified": "Tue, 30 Jun 2026 18:55:29 GMT",
+      "members": [
+        {
+          "bytes": 2534318250,
+          "modified": "03-09-2026 19:23",
+          "crc32": "2a2f1458",
+          "name": "IMP_DETL.txt"
+        },
+        {
+          "bytes": 13835900,
+          "modified": "03-10-2026 07:19",
+          "crc32": "0fba4cce",
+          "name": "IMP_COMM.txt"
+        },
+        {
+          "bytes": 4755168,
+          "modified": "03-10-2026 09:19",
+          "crc32": "b8ad6685",
+          "name": "CONCORD.txt"
+        },
+        {
+          "bytes": 14994,
+          "modified": "03-10-2026 09:19",
+          "crc32": "63d2f945",
+          "name": "COUNTRY.txt"
+        }
+      ]
+    },
+    {
+      "kind": "census-imdb",
+      "file": "census-imdb/IMDB2609.ZIP",
+      "url": "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2609.ZIP",
+      "bytes": 236676720,
+      "sha256": "f0430277e7f797967564cb5c0c74d4053b49362ba49b2221fcdbfc28783e68b6",
+      "lastModified": "Wed, 04 Nov 2026 13:34:06 GMT",
+      "members": [
+        {
+          "bytes": 1954606470,
+          "modified": "10-21-2026 12:39",
+          "crc32": "d92f2b94",
+          "name": "IMP_DETL.TXT"
+        },
+        {
+          "bytes": 13934990,
+          "modified": "10-28-2026 10:16",
+          "crc32": "396dd3ba",
+          "name": "IMP_COMM.TXT"
+        },
+        {
+          "bytes": 4833141,
+          "modified": "10-28-2026 10:15",
+          "crc32": "dac9d868",
+          "name": "CONCORD.TXT"
+        },
+        {
+          "bytes": 14994,
+          "modified": "10-21-2026 12:49",
+          "crc32": "0f8c8c7e",
+          "name": "COUNTRY.TXT"
+        }
+      ]
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2022_basic_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2022_basic_json.json",
+      "bytes": 8887145,
+      "sha256": "1ae135f8375a89bfad721c06d585ed47e298baf200dd4255f4a71990859c06b3",
+      "lastModified": "Thu, 27 Jan 2022 16:43:44 GMT"
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2022_revision_12_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2022_revision_12_json.json",
+      "bytes": 9111748,
+      "sha256": "e88cff9e5bc3c80f0e9dd3a3fde5f4e61d8a8ae325c70bb369cdeb5aae442fe5",
+      "lastModified": "Thu, 01 Dec 2022 16:32:23 GMT"
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2023_basic_edition_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2023_basic_edition_json.json",
+      "bytes": 9081257,
+      "sha256": "be0e238d15db3332d664b74ab7d3fdd179b94677c1f371a2520de872947d30d1",
+      "lastModified": "Wed, 04 Jan 2023 16:59:52 GMT"
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2024_basic_edition_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2024_basic_edition_json.json",
+      "bytes": 13873145,
+      "sha256": "fbaaacf435e5bd0e1a4b3e38aa12d40a7e0043df5c7d8d117a5157cacd1da94c",
+      "lastModified": "Tue, 02 Jan 2024 13:43:28 GMT"
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2025_basic_edition_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2025_basic_edition_json.json",
+      "bytes": 13637579,
+      "sha256": "fe9de40662e7ab4d263f3dfb2d9090f8f78892bf881ce521628bbb5440829d01",
+      "lastModified": "Thu, 02 Jan 2025 16:36:57 GMT"
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2025_revision_32_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2025_revision_32_json.json",
+      "bytes": 13887062,
+      "sha256": "aa2056b68dc18a815fb8f467453dbdf457d73f2b495d3cb2499b3028527743d3",
+      "lastModified": "Mon, 08 Dec 2025 15:00:03 GMT"
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2026_basic_edition_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_basic_edition_json.json",
+      "bytes": 13642171,
+      "sha256": "a718007c8455c93a88ddc68f15f036cee10e9a820065a4c356da1481f4131858",
+      "lastModified": "Wed, 31 Dec 2025 19:23:07 GMT"
+    },
+    {
+      "kind": "usitc-hts",
+      "file": "usitc-hts/hts_2026_revision_23_json.json",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_23_json.json",
+      "bytes": 12642109,
+      "sha256": "532e0c00ff4300e1e0844b7e4e46d38769f5e66575ad552964d73a12ceabd709",
+      "lastModified": "Tue, 10 Nov 2026 17:03:45 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202212-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202212-tungs.xlsx",
+      "bytes": 147471,
+      "sha256": "56eb48c5586849f19c2f7737fcc8e7e5041f3b732ebd96dcac17e3d8efc89229",
+      "lastModified": "Fri, 24 Feb 2023 17:04:42 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202312-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202312-tungs.xlsx",
+      "bytes": 156126,
+      "sha256": "3a241823f5af945a01854edf906789954ae044b29a7ae20fcf84bc06abc561f4",
+      "lastModified": "Tue, 12 Mar 2024 17:28:54 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202412-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202412-tungs.xlsx",
+      "bytes": 187067,
+      "sha256": "32ae8ce704204877a48735ebed71e1e2a1d6b5cdbc79544a8d7dfefc98c82037",
+      "lastModified": "Mon, 24 Feb 2025 21:30:54 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202501-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202501-tungs.xlsx",
+      "bytes": 189140,
+      "sha256": "15afe9a734e606e876c1738edaeabacdca1d7a9e9f87a6ce413dc286947a4851",
+      "lastModified": "Wed, 02 Apr 2025 14:57:54 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202502-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202502-tungs.xlsx",
+      "bytes": 189357,
+      "sha256": "649e38be6aa8577184b521bd502b33a28cab58206445c28c4cb5402677f2c846",
+      "lastModified": "Thu, 01 May 2025 13:42:12 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202503-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202503-tungs.xlsx",
+      "bytes": 189931,
+      "sha256": "fcfb2f36344ffaeb8b234dc4bb29d17b0839b5947e174af7221712f832cec9b3",
+      "lastModified": "Thu, 29 May 2025 14:55:26 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202504-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202504-tungs.xlsx",
+      "bytes": 190713,
+      "sha256": "83fe0400d5cca019116076344eb326b641e34276e3a57766c7fa1f7d2aad4781",
+      "lastModified": "Mon, 07 Jul 2025 13:51:03 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202505-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202505-tungs.xlsx",
+      "bytes": 191065,
+      "sha256": "51258c413ae05e1a1790a36b9e3d8191ac5c809229c9af55ce52b6c505ecf4d0",
+      "lastModified": "Thu, 31 Jul 2025 14:27:17 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202506-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202506-tungs.xlsx",
+      "bytes": 187884,
+      "sha256": "4cd434b7c6ced97fd5549d2cfc66226478f9a2c22a3b7aa68ab8de89ea4c13c4",
+      "lastModified": "Tue, 23 Sep 2025 17:33:32 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202507-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202507-tungs.xlsx",
+      "bytes": 202525,
+      "sha256": "3d46484fc9c93699a51677798e5afaa145eb427d3abbf549bbc8e039d5e124e3",
+      "lastModified": "Wed, 17 Dec 2025 15:09:06 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202508-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202508-tungs.xlsx",
+      "bytes": 198754,
+      "sha256": "91d2c4990a856b60ffbca02962fcd0fe2c534fc97fcc893458e9b9ba2e1cda50",
+      "lastModified": "Sat, 20 Dec 2025 15:05:37 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202512-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202512-tungs.xlsx",
+      "bytes": 189165,
+      "sha256": "06a2deabedd4dd0d7e0a2d445853915c830707b593a27c8fd755ae5c7c199bc8",
+      "lastModified": "Fri, 06 Mar 2026 17:10:03 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202601-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202601-tungs.xlsx",
+      "bytes": 28205,
+      "sha256": "d4525e28068324a52541364067c5dfcd222c5360be06325e717dde00c36008aa",
+      "lastModified": "Thu, 01 Oct 2026 18:20:52 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202602-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202602-tungs.xlsx",
+      "bytes": 29448,
+      "sha256": "e513cf9ccfca763f9820e8cf728a6397985740360d2549237242f4f4e9ad420c",
+      "lastModified": "Thu, 01 Oct 2026 18:28:18 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202603-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202603-tungs.xlsx",
+      "bytes": 31806,
+      "sha256": "b919a2fea6984b47a1f7eb4c9635eb3174d11f2b2d72b7e2d00258406c679221",
+      "lastModified": "Tue, 13 Oct 2026 17:49:09 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202604-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202604-tungs.xlsx",
+      "bytes": 31947,
+      "sha256": "2933d8bbd757f25e01615ee7e9e8c45f55b94e8a815132e0b4f23665106444cd",
+      "lastModified": "Tue, 13 Oct 2026 17:53:49 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202605-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202605-tungs.xlsx",
+      "bytes": 32251,
+      "sha256": "2176cdecbb9e99ec529bb5c83783df4240aab6567b95b56d7d36c5dbb184e9e2",
+      "lastModified": "Tue, 13 Oct 2026 17:56:59 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202606-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202606-tungs.xlsx",
+      "bytes": 32404,
+      "sha256": "c94a42e6301d659fd7922147d2ad8236f5acf3f9cc6f666936408cabb2759a83",
+      "lastModified": "Tue, 13 Oct 2026 18:00:39 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202607-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202607-tungs.xlsx",
+      "bytes": 30646,
+      "sha256": "ec44a261257e1006db019a546b905a57296e6d7d5632d20b6450a98b903192c7",
+      "lastModified": "Tue, 13 Oct 2026 18:03:36 GMT"
+    },
+    {
+      "kind": "usgs-mis",
+      "file": "usgs-mis/mis-202608-tungs.xlsx",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/mis-202608-tungs.xlsx",
+      "bytes": 40542,
+      "sha256": "8aff4133de53df2ad87a69d7fa75b3d76b99ffb9a77868d88e24be3978f739e6",
+      "lastModified": "Thu, 29 Oct 2026 17:02:26 GMT"
+    }
+  ],
+  "extracts": [
+    {
+      "path": "extract/census-imdb/IMDB2212/IMP_DETL.extract.txt",
+      "bytes": 238740,
+      "sha256": "af013615a41b11b8d58a23398ea12008788de3847b29b3bc2781a29aa9f76cff",
+      "lines": 346,
+      "rule": "IMP_DETL lines whose columns 1–10 are one of: 2611003000, 2611006000, 2825903000, 2841800010, 2841800020, 2841800050, 2849903000, 7202800000, 8101100000, 8101970000"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2212/IMP_COMM.extract.txt",
+      "bytes": 11010,
+      "sha256": "b9f24b8c28363d41501e8817c07938d06ef7a95a4adba050190f8d7438d1d455",
+      "lines": 15,
+      "rule": "IMP_COMM lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2212/CONCORD.extract.txt",
+      "bytes": 3792,
+      "sha256": "235a1a9d409c8857b50a762d452750dabd16cdf24ef27fa5e00682b47ce41f1f",
+      "lines": 16,
+      "rule": "CONCORD lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2212/COUNTRY.txt",
+      "bytes": 14994,
+      "sha256": "f9a318631cabe26faf63cafb953d1b865d6212aeba1e9a165f0fe20835a0f525",
+      "lines": 238,
+      "rule": "COUNTRY file, complete"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2312/IMP_DETL.extract.txt",
+      "bytes": 226320,
+      "sha256": "1286ebb49ff5dc474fa6fcd3be1cc8af60ec066e532d112d3676db5af6af341d",
+      "lines": 328,
+      "rule": "IMP_DETL lines whose columns 1–10 are one of: 2611003000, 2611006000, 2825903000, 2841800010, 2841800020, 2841800050, 2849903000, 7202800000, 8101100000, 8101970000"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2312/IMP_COMM.extract.txt",
+      "bytes": 11010,
+      "sha256": "81fb6d6b61f9b22ee05b251fe02fd715f6082f42c106863c7c2ad6251b3c5702",
+      "lines": 15,
+      "rule": "IMP_COMM lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2312/CONCORD.extract.txt",
+      "bytes": 3792,
+      "sha256": "211b8f67f9764dc19c81b48f71608f4602afeacd2d6ef527ce51b03d9c794d00",
+      "lines": 16,
+      "rule": "CONCORD lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2312/COUNTRY.txt",
+      "bytes": 14994,
+      "sha256": "f9a318631cabe26faf63cafb953d1b865d6212aeba1e9a165f0fe20835a0f525",
+      "lines": 238,
+      "rule": "COUNTRY file, complete"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2412/IMP_DETL.extract.txt",
+      "bytes": 219420,
+      "sha256": "9f792e91f39bd20f9da9c1e69f27c99b1bcff6f15c035f40053733441c95681c",
+      "lines": 318,
+      "rule": "IMP_DETL lines whose columns 1–10 are one of: 2611003000, 2611006000, 2825903000, 2841800010, 2841800020, 2841800050, 2849903000, 7202800000, 8101100000, 8101970000"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2412/IMP_COMM.extract.txt",
+      "bytes": 11744,
+      "sha256": "fc04fdbc3a7bdbdf5fd9f9e22984c701a7627fb9165974feb4f51fa082b12e7d",
+      "lines": 16,
+      "rule": "IMP_COMM lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2412/CONCORD.extract.txt",
+      "bytes": 3792,
+      "sha256": "211b8f67f9764dc19c81b48f71608f4602afeacd2d6ef527ce51b03d9c794d00",
+      "lines": 16,
+      "rule": "CONCORD lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2412/COUNTRY.txt",
+      "bytes": 14994,
+      "sha256": "250ec27c3fcc74d8a29ee2357d184d41c0c0b8f09345b24b8ad5e6690b3f7913",
+      "lines": 238,
+      "rule": "COUNTRY file, complete"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2509/IMP_DETL.extract.txt",
+      "bytes": 271170,
+      "sha256": "87e69eead39d2ebcce3555ebc477d03fec447c043af4e471ef4ba9518adda79e",
+      "lines": 393,
+      "rule": "IMP_DETL lines whose columns 1–10 are one of: 2611003000, 2611006000, 2825903000, 2841800010, 2841800020, 2841800050, 2849903000, 7202800000, 8101100000, 8101970000"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2509/IMP_COMM.extract.txt",
+      "bytes": 11744,
+      "sha256": "2742caea938e6c2f29711acdaf4795b5fb0e7520872639dac46a718063d38ce6",
+      "lines": 16,
+      "rule": "IMP_COMM lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2509/CONCORD.extract.txt",
+      "bytes": 3792,
+      "sha256": "211b8f67f9764dc19c81b48f71608f4602afeacd2d6ef527ce51b03d9c794d00",
+      "lines": 16,
+      "rule": "CONCORD lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2509/COUNTRY.txt",
+      "bytes": 14994,
+      "sha256": "250ec27c3fcc74d8a29ee2357d184d41c0c0b8f09345b24b8ad5e6690b3f7913",
+      "lines": 238,
+      "rule": "COUNTRY file, complete"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2512/IMP_DETL.extract.txt",
+      "bytes": 336030,
+      "sha256": "7ed310c4b87804076890a8ef2a93d0549eadb0f5d0157b8ffae4c401449cc38b",
+      "lines": 487,
+      "rule": "IMP_DETL lines whose columns 1–10 are one of: 2611003000, 2611006000, 2825903000, 2841800010, 2841800020, 2841800050, 2849903000, 7202800000, 8101100000, 8101970000"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2512/IMP_COMM.extract.txt",
+      "bytes": 11744,
+      "sha256": "7831aaf4baf7371bacfd7b30d9b046d61309aa2c106862fcc8e5117c82471ad5",
+      "lines": 16,
+      "rule": "IMP_COMM lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2512/CONCORD.extract.txt",
+      "bytes": 3792,
+      "sha256": "211b8f67f9764dc19c81b48f71608f4602afeacd2d6ef527ce51b03d9c794d00",
+      "lines": 16,
+      "rule": "CONCORD lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2512/COUNTRY.txt",
+      "bytes": 14994,
+      "sha256": "250ec27c3fcc74d8a29ee2357d184d41c0c0b8f09345b24b8ad5e6690b3f7913",
+      "lines": 238,
+      "rule": "COUNTRY file, complete"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2609/IMP_DETL.extract.txt",
+      "bytes": 283590,
+      "sha256": "3ad14d0a8a18600d487e435533c5efc3d6b2d2af17e3d79ab7d8051d28dfdc2a",
+      "lines": 411,
+      "rule": "IMP_DETL lines whose columns 1–10 are one of: 2611003000, 2611006000, 2825903000, 2841800010, 2841800020, 2841800050, 2849903000, 7202800000, 8101100000, 8101970000"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2609/IMP_COMM.extract.txt",
+      "bytes": 11744,
+      "sha256": "67c32e2bc99af7f5a04344f9639fad41006dc1e8e23aa9a3f172d2aec94d0682",
+      "lines": 16,
+      "rule": "IMP_COMM lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2609/CONCORD.extract.txt",
+      "bytes": 3792,
+      "sha256": "211b8f67f9764dc19c81b48f71608f4602afeacd2d6ef527ce51b03d9c794d00",
+      "lines": 16,
+      "rule": "CONCORD lines for every evaluated tariff line"
+    },
+    {
+      "path": "extract/census-imdb/IMDB2609/COUNTRY.txt",
+      "bytes": 14994,
+      "sha256": "143ff4e5a971193cfe19db107845830d368901434e6834e7c13d7cfe50c5d78d",
+      "lines": 238,
+      "rule": "COUNTRY file, complete"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2022_basic_json.lines.json",
+      "bytes": 11919,
+      "sha256": "180ca2ce5a5dba77aea90b94e5d0461516d6180a9a88e98a1dde6c8a5b00e97f",
+      "lines": 32,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2022_revision_12_json.lines.json",
+      "bytes": 12119,
+      "sha256": "1be71d2bd669e949c788a752e037ddf02972d0d6b087c1f34401507ac7691e8a",
+      "lines": 32,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2023_basic_edition_json.lines.json",
+      "bytes": 12119,
+      "sha256": "c214cd7322ca0830cf218d0eef78a1e8fc28c25043d4c55b9eba90ccc8eff4e0",
+      "lines": 32,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2024_basic_edition_json.lines.json",
+      "bytes": 13923,
+      "sha256": "d8df5fdf4eae2c418113abf6041ab30c23a6413e5e4123b095e2986f4d84c98b",
+      "lines": 32,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2025_basic_edition_json.lines.json",
+      "bytes": 16049,
+      "sha256": "1d101753ac255e630109442eab2da6ad05d38891594d8400bfa7634d6772045b",
+      "lines": 34,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2025_revision_32_json.lines.json",
+      "bytes": 16049,
+      "sha256": "1d101753ac255e630109442eab2da6ad05d38891594d8400bfa7634d6772045b",
+      "lines": 34,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2026_basic_edition_json.lines.json",
+      "bytes": 16049,
+      "sha256": "1d101753ac255e630109442eab2da6ad05d38891594d8400bfa7634d6772045b",
+      "lines": 34,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usitc-hts/hts_2026_revision_23_json.lines.json",
+      "bytes": 13483,
+      "sha256": "2801bbe4c1dbe111b83ceb446295612f479aadb22a28e0bdde3035f7641e8e8a",
+      "lines": 34,
+      "rule": "Rows whose htsno begins 2611, 2825.90, 2841.80, 2849.90, 3824.30, 7202.80, 8101, 8209, plus 9903.91.01, 9903.91.11"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202212-tungs.json",
+      "bytes": 15334,
+      "sha256": "79db61ff870cffc83c838ee0f0a69c61d49cb7f2a3628aed52b74b1c414c285b",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202312-tungs.json",
+      "bytes": 15060,
+      "sha256": "2251bf6ca89e64305387a487253fe0dc26aa3e2cd83e1e2c2a310adc3a5322c5",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202412-tungs.json",
+      "bytes": 13604,
+      "sha256": "0eb6e9fb5c9e23dc6220eeea8b227df113061e03188451683e0eece9961f2ec5",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202501-tungs.json",
+      "bytes": 9551,
+      "sha256": "ac10d7b26ee27568d5f1521bbc35976c866c92119c3e3745c834de99fe9c60dd",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202502-tungs.json",
+      "bytes": 11692,
+      "sha256": "9b69814a5e8f7fe946d7652f59864f9072825b0c25e3f180f4df200c099b55a9",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202503-tungs.json",
+      "bytes": 11939,
+      "sha256": "bbfcb4e65703f7752161dfb85f270add11e127772fc5638e34d8aaab6650ae63",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202504-tungs.json",
+      "bytes": 13028,
+      "sha256": "be510ea8ce5ffc3f27a22f6809c924c0fdcd7604081ee9e68849ed9653c083b5",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202505-tungs.json",
+      "bytes": 12922,
+      "sha256": "74e9428a46ff78abc7e2ed09dfd7e429ceea1d894b557019708d341d613b63ae",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202506-tungs.json",
+      "bytes": 13187,
+      "sha256": "869b244774cf50131f2d16f7276b31004683d768dba8682084b9d9c8e4fa2363",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202507-tungs.json",
+      "bytes": 13193,
+      "sha256": "3c8090421468fd3f448e74e6f7e24b20ce4084e2571c19a7e1b1e05d1508948d",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202508-tungs.json",
+      "bytes": 13216,
+      "sha256": "67b5e05c347a94f8c9a0543fd4a277b416bd4081513013055cff1e7f0cb80467",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202512-tungs.json",
+      "bytes": 13473,
+      "sha256": "5aed1f7762ecbf16aec7b47d86b53e4dd586637c3abc68ccc38386b0f4e6841c",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202601-tungs.json",
+      "bytes": 8972,
+      "sha256": "5b0a27f81e066d9a2067ecc2ee67c449a07a2d6cd5ab1d85dd938d6ec1f2dc24",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202602-tungs.json",
+      "bytes": 11255,
+      "sha256": "631a942952b2409675f36ed9795e2c002c03ec6e49756209c11667b04a0f9ec1",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202603-tungs.json",
+      "bytes": 12279,
+      "sha256": "866e06ef14c299e7e007f8bfeb029abb2b7e5ce84a77fb0dcb275789dc9af4d5",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202604-tungs.json",
+      "bytes": 12808,
+      "sha256": "22287acf7d4100b2ed4e0b0cccb90ac852e55a4ed0b69fb33e7d20a39e816656",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202605-tungs.json",
+      "bytes": 13286,
+      "sha256": "74a8983efac52aa15750e58518cda98e81203a78977382edd04dbd8ac709c45a",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202606-tungs.json",
+      "bytes": 13566,
+      "sha256": "2da5e1b6dfc7b8eb19fca10b28f889ebec1914a5a7b2c1ae1078deebe3da7aa8",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202607-tungs.json",
+      "bytes": 13808,
+      "sha256": "43cbdae982b3fd49c04ebd0b07946f072148edaaa4dbba220d195db860fd4c0f",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    },
+    {
+      "path": "extract/usgs-mis/mis-202608-tungs.json",
+      "bytes": 13824,
+      "sha256": "19589b9eda824f9912052a597c886cef331cf53f9a50fe3162731ed3c076afc6",
+      "lines": null,
+      "rule": "Sheets T1 and T2 as cell text"
+    }
+  ]
+}

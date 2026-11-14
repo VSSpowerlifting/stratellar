@@ -1,0 +1,663 @@
+[
+  {
+    "name": "T1",
+    "rows": [
+      {
+        "r": 1,
+        "cells": {
+          "A": "Table 1. U.S. salient tungsten statistics."
+        }
+      },
+      {
+        "r": 2,
+        "cells": {
+          "A": "[Data are rounded to no more than three significant digits; may not add to totals shown. Data are in metric tons, tungsten content. W, withheld to avoid disclosing company proprietary data.]"
+        }
+      },
+      {
+        "r": 3,
+        "cells": {
+          "A": "Period",
+          "B": "Concentrate",
+          "E": "Intermediate products"
+        }
+      },
+      {
+        "r": 4,
+        "cells": {
+          "B": "Consumption",
+          "C": "Imports for consumption",
+          "D": "Stocks, end of period1, 2",
+          "E": "Net production3",
+          "F": "Stocks, end of period4"
+        }
+      },
+      {
+        "r": 5,
+        "cells": {
+          "A": "2024"
+        }
+      },
+      {
+        "r": 6,
+        "cells": {
+          "A": "May",
+          "B": "W",
+          "C": "108",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 7,
+        "cells": {
+          "A": "June",
+          "B": "W",
+          "C": "83",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 8,
+        "cells": {
+          "A": "July",
+          "B": "W",
+          "C": "54",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 9,
+        "cells": {
+          "A": "August",
+          "B": "W",
+          "C": "130",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 10,
+        "cells": {
+          "A": "September",
+          "B": "W",
+          "C": "124",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 11,
+        "cells": {
+          "A": "October",
+          "B": "W",
+          "C": "220",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 12,
+        "cells": {
+          "A": "November",
+          "B": "W",
+          "C": "116",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 13,
+        "cells": {
+          "A": "December",
+          "B": "W",
+          "C": "147",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 14,
+        "cells": {
+          "A": "January–December",
+          "B": "W",
+          "C": "1550",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 15,
+        "cells": {
+          "A": "2025"
+        }
+      },
+      {
+        "r": 16,
+        "cells": {
+          "A": "January",
+          "B": "W",
+          "C": "166",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 17,
+        "cells": {
+          "A": "February",
+          "B": "W",
+          "C": "200",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 18,
+        "cells": {
+          "A": "March",
+          "B": "W",
+          "C": "129",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 19,
+        "cells": {
+          "A": "April",
+          "B": "W",
+          "C": "144",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 20,
+        "cells": {
+          "A": "May",
+          "B": "W",
+          "C": "131",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 21,
+        "cells": {
+          "A": "January–May",
+          "B": "W",
+          "C": "769",
+          "D": "W",
+          "E": "W",
+          "F": "W"
+        }
+      },
+      {
+        "r": 22,
+        "cells": {
+          "A": "1Consumer stocks."
+        }
+      },
+      {
+        "r": 23,
+        "cells": {
+          "A": "2U.S. Government National Defense Stockpile inventory statistics are no longer available."
+        }
+      },
+      {
+        "r": 24,
+        "cells": {
+          "A": "3Net production of tungsten metal powder and tungsten carbide powder."
+        }
+      },
+      {
+        "r": 25,
+        "cells": {
+          "A": "4Producer stocks of tungsten metal powder and tungsten carbide powder."
+        }
+      }
+    ]
+  },
+  {
+    "name": "T2",
+    "rows": [
+      {
+        "r": 1,
+        "cells": {
+          "A": "Table 2. U.S. imports for consumption of tungsten, by country or locality."
+        }
+      },
+      {
+        "r": 2,
+        "cells": {
+          "A": "[Data are rounded to no more than three significant digits; may not add to totals shown. Data are in metric tons, tungsten content. Revised data are marked with a superscript ‟r”. —, not applicable. Note: Imports of waste and scrap in May 2025 totaled 383 metric tons, tungsten content, to give a January-May total of 1,370 metric tons, tungsten content. Source: U.S. Census Bureau (https://usatrade.census.gov/).]"
+        }
+      },
+      {
+        "r": 3,
+        "cells": {
+          "A": "Period and country or locality of origin",
+          "B": "Ores and concentrates",
+          "C": "Ammonium tungstates",
+          "D": "Ferro-tungsten",
+          "E": "Metal powder",
+          "F": "Tungsten carbide powder",
+          "G": "Other1",
+          "H": "Total",
+          "I": "Total, year to date"
+        }
+      },
+      {
+        "r": 4,
+        "cells": {
+          "A": "2024 "
+        }
+      },
+      {
+        "r": 5,
+        "cells": {
+          "A": "January–May",
+          "B": "678 r",
+          "C": "501",
+          "D": "23",
+          "E": "397",
+          "F": "707",
+          "G": "697 r",
+          "H": "3,000 r",
+          "I": "—"
+        }
+      },
+      {
+        "r": 6,
+        "cells": {
+          "A": "January–December",
+          "B": "1550",
+          "C": "1230",
+          "D": "36",
+          "E": "1140",
+          "F": "1430",
+          "G": "2080",
+          "H": "7470",
+          "I": "—"
+        }
+      },
+      {
+        "r": 7,
+        "cells": {
+          "A": "2025 "
+        }
+      },
+      {
+        "r": 8,
+        "cells": {
+          "A": "March",
+          "B": "129",
+          "C": "127",
+          "D": "0",
+          "E": "107",
+          "F": "61",
+          "G": "160",
+          "H": "584",
+          "I": "2260"
+        }
+      },
+      {
+        "r": 9,
+        "cells": {
+          "A": "April",
+          "B": "144",
+          "C": "93",
+          "D": "(2)",
+          "E": "142",
+          "F": "83",
+          "G": "162",
+          "H": "623",
+          "I": "2880"
+        }
+      },
+      {
+        "r": 10,
+        "cells": {
+          "A": "May"
+        }
+      },
+      {
+        "r": 11,
+        "cells": {
+          "A": "Australia",
+          "B": "9",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "4",
+          "G": "0",
+          "H": "13",
+          "I": "34"
+        }
+      },
+      {
+        "r": 12,
+        "cells": {
+          "A": "Austria",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "1",
+          "F": "53",
+          "G": "21",
+          "H": "75",
+          "I": "364"
+        }
+      },
+      {
+        "r": 13,
+        "cells": {
+          "A": "Bolivia",
+          "B": "78",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "0",
+          "H": "78",
+          "I": "485"
+        }
+      },
+      {
+        "r": 14,
+        "cells": {
+          "A": "Canada",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "35",
+          "F": "12",
+          "G": "(2)",
+          "H": "47",
+          "I": "241"
+        }
+      },
+      {
+        "r": 15,
+        "cells": {
+          "A": "China",
+          "B": "0",
+          "C": "37",
+          "D": "0",
+          "E": "(2)",
+          "F": "26",
+          "G": "13",
+          "H": "76",
+          "I": "769"
+        }
+      },
+      {
+        "r": 16,
+        "cells": {
+          "A": "France",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "(2)",
+          "G": "1",
+          "H": "1",
+          "I": "5"
+        }
+      },
+      {
+        "r": 17,
+        "cells": {
+          "A": "Germany",
+          "B": "0",
+          "C": "39",
+          "D": "0",
+          "E": "(2)",
+          "F": "0",
+          "G": "1",
+          "H": "41",
+          "I": "249"
+        }
+      },
+      {
+        "r": 18,
+        "cells": {
+          "A": "India",
+          "B": "0",
+          "C": "(2)",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "27",
+          "H": "27",
+          "I": "124"
+        }
+      },
+      {
+        "r": 19,
+        "cells": {
+          "A": "Israel",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "38",
+          "F": "16",
+          "G": "(2)",
+          "H": "54",
+          "I": "224"
+        }
+      },
+      {
+        "r": 20,
+        "cells": {
+          "A": "Japan",
+          "B": "(2)",
+          "C": "0",
+          "D": "0",
+          "E": "1",
+          "F": "0",
+          "G": "4",
+          "H": "4",
+          "I": "42"
+        }
+      },
+      {
+        "r": 21,
+        "cells": {
+          "A": "Korea, Republic of",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "26",
+          "F": "0",
+          "G": "(2)",
+          "H": "26",
+          "I": "190"
+        }
+      },
+      {
+        "r": 22,
+        "cells": {
+          "A": "Malaysia",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "0",
+          "H": "0",
+          "I": "4"
+        }
+      },
+      {
+        "r": 23,
+        "cells": {
+          "A": "Mongolia",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "0",
+          "H": "0",
+          "I": "10"
+        }
+      },
+      {
+        "r": 24,
+        "cells": {
+          "A": "Philippines",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "37",
+          "H": "37",
+          "I": "105"
+        }
+      },
+      {
+        "r": 25,
+        "cells": {
+          "A": "Portugal",
+          "B": "12",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "0",
+          "H": "12",
+          "I": "71"
+        }
+      },
+      {
+        "r": 26,
+        "cells": {
+          "A": "Singapore",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "1",
+          "H": "1",
+          "I": "5"
+        }
+      },
+      {
+        "r": 27,
+        "cells": {
+          "A": "Spain",
+          "B": "33",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "0",
+          "H": "33",
+          "I": "142"
+        }
+      },
+      {
+        "r": 28,
+        "cells": {
+          "A": "Taiwan",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "87",
+          "H": "87",
+          "I": "253"
+        }
+      },
+      {
+        "r": 29,
+        "cells": {
+          "A": "Vietnam",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "0",
+          "G": "30",
+          "H": "30",
+          "I": "199"
+        }
+      },
+      {
+        "r": 30,
+        "cells": {
+          "A": "Other",
+          "B": "0",
+          "C": "0",
+          "D": "0",
+          "E": "0",
+          "F": "1",
+          "G": "1",
+          "H": "2",
+          "I": "10"
+        }
+      },
+      {
+        "r": 31,
+        "cells": {
+          "A": "Total",
+          "B": "131",
+          "C": "77",
+          "D": "0",
+          "E": "101",
+          "F": "112",
+          "G": "223",
+          "H": "644",
+          "I": "3530"
+        }
+      },
+      {
+        "r": 32,
+        "cells": {
+          "A": "January–May",
+          "B": "769",
+          "C": "564",
+          "D": "1",
+          "E": "674",
+          "F": "500",
+          "G": "1020",
+          "H": "3530",
+          "I": "—"
+        }
+      },
+      {
+        "r": 33,
+        "cells": {
+          "A": "1Includes other unwrought tungsten, wrought tungsten, calcium and other tungstates, tungsten oxides, tungsten chlorides, other tungsten compounds, ash and residues containing mainly tungsten, mixtures of tungsten, and other mixtures of inorganic compounds containing tungsten. Tungsten content estimated in part."
+        }
+      },
+      {
+        "r": 34,
+        "cells": {
+          "A": "2Less than ½ unit."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "pilot": "tungsten-us-imports",
+  "extractManifestSha256": "0fc756e5deb5ca7426447855df1cf66d39864679212bea4b4d32c1f142abc3cc",
+  "outputs": [
+    {
+      "file": "observations.csv",
+      "sha256": "e57ca6fa72d1c15947c277cd4e0822624516d2cf112bb027b6f2803a5231ce28"
+    },
+    {
+      "file": "comparisons.csv",
+      "sha256": "47d92479f504ea84f40c1f429ae79075d45ac7a13eece89e0480c7843dd31e58"
+    },
+    {
+      "file": "coverage.csv",
+      "sha256": "af31216a44f12937976e0d554eebacc7d996de67f375761f2ac6d624c11a6151"
+    },
+    {
+      "file": "summary.json",
+      "sha256": "4d60d07aedb0f9cb031a5f9a6e89431557f62a0e8282164312aadee3ea51ef22"
+    },
+    {
+      "file": "crosscheck.json",
+      "sha256": "2fccf67518aee897c32cab22bc405dec7f36b686ca84a62454017a2510a1634a"
+    },
+    {
+      "file": "crosswalk.json",
+      "sha256": "52834b9f9ff8a90c9e8dbd1597abb98824cc78058fd6c35710cd81a31d766969"
+    },
+    {
+      "file": "exhibit.html",
+      "sha256": "f1956b20faeda2f11b28ae7c3eb451b1bb00a0c3dfdb2c5dcfb5bf1613e745cf"
+    }
+  ]
+}

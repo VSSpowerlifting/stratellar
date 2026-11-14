@@ -1,0 +1,577 @@
+[
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "0",
+    "description": "Tungsten ores and concentrates:",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2611.00",
+    "footnotes": [],
+    "units": "",
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "$1.10/kg on tungsten content",
+    "indent": "1",
+    "description": "Ores",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2611.00.30.00",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": "Free"
+  },
+  {
+    "additionalDuties": "",
+    "other": "$1.10/kg on tungsten content",
+    "indent": "1",
+    "description": "Concentrates",
+    "quotaQuantity": "",
+    "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2611.00.60.00",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": "37.5¢/kg on tungsten content"
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "1",
+    "description": "Other:",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2825.90",
+    "footnotes": [],
+    "units": "",
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Beryllium oxide and hydroxide",
+    "quotaQuantity": "",
+    "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2825.90.10.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03. ",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "3.7%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Niobium oxide",
+    "quotaQuantity": "",
+    "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2825.90.15.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03. ",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      },
+      {
+        "marker": "1",
+        "value": "See 9903.90.08. ",
+        "columns": [
+          "other"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "3.7%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Tin oxides",
+    "quotaQuantity": "",
+    "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2825.90.20.00",
+    "footnotes": [],
+    "units": [
+      "kg"
+    ],
+    "general": "4.2%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "45.5%",
+    "indent": "2",
+    "description": "Tungsten oxides",
+    "quotaQuantity": "",
+    "special": "Free (A+,AU,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P, PA,PE,S,SG)",
+    "htsno": "2825.90.30.00",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": "5.5%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Cadmium oxide",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2825.90.75.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03.",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "Free"
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Other",
+    "quotaQuantity": "",
+    "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2825.90.90.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03. ",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      },
+      {
+        "marker": "1",
+        "value": "See 9903.90.08. ",
+        "columns": [
+          "other"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "3.7%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "49.5%",
+    "indent": "1",
+    "description": "Tungstates (wolframates)",
+    "quotaQuantity": "",
+    "special": "Free (A+,AU,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P, PA,PE,S,SG)",
+    "htsno": "2841.80.00",
+    "footnotes": [],
+    "units": "",
+    "general": "5.5%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "2",
+    "description": "Of ammonium",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2841.80.00.10",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "2",
+    "description": "Of calcium",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2841.80.00.20",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "2",
+    "description": "Other",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2841.80.00.50",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "1",
+    "description": "Other:",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "2849.90",
+    "footnotes": [],
+    "units": "",
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Of boron",
+    "quotaQuantity": "",
+    "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2849.90.10.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03. ",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      },
+      {
+        "marker": "1",
+        "value": "See 9903.90.08. ",
+        "columns": [
+          "other"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "3.7%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Of chromium",
+    "quotaQuantity": "",
+    "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2849.90.20.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03. ",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      },
+      {
+        "marker": "1",
+        "value": "See 9903.90.08. ",
+        "columns": [
+          "other"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "4.2%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "55.5%",
+    "indent": "2",
+    "description": "Of tungsten",
+    "quotaQuantity": "",
+    "special": "Free (A+,AU,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P, PA,PE,S,SG)",
+    "htsno": "2849.90.30.00",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": "5.5%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "2",
+    "description": "Other",
+    "quotaQuantity": "",
+    "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "2849.90.50.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03.",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "3.7%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "25%",
+    "indent": "1",
+    "description": "Nonagglomerated metal carbides mixed together or with metallic binders",
+    "quotaQuantity": "",
+    "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "3824.30.00.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03. ",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "3.6%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "35%",
+    "indent": "1",
+    "description": "Ferrotungsten and ferrosilicon tungsten",
+    "quotaQuantity": "",
+    "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "7202.80.00.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03.",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": "5.6%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "0",
+    "description": "Tungsten (wolfram) and articles thereof, including waste and scrap:",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "8101",
+    "footnotes": [],
+    "units": "",
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "58%",
+    "indent": "1",
+    "description": "Powders",
+    "quotaQuantity": "",
+    "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+    "htsno": "8101.10.00.00",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": "7%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "60%",
+    "indent": "2",
+    "description": "Unwrought tungsten, including bars and rods obtained simply by sintering",
+    "quotaQuantity": "",
+    "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+    "htsno": "8101.94.00.00",
+    "footnotes": [],
+    "units": [
+      "kg"
+    ],
+    "general": "6.6%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "60%",
+    "indent": "2",
+    "description": "Wire",
+    "quotaQuantity": "",
+    "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+    "htsno": "8101.96.00.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03.",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": [
+      "kg"
+    ],
+    "general": "4.4%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "50%",
+    "indent": "2",
+    "description": "Waste and scrap",
+    "quotaQuantity": "",
+    "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "8101.97.00.00",
+    "footnotes": [],
+    "units": [
+      "kg",
+      "W kg"
+    ],
+    "general": "2.8%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "2",
+    "description": "Other:",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "8101.99",
+    "footnotes": [],
+    "units": "",
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "60%",
+    "indent": "3",
+    "description": "Bars and rods, other than those obtained simply by sintering, profiles, plates, sheets, strip and foil",
+    "quotaQuantity": "",
+    "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+    "htsno": "8101.99.10.00",
+    "footnotes": [],
+    "units": [
+      "kg"
+    ],
+    "general": "6.5%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "45%",
+    "indent": "3",
+    "description": "Other",
+    "quotaQuantity": "",
+    "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "8101.99.80.00",
+    "footnotes": [],
+    "units": [
+      "kg"
+    ],
+    "general": "3.7%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "60%",
+    "indent": "0",
+    "description": "Plates, sticks, tips and the like for tools, unmounted, of cermets",
+    "quotaQuantity": "",
+    "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,JP,KR,MA,OM,P,PA,PE,S,SG)",
+    "htsno": "8209.00.00",
+    "footnotes": [
+      {
+        "marker": "1",
+        "value": "See 9903.88.03. ",
+        "columns": [
+          "general"
+        ],
+        "type": "endnote"
+      }
+    ],
+    "units": "",
+    "general": "4.6%"
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "1",
+    "description": "Of sintered metal carbides",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "8209.00.00.30",
+    "footnotes": [],
+    "units": [
+      "kg"
+    ],
+    "general": ""
+  },
+  {
+    "additionalDuties": "",
+    "other": "",
+    "indent": "1",
+    "description": "Of other cermets",
+    "quotaQuantity": "",
+    "special": "",
+    "htsno": "8209.00.00.60",
+    "footnotes": [],
+    "units": [
+      "kg"
+    ],
+    "general": ""
+  }
+]

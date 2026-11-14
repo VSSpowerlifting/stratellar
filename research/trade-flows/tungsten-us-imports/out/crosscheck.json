@@ -1,0 +1,1090 @@
+{
+  "note": "USGS Mineral Industry Surveys tables are compiled from U.S. Census Bureau data (USA Trade Online), so agreement checks the extraction and aggregation, not the underlying measurement. USGS rounds to no more than three significant digits and revises earlier figures in later issues.",
+  "annual": [
+    {
+      "year": 2022,
+      "series": "ores-concentrates",
+      "censusW_t": 2130.42,
+      "usgsFirst": {
+        "issue": "202212",
+        "t": 2140,
+        "raw": "2140",
+        "withinRounding": false
+      },
+      "usgsLatest": {
+        "issue": "202312",
+        "t": 2130,
+        "raw": "2130",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2022,
+      "series": "apt",
+      "censusW_t": 1201.921,
+      "usgsFirst": {
+        "issue": "202212",
+        "t": 1200,
+        "raw": "1200",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202312",
+        "t": 1200,
+        "raw": "1200",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2022,
+      "series": "powder",
+      "censusW_t": 1992.624,
+      "usgsFirst": {
+        "issue": "202212",
+        "t": 2010,
+        "raw": "2010",
+        "withinRounding": false
+      },
+      "usgsLatest": {
+        "issue": "202312",
+        "t": 1990,
+        "raw": "1990",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2022,
+      "series": "carbide",
+      "censusW_t": 2007.525,
+      "usgsFirst": {
+        "issue": "202212",
+        "t": 1990,
+        "raw": "1990",
+        "withinRounding": false
+      },
+      "usgsLatest": {
+        "issue": "202312",
+        "t": 2010,
+        "raw": "2010",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2023,
+      "series": "ores-concentrates",
+      "censusW_t": 1636.392,
+      "usgsFirst": {
+        "issue": "202312",
+        "t": 1640,
+        "raw": "1640",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202412",
+        "t": 1640,
+        "raw": "1640",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2023,
+      "series": "apt",
+      "censusW_t": 1395.652,
+      "usgsFirst": {
+        "issue": "202312",
+        "t": 1400,
+        "raw": "1400",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202412",
+        "t": 1400,
+        "raw": "1400",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2023,
+      "series": "powder",
+      "censusW_t": 1233.956,
+      "usgsFirst": {
+        "issue": "202312",
+        "t": 1230,
+        "raw": "1230",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202412",
+        "t": 1230,
+        "raw": "1230",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2023,
+      "series": "carbide",
+      "censusW_t": 1615.489,
+      "usgsFirst": {
+        "issue": "202312",
+        "t": 1620,
+        "raw": "1620",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202412",
+        "t": 1620,
+        "raw": "1620",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2024,
+      "series": "ores-concentrates",
+      "censusW_t": 1529.29,
+      "usgsFirst": {
+        "issue": "202412",
+        "t": 1650,
+        "raw": "1650",
+        "withinRounding": false
+      },
+      "usgsLatest": {
+        "issue": "202512",
+        "t": 1550,
+        "raw": "1550",
+        "withinRounding": false
+      }
+    },
+    {
+      "year": 2024,
+      "series": "apt",
+      "censusW_t": 1232.754,
+      "usgsFirst": {
+        "issue": "202412",
+        "t": 1230,
+        "raw": "1230",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202512",
+        "t": 1230,
+        "raw": "1230",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2024,
+      "series": "powder",
+      "censusW_t": 1143.586,
+      "usgsFirst": {
+        "issue": "202412",
+        "t": 1140,
+        "raw": "1140",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202512",
+        "t": 1140,
+        "raw": "1140",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2024,
+      "series": "carbide",
+      "censusW_t": 1429.184,
+      "usgsFirst": {
+        "issue": "202412",
+        "t": 1410,
+        "raw": "1410",
+        "withinRounding": false
+      },
+      "usgsLatest": {
+        "issue": "202512",
+        "t": 1430,
+        "raw": "1430",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2025,
+      "series": "ores-concentrates",
+      "censusW_t": 1896.497,
+      "usgsFirst": {
+        "issue": "202512",
+        "t": 1920,
+        "raw": "1920",
+        "withinRounding": false
+      },
+      "usgsLatest": {
+        "issue": "202608",
+        "t": 1900,
+        "raw": "1900",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2025,
+      "series": "apt",
+      "censusW_t": 1468.178,
+      "usgsFirst": {
+        "issue": "202512",
+        "t": 1470,
+        "raw": "1470",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202608",
+        "t": 1470,
+        "raw": "1470",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2025,
+      "series": "powder",
+      "censusW_t": 1255.844,
+      "usgsFirst": {
+        "issue": "202512",
+        "t": 1260,
+        "raw": "1260",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202608",
+        "t": 1260,
+        "raw": "1260",
+        "withinRounding": true
+      }
+    },
+    {
+      "year": 2025,
+      "series": "carbide",
+      "censusW_t": 1086.891,
+      "usgsFirst": {
+        "issue": "202512",
+        "t": 1090,
+        "raw": "1090",
+        "withinRounding": true
+      },
+      "usgsLatest": {
+        "issue": "202608",
+        "t": 1090,
+        "raw": "1090",
+        "withinRounding": true
+      }
+    }
+  ],
+  "janAug": [
+    {
+      "window": "2025-jan-aug",
+      "series": "ores-concentrates",
+      "censusW_t": 1109.584,
+      "usgsMonthlyTotalsSum": {
+        "t": 1132,
+        "tolerance": 4
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 1110,
+        "tolerance": 5,
+        "raw": "1110"
+      },
+      "byCountry": [
+        {
+          "usgsName": "Australia",
+          "censusCode": "6021",
+          "censusW_t": 28.558,
+          "usgsSum_t": 29,
+          "tolerance_t": 4,
+          "monthsListed": 7,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Bolivia",
+          "censusCode": "3350",
+          "censusW_t": 705.513,
+          "usgsSum_t": 706,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 7.329,
+          "usgsSum_t": 7.5,
+          "tolerance_t": 3.5,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "India",
+          "censusCode": "5330",
+          "censusW_t": 0,
+          "usgsSum_t": 22,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": false
+        },
+        {
+          "usgsName": "Japan",
+          "censusCode": "5880",
+          "censusW_t": 0.005,
+          "usgsSum_t": 1,
+          "tolerance_t": 3,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Malaysia",
+          "censusCode": "5570",
+          "censusW_t": 4.489,
+          "usgsSum_t": 0,
+          "tolerance_t": 4,
+          "monthsListed": 5,
+          "withinRounding": false
+        },
+        {
+          "usgsName": "Mongolia",
+          "censusCode": "5740",
+          "censusW_t": 10.052,
+          "usgsSum_t": 10,
+          "tolerance_t": 4,
+          "monthsListed": 5,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Portugal",
+          "censusCode": "4710",
+          "censusW_t": 154.434,
+          "usgsSum_t": 155,
+          "tolerance_t": 4,
+          "monthsListed": 7,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Spain",
+          "censusCode": "4700",
+          "censusW_t": 191.764,
+          "usgsSum_t": 192,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Thailand",
+          "censusCode": "5490",
+          "censusW_t": 7.44,
+          "usgsSum_t": 7,
+          "tolerance_t": 4,
+          "monthsListed": 3,
+          "withinRounding": true
+        }
+      ]
+    },
+    {
+      "window": "2025-jan-aug",
+      "series": "apt",
+      "censusW_t": 969.928,
+      "usgsMonthlyTotalsSum": {
+        "t": 970,
+        "tolerance": 4
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 970,
+        "tolerance": 0.5,
+        "raw": "970"
+      },
+      "byCountry": [
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 715.69,
+          "usgsSum_t": 714,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Germany",
+          "censusCode": "4280",
+          "censusW_t": 254.038,
+          "usgsSum_t": 253.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "India",
+          "censusCode": "5330",
+          "censusW_t": 0.2,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        }
+      ]
+    },
+    {
+      "window": "2025-jan-aug",
+      "series": "powder",
+      "censusW_t": 992.38,
+      "usgsMonthlyTotalsSum": {
+        "t": 994,
+        "tolerance": 4
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 992,
+        "tolerance": 0.5,
+        "raw": "992"
+      },
+      "byCountry": [
+        {
+          "usgsName": "Austria",
+          "censusCode": "4330",
+          "censusW_t": 55.852,
+          "usgsSum_t": 56,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Canada",
+          "censusCode": "1220",
+          "censusW_t": 237.442,
+          "usgsSum_t": 238,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 130.95,
+          "usgsSum_t": 131.5,
+          "tolerance_t": 3.5,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "France",
+          "censusCode": "4279",
+          "censusW_t": 0.243,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 5,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Germany",
+          "censusCode": "4280",
+          "censusW_t": 3.199,
+          "usgsSum_t": 2.75,
+          "tolerance_t": 3.25,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "India",
+          "censusCode": "5330",
+          "censusW_t": 0.05,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Israel",
+          "censusCode": "5081",
+          "censusW_t": 200.988,
+          "usgsSum_t": 201,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Japan",
+          "censusCode": "5880",
+          "censusW_t": 7.574,
+          "usgsSum_t": 8.5,
+          "tolerance_t": 3.5,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Korea, Republic of",
+          "censusCode": "5800",
+          "censusW_t": 297.556,
+          "usgsSum_t": 298,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Vietnam",
+          "censusCode": "5520",
+          "censusW_t": 57.326,
+          "usgsSum_t": 57,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        }
+      ]
+    },
+    {
+      "window": "2025-jan-aug",
+      "series": "carbide",
+      "censusW_t": 766.108,
+      "usgsMonthlyTotalsSum": {
+        "t": 768,
+        "tolerance": 4
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 766,
+        "tolerance": 0.5,
+        "raw": "766"
+      },
+      "byCountry": [
+        {
+          "usgsName": "Australia",
+          "censusCode": "6021",
+          "censusW_t": 5.593,
+          "usgsSum_t": 4,
+          "tolerance_t": 4,
+          "monthsListed": 7,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Austria",
+          "censusCode": "4330",
+          "censusW_t": 301.947,
+          "usgsSum_t": 303,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Canada",
+          "censusCode": "1220",
+          "censusW_t": 139.464,
+          "usgsSum_t": 138,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 174.63,
+          "usgsSum_t": 176,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "France",
+          "censusCode": "4279",
+          "censusW_t": 2.087,
+          "usgsSum_t": 1.5,
+          "tolerance_t": 3.5,
+          "monthsListed": 5,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Germany",
+          "censusCode": "4280",
+          "censusW_t": 6.957,
+          "usgsSum_t": 7.75,
+          "tolerance_t": 3.25,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Israel",
+          "censusCode": "5081",
+          "censusW_t": 113.879,
+          "usgsSum_t": 114,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Japan",
+          "censusCode": "5880",
+          "censusW_t": 1.207,
+          "usgsSum_t": 1,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Korea, Republic of",
+          "censusCode": "5800",
+          "censusW_t": 0.089,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Malaysia",
+          "censusCode": "5570",
+          "censusW_t": 6.636,
+          "usgsSum_t": 7,
+          "tolerance_t": 4,
+          "monthsListed": 5,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Taiwan",
+          "censusCode": "5830",
+          "censusW_t": 9.194,
+          "usgsSum_t": 9,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        }
+      ]
+    },
+    {
+      "window": "2026-jan-aug",
+      "series": "ores-concentrates",
+      "censusW_t": 2953.832,
+      "usgsMonthlyTotalsSum": {
+        "t": 2955,
+        "tolerance": 4
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 2950,
+        "tolerance": 5,
+        "raw": "2950"
+      },
+      "byCountry": [
+        {
+          "usgsName": "Australia",
+          "censusCode": "6021",
+          "censusW_t": 245.111,
+          "usgsSum_t": 245,
+          "tolerance_t": 4,
+          "monthsListed": 5,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Bolivia",
+          "censusCode": "3350",
+          "censusW_t": 806.427,
+          "usgsSum_t": 805,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Burundi",
+          "censusCode": "7670",
+          "censusW_t": 62.3,
+          "usgsSum_t": 63,
+          "tolerance_t": 4,
+          "monthsListed": 6,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 0.015,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Congo (Kinshasa)",
+          "censusCode": "7660",
+          "censusW_t": 13.794,
+          "usgsSum_t": 14,
+          "tolerance_t": 4,
+          "monthsListed": 3,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Germany",
+          "censusCode": "4280",
+          "censusW_t": 27.169,
+          "usgsSum_t": 27,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Japan",
+          "censusCode": "5880",
+          "censusW_t": 0.009,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 7,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Mexico",
+          "censusCode": "2010",
+          "censusW_t": 73.074,
+          "usgsSum_t": 73,
+          "tolerance_t": 4,
+          "monthsListed": 5,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Mongolia",
+          "censusCode": "5740",
+          "censusW_t": 305.087,
+          "usgsSum_t": 306,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Portugal",
+          "censusCode": "4710",
+          "censusW_t": 306.068,
+          "usgsSum_t": 306,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Rwanda",
+          "censusCode": "7690",
+          "censusW_t": 170.45,
+          "usgsSum_t": 170,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Spain",
+          "censusCode": "4700",
+          "censusW_t": 931.995,
+          "usgsSum_t": 932,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Taiwan",
+          "censusCode": "5830",
+          "censusW_t": 0.007,
+          "usgsSum_t": 0.5,
+          "tolerance_t": 3.5,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Thailand",
+          "censusCode": "5490",
+          "censusW_t": 12.32,
+          "usgsSum_t": 12,
+          "tolerance_t": 4,
+          "monthsListed": 2,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Uzbekistan",
+          "censusCode": "4644",
+          "censusW_t": 0.006,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 6,
+          "withinRounding": true
+        }
+      ]
+    },
+    {
+      "window": "2026-jan-aug",
+      "series": "apt",
+      "censusW_t": 724.714,
+      "usgsMonthlyTotalsSum": {
+        "t": 725.25,
+        "tolerance": 3.75
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 725,
+        "tolerance": 0.5,
+        "raw": "725"
+      },
+      "byCountry": [
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 573.827,
+          "usgsSum_t": 573,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Germany",
+          "censusCode": "4280",
+          "censusW_t": 150.877,
+          "usgsSum_t": 152.5,
+          "tolerance_t": 3.5,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "India",
+          "censusCode": "5330",
+          "censusW_t": 0.01,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        }
+      ]
+    },
+    {
+      "window": "2026-jan-aug",
+      "series": "powder",
+      "censusW_t": 332.652,
+      "usgsMonthlyTotalsSum": {
+        "t": 333,
+        "tolerance": 4
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 333,
+        "tolerance": 0.5,
+        "raw": "333"
+      },
+      "byCountry": [
+        {
+          "usgsName": "Austria",
+          "censusCode": "4330",
+          "censusW_t": 51.868,
+          "usgsSum_t": 52,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Canada",
+          "censusCode": "1220",
+          "censusW_t": 164.948,
+          "usgsSum_t": 166,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 3.057,
+          "usgsSum_t": 3.25,
+          "tolerance_t": 2.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "France",
+          "censusCode": "4279",
+          "censusW_t": 0.075,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 6,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Germany",
+          "censusCode": "4280",
+          "censusW_t": 2.407,
+          "usgsSum_t": 2.5,
+          "tolerance_t": 3.5,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "India",
+          "censusCode": "5330",
+          "censusW_t": 0.024,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Israel",
+          "censusCode": "5081",
+          "censusW_t": 82.052,
+          "usgsSum_t": 82,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Japan",
+          "censusCode": "5880",
+          "censusW_t": 8.798,
+          "usgsSum_t": 8,
+          "tolerance_t": 4,
+          "monthsListed": 7,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Korea, Republic of",
+          "censusCode": "5800",
+          "censusW_t": 2,
+          "usgsSum_t": 0,
+          "tolerance_t": 4,
+          "monthsListed": 4,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Mexico",
+          "censusCode": "2010",
+          "censusW_t": 0.002,
+          "usgsSum_t": 0,
+          "tolerance_t": 4,
+          "monthsListed": 5,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Taiwan",
+          "censusCode": "5830",
+          "censusW_t": 0.135,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Uzbekistan",
+          "censusCode": "4644",
+          "censusW_t": 0.02,
+          "usgsSum_t": 0.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 6,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Vietnam",
+          "censusCode": "5520",
+          "censusW_t": 16.916,
+          "usgsSum_t": 17,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        }
+      ]
+    },
+    {
+      "window": "2026-jan-aug",
+      "series": "carbide",
+      "censusW_t": 1268.736,
+      "usgsMonthlyTotalsSum": {
+        "t": 1270,
+        "tolerance": 4
+      },
+      "usgsYearToDateRow": {
+        "issue": "202608",
+        "t": 1270,
+        "tolerance": 5,
+        "raw": "1270"
+      },
+      "byCountry": [
+        {
+          "usgsName": "Austria",
+          "censusCode": "4330",
+          "censusW_t": 561.948,
+          "usgsSum_t": 562,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Canada",
+          "censusCode": "1220",
+          "censusW_t": 195.015,
+          "usgsSum_t": 195,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "China",
+          "censusCode": "5700",
+          "censusW_t": 97.585,
+          "usgsSum_t": 98,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "France",
+          "censusCode": "4279",
+          "censusW_t": 65.658,
+          "usgsSum_t": 67,
+          "tolerance_t": 4,
+          "monthsListed": 6,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Germany",
+          "censusCode": "4280",
+          "censusW_t": 42.232,
+          "usgsSum_t": 43,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Israel",
+          "censusCode": "5081",
+          "censusW_t": 279.923,
+          "usgsSum_t": 278,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Japan",
+          "censusCode": "5880",
+          "censusW_t": 6.502,
+          "usgsSum_t": 6,
+          "tolerance_t": 4,
+          "monthsListed": 7,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Spain",
+          "censusCode": "4700",
+          "censusW_t": 4.95,
+          "usgsSum_t": 5,
+          "tolerance_t": 4,
+          "monthsListed": 8,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "Sweden",
+          "censusCode": "4010",
+          "censusW_t": 12.139,
+          "usgsSum_t": 12,
+          "tolerance_t": 4,
+          "monthsListed": 4,
+          "withinRounding": true
+        },
+        {
+          "usgsName": "United Kingdom",
+          "censusCode": "4120",
+          "censusW_t": 2.074,
+          "usgsSum_t": 2.25,
+          "tolerance_t": 3.75,
+          "monthsListed": 7,
+          "withinRounding": true
+        }
+      ]
+    }
+  ]
+}
