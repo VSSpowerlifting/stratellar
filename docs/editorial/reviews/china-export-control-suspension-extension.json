@@ -1,24 +1,24 @@
 {
   "article": "app/research/china-export-control-suspension-extension/page.tsx",
-  "contentSha256": "f51d09cc059858f87c4a884e5559712ae99bfac9b72aaffb2ec48d4b1837d5de",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-14",
+  "contentSha256": "73559687dfe0ad2b96033194472396e831bacd20f742be4c0d6373aa844a3369",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Publisher confirmed approval of the complete China suspension article language revision in chat on November 14, 2026 ET, including revised introduction, five section headings, narrative and metadata; original chronology and scope tables were preserved."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) the Open Graph image alt text now describes the Stratellar research card ('Stratellar Policy Research: China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027'); (2) the sidebar aria-label and heading 'SMPT records' became 'Stratellar records'. No article prose, date, source or legal-status statement changed. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Publisher expressly confirmed review of the desktop preview and approval of the revised article in chat on November 14, 2026 ET."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Publisher expressly confirmed review of the mobile preview and approval of the revised article in chat on November 14, 2026 ET."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "Publisher expressly confirmed review of source links and factual accuracy on November 14, 2026 ET. The editorial change preserves MOFCOM and BIS citations, underlying announcement scope and original effective dates, November 9 research cutoff, and the separate November 27 / January 10 deadlines."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
     }
   },
   "exceptions": []

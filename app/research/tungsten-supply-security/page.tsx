@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "article",
     url: `${site.url}/research/tungsten-supply-security`,
     siteName: site.name,
-    title: "Tungsten Supply Security | SMPT",
+    title: "Tungsten Supply Security | Stratellar",
     description: "How tungsten policy is taking shape through mines, processing plants, export licensing and public finance in four markets.",
   },
   twitter: {
@@ -79,7 +79,7 @@ const sections = [
     id: "section-4",
     paragraphs: [
       "Japan's supported projects focus on turning tungsten inputs into materials manufacturers can use. Allied Material plans new powder and tungsten-carbide equipment and a plant intended to lift capacity to roughly 1.5 times the existing level, with operations targeted for the first half of fiscal 2028. Japan New Metals plans to expand its Akita operation to process scrap into ammonium paratungstate (APT).",
-      "JOGMEC lists grant decisions of approximately ¥7.5 billion for Allied Material and ¥2 billion for Japan New Metals. The latter is a more advanced funding status than the earlier announcement captured in SMPT's frozen project data. Still, an award decision and a paid grant are different events; neither by itself establishes that equipment has been installed or additional tungsten has been produced.",
+      "JOGMEC lists grant decisions of approximately ¥7.5 billion for Allied Material and ¥2 billion for Japan New Metals. The latter is a more advanced funding status than the earlier announcement captured in Stratellar's frozen project data. Still, an award decision and a paid grant are different events; neither by itself establishes that equipment has been installed or additional tungsten has been produced.",
       "Mitsubishi Materials reports about ¥8 billion in planned investment for the Japan New Metals programme and a target of 2,400 tonnes of annual APT capacity, expressed as WO3 equivalent, with operations scheduled for April 2029. The figure is planned total capacity in a specified chemical equivalent, which matters when comparing it with production targets for other tungsten products.",
     ],
     sources: [
@@ -104,7 +104,7 @@ const sections = [
     id: "section-6",
     paragraphs: [
       "For Hemerdon, the test is sustained production and accepted deliveries alongside the loan's repayment schedule. For Japan's conversion plants, grant awards will need to be followed by spending, installation and saleable output. EU designations will matter most when projects obtain permits, finance and construction progress. China's licensing system needs to be assessed through actual transactions.",
-      "This comparison draws on SMPT data frozen at commit `4fc59c7ea38ca788eb7537353274a953c90e13eb` and official and corporate disclosures available through 3 November 2026. The selected records cover 11 events, eight projects, eight designations, six financing rows and two control clauses. Several refer to the same underlying projects or interventions, so the record counts are not counts of independent outcomes.",
+      "This comparison draws on Stratellar data frozen at commit `4fc59c7ea38ca788eb7537353274a953c90e13eb` and official and corporate disclosures available through 3 November 2026. The selected records cover 11 events, eight projects, eight designations, six financing rows and two control clauses. Several refer to the same underlying projects or interventions, so the record counts are not counts of independent outcomes.",
       "Across the four markets, the point at which a policy becomes useful to a buyer varies. A licence decision, a loan drawdown and a plant opening each show a different stage of implementation. Ultimately, reliable supply will depend on whether the relevant material reaches customers in a usable form and on workable commercial terms.",
     ],
     sources: [
@@ -210,8 +210,9 @@ export default function TungstenResearchDossier() {
               ))}
               <section aria-labelledby="research-record-heading" className="pt-10">
                 <h2 id="research-record-heading" className="font-display text-base font-semibold">Research record</h2>
-                <p className="mt-3 font-display text-sm leading-7 text-paper-muted">Research cutoff: 3 November 2026. The comparison uses the SMPT dataset frozen at GitHub commit <a href="https://github.com/VSSpowerlifting/strategic-materials-policy-tracker/commit/4fc59c7ea38ca788eb7537353274a953c90e13eb" target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-2 underline-offset-4">4fc59c7</a>, supplemented by the original sources linked above. The complete dossier contains the supporting exhibits, original-source register and methodology.</p>
+                <p className="mt-3 font-display text-sm leading-7 text-paper-muted">Research cutoff: 3 November 2026. The comparison uses the Stratellar dataset frozen at GitHub commit <a href="https://github.com/VSSpowerlifting/strategic-materials-policy-tracker/commit/4fc59c7ea38ca788eb7537353274a953c90e13eb" target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-2 underline-offset-4">4fc59c7</a>, supplemented by the original sources linked above. The complete dossier contains the supporting exhibits, original-source register and methodology.</p>
                 <p className="mt-4 font-display text-sm text-paper-muted">Suggested citation: Yang, Benjamin. “Tungsten Supply Security.” Strategic Materials Policy Tracker, Research Dossier 001 (November 2026).</p>
+                <p className="mt-4 font-display text-sm leading-7 text-paper-muted">Stratellar published as Strategic Materials Policy Tracker when this study was released. The study&rsquo;s files and citation keep that name.</p>
               </section>
             </article>
             <aside className="lg:sticky lg:top-32">

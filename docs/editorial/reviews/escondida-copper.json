@@ -1,24 +1,24 @@
 {
   "article": "app/research/escondida-copper/page.tsx",
-  "contentSha256": "f42ef2e6f941156cf2e1470de6e5bc79adabbf714ceb841c7fb8b340acc3eaf2",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-23",
+  "contentSha256": "9594da4a39accd7b917406f533316c5de384e18cc53a8aa26e82e93dc840ba43",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "The publisher approved the new William Pereira research contributor credit. The existing article copy was compared with the base and is identical apart from the credit."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the text reviewed on 2026-11-23: (1) the Open Graph image alt text now describes the Stratellar default card; (2) 'SMPT calculations.' became 'Stratellar calculations.' in one exhibit note; (3) 'This is independent SMPT research.' became 'This is independent Stratellar research.'; (4) 'Explore all SMPT research' became 'Explore all Stratellar research'; (5) one new note under the BibTeX download: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The study's files and citation keep that name.'; (6) in components/research/fi002-screen.tsx, 'Source: SMPT reverse appraisal' became 'Source: Stratellar reverse appraisal'. The 'Cite this research' text, citation.bib, author and contributor credits are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "The publisher confirmed checking the FI002 credit on the desktop Vercel preview."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "The publisher confirmed checking the FI002 credit on the mobile Vercel preview."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The publisher supplied and approved the contributor attribution. A comparison with the base and public page verified that Benjamin Yang’s author credit, citation, research cutoff, and the article’s source links and claims were preserved."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
     }
   },
   "exceptions": []

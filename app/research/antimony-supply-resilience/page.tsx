@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: "article",
     url: site.url + "/research/antimony-supply-resilience",
     siteName: site.name,
-    title: "U.S. Antimony Supply Resilience | SMPT",
+    title: "U.S. Antimony Supply Resilience | Stratellar",
     description: "Supply continuity, inventory working capital and conditional domestic sourcing under 2027–2031 antimony disruption scenarios.",
   },
   twitter: {
@@ -185,7 +185,7 @@ export default function AntimonySupplyResilience() {
                   Sources and assumptions
                 </h2>
                 <p className="mt-4 font-display text-base leading-8">
-                  The case uses SMPT&rsquo;s <Link href="/materials/antimony" className="font-semibold text-paper-accent underline decoration-2 underline-offset-4">antimony records</Link> alongside USGS estimates, government financing and licensing records, laboratory reporting and company filings. It treats announced projects, authorized financing, payments and commercial deliveries as separate events.
+                  The case uses Stratellar&rsquo;s <Link href="/materials/antimony" className="font-semibold text-paper-accent underline decoration-2 underline-offset-4">antimony records</Link> alongside USGS estimates, government financing and licensing records, laboratory reporting and company filings. It treats announced projects, authorized financing, payments and commercial deliveries as separate events.
                 </p>
                 <p className="mt-4 font-display text-base leading-8">
                   The manufacturer, its annual demand, sourcing shares, premiums, inventory ceiling and disruptions are hypothetical. The accompanying workbook tests what these assumptions would mean for costs and unfilled demand; it does not project an actual buyer&rsquo;s future supply.
@@ -204,6 +204,9 @@ export default function AntimonySupplyResilience() {
                   Research and source retrieval: 4 November 2026. Suggested citation: Yang, Benjamin.
                   “U.S. Antimony Supply Resilience, 2027–2031.” Strategic Materials Policy Tracker,
                   Applied Strategy 001 (November 2026).
+                </p>
+                <p className="mt-4 font-display text-sm leading-7 text-paper-muted">
+                  Stratellar published as Strategic Materials Policy Tracker when this study was released. The study&rsquo;s files and citation keep that name.
                 </p>
               </section>
             </article>

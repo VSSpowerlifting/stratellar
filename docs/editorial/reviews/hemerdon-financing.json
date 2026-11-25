@@ -1,24 +1,24 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
-  "contentSha256": "b2d162a1a22203cc43a6d4e1f15d51687645d761f398ac64afd2f5cf37a3361e",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-12",
+  "contentSha256": "fd754cbf955e8f12ca435c0fd5b69c4a427ad3c8f597370d2bc7e7acbc7173ff",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Publication narrative, figures, and source-linked findings were unchanged; publisher reviewed and approved the cover presentation on 12 November 2026. Added Drakelands/Hemerdon satellite image."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) 'The sensitivity figures are SMPT calculations' became 'The sensitivity figures are Stratellar calculations'; (3) one new sentence in the Sources section: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The memo, deck and model keep that name.' The SHA-pinned download links and SMPT_FI001_* file names are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved. Open style finding: because change (2) touched its paragraph, the gate now reports [artificial-alternative] on 'rather than forecasts issued by Tungsten West'. That wording was in the last reviewed text and was left as released. The reviewer has to either reword the sentence or record an exception for it in this file; none has been recorded."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Publisher explicitly reviewed and approved the revised covers on 12 November 2026. Independent automated browser QA could not access the sign-in-protected Vercel preview."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Publisher explicitly reviewed and approved the revised covers on 12 November 2026. Independent automated mobile browser QA was blocked by Vercel preview authentication."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The research claims and source links in the article were not rewritten. Drakelands/Hemerdon satellite image is separately captioned as illustrative, with original source link, image date, credit, rights, and explicit limitations; review records the publisher's approval."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
     }
   },
   "exceptions": []

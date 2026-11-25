@@ -1,0 +1,25 @@
+{
+  "article": "app/research/page.tsx",
+  "contentSha256": "3d082cbafe9cbb95958eaec927a44171b8e3ed6352a9e712605c1078f4729640",
+  "reviewer": "",
+  "reviewDate": "",
+  "checks": {
+    "readAllCopy": {
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Change against the base: the page's metadata description 'Source-linked original research from the Strategic Materials Policy Tracker.' became 'Source-linked original research from Stratellar.' No visible card title, category, date, byline or summary changed. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
+    },
+    "desktopPreview": {
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
+    },
+    "mobilePreview": {
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
+    },
+    "sourceLinksAndFacts": {
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
+    }
+  },
+  "exceptions": []
+}

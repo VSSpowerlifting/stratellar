@@ -1,24 +1,24 @@
 {
   "article": "app/research/antimony-supply-resilience/page.tsx",
-  "contentSha256": "cbbda6e283bd75d05656990951f2e29b03a259a0b3cdef4de6924868f4458028",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-12",
+  "contentSha256": "fd584004df0c9a1a31e5a5f0e46b0e96bfc1d5deebb9894bf1cb5371f4cde3c4",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Publication narrative, figures, and source-linked findings were unchanged; publisher reviewed and approved the cover presentation on 12 November 2026. Added Antimony ingot."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) 'The case uses SMPT's antimony records' became 'The case uses Stratellar's antimony records'; (3) one new sentence after the suggested citation: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The study's files and citation keep that name.' The suggested citation itself is unchanged and still names Strategic Materials Policy Tracker. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Publisher explicitly reviewed and approved the revised covers on 12 November 2026. Independent automated browser QA could not access the sign-in-protected Vercel preview."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Publisher explicitly reviewed and approved the revised covers on 12 November 2026. Independent automated mobile browser QA was blocked by Vercel preview authentication."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The research claims and source links in the article were not rewritten. Antimony ingot is separately captioned as illustrative, with original source link, image date, credit, rights, and explicit limitations; review records the publisher's approval."
+      "verified": false,
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
     }
   },
   "exceptions": []

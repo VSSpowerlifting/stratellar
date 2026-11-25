@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "article",
     url: site.url + "/research/hemerdon-financing",
     siteName: site.name,
-    title: "Inside Tungsten West's £71 Million Restart Financing | SMPT",
+    title: "Inside Tungsten West's £71 Million Restart Financing | Stratellar",
     description: "Government capital, project expenditure and refinancing risk at Hemerdon.",
   },
   twitter: {
@@ -215,7 +215,7 @@ export default function HemerdonFinancing() {
         <Container width="wide" className="py-12 sm:py-16">
           <h2 className="article-h2">Sources</h2>
           <p className="standfirst mt-6 max-w-[38rem]">
-                  The sensitivity figures are SMPT calculations using the assumptions described in the memo, rather than forecasts issued by Tungsten West.
+                  The sensitivity figures are Stratellar calculations using the assumptions described in the memo, rather than forecasts issued by Tungsten West.
                 </p>
           <ul className="mt-6 max-w-3xl space-y-3">
             {sources.map((s) => (
@@ -225,6 +225,9 @@ export default function HemerdonFinancing() {
             ))}
           </ul>
           <p className="mt-8 max-w-3xl font-display text-sm leading-7 text-muted">
+                  Stratellar published as Strategic Materials Policy Tracker when this study was released. The memo, deck and model keep that name.
+                </p>
+          <p className="mt-4 max-w-3xl font-display text-sm leading-7 text-muted">
                   This research reflects the stated evidence cutoff. Financial checking was internal, and external review remains outstanding. Investment decisions require an independent assessment.
                 </p>
           <Link href="/research/tungsten-supply-security" className="mt-6 inline-block font-display text-sm text-accent underline underline-offset-4 hover:text-foreground">
