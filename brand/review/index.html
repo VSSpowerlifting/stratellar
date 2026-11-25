@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratellar: founder visual review</title>
+<style>
+  :root { --paper:#f6f5f1; --plate:#fdfdfb; --ink:#1b1e21; --slate:#555b61; --rule:#b5b1a5; --malachite:#1f5c4d; --seam:#0d211d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:1520px; margin:0 auto; padding:40px; }
+  header.top { border-bottom:1px solid var(--rule); padding-bottom:20px; margin-bottom:8px; }
+  h1 { font:400 34px/1.15 Spectral, Georgia, serif; margin:0 0 8px; }
+  h2 { font:400 26px/1.2 Spectral, Georgia, serif; margin:0 0 4px; }
+  p { margin:0; color:var(--slate); max-width:70rem; }
+  section { padding:36px 24px 28px; margin:0 -24px; border-bottom:1px solid var(--rule); background:var(--paper); }
+  .n { color:var(--malachite); font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  .grid { display:grid; gap:20px; margin-top:20px; align-items:start; }
+  .g1 { grid-template-columns:1fr; } .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:repeat(3,1fr); }
+  .gdm { grid-template-columns:minmax(0,3fr) minmax(0,1fr); } .gdmm { grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1fr); }
+  figure { margin:0; background:var(--plate); border:1px solid #e3e0d8; }
+  figure img { display:block; width:100%; height:auto; }
+  figure.crop img { height:var(--h,620px); object-fit:cover; object-position:top; }
+  figcaption { padding:8px 12px; font-size:12px; color:var(--slate); border-top:1px solid #e3e0d8; }
+  figcaption b { color:var(--ink); font-weight:600; }
+  code { font:11.5px "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  .sizes { display:flex; gap:28px; align-items:flex-end; flex-wrap:wrap; padding:24px; }
+  .sizes div { text-align:center; font-size:12px; color:var(--slate); }
+  .sizes img { display:block; margin:0 auto 8px; width:var(--w); height:var(--w); }
+  .dark { background:var(--seam); } .dark div { color:#c4d7cf; }
+  .round { border-radius:50%; }
+  .note { margin-top:14px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="n">Founder review · 24 November 2026</div>
+    <h1>Stratellar visual review</h1>
+    <p>Local work on <code>claude/stratellar-rebrand-a4eb40</code> and the portfolio branch <code>claude/stratellar-card</code>. Nothing here is pushed, deployed or published. Site captures come from the production build of the branch at 1440 px and 390 px. File paths are relative to the repository root.</p>
+  </header>
+
+  <section id="s1">
+    <div class="n">1</div><h2>Logo concepts and the selected Marker Bed identity</h2>
+    <p>Six directions were drawn. A9, the denser Marker Bed, is the one built out: two columns of beds offset across a fault, with one malachite marker bed that lets the eye match the two sides.</p>
+    <div class="grid g1">
+      <figure><img src="../concepts/logo-concepts.png" alt="Six logo concepts, with A9 Marker Bed marked as selected"><figcaption><b>Concepts</b> · <code>brand/concepts/logo-concepts.png</code></figcaption></figure>
+      <figure><img src="../brand-overview.png" alt="Brand system overview: lockups, marks, icons, colour and type"><figcaption><b>Brand system</b>: lockups, mark and small mark, icons, palette, type and the tagline “Materials. Policy. Capital.” · <code>brand/brand-overview.png</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="n">2</div><h2>Logo at favicon, navigation and LinkedIn profile sizes</h2>
+    <p>Icons are shown at their real pixel size. The 16 px icon uses the simplified small mark.</p>
+    <div class="grid g2">
+      <figure>
+        <div class="sizes">
+          <div><img src="../icons/stratellar-icon-16.png" style="--w:16px" width="16" height="16" alt="16 px favicon">16</div>
+          <div><img src="../icons/stratellar-icon-32.png" style="--w:32px" width="32" height="32" alt="32 px favicon">32</div>
+          <div><img src="../icons/stratellar-icon-48.png" style="--w:48px" width="48" height="48" alt="48 px icon">48</div>
+          <div><img src="../icons/stratellar-icon-96.png" style="--w:96px" width="96" height="96" alt="96 px icon">96</div>
+          <div><img src="../icons/stratellar-icon-180.png" style="--w:180px" width="180" height="180" alt="180 px touch icon">180 (touch icon)</div>
+        </div>
+        <figcaption><b>Favicon and app icons</b> · <code>brand/icons/</code></figcaption>
+      </figure>
+      <figure>
+        <div class="sizes">
+          <div><img class="round" src="../social/linkedin-profile-400.png" style="--w:48px" width="48" height="48" alt="LinkedIn profile image at 48 px">48 (feed)</div>
+          <div><img class="round" src="../social/linkedin-profile-400.png" style="--w:100px" width="100" height="100" alt="LinkedIn profile image at 100 px">100</div>
+          <div><img class="round" src="../social/linkedin-profile-400.png" style="--w:200px" width="200" height="200" alt="LinkedIn profile image at 200 px">200 (profile, circular crop)</div>
+          <div><img src="../social/linkedin-profile-400.png" style="--w:200px" width="200" height="200" alt="LinkedIn profile image, square">400 file, shown at 200</div>
+        </div>
+        <figcaption><b>LinkedIn profile image</b> · <code>brand/social/linkedin-profile-400.png</code>, <code>-800.png</code>. Not uploaded anywhere.</figcaption>
+      </figure>
+    </div>
+    <div class="grid g2">
+      <figure><img src="../screenshots/desktop-nav.png" alt="Site header at 1440 px"><figcaption><b>Navigation, 1440 px</b> (captured at 2×) · <code>brand/screenshots/desktop-nav.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-nav.png" alt="Site header at 390 px"><figcaption><b>Navigation, 390 px</b> (captured at 2×) · <code>brand/screenshots/mobile-nav.png</code></figcaption></figure>
+    </div>
+    <div class="grid g2">
+      <figure><img src="../social/linkedin-company-banner-2256x382.png" alt="LinkedIn company banner"><figcaption><b>LinkedIn company banner</b> · <code>brand/social/linkedin-company-banner-2256x382.png</code></figcaption></figure>
+      <figure><img src="../social/linkedin-personal-banner-1584x396.png" alt="LinkedIn personal banner"><figcaption><b>LinkedIn personal banner</b> · <code>brand/social/linkedin-personal-banner-1584x396.png</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="n">3</div><h2>Homepage, desktop and mobile</h2>
+    <div class="grid gdmm">
+      <figure><img src="../screenshots/desktop-home.png" alt="Homepage at 1440 px"><figcaption><b>Desktop, 1440 px</b> · <code>brand/screenshots/desktop-home.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-home.png" alt="Homepage at 390 px"><figcaption><b>Mobile, 390 px</b> · <code>brand/screenshots/mobile-home.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-footer.png" alt="Footer at 390 px"><figcaption><b>Footer, 390 px</b>, with the tagline · <code>brand/screenshots/mobile-footer.png</code></figcaption></figure>
+    </div>
+    <div class="grid g1"><figure><img src="../screenshots/desktop-footer.png" alt="Footer at 1440 px"><figcaption><b>Footer, 1440 px</b> · <code>brand/screenshots/desktop-footer.png</code></figcaption></figure></div>
+  </section>
+
+  <section id="s4">
+    <div class="n">4</div><h2>Research index and FI002</h2>
+    <p>FI002 is the Escondida study. Its citation keeps the imprint printed in the released files; one sentence under the citation says so.</p>
+    <div class="grid gdm">
+      <figure><img src="../screenshots/desktop-research.png" alt="Research index at 1440 px"><figcaption><b>Research index, 1440 px</b> · <code>brand/screenshots/desktop-research.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-research.png" alt="Research index at 390 px"><figcaption><b>Research index, 390 px</b> · <code>brand/screenshots/mobile-research.png</code></figcaption></figure>
+    </div>
+    <div class="grid gdm">
+      <figure><img src="../screenshots/desktop-research-escondida.png" alt="FI002 page at 1440 px"><figcaption><b>FI002, 1440 px</b> · <code>brand/screenshots/desktop-research-escondida.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-research-escondida.png" alt="FI002 page at 390 px"><figcaption><b>FI002, 390 px</b> · <code>brand/screenshots/mobile-research-escondida.png</code></figcaption></figure>
+    </div>
+    <div class="grid gdm">
+      <figure><img src="../screenshots/desktop-research-citation.png" alt="FI002 citation block at 1440 px"><figcaption><b>FI002 citation and earlier-name sentence</b> · <code>brand/screenshots/desktop-research-citation.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-research-citation.png" alt="FI002 citation block at 390 px"><figcaption><b>Same, 390 px</b> · <code>brand/screenshots/mobile-research-citation.png</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s5">
+    <div class="n">5</div><h2>Database interface</h2>
+    <div class="grid gdm">
+      <figure><img src="../screenshots/desktop-explore.png" alt="Explore page at 1440 px"><figcaption><b>Explore, 1440 px</b> · <code>brand/screenshots/desktop-explore.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-explore.png" alt="Explore page at 390 px"><figcaption><b>Explore, 390 px</b> · <code>brand/screenshots/mobile-explore.png</code></figcaption></figure>
+    </div>
+    <div class="grid gdm">
+      <figure><img src="../screenshots/desktop-event.png" alt="Event record at 1440 px"><figcaption><b>Event record, 1440 px</b> · <code>brand/screenshots/desktop-event.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-event.png" alt="Event record at 390 px"><figcaption><b>Event record, 390 px</b> · <code>brand/screenshots/mobile-event.png</code></figcaption></figure>
+    </div>
+    <div class="grid gdmm">
+      <figure><img src="../screenshots/desktop-markets.png" alt="Market monitor at 1440 px"><figcaption><b>Markets, 1440 px</b> · <code>brand/screenshots/desktop-markets.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-markets.png" alt="Market monitor at 390 px"><figcaption><b>Markets, 390 px</b> · <code>brand/screenshots/mobile-markets.png</code></figcaption></figure>
+      <figure><img src="../screenshots/mobile-data.png" alt="Data export at 390 px"><figcaption><b>Data export, 390 px</b> · <code>brand/screenshots/mobile-data.png</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s6">
+    <div class="n">6</div><h2>Social preview cards</h2>
+    <p>All cards are 1200 by 630. The default card serves every page without its own; each published study serves its research card. The FI002 card replaces the default card that PR #290 set on 23 November, which needs your agreement.</p>
+    <div class="grid g2">
+      <figure><img src="../social/og-default.png" alt="Default social card"><figcaption><b>Default</b> · served at <code>/opengraph-image</code> · <code>brand/social/og-default.png</code></figcaption></figure>
+      <figure><img src="../social/og-home.png" alt="Homepage social card variant"><figcaption><b>Home variant</b> (generated, not served) · <code>brand/social/og-home.png</code></figcaption></figure>
+    </div>
+    <div class="grid g3">
+      <figure><img src="../social/research/escondida-copper.png" alt="FI002 research card"><figcaption><b>FI002, Escondida</b> · <code>brand/social/research/escondida-copper.png</code></figcaption></figure>
+      <figure><img src="../social/research/hemerdon-financing.png" alt="FI001 research card"><figcaption><b>FI001, Hemerdon</b> · <code>…/hemerdon-financing.png</code></figcaption></figure>
+      <figure><img src="../social/research/antimony-supply-resilience.png" alt="Antimony research card"><figcaption><b>Applied Strategy 001, antimony</b> · <code>…/antimony-supply-resilience.png</code></figcaption></figure>
+      <figure><img src="../social/research/tungsten-supply-security.png" alt="Tungsten research card"><figcaption><b>Research Dossier 001, tungsten</b> · <code>…/tungsten-supply-security.png</code></figcaption></figure>
+      <figure><img src="../social/research/china-export-control-suspension-extension.png" alt="China suspension research card"><figcaption><b>China suspension analysis</b> · <code>…/china-export-control-suspension-extension.png</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s7">
+    <div class="n">7</div><h2>Personal portfolio</h2>
+    <p>Branch <code>claude/stratellar-card</code> in <code>benjamin-yang-portfolio</code>, committed locally and not deployed. The route <code>/work/strategic-materials-policy-tracker</code>, the site and repository addresses and the released file names keep the earlier name. The Escondida preview is a new local capture of the rebranded article.</p>
+    <div class="grid g2">
+      <figure><img src="../screenshots/portfolio-desktop-home.png" alt="Portfolio homepage"><figcaption><b>Home</b> · <code>brand/screenshots/portfolio-desktop-home.png</code></figcaption></figure>
+      <figure><img src="../screenshots/portfolio-desktop-home-stratellar.png" alt="Portfolio homepage, Stratellar section"><figcaption><b>Home, Stratellar section</b> · <code>…/portfolio-desktop-home-stratellar.png</code></figcaption></figure>
+      <figure><img src="../screenshots/portfolio-desktop-stratellar.png" alt="Portfolio Stratellar work page"><figcaption><b>Work page</b> · <code>…/portfolio-desktop-stratellar.png</code></figcaption></figure>
+      <figure><img src="../screenshots/portfolio-desktop-stratellar-flagship.png" alt="Portfolio flagship research with the new Escondida capture"><figcaption><b>Flagship research, new Escondida capture</b> · <code>…/portfolio-desktop-stratellar-flagship.png</code></figcaption></figure>
+      <figure><img src="../screenshots/portfolio-desktop-stratellar-research.png" alt="Portfolio research list with the earlier-name note"><figcaption><b>More research, with the earlier-name note</b> · <code>…/portfolio-desktop-stratellar-research.png</code></figcaption></figure>
+      <figure><img src="../screenshots/portfolio-desktop-experience.png" alt="Portfolio experience page"><figcaption><b>Experience</b> · <code>…/portfolio-desktop-experience.png</code></figcaption></figure>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+      <figure><img src="../screenshots/portfolio-mobile-home-stratellar.png" alt="Portfolio homepage Stratellar section at 390 px"><figcaption><b>Home section, 390 px</b></figcaption></figure>
+      <figure><img src="../screenshots/portfolio-mobile-stratellar.png" alt="Portfolio Stratellar work page at 390 px"><figcaption><b>Work page, 390 px</b></figcaption></figure>
+      <figure style="grid-column:span 2"><img src="../screenshots/portfolio-desktop-writing.png" alt="Portfolio writing page"><figcaption><b>Writing: publication venue reads Stratellar</b> · <code>…/portfolio-desktop-writing.png</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="s8" style="border-bottom:0">
+    <div class="n">8</div><h2>FI003 launch assets (staged, unpublished)</h2>
+    <p>Layout drafts only. FI003 has no page, route or served card on this branch, and these files sit outside <code>public/</code>. The title and series label are working values and need your confirmation before any use.</p>
+    <div class="grid g3">
+      <figure><img src="../social/drafts/fi003-card-1200x630.png" alt="FI003 link preview card draft"><figcaption><b>Link preview, 1200 × 630</b> · <code>brand/social/drafts/fi003-card-1200x630.png</code></figcaption></figure>
+      <figure><img src="../social/drafts/fi003-announcement-1200x1200.png" alt="FI003 square announcement draft"><figcaption><b>Announcement, 1200 × 1200</b> · <code>…/fi003-announcement-1200x1200.png</code></figcaption></figure>
+      <figure><img src="../social/drafts/fi003-cover-letter.png" alt="FI003 report cover draft"><figcaption><b>Report cover, US Letter</b> · <code>…/fi003-cover-letter.png</code></figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
