@@ -11,7 +11,7 @@ Prepared 24 November 2026 for the publisher's review. Nothing in this packet is 
 
 | # | Decision | Page | Default in this branch |
 | --- | --- | --- | --- |
-| 1 | Accept or replace the Hemerdon standfirst wording (section 2) | Hemerdon | Proposed wording applied |
+| 1 | Accept or replace the Hemerdon standfirst wording (section 2) | Hemerdon | Decided: the publisher accepted the proposed wording on 24 November 2026. The page text is unchanged by that decision, and the record stays unsigned until the four checks are done |
 | 2 | Agree that FI002's link preview becomes its own research card. This reverses PR #290 (`f9089e7`, 23 November 2026), which set the default card | Escondida | Research card applied |
 | 3 | Agree to the earlier-name sentence on the four pages that have released files (section 3.1) | Escondida, Hemerdon, Antimony, Tungsten | Sentence added |
 | 4 | Agree that three pages preview with a generated research card where they previewed with the cover photograph (section 3.2) | Hemerdon, Antimony, Tungsten | Research card applied |
@@ -26,13 +26,13 @@ Reviewed text (base):
 
 > The sensitivity figures are SMPT calculations using the assumptions described in the memo, rather than forecasts issued by Tungsten West.
 
-Proposed text (in this branch):
+Proposed text (in this branch; accepted by the publisher on 24 November 2026):
 
 > The sensitivity figures are Stratellar calculations using the assumptions described in the memo. They are not forecasts issued by Tungsten West.
 
 What the change does. The publication name is the only reason this line was touched. Touching it put the whole sentence in front of the style gate, which reports "rather than" under `artificial-alternative`. The proposal keeps both facts the original states, in the same order: Stratellar calculated the figures from the memo's assumptions, and Tungsten West did not issue them as forecasts. The second fact stays as a plain factual negation because a reader could otherwise take the sensitivities for company guidance. No exception is recorded and the gate is unchanged.
 
-One alternative, if you prefer the second sentence shorter:
+The alternative that was offered and not chosen:
 
 > The sensitivity figures are Stratellar calculations using the assumptions described in the memo. Tungsten West did not issue them.
 
