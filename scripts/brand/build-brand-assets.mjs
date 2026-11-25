@@ -544,7 +544,6 @@ function brandOverview() {
 /** Research cards an `opengraph-image` route reads from `public/brand/social/research/`. */
 export const SERVED_RESEARCH_CARDS = [
   "china-export-control-suspension-extension",
-  "escondida-copper",
   "hemerdon-financing",
   "antimony-supply-resilience",
   "tungsten-supply-security",
@@ -619,7 +618,7 @@ async function main() {
   for (const card of RESEARCH_CARDS) {
     write(`brand/social/research/${card.slug}.svg`, researchCard(card));
     await png(researchCard(card), `brand/social/research/${card.slug}.png`);
-    // Only cards a route serves are published; every published study has one.
+    // Only cards a route serves are published. FI002 previews with the default card, so its card stays under brand/.
     if (SERVED_RESEARCH_CARDS.includes(card.slug)) {
       await png(researchCard(card), `public/brand/social/research/${card.slug}.png`);
     }

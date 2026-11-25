@@ -222,9 +222,6 @@ export default function HemerdonFinancing() {
             ))}
           </ul>
           <p className="mt-8 max-w-3xl font-display text-sm leading-7 text-muted">
-                  Stratellar published as Strategic Materials Policy Tracker when this study was released. The memo, deck and model keep that name.
-                </p>
-          <p className="mt-4 max-w-3xl font-display text-sm leading-7 text-muted">
                   This research reflects the stated evidence cutoff. Financial checking was internal, and external review remains outstanding. Investment decisions require an independent assessment.
                 </p>
           <Link href="/research/tungsten-supply-security" className="mt-6 inline-block font-display text-sm text-accent underline underline-offset-4 hover:text-foreground">

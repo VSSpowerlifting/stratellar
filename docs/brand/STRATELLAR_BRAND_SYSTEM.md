@@ -185,7 +185,7 @@ Every SVG is an editable vector with outlined text. Every PNG is rendered from i
 
 ### 7.1 Research cards and the editorial gate
 
-A card states a study's title, category, date and byline exactly as the research index does (`tests/brand-system.test.ts` compares them). Each of the five published research pages serves its own card from `app/research/<slug>/opengraph-image.tsx`, which returns the file in `public/brand/social/research/` unchanged. Pointing a page at its card changes that page's metadata, so the change is held by the editorial gate until the page's review record is signed by a human reviewer. FI002 used the default card from 23 November 2026 (PR #290); its own card replaces that.
+A card states a study's title, category, date and byline exactly as the research index does (`tests/brand-system.test.ts` compares them). Four published research pages serve their own card from `app/research/<slug>/opengraph-image.tsx`, which returns the file in `public/brand/social/research/` unchanged: the China suspension study, FI001 (Hemerdon), the antimony study and the tungsten study. Pointing a page at its card changes that page's metadata, so the change is held by the editorial gate until the page's review record is signed by a human reviewer. FI002 (Escondida) previews with the default card, as PR #290 set it on 23 November 2026; its drawn card stays under `brand/social/research/` and is not served.
 
 ### 7.2 FI003 drafts
 

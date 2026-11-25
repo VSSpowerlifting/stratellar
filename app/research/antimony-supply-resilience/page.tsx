@@ -202,9 +202,6 @@ export default function AntimonySupplyResilience() {
                   “U.S. Antimony Supply Resilience, 2027–2031.” Strategic Materials Policy Tracker,
                   Applied Strategy 001 (November 2026).
                 </p>
-                <p className="mt-4 font-display text-sm leading-7 text-paper-muted">
-                  Stratellar published as Strategic Materials Policy Tracker when this study was released. The study&rsquo;s files and citation keep that name.
-                </p>
               </section>
             </article>
 

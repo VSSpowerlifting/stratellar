@@ -1,12 +1,12 @@
 {
   "article": "app/research/antimony-supply-resilience/page.tsx",
-  "contentSha256": "e6f788347f46e2a82dbac4018fcb6dadbe96498ec7dc82ecd65e5de08410dca5",
+  "contentSha256": "ac715ff1d27f6f2bb119965bd2b4bbd0dc244bf74a8d3f040d5866612c241aab",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) 'The case uses SMPT's antimony records' became 'The case uses Stratellar's antimony records'; (3) one new sentence after the suggested citation: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The study's files and citation keep that name.'; (4) the social preview now points at the study's own generated card (/research/antimony-supply-resilience/opengraph-image, 1200 by 630, alt text 'Stratellar Strategy & Finance: U.S. Antimony Supply Resilience, 2027–2031') in both the Open Graph and Twitter metadata; the preview previously used the page's cover photograph. The suggested citation itself is unchanged and still names Strategic Materials Policy Tracker. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) 'The case uses SMPT's antimony records' became 'The case uses Stratellar's antimony records'; (3) the social preview now points at the study's own generated card (/research/antimony-supply-resilience/opengraph-image, 1200 by 630, alt text 'Stratellar Strategy & Finance: U.S. Antimony Supply Resilience, 2027–2031') in both the Open Graph and Twitter metadata; the preview previously used the page's cover photograph. The suggested citation is unchanged and still names Strategic Materials Policy Tracker. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
       "verified": false,
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, that the statement about the earlier publishing name is accurate and wanted on this page, and that the social card (public/brand/social/research/antimony-supply-resilience.png) states the study's category, title, author and date correctly: Strategy & Finance, 'U.S. Antimony Supply Resilience, 2027–2031', Benjamin Yang, 4 November 2026."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the social card (public/brand/social/research/antimony-supply-resilience.png) states the study's category, title, author and date correctly: Strategy & Finance, 'U.S. Antimony Supply Resilience, 2027–2031', Benjamin Yang, 4 November 2026."
     }
   },
   "exceptions": []

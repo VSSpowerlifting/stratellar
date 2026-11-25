@@ -6,7 +6,7 @@
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) the Open Graph image alt text now describes the Stratellar research card ('Stratellar Policy Research: China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027'); (2) the sidebar aria-label and heading 'SMPT records' became 'Stratellar records'. No article prose, date, source or legal-status statement changed. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) the Open Graph image alt text now describes the Stratellar research card ('Stratellar Policy Research: China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027'); the previous alt text was 'China extends its export-control pause — SMPT Policy Research'; (2) the sidebar aria-label and heading 'SMPT records' became 'Stratellar records'. No article prose, date, source or legal-status statement changed. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
       "verified": false,
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the social card (public/brand/social/research/china-export-control-suspension-extension.png) states the study's category, title, author and date correctly: Policy Research, 'China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027', Benjamin Yang, November 9, 2026."
     }
   },
   "exceptions": []

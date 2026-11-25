@@ -6,7 +6,7 @@
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Change against the base: the page's metadata description 'Source-linked original research from the Strategic Materials Policy Tracker.' became 'Source-linked original research from Stratellar.' No visible card title, category, date, byline or summary changed. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Change against the base: the page's metadata description 'Source-linked original research from the Strategic Materials Policy Tracker.' became 'Source-linked original research from Stratellar.' No visible card title, category, date, byline or summary changed. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
       "verified": false,
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged on every card of the index."
     }
   },
   "exceptions": []

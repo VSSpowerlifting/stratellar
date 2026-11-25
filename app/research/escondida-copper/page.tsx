@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/research/escondida-copper/opengraph-image",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Stratellar Strategy & Finance: Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision",
+        alt: "Stratellar: Strategic Materials Intelligence. Materials. Policy. Capital.",
       },
     ],
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: fi002.title,
     description: fi002.description,
-    images: ["/research/escondida-copper/opengraph-image"],
+    images: ["/opengraph-image"],
   },
 };
 const sections = [
@@ -426,11 +426,6 @@ export default function EscondidaCopper() {
               <a href={`${fi002.assets}/citation.bib`} download>
                 Download BibTeX citation ↓
               </a>
-              <p className="fi-note">
-                Stratellar published as Strategic Materials Policy Tracker when
-                this study was released. The study&rsquo;s files and citation
-                keep that name.
-              </p>
               <p className="fi-note">
                 Independent financial and corporate strategy research for
                 general information. Investment decisions require individual
