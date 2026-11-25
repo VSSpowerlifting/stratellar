@@ -1,24 +1,24 @@
 {
   "article": "app/research/escondida-copper/page.tsx",
   "contentSha256": "2c95486ae3a5c5b9a3db932c5b47bcbd7f84a9c92bbc886df5404db5490d4ef9",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-24",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the text reviewed on 2026-11-23: (1) 'SMPT calculations.' became 'Stratellar calculations.' in one exhibit note; (2) 'This is independent SMPT research.' became 'This is independent Stratellar research.'; (3) 'Explore all SMPT research' became 'Explore all Stratellar research'; (4) in components/research/fi002-screen.tsx, 'Source: SMPT reverse appraisal' became 'Source: Stratellar reverse appraisal'; (5) the link preview still uses the site's default card at /opengraph-image in both the Open Graph and Twitter metadata, as PR #290 set it; only the image alt text changed, from 'Strategic Materials Policy Tracker — Policy. Capital. Industry. Architectural research studio with a topographic illustration.' to 'Stratellar: Strategic Materials Intelligence. Materials. Policy. Capital.', which describes the redrawn default card. The 'Cite this research' text, citation.bib, author and contributor credits are unchanged, and the citation still names Strategic Materials Policy Tracker. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
+      "verified": true,
+      "notes": "Approved the Stratellar wording for the calculations, independence statement, footer link and reverse-appraisal source, along with the revised default card alt text. The suggested citation retains the original SMPT imprint."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
+      "verified": true,
+      "notes": "The packet’s 1440 px captures show the calculations, exhibit source, suggested citation, research footer link and independence statement."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
+      "verified": true,
+      "notes": "The packet’s 390 px captures show the calculations, exhibit source, suggested citation and research footer link. The existing side column containing the independence statement is hidden below 1024 px."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the default card (public/brand/social/og-default.png) is the preview wanted for this study."
+      "verified": true,
+      "notes": "The packet shows that Open Graph and Twitter use /opengraph-image, restoring the default preview set by PR #290. The diff preserves the suggested citation, citation.bib and author and contributor credits."
     }
   },
   "exceptions": []

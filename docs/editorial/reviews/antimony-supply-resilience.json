@@ -1,24 +1,24 @@
 {
   "article": "app/research/antimony-supply-resilience/page.tsx",
   "contentSha256": "ac715ff1d27f6f2bb119965bd2b4bbd0dc244bf74a8d3f040d5866612c241aab",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-24",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) 'The case uses SMPT's antimony records' became 'The case uses Stratellar's antimony records'; (3) the social preview now points at the study's own generated card (/research/antimony-supply-resilience/opengraph-image, 1200 by 630, alt text 'Stratellar Strategy & Finance: U.S. Antimony Supply Resilience, 2027–2031') in both the Open Graph and Twitter metadata; the preview previously used the page's cover photograph. The suggested citation is unchanged and still names Strategic Materials Policy Tracker. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
+      "verified": true,
+      "notes": "Approved the Stratellar name for the live antimony records and the Open Graph title, along with the study-specific social card. The suggested citation retains the historical SMPT imprint."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
+      "verified": true,
+      "notes": "The packet’s 1440 px captures show the live records sentence and the suggested citation."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
+      "verified": true,
+      "notes": "The packet’s 390 px captures show the live records sentence and the suggested citation at phone width."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the social card (public/brand/social/research/antimony-supply-resilience.png) states the study's category, title, author and date correctly: Strategy & Finance, 'U.S. Antimony Supply Resilience, 2027–2031', Benjamin Yang, 4 November 2026."
+      "verified": true,
+      "notes": "The packet confirms that /materials/antimony remains the live records link and that the historical Applied Strategy 001 citation is preserved. The Strategy & Finance card identifies U.S. Antimony Supply Resilience, 2027–2031, Benjamin Yang and 4 November 2026."
     }
   },
   "exceptions": []

@@ -1,24 +1,24 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
   "contentSha256": "698dab97c5557d8bfbf32378d927305d8597f475dc41f2cebfb4d638a5a52943",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-24",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) the Sources standfirst was reworded. Reviewed text: 'The sensitivity figures are SMPT calculations using the assumptions described in the memo, rather than forecasts issued by Tungsten West.' Text on this branch: 'The sensitivity figures are Stratellar calculations using the assumptions described in the memo. They are not forecasts issued by Tungsten West.' This is a substantive editorial change: it keeps both facts (who calculated the figures, and that Tungsten West did not issue them as forecasts) and removes the 'rather than' construction the style gate reports; no exception is recorded for it. The publisher chose this wording on 2026-11-24; (3) the social preview now points at the study's own generated card (/research/hemerdon-financing/opengraph-image, 1200 by 630, alt text 'Stratellar Strategy & Finance: Inside Tungsten West’s £71 Million Restart Financing') in both the Open Graph and Twitter metadata; the preview previously used the page's cover photograph. The SHA-pinned download links and SMPT_FI001_* file names are unchanged. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
+      "verified": true,
+      "notes": "Approved the committed Sources standfirst, which attributes the sensitivity calculations to Stratellar and says Tungsten West issued no such forecasts. The packet also shows the updated title suffix and study card."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
+      "verified": true,
+      "notes": "The packet’s 1440 px captures show the approved Sources standfirst and the closing note."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
+      "verified": true,
+      "notes": "The packet’s 390 px captures show the approved Sources standfirst and the closing note at phone width."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the social card (public/brand/social/research/hemerdon-financing.png) states the study's category, title, author and date correctly: Strategy & Finance, 'Inside Tungsten West’s £71 Million Restart Financing', Benjamin Yang, 5 November 2026. The reviewer also has to confirm against the memo that the sensitivity figures are the publication's own calculations and that Tungsten West issued no such forecasts, since the reworded standfirst states both."
+      "verified": true,
+      "notes": "The packet cites the memo and model guide for the analyst-combined sensitivity and the evidence appendix for the approximately £3 million company-reported delay input. The SHA-pinned downloads and SMPT_FI001 file names are preserved. The Strategy & Finance card identifies the study, Benjamin Yang and 5 November 2026."
     }
   },
   "exceptions": []

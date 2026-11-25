@@ -1,24 +1,24 @@
 {
   "article": "app/research/china-export-control-suspension-extension/page.tsx",
   "contentSha256": "73559687dfe0ad2b96033194472396e831bacd20f742be4c0d6373aa844a3369",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-24",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) the Open Graph image alt text now describes the Stratellar research card ('Stratellar Policy Research: China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027'); the previous alt text was 'China extends its export-control pause — SMPT Policy Research'; (2) the sidebar aria-label and heading 'SMPT records' became 'Stratellar records'. No article prose, date, source or legal-status statement changed. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
+      "verified": true,
+      "notes": "Approved the Stratellar records heading and matching accessible label, plus the revised social card alt text. The packet diff preserves the article prose and legal-status wording."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
+      "verified": true,
+      "notes": "The packet’s 1440 px records capture shows the renamed Stratellar records section."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
+      "verified": true,
+      "notes": "The packet’s 390 px records capture shows the renamed Stratellar records section at phone width."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the social card (public/brand/social/research/china-export-control-suspension-extension.png) states the study's category, title, author and date correctly: Policy Research, 'China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027', Benjamin Yang, November 9, 2026."
+      "verified": true,
+      "notes": "The packet diff preserves article sources, dates and legal-status statements. The served 1200 by 630 card identifies Policy Research, the six-announcement suspension through January 10, 2027, Benjamin Yang and November 9, 2026."
     }
   },
   "exceptions": []

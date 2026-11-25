@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
   "contentSha256": "3d082cbafe9cbb95958eaec927a44171b8e3ed6352a9e712605c1078f4729640",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-24",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Change against the base: the page's metadata description 'Source-linked original research from the Strategic Materials Policy Tracker.' became 'Source-linked original research from Stratellar.' No visible card title, category, date, byline or summary changed. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
+      "verified": true,
+      "notes": "The approved metadata description names Stratellar. The packet diff shows one metadata line changed and the visible card copy stayed the same."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
+      "verified": true,
+      "notes": "The packet’s 1440 px research-index capture shows the rendered index and cards. The served metadata evidence documents the revised description separately."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
+      "verified": true,
+      "notes": "The packet’s 390 px research-index capture shows the rendered index and card layout at phone width."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged on every card of the index."
+      "verified": true,
+      "notes": "The one-line diff preserves the card links, categories, titles, dates, bylines and summaries. The packet records the site’s default preview at /opengraph-image."
     }
   },
   "exceptions": []

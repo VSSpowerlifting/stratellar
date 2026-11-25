@@ -1,24 +1,24 @@
 {
   "article": "app/research/tungsten-supply-security/page.tsx",
   "contentSha256": "9250ce07ad35f4b09e268f3fb64fb94d01ff77b9a89d6280d19448e007cfcfc2",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-24",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) the social preview now points at the study's own generated card (/research/tungsten-supply-security/opengraph-image, 1200 by 630, alt text 'Stratellar Policy Research: Tungsten Supply Security') in both the Open Graph and Twitter metadata; the preview previously used the page's cover photograph. No visible sentence changed: the three references to the dataset frozen at commit 4fc59c7 keep 'SMPT', and the commit link, the suggested citation and every figure are as reviewed. A reviewer still has to read the page and confirm each change reads correctly and that no finding, figure or qualifier moved."
+      "verified": true,
+      "notes": "Approved the Stratellar Open Graph title suffix and the study-specific social card. The packet diff preserves the visible copy, including the historical citation and all three frozen dataset references."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at desktop width and confirm the changed lines and the header, footer and cover render as intended."
+      "verified": true,
+      "notes": "The packet’s 1440 px captures show the Japan comparison, frozen dataset attribution and records section."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to open this page at mobile width and confirm the changed lines wrap cleanly and nothing is truncated."
+      "verified": true,
+      "notes": "The packet’s 390 px captures show the Japan comparison, frozen dataset attribution and records section at phone width."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the social card (public/brand/social/research/tungsten-supply-security.png) states the study's category, title, author and date correctly: Policy Research, 'Tungsten Supply Security', Benjamin Yang, 3 November 2026."
+      "verified": true,
+      "notes": "The packet confirms the three SMPT attributions, the frozen dataset commit link at 4fc59c7 and the historical suggested citation are preserved. The Policy Research card identifies Tungsten Supply Security, Benjamin Yang and 3 November 2026."
     }
   },
   "exceptions": []
