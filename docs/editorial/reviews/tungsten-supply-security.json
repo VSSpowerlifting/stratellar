@@ -1,12 +1,12 @@
 {
   "article": "app/research/tungsten-supply-security/page.tsx",
-  "contentSha256": "347b3464c47b12c1ff8f0e52a1ddbfe9e905549b41f42e6efffaa6f601d26146",
+  "contentSha256": "d102ca44e1c6b3df046163f27b9d917d620b7e8213de20b8d1e7c8744b731a63",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) three references to the dataset now say Stratellar ('captured in Stratellar's frozen project data', 'draws on Stratellar data frozen at commit', 'uses the Stratellar dataset frozen at GitHub commit'); (3) one new sentence after the suggested citation: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The study's files and citation keep that name.' The commit link, the suggested citation and every figure are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) three references to the dataset now say Stratellar ('captured in Stratellar's frozen project data', 'draws on Stratellar data frozen at commit', 'uses the Stratellar dataset frozen at GitHub commit'); (3) one new sentence after the suggested citation: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The study's files and citation keep that name.'; (4) the social preview now points at the study's own generated card (/research/tungsten-supply-security/opengraph-image, 1200 by 630, alt text 'Stratellar Policy Research: Tungsten Supply Security') in both the Open Graph and Twitter metadata; the preview previously used the page's cover photograph. The commit link, the suggested citation and every figure are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
       "verified": false,
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, that the statement about the earlier publishing name is accurate and wanted on this page, and that the social card (public/brand/social/research/tungsten-supply-security.png) states the study's category, title, author and date correctly: Policy Research, 'Tungsten Supply Security', Benjamin Yang, 3 November 2026."
     }
   },
   "exceptions": []

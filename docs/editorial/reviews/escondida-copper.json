@@ -1,12 +1,12 @@
 {
   "article": "app/research/escondida-copper/page.tsx",
-  "contentSha256": "9594da4a39accd7b917406f533316c5de384e18cc53a8aa26e82e93dc840ba43",
+  "contentSha256": "e0aa0c08f25cbb2c9b1db41f96032f087e23317fa470a4e50a4f88baee053f39",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the text reviewed on 2026-11-23: (1) the Open Graph image alt text now describes the Stratellar default card; (2) 'SMPT calculations.' became 'Stratellar calculations.' in one exhibit note; (3) 'This is independent SMPT research.' became 'This is independent Stratellar research.'; (4) 'Explore all SMPT research' became 'Explore all Stratellar research'; (5) one new note under the BibTeX download: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The study's files and citation keep that name.'; (6) in components/research/fi002-screen.tsx, 'Source: SMPT reverse appraisal' became 'Source: Stratellar reverse appraisal'. The 'Cite this research' text, citation.bib, author and contributor credits are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the text reviewed on 2026-11-23: (1) the social preview now points at the study's own generated card (/research/escondida-copper/opengraph-image, 1200 by 630, alt text 'Stratellar Strategy & Finance: Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision') in both the Open Graph and Twitter metadata; the page has used the site's default card since 2026-11-23 (PR #290, a publisher request), so this reverses that choice and needs the publisher's explicit agreement; (2) 'SMPT calculations.' became 'Stratellar calculations.' in one exhibit note; (3) 'This is independent SMPT research.' became 'This is independent Stratellar research.'; (4) 'Explore all SMPT research' became 'Explore all Stratellar research'; (5) one new note under the BibTeX download: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The study's files and citation keep that name.'; (6) in components/research/fi002-screen.tsx, 'Source: SMPT reverse appraisal' became 'Source: Stratellar reverse appraisal'. The 'Cite this research' text, citation.bib, author and contributor credits are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved."
     },
     "desktopPreview": {
       "verified": false,
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, that the statement about the earlier publishing name is accurate and wanted on this page, and that the social card (public/brand/social/research/escondida-copper.png) states the study's category, title, authors and evidence cutoff correctly: Strategy & Finance, 'Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision', 5 November 2026 cutoff."
     }
   },
   "exceptions": []

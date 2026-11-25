@@ -1,12 +1,12 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
-  "contentSha256": "fd754cbf955e8f12ca435c0fd5b69c4a427ad3c8f597370d2bc7e7acbc7173ff",
+  "contentSha256": "51caf68a7d1c7b2cc526fe1e9d3fb03a904328209ae9fedbad0ac7940774450f",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) 'The sensitivity figures are SMPT calculations' became 'The sensitivity figures are Stratellar calculations'; (3) one new sentence in the Sources section: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The memo, deck and model keep that name.' The SHA-pinned download links and SMPT_FI001_* file names are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved. Open style finding: because change (2) touched its paragraph, the gate now reports [artificial-alternative] on 'rather than forecasts issued by Tungsten West'. That wording was in the last reviewed text and was left as released. The reviewer has to either reword the sentence or record an exception for it in this file; none has been recorded."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. Changes against the last reviewed text: (1) Open Graph title suffix '| SMPT' became '| Stratellar'; (2) the Sources standfirst was reworded. Reviewed text: 'The sensitivity figures are SMPT calculations using the assumptions described in the memo, rather than forecasts issued by Tungsten West.' Proposed text: 'The sensitivity figures are Stratellar calculations using the assumptions described in the memo. They are not forecasts issued by Tungsten West.' The rewording is a substantive editorial change: it keeps both facts (who calculated the figures, and that Tungsten West did not issue them as forecasts) and removes the 'rather than' construction the style gate reports; no exception is recorded for it; (3) one new sentence in the Sources section: 'Stratellar published as Strategic Materials Policy Tracker when this study was released. The memo, deck and model keep that name.'; (4) the social preview now points at the study's own generated card (/research/hemerdon-financing/opengraph-image, 1200 by 630, alt text 'Stratellar Strategy & Finance: Inside Tungsten West’s £71 Million Restart Financing') in both the Open Graph and Twitter metadata; the preview previously used the page's cover photograph. The SHA-pinned download links and SMPT_FI001_* file names are unchanged. A reviewer still has to read the page and confirm each name change reads correctly and that no finding, figure or qualifier moved. The reviewer also has to accept or replace the proposed standfirst wording."
     },
     "desktopPreview": {
       "verified": false,
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, and that the statement about the earlier publishing name is accurate and wanted on this page."
+      "notes": "DRAFT, NOT REVIEWED. Prepared with the Stratellar rebrand on 2026-11-24; no person has completed this check. A reviewer still has to confirm that source links, download links, dates, authorship and credits are unchanged, that the statement about the earlier publishing name is accurate and wanted on this page, and that the social card (public/brand/social/research/hemerdon-financing.png) states the study's category, title, author and date correctly: Strategy & Finance, 'Inside Tungsten West’s £71 Million Restart Financing', Benjamin Yang, 5 November 2026. The reviewer also has to confirm against the memo that the sensitivity figures are the publication's own calculations and that Tungsten West issued no such forecasts, since the reworded standfirst states both."
     }
   },
   "exceptions": []

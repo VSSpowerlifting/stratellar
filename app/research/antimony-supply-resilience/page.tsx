@@ -3,13 +3,10 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { ResearchCover } from "@/components/editorial/research-cover";
 import { site } from "@/lib/site";
-import { researchCoverPhoto } from "@/lib/photography";
 
 const pdf = "/research/applied-001/antimony-supply-resilience.pdf";
 const model = "/research/applied-001/antimony-supply-resilience-model.xlsx";
 const evidence = "/research/applied-001/antimony-evidence-and-assumptions.md";
-
-const coverPhoto = researchCoverPhoto("antimony-supply-resilience")!;
 
 export const metadata: Metadata = {
   title: "U.S. Antimony Supply Resilience — Strategy & Finance",
@@ -17,7 +14,7 @@ export const metadata: Metadata = {
     "A defense-manufacturing procurement strategy case comparing qualified supplier diversification, inventory and prospective domestic offtake, with a source-linked scenario model.",
   alternates: { canonical: "/research/antimony-supply-resilience" },
   openGraph: {
-    images: [{ url: coverPhoto.src, width: coverPhoto.width, height: coverPhoto.height, alt: coverPhoto.alt }],
+    images: [{ url: "/research/antimony-supply-resilience/opengraph-image", width: 1200, height: 630, alt: "Stratellar Strategy & Finance: U.S. Antimony Supply Resilience, 2027–2031" }],
     type: "article",
     url: site.url + "/research/antimony-supply-resilience",
     siteName: site.name,
@@ -26,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: [coverPhoto.src],
+    images: ["/research/antimony-supply-resilience/opengraph-image"],
   },
 };
 

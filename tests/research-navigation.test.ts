@@ -50,16 +50,30 @@ test("Escondida report downloads open separately without changing approved copy"
   assert.match(source, /target="_blank"\s+rel="noopener noreferrer"/);
 });
 
-test("Social previews serve the generated brand cards at their long-standing routes", () => {
-  // The cards are drawn by `npm run brand:build` and committed; the routes return those files unchanged, so
-  // `/opengraph-image` (which the Escondida page names directly) keeps resolving.
+test("Social previews serve the generated brand cards at their routes", () => {
+  // The cards are drawn by `npm run brand:build` and committed; the routes return those files unchanged. The
+  // root `/opengraph-image` stays the default card, and each published study names its own card.
   const root = readFileSync("app/opengraph-image.tsx", "utf8");
   assert.match(root, /socialCard\("og-default\.png"\)/);
   assert.match(root, /width: 1200, height: 630/);
   assert.match(root, /contentType = "image\/png"/);
-  const china = readFileSync("app/research/china-export-control-suspension-extension/opengraph-image.tsx", "utf8");
-  assert.match(china, /socialCard\("research\/china-export-control-suspension-extension\.png"\)/);
-  for (const file of ["og-default.png", "research/china-export-control-suspension-extension.png"]) {
+  const studies = [
+    "china-export-control-suspension-extension",
+    "escondida-copper",
+    "hemerdon-financing",
+    "antimony-supply-resilience",
+    "tungsten-supply-security",
+  ];
+  for (const slug of studies) {
+    const route = readFileSync(`app/research/${slug}/opengraph-image.tsx`, "utf8");
+    assert.ok(route.includes(`socialCard("research/${slug}.png")`), `${slug}: route serves its card`);
+    assert.match(route, /width: 1200, height: 630/);
+    const page = readFileSync(`app/research/${slug}/page.tsx`, "utf8");
+    const named = page.split(`/research/${slug}/opengraph-image`).length - 1 +
+      page.split("/research/${SLUG}/opengraph-image").length - 1;
+    assert.equal(named, 2, `${slug}: Open Graph and Twitter metadata both name the card`);
+  }
+  for (const file of ["og-default.png", ...studies.map(slug => `research/${slug}.png`)]) {
     const png = readFileSync(`public/brand/social/${file}`);
     assert.equal(png.readUInt32BE(16), 1200, `${file}: width`);
     assert.equal(png.readUInt32BE(20), 630, `${file}: height`);

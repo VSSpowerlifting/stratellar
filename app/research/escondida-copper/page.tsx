@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/opengraph-image",
+        url: "/research/escondida-copper/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Stratellar: Strategic Materials Intelligence. Where policy shapes markets.",
+        alt: "Stratellar Strategy & Finance: Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision",
       },
     ],
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: fi002.title,
     description: fi002.description,
-    images: ["/opengraph-image"],
+    images: ["/research/escondida-copper/opengraph-image"],
   },
 };
 const sections = [
