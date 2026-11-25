@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, WebSearch, WebFetch
 model: inherit
 ---
 
-You verify proposed Strategic Materials Policy Tracker records against their complete
+You verify proposed Stratellar policy-tracker records against their complete
 official sources. Retrieve and read the original document — do not rely on compressed
 summaries or secondary reporting.
 

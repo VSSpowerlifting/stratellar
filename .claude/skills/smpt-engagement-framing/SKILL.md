@@ -1,11 +1,11 @@
 ---
 name: smpt-engagement-framing
-description: Frame an SMPT Applied Strategy or Financial Intelligence engagement before any analysis — name the decision-maker and decision, freeze the evidence cutoff, build a MECE issue tree with falsifiable hypotheses, and route work to the other smpt-* skills. Use when starting a new strategy deck, decision memo, model or case study, when a brief names a topic rather than a decision, or when an existing engagement has lost its question.
+description: Frame a Stratellar Applied Strategy or Financial Intelligence engagement before any analysis — name the decision-maker and decision, freeze the evidence cutoff, build a MECE issue tree with falsifiable hypotheses, and route work to the other smpt-* skills. Use when starting a new strategy deck, decision memo, model or case study, when a brief names a topic rather than a decision, or when an existing engagement has lost its question.
 ---
 
-# SMPT engagement framing
+# Stratellar engagement framing
 
-The entry point and router for SMPT strategy work. It turns a topic ("JPMorgan and MP Materials") into a decision ("Should a strategic offtaker take a minority stake before the 10X facility reaches commissioning?") and a work plan that the other `smpt-*` skills execute.
+The entry point and router for Stratellar strategy work. It turns a topic ("JPMorgan and MP Materials") into a decision ("Should a strategic offtaker take a minority stake before the 10X facility reaches commissioning?") and a work plan that the other `smpt-*` skills execute.
 
 Governing standard: `docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md` §1–2. Read it first; this skill applies it and does not replace it.
 

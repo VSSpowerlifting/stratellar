@@ -1,9 +1,9 @@
 ---
 name: smpt-options-decision
-description: Turn SMPT evidence and analysis into a decision — a mutually exclusive option set, explicit criteria, an option-by-criterion comparison, a conditional recommendation, triggers that would change it, implementation steps and monitoring indicators. Use when a product must recommend, rank or choose among policy, financing or corporate options, or when a draft's recommendation is unconditional, unranked or untied to evidence.
+description: Turn Stratellar evidence and analysis into a decision — a mutually exclusive option set, explicit criteria, an option-by-criterion comparison, a conditional recommendation, triggers that would change it, implementation steps and monitoring indicators. Use when a product must recommend, rank or choose among policy, financing or corporate options, or when a draft's recommendation is unconditional, unranked or untied to evidence.
 ---
 
-# SMPT options and decision
+# Stratellar options and decision
 
 Converts analysis into a recommendation a decision-maker can act on and audit: what the options are, how they were judged, which wins under which conditions, and what would change the answer. The recommendation is a labelled judgment resting on named evidence, never a finding.
 
@@ -48,5 +48,5 @@ Complete when the decision-maker can see why the preferred option beats each alt
 ## Boundaries
 
 - Not investment advice: no buy/sell/hold on securities, no price targets.
-- A recommendation is a draft judgment until human approval; never describe it as SMPT's approved position.
+- A recommendation is a draft judgment until human approval; never describe it as Stratellar's approved position.
 - Do not recommend changes to the tracker taxonomy or records; those go to the maintainer separately.

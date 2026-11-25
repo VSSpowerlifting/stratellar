@@ -1,6 +1,6 @@
 # Deck production workflow and handoff contract
 
-Use this reference when producing a new or revised SMPT deck. Reuse existing product-folder conventions; do not invent a new top-level directory or alter a published edition.
+Use this reference when producing a new or revised Stratellar deck. Reuse existing product-folder conventions; do not invent a new top-level directory or alter a published edition.
 
 | Stage | Artifact | Required exit check |
 | --- | --- | --- |

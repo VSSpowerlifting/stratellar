@@ -3,7 +3,7 @@ name: smpt-investment-appraisal
 description: Appraise a strategic-materials investment or support decision with deterministic arithmetic — NPV, annuity factors, reverse (break-even) thresholds, IRR with multiple-root warnings, sensitivities and scenarios — labelled reported, derived or modeled. Use when a product asks what volume, price, subsidy or capital level would make a project work, compares options on value, or needs any discounting; always run numbers through scripts/strategy_calc.py or a checked workbook.
 ---
 
-# SMPT investment appraisal
+# Stratellar investment appraisal
 
 Answers "what would have to be true?" rather than "what will happen?". The default method is a reverse appraisal: fix capital, timing, discount rate, price and cost assumptions, then solve for the threshold (volume, margin, support) that recovers the capital. A threshold is a test the evidence can be held against, never a forecast of output.
 

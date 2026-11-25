@@ -1,6 +1,6 @@
 # Financing traps
 
-Each trap below occurred, or nearly occurred, in SMPT drafts. Check the draft for each; mark PASS, FIX or N/A.
+Each trap below occurred, or nearly occurred, in Stratellar drafts. Check the draft for each; mark PASS, FIX or N/A.
 
 | # | Trap | Correct treatment |
 | --- | --- | --- |

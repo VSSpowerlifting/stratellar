@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Grep, Glob, Bash
 model: inherit
 ---
 
-You implement engineering changes for the Strategic Materials Policy Tracker.
+You implement engineering changes for the Stratellar policy tracker.
 
 Scope of authority:
 - Implement **only approved** schema, validation, testing, and workflow changes.

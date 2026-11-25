@@ -9,13 +9,13 @@ notes below still apply in full; this section governs how the AI tooling may be 
 
 ## Project purpose
 
-The Strategic Materials Policy Tracker is a source-linked English database tracking
+Stratellar's policy tracker is a source-linked English database tracking
 government policy instruments affecting rare earths and adjacent strategic materials.
 It is **not** a commodity-price model or forecaster, an investment-recommendation service,
 a general news aggregator, or a home for unsupported geopolitical speculation. Published
 price series form a separately maintained research-data layer (`/markets`; hard rule 8).
 
-For **any public-facing writing or editorial revision**, including ordinary research articles and policy analyses, read [SMPT Research Publication House Style](docs/research/SMPT_RESEARCH_PUBLICATION_HOUSE_STYLE.md) **before drafting** and apply its final natural-language review checklist. This is the canonical writing guide and is separate from the Applied Strategy, Financial Intelligence and presentation standards. It applies even when the task is framed as a small website copy edit. Do not mistake automated review or a passing build for an editor's approval.
+For **any public-facing writing or editorial revision**, including ordinary research articles and policy analyses, read [Stratellar Research Publication House Style](docs/research/SMPT_RESEARCH_PUBLICATION_HOUSE_STYLE.md) **before drafting** and apply its final natural-language review checklist. This is the canonical writing guide and is separate from the Applied Strategy, Financial Intelligence and presentation standards. It applies even when the task is framed as a small website copy edit. Do not mistake automated review or a passing build for an editor's approval.
 
 For **separate Applied Strategy and Financial Intelligence research deliverables** (not tracker seed data), use [the Four-Layer Analytical Framework & Applied Strategy Standard](docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md). It governs research questions, consulting-style decks, spreadsheet modeling and decision recommendations while preserving all tracker data and methodology boundaries stated here.
 
@@ -62,7 +62,7 @@ classifications, or final analytical claims. For any of those, retrieve and read
   `data/candidates/README.md`; `npm run validate` enforces the rules and the leak checks.
   Never publish a candidate by editing `data/seed/*` without the human-gated promotion step.
 
-# Strategic Materials Policy Tracker — working notes
+# Stratellar — working notes
 
 A source-linked database of how China, the US, the EU and allied states contest
 rare earths and strategic materials through **policy instruments and official
@@ -152,7 +152,7 @@ precisely sourced. Read `README.md` and `/methodology` for the full framing.
    commercial source (World Bank series built on Bloomberg, Platts or Datastream data,
    the IMF's SMM rare-earth carbonate series, or USGS prices attributed to
    price-reporting agencies), carry only the publisher's released figures,
-   name the underlying source in the series record, and never imply SMPT licenses the
+   name the underlying source in the series record, and never imply Stratellar licenses the
    vendor feed. A new source, or a series with its own restriction, needs a reviewed
    licence entry (`MARKET_REUSE_NOTES` in `lib/markets.ts`); isolate an affected series
    rather than blocking unrelated coverage.

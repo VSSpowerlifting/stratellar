@@ -1,9 +1,9 @@
 ---
 name: smpt-review-gate
-description: Run SMPT's pre-publication review of an Applied Strategy or Financial Intelligence product — the seven evidence and analytical gates of the Applied Strategy Standard plus the five editorial gates A–E — with independent recalculation, hard-hold detection and a QC record that ends at READY FOR HUMAN PUBLICATION REVIEW or HOLD. Use when a deck, memo or model is presented as finished, before any handoff for publication, or when asked whether a research product is ready.
+description: Run Stratellar's pre-publication review of an Applied Strategy or Financial Intelligence product — the seven evidence and analytical gates of the Applied Strategy Standard plus the five editorial gates A–E — with independent recalculation, hard-hold detection and a QC record that ends at READY FOR HUMAN PUBLICATION REVIEW or HOLD. Use when a deck, memo or model is presented as finished, before any handoff for publication, or when asked whether a research product is ready.
 ---
 
-# SMPT review gate
+# Stratellar review gate
 
 An adversarial, evidence-producing review. It checks; it does not fix silently, approve, merge or publish. Its highest outcome is **READY FOR HUMAN PUBLICATION REVIEW**. Human approval is recorded only by a human.
 

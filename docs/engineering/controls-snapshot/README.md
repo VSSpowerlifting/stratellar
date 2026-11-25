@@ -1,6 +1,6 @@
-# SMPT Controls snapshot
+# Stratellar Controls snapshot
 
-The snapshot packages the public SMPT control clauses, their dated status evidence and the documents behind them. Use it to count restrictions across the covered corpus and trace a material-and-destination match back to the relevant clause and source.
+The snapshot packages the public Stratellar control clauses, their dated status evidence and the documents behind them. Use it to count restrictions across the covered corpus and trace a material-and-destination match back to the relevant clause and source.
 
 ## Build and import
 
@@ -14,7 +14,7 @@ python3 "$output/controls/worked_example.py"
 
 The generator requires a new output directory whose parent exists. It uses the existing public JSON export builder without fetching sources or consulting the wall clock. Archive the entire directory with its manifest. The included Python example reads only that directory and uses the standard library. It verifies file checksums, keys, joins and status boundary cases before printing its results.
 
-`manifest.json` records the schema version, the source dataset version, the legal-status cutoff (`asOf`), and each dataset's row count and SHA-256. The dataset version combines the schema version, cutoff, and a digest of the dataset entries in the manifest. The same inputs produce the same files. `asOf` is SMPT's legal-status cutoff, and individual source publication and access dates remain in the source records.
+`manifest.json` records the schema version, the source dataset version, the legal-status cutoff (`asOf`), and each dataset's row count and SHA-256. The dataset version combines the schema version, cutoff, and a digest of the dataset entries in the manifest. The same inputs produce the same files. `asOf` is Stratellar's legal-status cutoff, and individual source publication and access dates remain in the source records.
 
 To verify reproducibility:
 
@@ -36,7 +36,7 @@ Each dataset is a UTF-8 JSON array of objects. Arrays preserve typed lists and e
 
 **Clauses.** `issuer` copies the parent jurisdiction. `direction` describes the regulated flow, and `measureType` gives the legal mechanism. `clause` is the source's provision label when available. `targetScopes` describes which dimensions apply. `targetJurisdictions` contains ISO alpha-2 destination codes for named targets. `targetEntities`, `targetEndUsersAsStated` and `targetEndUsesAsStated` carry additional conditions. Use the item description and any parameters in `productScopeAsStated` alongside `productCodes`, whose entries contain `system`, `code` and `role` (`reference` or `legal_scope`). `controlledItemTypes` and `controlledStages` describe the items and supply-chain stages.
 
-`materialIds` are SMPT material keys usable directly for grouping. `materialAttribution` distinguishes `tracked_only`, `includes_untracked` and `not_stated`. `untrackedMaterialsAsStated` preserves names outside that taxonomy. `legalBasisAsStated` and `modifiesExternalInstruments` are descriptions with no guaranteed ID join. Each `evidence[]` entry supplies `supports`, `evidence` (`explicit` or `ambiguous`), `locator` and optional `note`. The clause can also have its own `notes`.
+`materialIds` are Stratellar material keys usable directly for grouping. `materialAttribution` distinguishes `tracked_only`, `includes_untracked` and `not_stated`. `untrackedMaterialsAsStated` preserves names outside that taxonomy. `legalBasisAsStated` and `modifiesExternalInstruments` are descriptions with no guaranteed ID join. Each `evidence[]` entry supplies `supports`, `evidence` (`explicit` or `ambiguous`), `locator` and optional `note`. The clause can also have its own `notes`.
 
 **Events.** `date` is the corpus event date and can be the announcement or operative date. The dated history supports the clause's effective date. `jurisdiction`, `issuingBody`, `documentNumber` and `documentLabel` identify the document. The label uses the full English title, which distinguishes No. 58 of 2025 from No. 58 of 2026. `titleOriginal`, `titleOriginalLang` and `titleEnSource` preserve title provenance. `verificationStatus` is the corpus's `verified` or `provisional` standing. `policyStatus`, `mechanism` and `affectedMaterialIds` describe the event at instrument level. An event sharing a status source can provide context for a change. A shared citation alone cannot establish an amendment or its scope.
 

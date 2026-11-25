@@ -1,4 +1,4 @@
-# SMPT deck brief — copy into the product folder
+# Stratellar deck brief — copy into the product folder
 
 Do not treat blank fields as permission to invent facts.
 

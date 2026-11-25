@@ -1,9 +1,9 @@
 ---
 name: smpt-market-competitive
-description: Analyse market structure and competitive response for an SMPT strategy product — supply-chain stage map, concentration and chokepoints, competitor and buyer positions, and bounded market sizing labelled as modeled. Use when a deck or memo needs to say who supplies what at which stage, how a policy changes competitors' or buyers' options, or how large an addressable volume could be under stated assumptions.
+description: Analyse market structure and competitive response for a Stratellar strategy product — supply-chain stage map, concentration and chokepoints, competitor and buyer positions, and bounded market sizing labelled as modeled. Use when a deck or memo needs to say who supplies what at which stage, how a policy changes competitors' or buyers' options, or how large an addressable volume could be under stated assumptions.
 ---
 
-# SMPT market and competitive analysis
+# Stratellar market and competitive analysis
 
 Describes the industrial terrain a policy or capital decision sits in: which stages exist, who occupies them, where concentration creates leverage, and how competitors and buyers can respond. It produces structure and bounded ranges, never market-price forecasts or supply-risk scores.
 

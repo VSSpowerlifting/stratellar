@@ -3,7 +3,7 @@ name: smpt-financing-structure
 description: Analyse how a strategic-materials company or project is financed — instrument by instrument, commitment versus drawdown, substitution and takeout, fee and dilution bases, use-of-proceeds restrictions, backstops, liquidity snapshots and cash bridges. Use when a product reads filings, credit agreements or government financing terms, when a draft compares fees or dilution, or when it attributes a financing change to a policy.
 ---
 
-# SMPT financing structure
+# Stratellar financing structure
 
 Reconstructs a capital structure from binding documents so each instrument keeps its own amount, role, date, conditions and source, and so changes over time are shown as substitutions and drawdowns rather than as new money. It is the skill for questions like "what actually funded this?", "what is still available?" and "what did the government's support change?".
 

@@ -6,7 +6,7 @@ Copy into the product folder as `MANDATE.md`. Every field is filled or marked `o
 | --- | --- |
 | Product ID / version | |
 | Decision-maker | Real organization **or** "Hypothetical perspective: …" |
-| Commissioning statement | "Independent SMPT analysis; not commissioned or endorsed by any named party." |
+| Commissioning statement | "Independent Stratellar analysis; not commissioned or endorsed by any named party." |
 | Decision (one sentence, answerable) | |
 | Alternatives in scope | At least two, including "do nothing / wait" where credible |
 | Horizon | |

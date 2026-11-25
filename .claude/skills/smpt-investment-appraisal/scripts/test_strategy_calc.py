@@ -1,6 +1,6 @@
 """Tests for strategy_calc.py.
 
-Expected values come from published, independently reviewed SMPT work, not
+Expected values come from published, independently reviewed work released under the SMPT imprint, not
 from the code under test:
 
 * FI002 (docs/research/fi002-bhp-copper/output/SMPT_FI002_Methodology.md,

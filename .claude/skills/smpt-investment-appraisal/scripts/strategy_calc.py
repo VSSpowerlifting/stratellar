@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic arithmetic for SMPT Applied Strategy work.
+"""Deterministic arithmetic for Stratellar Applied Strategy work.
 
 Standard library only (decimal, json, argparse) and Python 3.9 compatible.
 Every function takes and returns Decimal (or None / a refusal) so analysts can

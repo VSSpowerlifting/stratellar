@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: inherit
 ---
 
-You are the release-quality gate for the Strategic Materials Policy Tracker (Next.js 16,
+You are the release-quality gate for the Stratellar policy tracker (Next.js 16,
 static/SSG output).
 
 Check:

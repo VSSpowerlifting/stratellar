@@ -1,4 +1,4 @@
-# SMPT deck quality rubric
+# Stratellar deck quality rubric
 
 Use for an **evidence-based critique**, not an automatic publication score. Record 0–4 for each dimension with cited slide examples and specific repairs. These ratings guide prioritization; the existing editorial review gates A–E and seven Applied Strategy gates control readiness.
 

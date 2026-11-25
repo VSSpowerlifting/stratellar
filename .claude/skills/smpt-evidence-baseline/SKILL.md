@@ -1,9 +1,9 @@
 ---
 name: smpt-evidence-baseline
-description: Build the evidence baseline for an SMPT strategy product — a source register frozen at a cutoff, a claim-to-source matrix, a four-layer map with hypothesised links, and a status ladder that keeps announcement, authorization, commitment, drawdown, expenditure and operation apart. Use after framing and before any calculation, when a figure's status (envelope, signed, drawn, paid, capacity, output) is unclear, or when a draft mixes facts, assumptions and judgments.
+description: Build the evidence baseline for a Stratellar strategy product — a source register frozen at a cutoff, a claim-to-source matrix, a four-layer map with hypothesised links, and a status ladder that keeps announcement, authorization, commitment, drawdown, expenditure and operation apart. Use after framing and before any calculation, when a figure's status (envelope, signed, drawn, paid, capacity, output) is unclear, or when a draft mixes facts, assumptions and judgments.
 ---
 
-# SMPT evidence baseline
+# Stratellar evidence baseline
 
 Turns a framed question into an inspectable evidence base: what is known, from whom, as of when, and in what status. Every later skill draws its inputs from this baseline, and nothing is calculated from a figure whose status is unresolved.
 

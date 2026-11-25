@@ -1,9 +1,9 @@
 ---
 name: smpt-executive-narrative
-description: Build the answer-first storyline for an SMPT Applied Strategy or Financial Intelligence product — an executive judgment, a headline-only sequence of assertion titles, a slide-spec table that ties each claim to its evidence class and exhibit, and an executive summary. Use before rendering any deck or memo, when a draft's titles are topic labels rather than findings, when the deck exceeds its length budget, or when exhibits were chosen before the claims they must support.
+description: Build the answer-first storyline for a Stratellar Applied Strategy or Financial Intelligence product — an executive judgment, a headline-only sequence of assertion titles, a slide-spec table that ties each claim to its evidence class and exhibit, and an executive summary. Use before rendering any deck or memo, when a draft's titles are topic labels rather than findings, when the deck exceeds its length budget, or when exhibits were chosen before the claims they must support.
 ---
 
-# SMPT executive narrative
+# Stratellar executive narrative
 
 Turns accepted analysis into an argument a reader can follow from the titles alone. It sequences claims; it does not create them. Every title must already be supported in the evidence baseline, model or decision record.
 
@@ -47,5 +47,5 @@ Complete when a reader of the titles alone gets the answer and its basis, and ev
 ## Boundaries
 
 - Does not render decks, design visuals or alter research conclusions, frozen models or published products; format-only revisions keep the research cutoff unchanged.
-- Does not imitate any consulting firm's proprietary templates or branding; SMPT identity and Archivo typography only.
+- Does not imitate any consulting firm's proprietary templates or branding; Stratellar identity and Archivo typography only.
 - Ends at handoff to `smpt-review-gate`; it never declares publication readiness.
