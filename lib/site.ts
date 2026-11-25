@@ -11,7 +11,7 @@ export const site = {
   shortName: "Stratellar",
   /** Sits under or beside the name wherever the name appears without context (lockups, cards, titles). */
   descriptor: "Strategic Materials Intelligence",
-  tagline: "Where policy shapes markets.",
+  tagline: "Materials. Policy. Capital.",
   description:
     "Research and source-linked data on the policy, financing and industrial projects that shape strategic-material supply chains.",
   /**

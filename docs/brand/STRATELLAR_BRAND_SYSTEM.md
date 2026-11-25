@@ -6,7 +6,7 @@ Version 1.0 · 24 November 2026 · Prepared for founder review. Nothing here is 
 | --- | --- |
 | Name | **Stratellar** |
 | Descriptor | **Strategic Materials Intelligence** |
-| Tagline (provisional) | **Where policy shapes markets.** |
+| Tagline | **Materials. Policy. Capital.** |
 | Intended domain | `stratellar.com` (not yet registered or connected) |
 | Source of truth in code | `lib/site.ts` (name, descriptor, tagline), `lib/brand-mark.ts` (mark), `app/globals.css` (colour), `docs/design/publication-tokens.json` (off-site colour) |
 | Asset build | `npm run brand:build` writes every file under `brand/` and the copies the site serves |
@@ -81,7 +81,7 @@ The lockups and the mark exist in four tones, as SVG and as PNG (`brand/logo/png
 - Rotate, skew, outline, shadow or animate the mark.
 - Set the name in another typeface, in capitals, or with letterspacing.
 - Place the colour lockup on a mid-tone or busy ground; use a reversed or paper tone on a Seam or Malachite field.
-- Attach the tagline to the lockup as a third line. The tagline is a sentence and is set apart from the logo.
+- Attach the tagline to the lockup as a third line. The tagline is set apart from the logo, in Spectral, with its three full stops.
 - Pair the mark with a sparkle, a pickaxe, a globe or a hexagon grid.
 
 ## 3. Colour
@@ -160,7 +160,7 @@ The [research publication house style](../research/SMPT_RESEARCH_PUBLICATION_HOU
 
 - Describe what a page or product contains. Stratellar does not describe itself with superlatives.
 - The descriptor is the standing explanation of the name. Use it wherever the name appears without context, and do not write alternative descriptors.
-- The tagline is provisional. Use it only where a card or cover has room for a sentence, and never beside a chart or a dated measure: the methodology rules out implying that a measure moved a price, and "Where policy shapes markets." sits close to that line. See the open decision in the cutover checklist.
+- The tagline names the three subjects the record connects: materials, policy and capital. Set it whole, in that order and with its full stops, where a card, banner or cover has room for a display line. Do not reorder or extend it, and do not use it as a caption beside a chart or a dated measure.
 
 ## 7. Applications
 
@@ -185,7 +185,7 @@ Every SVG is an editable vector with outlined text. Every PNG is rendered from i
 
 ### 7.1 Research cards and the editorial gate
 
-A card states a study's title, category, date and byline exactly as the research index does (`tests/brand-system.test.ts` compares them). One research page serves its own card today (`china-export-control-suspension-extension`). The other four cards are prepared in `brand/social/research/` and are not served: pointing a research page at a new image changes that page's metadata, which the editorial gate reserves for a signed human review.
+A card states a study's title, category, date and byline exactly as the research index does (`tests/brand-system.test.ts` compares them). Each of the five published research pages serves its own card from `app/research/<slug>/opengraph-image.tsx`, which returns the file in `public/brand/social/research/` unchanged. Pointing a page at its card changes that page's metadata, so the change is held by the editorial gate until the page's review record is signed by a human reviewer. FI002 used the default card from 23 November 2026 (PR #290); its own card replaces that.
 
 ### 7.2 FI003 drafts
 

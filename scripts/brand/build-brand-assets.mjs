@@ -24,7 +24,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const BRAND = {
   name: "Stratellar",
   descriptor: "Strategic Materials Intelligence",
-  tagline: "Where policy shapes markets.",
+  tagline: "Materials. Policy. Capital.",
   domain: "stratellar.com",
 };
 
@@ -523,7 +523,7 @@ function brandOverview() {
   });
   /* Type. */
   const tx = M + 1240;
-  body += text("spectral-400", "Where policy shapes markets.", 66, { x: tx, y: 1090 });
+  body += text("spectral-400", BRAND.tagline, 66, { x: tx, y: 1090 });
   body += text("archivo-400", "Display and editorial: Spectral 300 / 400 / 500", 18, { x: tx, y: 1128, fill: COLOR.faint });
   body += text("spectral-400i", "A stated rationale is not evidence of effect.", 34, { x: tx, y: 1212, fill: COLOR.slate });
   body += text("archivo-400", "Editorial emphasis: Spectral italic", 18, { x: tx, y: 1246, fill: COLOR.faint });
@@ -542,7 +542,13 @@ function brandOverview() {
 /* Titles, categories, dates and bylines as published on /research (tests/brand-system.test.ts compares them). FI003 is unpublished: its card is a
  * launch draft kept under brand/social/drafts and is never served by the site. */
 /** Research cards an `opengraph-image` route reads from `public/brand/social/research/`. */
-export const SERVED_RESEARCH_CARDS = ["china-export-control-suspension-extension"];
+export const SERVED_RESEARCH_CARDS = [
+  "china-export-control-suspension-extension",
+  "escondida-copper",
+  "hemerdon-financing",
+  "antimony-supply-resilience",
+  "tungsten-supply-security",
+];
 
 export const RESEARCH_CARDS = [
   { slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Benjamin Yang",
@@ -613,8 +619,7 @@ async function main() {
   for (const card of RESEARCH_CARDS) {
     write(`brand/social/research/${card.slug}.svg`, researchCard(card));
     await png(researchCard(card), `brand/social/research/${card.slug}.png`);
-    // Only cards a route serves are published. The other studies use their registered cover photograph as the
-    // link preview, and FI002 uses the default card; their cards here are for posting by hand.
+    // Only cards a route serves are published; every published study has one.
     if (SERVED_RESEARCH_CARDS.includes(card.slug)) {
       await png(researchCard(card), `public/brand/social/research/${card.slug}.png`);
     }
