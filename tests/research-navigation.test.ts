@@ -11,10 +11,16 @@ test("Research is promoted on the homepage without crowding desktop navigation",
   assert.equal(headerNav.length, 5);
   assert.ok(headerNav.every((item) => item.href !== "/research"));
   assert.ok(journeys.every((item) => !item.href.startsWith("/research")));
-  assert.ok(homepage().includes('<Link href="/research" className="research-button">Read research</Link>'));
-  assert.ok(homepage().includes('<Link href="/explore" className="research-button-secondary">Explore the data</Link>'));
-  assert.ok(homepage().includes('href="/research" className="font-display text-sm text-accent underline underline-offset-4"'));
-  assert.ok(homepage().includes("<FeaturedCase />"));
+  const source = homepage();
+  const capabilities = source.indexOf('id="capabilities"');
+  const research = source.indexOf('id="latest-heading"');
+  const explore = source.indexOf('id="tools"');
+  const photo = source.indexOf('photo="escondida-tailings"');
+  const featured = source.indexOf("<FeaturedCase />");
+  assert.ok(photo >= 0 && photo < capabilities && capabilities < featured);
+  assert.ok(featured < research && research < explore);
+  assert.match(source.slice(research, explore), /href="\/research"[^>]*>\s*Explore research/);
+  assert.match(source.slice(explore), /href="\/explore"[^>]*>Explore the data/);
   assert.ok(readFileSync("lib/fi002.ts", "utf8").includes('"/research/escondida-copper"'));
 });
 

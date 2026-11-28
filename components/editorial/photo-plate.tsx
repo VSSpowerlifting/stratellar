@@ -33,7 +33,8 @@ export function PhotoPlate({
           alt={p.alt}
           fill
           sizes={sizes}
-          priority={priority}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           unoptimized={p.src.startsWith("https://")}
           style={{ objectFit: "cover", objectPosition: p.focus }}
         />
