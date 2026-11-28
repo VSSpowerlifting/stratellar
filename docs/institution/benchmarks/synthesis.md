@@ -21,4 +21,4 @@
 
 ## Adoption choices
 
-The adopted authorities are the existing brand, house style, research/model rules and publication gates. The library adds application methods, a routing layer and internal prototypes. Avoid replicating institute structures, implied staffing, proprietary coverage or operating outcomes. An initial method can be narrow and useful when a new contributor can reproduce it and recognise where its evidence ends. The [founder review](../founder-review-2026-11-28.md) identifies the bounded decisions to make before applying these practices more widely.
+The adopted authorities are the existing brand, house style, research/model rules and publication gates. The library adds application methods, a routing layer and internal prototypes. Avoid replicating institute structures, implied staffing, proprietary coverage or operating outcomes. An initial method can be narrow and useful when a new contributor can reproduce it and recognise where its evidence ends. The [founder decision record](../founder-review-2026-11-28.md) approves an internal pilot. Wider application depends on the method and engagement review requirements.

@@ -44,4 +44,4 @@ Preserve the existing schema, source rights, reviewer authority and publication 
 
 ## Institutional knowledge
 
-Use the [Stratellar institutional library](docs/institution/README.md) for task-specific routing across research, financial modeling, editorial work, visuals, imagery, advisory, commercial materials and review. Open the relevant route on demand. Existing data, brand, publication and human-approval rules govern their respective work.
+Use the [Stratellar institutional library](docs/institution/README.md), approved for internal pilot use, for task-specific routing across research, financial modeling, editorial work, visuals, imagery, advisory, commercial materials and review. Open the relevant route on demand. Existing data, brand, publication and human-approval rules govern their respective work.

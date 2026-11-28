@@ -59,9 +59,9 @@ Decision, objective, scope and key questions:
 Inputs the client provides, permitted uses and delivery dates:
 Analysis approach, cutoff, assumptions, exclusions and specialist dependencies:
 Deliverable(s), milestones, review and acceptance criteria:
-Capacity, conflicts and permission checks:
+Demonstrated capability, available resources, conflicts and permission checks:
 Terms reference for fees, IP/reuse, confidentiality and retention:
-Revisions, change approval route and authorized signers:
+Founder acceptance, revisions, change approval route and authorized signers:
 ~~~
 
 For the advisory handoff, use the executive memo and attach a scope-to-output check, version, recipient permission, limitations, open decisions, evidence annex and agreed feedback or refresh date. Keep private details in the authorized engagement workspace.

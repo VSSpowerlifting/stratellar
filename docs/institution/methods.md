@@ -1,6 +1,6 @@
 # Analytical methods
 
-**Proposed applications of the [Four-Layer Analytical Framework](../research/SMPT_APPLIED_STRATEGY_STANDARD.md).** Use these for research and scoped advisory work. The examples demonstrate bounded uses on public evidence. A worked example establishes feasibility for its question. Validation for wider use requires a second application, independent review and documented failure cases.
+**Approved for internal pilot use.** These proposed applications of the [Four-Layer Analytical Framework](../research/SMPT_APPLIED_STRATEGY_STANDARD.md) can be tested in research and authorized advisory engagements. The examples demonstrate bounded uses on public evidence. A worked example establishes feasibility for its question. Validation for wider use requires a second application, independent review and documented failure cases.
 
 ## Begin with a decision and a test
 

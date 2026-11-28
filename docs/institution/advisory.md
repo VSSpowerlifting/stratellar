@@ -1,6 +1,6 @@
 # Advisory and client delivery
 
-**Proposed operating procedure.** Use this to decide whether Stratellar can responsibly accept a specific research mandate and to manage it after approval. Published research and source-linked intelligence demonstrate analytical ingredients. Custom delivery, turnaround, retained monitoring and specialist review depend on the mandate and available capacity.
+**Approved for internal pilot use.** The founder approved the four service areas below for individually scoped engagements. Each engagement requires demonstrated capability for the proposed scope, available resources and founder authorization. Published research and source-linked intelligence demonstrate capabilities within their documented scope. Assess commercial validation using evidence from delivery of the relevant service.
 
 ## Founder-led workflow
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | Inquiry and qualification | Record the organization, decision owner, scope, deadline and intended users in an authorized private system. Check conflicts, access, right to use inputs, feasibility and capacity. Decline or narrow requests that need unavailable expertise or evidence. |
 | Discovery and problem definition | Ask what decision is pending, what options are live, what happens if it is delayed, and what evidence would change the choice. Confirm the baseline, relevant dates and commercial constraints. A request for a deck is a format preference. Confirm the decision it supports. |
-| Scope and acceptance | Confirm outputs, jurisdictions/materials and cutoff, assumptions, exclusions, client inputs and dates, review checkpoints, acceptance criteria, dependencies and authorized recipients. Agree on approval authority, revision limits, commercial and IP terms, retention, and change control through the approved contracting process. Keep expenses and agreements in the authorized private record. |
+| Scope and acceptance | Confirm outputs, jurisdictions/materials and cutoff, assumptions, exclusions, client inputs and dates, review checkpoints, acceptance criteria, dependencies and authorized recipients. Record the founder’s acceptance decision, revision limits, commercial and IP terms, retention, and change control through the approved contracting process. Keep client-specific, commercially sensitive and restricted material in authorized private storage outside the public repository. |
 | Plan and early check | Map hypotheses, claims, original sources and evaluation methods. Test the hardest question first. If the evidence cannot support the proposed depth, offer a narrower defensible question or controlled closeout. |
 | Execute and review | Keep a dated evidence and calculation record. Seek review of load-bearing claims, uncertainty and model outputs before layout. Confirm review roles and expertise. Resolve or escalate conflicts and issues that could change reliance. |
 | Deliver and obtain feedback | Issue the reviewed version only to authorized recipients. Walk through the decision, alternatives and unresolved diligence. Document feedback and distinguish factual corrections from new requests. Agree when essential inputs, dates or facts warrant a refreshed assessment. |
@@ -20,7 +20,7 @@ Agree during discovery how interests are disclosed and who can approve release. 
 
 ## Service briefs
 
-| Proposed service | Typical decision and required inputs | Method and deliverables | Evidence, review and limits | Reusable intelligence |
+| Approved service area | Typical decision and required inputs | Method and deliverables | Evidence, review and limits | Reusable intelligence |
 | --- | --- | --- | --- | --- |
 | Policy and regulatory intelligence | Decide which rules, dates or product scopes merit investigation for a purchasing or supply decision. Require item specification, trade direction, geography, transactions/end uses and decision date. | Reconstruct operative clause history and buyer exposure. Deliver dated scope brief, source-linked status table and questions for procurement or counsel. | Verify original text and translation, dates and item scope. Review material interpretations with a source reviewer. Qualified counsel handles legal advice and compliance reliance. | Source chronology, item-scope mapping and change triggers. |
 | Public capital and industrial policy | Decide which projects or programmes merit diligence and what conditions could delay execution. Require named instrument or project, date, ownership basis and relevant agreement disclosures. | Build instruments and milestone ledgers, reconcile overlap, and identify the next evidence gate. Deliver funding map, execution brief or bounded threshold where supported. | Verify amount role, currency, commitments, conditions, dates and physical observations separately. Reproduce calculations independently. Disbursement and construction may be undisclosed. | Dated financing histories, allocation rules and dependency patterns. |

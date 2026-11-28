@@ -248,7 +248,7 @@
 - Invocation was simulated by following each skill by hand. Claude Code runtime discovery has not been verified. FI003/FI002 outputs, frozen models, seed data and the site are unchanged.
 - Gates: validate, lint, typecheck, test (1143/1143) and build all pass. They needed `npm ci` in the worktree first, because the worktree was resolving modules from the parent checkout.
 
-- Follow-up, 28 November 2026: the [institutional library](docs/institution/README.md) routes the strategy skills and canonical standards and adds public benchmarks, proposed methods and advisory procedures, and an FI002 worked example. The [founder review](docs/institution/founder-review-2026-11-28.md) records the adoption decisions.
+- Follow-up, 28 November 2026: the [institutional library](docs/institution/README.md) routes the strategy skills and canonical standards and adds public benchmarks and an FI002 worked example. The founder approved the library, methods, templates and operating procedures for internal pilot use, and four advisory service areas for individually authorized engagements. The [founder decision record](docs/institution/founder-review-2026-11-28.md) sets out ownership, private storage and release boundaries.
 
 ## 2026-11-08: Phase III release (PR #227)
 
