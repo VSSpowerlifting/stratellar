@@ -139,8 +139,8 @@ export default function AboutPage() {
                 leads the research, and conducts the advisory work personally.
               </p>
               <p>
-                Stratellar is an independent company. No university, institution, or outside organization
-                sponsors it or directs its research.
+                Stratellar retains editorial control over its public records and research. Licensing and advisory
+                clients have no approval rights over public coverage, classifications, corrections, or conclusions.
               </p>
               <p className="text-muted">
                 The public record and the published studies carry their sources, method, and coverage limits.

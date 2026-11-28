@@ -13,7 +13,7 @@ import { buildPublishedControlsSnapshotBundle } from "@/lib/published-controls-d
 export const metadata: Metadata = {
   title: "Intelligence",
   description:
-    "Source-linked records of strategic-materials export controls, policy actions, public financing, and industrial projects. Free under CC BY 4.0, with Controls available under a separate commercial license.",
+    "A documented, versioned Controls package for teams integrating strategic-materials data. The public Controls snapshot permits commercial reuse under CC BY 4.0.",
   alternates: { canonical: "/intelligence" },
 };
 
@@ -49,17 +49,12 @@ const WORKED_EXAMPLES = {
   ],
 } as const;
 
-/** Public and licensed use, compared like with like. Each row: the term, the public position, the licensed one. */
 const USE_TERMS = [
-  ["Basis", "CC BY 4.0, a standard public license", "A written agreement between your organization and Stratellar LLC"],
-  ["Who it covers", "Anyone", "The named organization"],
-  ["Commercial reuse", "Permitted", "Permitted, with the uses inside your product or service set down in writing"],
-  ["Attribution", "As CC BY 4.0 requires", "In the form set down in the agreement"],
-  ["Term", "As CC BY 4.0 provides", "Stated in the agreement"],
-  ["Updates", "New snapshots as issued, on no fixed schedule", "As stated in the agreement"],
-  ["Warranty", "None; provided as-is", "As stated in the agreement"],
-  ["What you receive", "The public snapshot", "The data named in the agreement; today, the Controls snapshot"],
-  ["Paperwork", "None", "A signed agreement your counsel and procurement team can file"],
+  ["What you receive", "The downloadable Controls snapshot", "A versioned Controls release with documentation"],
+  ["Terms", "CC BY 4.0", "A written agreement with Stratellar LLC"],
+  ["Commercial reuse", "Permitted under CC BY 4.0", "Permitted uses of the licensed package are set in the agreement"],
+  ["Attribution", "As CC BY 4.0 requires", "As specified in the agreement"],
+  ["Updates", "New snapshots as issued, on no fixed schedule", "As agreed in writing"],
 ] as const;
 
 const SNAPSHOT_CONTENTS = [
@@ -125,7 +120,7 @@ export default function IntelligencePage() {
       <FirmCover
         kicker="Intelligence"
         title="Which export controls were in force on the day a shipment left port?"
-        standfirst="Each clause records its issuer, the materials and destinations the source names, and a dated status history, each tied to the source document behind it. The records are public under CC BY 4.0. A commercial license puts the Controls data under a signed agreement with Stratellar LLC, for organizations whose counsel requires one."
+        standfirst="Stratellar offers a documented, versioned Controls package for teams integrating the data into their own products or workflows. Delivery, updates, and permitted uses are agreed in writing. The public snapshot is available under CC BY 4.0, including for commercial reuse."
         actions={
           <>
             <a href={DOWNLOAD_HREF} className="research-button">Download the public snapshot</a>
@@ -228,15 +223,15 @@ export default function IntelligencePage() {
       <section id="licensing" aria-labelledby="licensing-heading" className="scroll-mt-24 border-t border-border bg-background">
         <Container width="wide" className="py-14 sm:py-20">
           <h2 id="licensing-heading" className="display-2 max-w-[20em]">
-            Public under CC BY 4.0, with a signed license for organizations that need one
+            The Controls package and public snapshot
           </h2>
           <p className="standfirst mt-4 max-w-3xl">
-            The Controls snapshot is published under{" "}
+            The licensed package includes an identified Controls release and its documentation, with delivery
+            set out in your agreement. Anyone can copy, share, and adapt the public snapshot, including
+            commercially, under{" "}
             <a href="https://creativecommons.org/licenses/by/4.0/" className="link-quiet text-foreground">CC BY 4.0</a>.
-            Anyone may download it, build on it, and sell products that include it, with attribution. For many
-            uses, nothing more is needed. A commercial license exists for organizations whose counsel or
-            procurement team requires a signed agreement with a named counterparty before third-party data goes
-            into a product.
+            The public license grants those rights directly, with attribution, a link to the license, and
+            a note if you make changes.
           </p>
 
           <div
@@ -266,11 +261,7 @@ export default function IntelligencePage() {
             ))}
           </div>
 
-          <div className="mt-8 max-w-[44rem] space-y-4 font-display text-[0.9375rem] leading-7">
-            <p className="text-foreground">
-              A commercial license is agreed individually. It leaves the public terms exactly as
-              they are, for you and for everyone else.
-            </p>
+          <div className="mt-8 max-w-[44rem] font-display">
             <p className="text-sm leading-6 text-muted">
               Price series on the <Link href="/markets" className="link-quiet text-foreground">Market Monitor</Link>{" "}
               are republished from the World Bank, the IMF, and USGS under each publisher&rsquo;s terms and are
