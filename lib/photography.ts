@@ -33,6 +33,12 @@ export interface Photograph {
   sourceUrl: string;
   /** Basis for reuse, with the page that states it. */
   rights: { statement: string; url: string };
+  /** Short licence label for a compact caption, such as "CC BY 2.0" or "Public domain". */
+  license?: string;
+  /** Photographer or publisher as named in a compact caption. */
+  byline?: string;
+  /** A second, upright crop of the same original, used where the frame is taller than it is wide. */
+  portrait?: { src: string; width: number; height: number };
   /** CSS `object-position` that keeps the subject in frame when the plate is cropped. */
   focus?: string;
 }
@@ -138,6 +144,84 @@ export const photographs = {
 } as const satisfies Record<string, Photograph>;
 
 export type PhotographId = keyof typeof photographs;
+
+/**
+ * Photographs on the firm pages (Intelligence, Advisory, About). They are documentary context, not evidence
+ * for a record, a study or an engagement, and each `limits` says so. Kept apart from `photographs` so the
+ * research-cover pool stays exactly the set the cover policy approves. The local files are crops of the
+ * originals at `sourceUrl`, resized and re-encoded with no other change; a crop of a CC BY-SA original is
+ * offered under the same licence.
+ */
+export const firmPhotographs = {
+  "bayport-terminal": {
+    src: "/photography/bayport-container-terminal-43373625235-wide.jpg",
+    width: 1600,
+    height: 900,
+    portrait: { src: "/photography/bayport-container-terminal-43373625235-upright.jpg", width: 1100, height: 1320 },
+    alt: "A container terminal seen from the air: a row of ship-to-shore cranes along a ship channel, with stacked containers in rows behind the wharf.",
+    site: "Bayport Container Terminal",
+    place: "Harris County, Texas",
+    shows: "Bayport Container Terminal and the Bayport Ship Channel, photographed from the air",
+    limits: "Shown for context; it does not depict a shipment, exporter, or cargo recorded in the dataset.",
+    acquired: "2016-01-08",
+    photoId: "Flickr 43373625235",
+    credit: "formulanone, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Bayport_Container_Terminal_Aerial_-_Near_Houston_(43373625235).jpg",
+    rights: {
+      statement: "Creative Commons Attribution-ShareAlike 2.0 Generic (CC BY-SA 2.0); the crop is offered under the same license",
+      url: "https://creativecommons.org/licenses/by-sa/2.0/",
+    },
+    license: "CC BY-SA 2.0",
+    byline: "formulanone",
+    focus: "50% 50%",
+  },
+  "bingham-canyon": {
+    src: "/photography/bingham-canyon-mine-kennecott-wide.jpg",
+    width: 1600,
+    height: 900,
+    portrait: { src: "/photography/bingham-canyon-mine-kennecott-upright.jpg", width: 1200, height: 1440 },
+    alt: "The stepped benches of a very large open-pit copper mine, with haul trucks small on the roads near the pit floor.",
+    site: "Bingham Canyon Mine (Kennecott)",
+    place: "Salt Lake County, Utah",
+    shows: "Benches and haul roads of Rio Tinto Kennecott's Bingham Canyon copper mine",
+    limits: "Shown for context; it does not depict a Stratellar engagement.",
+    acquired: "2009-06-10",
+    photoId: "Kennecott_Mine.jpg",
+    credit: "Phil Scoville, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Kennecott_Mine.jpg",
+    rights: {
+      statement: "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
+      url: "https://creativecommons.org/licenses/by/2.0/",
+    },
+    license: "CC BY 2.0",
+    byline: "Phil Scoville",
+    focus: "65% 50%",
+  },
+  "usgs-rock-core": {
+    src: "/photography/usgs-core-research-center-rock-core.jpg",
+    width: 1400,
+    height: 1077,
+    alt: "Lengths of banded rock core in tan, gray, and orange, laid side by side in cardboard core boxes.",
+    site: "Rock core samples",
+    place: "USGS Core Research Center",
+    shows: "Rock core samples held by the USGS Core Research Center",
+    limits: "Shown for context; the source does not identify where the core was drilled.",
+    acquired: "2018",
+    dateLabel: "2018 (approx.)",
+    photoId: "CRC_core.JPG",
+    credit: "U.S. Geological Survey, National Geological and Geophysical Data Preservation Program; cropped",
+    sourceUrl: "https://www.usgs.gov/media/images/core-research-center-rock-core",
+    rights: {
+      statement: "Public domain, as stated by the U.S. Geological Survey",
+      url: "https://www.usgs.gov/media/images/core-research-center-rock-core",
+    },
+    license: "public domain",
+    byline: "U.S. Geological Survey",
+    focus: "50% 50%",
+  },
+} as const satisfies Record<string, Photograph>;
+
+export type FirmPhotographId = keyof typeof firmPhotographs;
 
 /**
  * Explicit overrides only: historically published artwork stays fixed.
