@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { CallBand } from "@/components/firm/call-band";
 import { FirmCover } from "@/components/firm/firm-cover";
+import { FirmPlate } from "@/components/firm/firm-plate";
 import { InquiryLink } from "@/components/inquiry-link";
 import { site } from "@/lib/site";
 
@@ -156,6 +157,17 @@ export default function AdvisoryPage() {
               See the four engagement types
             </a>
           </>
+        }
+        plate={
+          <FirmPlate
+            photo="bingham-canyon"
+            frame="aspect-[3/2] sm:aspect-[16/9] lg:aspect-[5/6]"
+            sizes="100vw"
+            uprightFrom="64rem"
+            uprightSizes="(min-width: 80rem) 34rem, 42vw"
+            priority
+            limits
+          />
         }
       />
 

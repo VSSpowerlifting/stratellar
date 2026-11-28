@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CallBand } from "@/components/firm/call-band";
 import { FirmCover } from "@/components/firm/firm-cover";
+import { FirmPlate } from "@/components/firm/firm-plate";
 import { InquiryLink } from "@/components/inquiry-link";
 import { Container } from "@/components/ui/container";
 import { getAllJurisdictions, getDatasetSummary } from "@/lib/data";
@@ -131,13 +132,15 @@ export default function IntelligencePage() {
             <a href="#licensing" className="research-button-secondary">Compare public and licensed use</a>
           </>
         }
-        aside={
-          <div className="seam-rule pt-6">
-            <p className="figure-xxl">{clauseCount}</p>
-            <p className="seam-quiet mt-4 max-w-xs font-display text-sm leading-6">
-              control clauses, legal status recorded through {asOf}
-            </p>
-          </div>
+        plate={
+          <FirmPlate
+            photo="bayport-terminal"
+            frame="aspect-[3/2] sm:aspect-[16/9] lg:aspect-[5/6]"
+            sizes="100vw"
+            uprightFrom="64rem"
+            uprightSizes="(min-width: 80rem) 34rem, 42vw"
+            priority
+          />
         }
       />
 

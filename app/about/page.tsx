@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { CallBand } from "@/components/firm/call-band";
+import { FirmPlate } from "@/components/firm/firm-plate";
 import { FirmHead } from "@/components/firm/firm-head";
 import { getAllSources } from "@/lib/data";
 import { formatDateLongUS } from "@/lib/format";
@@ -154,19 +155,29 @@ export default function AboutPage() {
       <section aria-labelledby="evidence-heading" className="bg-background">
         <Container width="wide" className="py-14 sm:py-20">
           <h2 id="evidence-heading" className="display-2 text-foreground">Evidence</h2>
-          <ul className="m-0 mt-8 grid list-none gap-x-10 border-t border-border-strong p-0 sm:grid-cols-2">
-            {evidence.map((e) => (
-              <li key={e.href} className="border-b border-border">
-                <Link href={e.href} className="group block min-h-11 py-5">
-                  <span className="display-3 block text-foreground group-hover:text-accent">{e.label}</span>
-                  <span className="mt-1 block font-display text-sm leading-6 text-muted">{e.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 font-display text-sm text-faint">
-            Last revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.
-          </p>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="min-w-0">
+              <ul className="m-0 grid list-none gap-x-10 border-t border-border-strong p-0 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                {evidence.map((e) => (
+                  <li key={e.href} className="border-b border-border">
+                    <Link href={e.href} className="group block min-h-11 py-5">
+                      <span className="display-3 block text-foreground group-hover:text-accent">{e.label}</span>
+                      <span className="mt-1 block font-display text-sm leading-6 text-muted">{e.note}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 font-display text-sm text-faint">
+                Last revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.
+              </p>
+            </div>
+            <FirmPlate
+              photo="usgs-rock-core"
+              frame="aspect-[16/9] sm:aspect-[21/9] lg:aspect-[4/3]"
+              sizes="(min-width: 80rem) 30rem, (min-width: 64rem) 40vw, 100vw"
+              limits
+            />
+          </div>
         </Container>
       </section>
 

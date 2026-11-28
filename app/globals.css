@@ -727,6 +727,12 @@ nav[data-spy-ready] a[aria-current="location"] { color: var(--fg); }
 /* Cover headline: the firm pages' largest type, left-aligned as on the research covers. */
 .cover-title { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(2.375rem, 5.6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
 .firm-head .kicker { color: var(--accent); }
+/* Beside a photograph the headline takes a narrower column, so it steps down a size from the lg breakpoint. */
+@media (min-width: 64rem) { .cover-title-paired { font-size: clamp(2.75rem, 4.3vw, 3.875rem); line-height: 1.06; } }
+/* Caption under a firm-page photograph: one short factual line in the small sans. */
+.firm-caption { margin-top: .75rem; max-width: 44rem; font-family: var(--font-display); font-size: .75rem; line-height: 1.125rem; color: var(--faint); text-wrap: pretty; }
+.on-seam .firm-caption { color: var(--on-malachite); }
+.on-seam .photo-plate { background: var(--seam-bed); }
 
 /* One oversized figure per panel; companions use `.article-figure`. */
 .figure-xxl { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(3rem, 8vw, 5.75rem); line-height: .95; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; color: var(--accent); }
@@ -734,5 +740,6 @@ nav[data-spy-ready] a[aria-current="location"] { color: var(--fg); }
 
 @media print {
   .on-seam { background: none; color: var(--fg); }
-  .on-seam .kicker, .on-seam .standfirst, .on-seam .seam-quiet, .on-seam .figure-xxl, .on-seam .article-figure { color: var(--fg); }
+  .on-seam .kicker, .on-seam .standfirst, .on-seam .seam-quiet, .on-seam .figure-xxl, .on-seam .article-figure, .on-seam .firm-caption { color: var(--fg); }
+  .on-seam .photo-plate { background: none; }
 }

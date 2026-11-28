@@ -151,7 +151,7 @@ Measured contrast (WCAG 2.x):
 - **Hairlines.** One-pixel rules in Rule or Rule strong separate content. Shadows are not used.
 - **Strata bands.** Covers and social cards carry a band of beds built with the same construction as the mark (`markerBed` with a wide width and an off-centre fault). A band always includes exactly one marker bed and one fault. It runs along an edge and never sits behind text.
 - **Spacing.** A 4 px base. Lockup gaps, card padding and cover margins are multiples of it; covers use 64 px margins at 1200 px wide and scale proportionally.
-- **Photography.** Documentary images with registered provenance only, as the automatic cover policy requires. No stock mining imagery, no synthetic imagery, no geographically misleading photographs.
+- **Photography.** Documentary images with registered provenance only, as the automatic cover policy requires. No stock mining imagery, no synthetic imagery, no geographically misleading photographs. Firm pages take theirs from `firmPhotographs` in `lib/photography.ts` through `FirmPlate`: one photograph on the Intelligence cover, one on the Advisory cover, and one beside the evidence links on About, each a local crop with a caption naming the site, place, date, photographer, and license. A cover photograph sits beside the type from 1024 px and after the actions below that. Color stays as photographed, and nothing is laid over the image. A photograph of a place that is not the page's subject carries the registry's `limits` sentence in its caption.
 - **Charts.** Unchanged. Exhibits keep their plate ground, direct labels, source lines and status vocabulary.
 
 ## 6. Voice
