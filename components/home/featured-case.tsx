@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PhotoPlate } from "@/components/editorial/photo-plate";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { fi002, fi002Screens } from "@/lib/fi002";
 import { formatDateLong } from "@/lib/format";
@@ -35,7 +34,7 @@ function Assumption({ changed, children }: { changed: boolean; children: React.R
 }
 
 /**
- * The homepage flagship: FI002 under its opening plate. The exhibit sets the four capital-recovery
+ * The homepage flagship: FI002 and its capital-recovery exhibit. The exhibit sets the four capital-recovery
  * scenarios on one zero-based scale, each read against the base case, then states why the requirement
  * rises and what the analysis recommends. Every figure comes from `fi002Screens` (the approved
  * publication's precomputed screens); they are modeled requirements, never production forecasts, and the
@@ -46,16 +45,9 @@ export function FeaturedCase() {
   const [baseScreen] = fi002Screens;
 
   return (
-    <section id="featured-analysis" aria-labelledby="featured-analysis-heading">
-      <div className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
-        <PhotoPlate
-          photo="escondida-tailings"
-          frame="aspect-[4/3] sm:aspect-[2/1] lg:aspect-[21/9]"
-          sizes="(min-width: 1280px) 1216px, 100vw"
-          priority
-        />
-
-        <div className="title-block mt-12 max-w-3xl sm:mt-16">
+    <section id="featured-analysis" aria-labelledby="featured-analysis-heading" className="border-t border-border-strong">
+      <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="title-block max-w-3xl">
           <p className="kicker">Featured analysis · Strategy &amp; Finance</p>
           <h2 id="featured-analysis-heading" className="display-2 mt-4 text-foreground">
             <Link href={fi002.path} className="hover:text-accent">

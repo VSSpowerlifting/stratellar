@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { getAllMaterials, getDatasetSummary } from "@/lib/data";
 import { CapitalFlowExhibit } from "@/components/exhibits/capital-flow";
+import { PhotoPlate } from "@/components/editorial/photo-plate";
 import { ResearchCover } from "@/components/editorial/research-cover";
 import { FeaturedCase } from "@/components/home/featured-case";
 import { HomeMarketPreview } from "@/components/home/home-market-preview";
@@ -61,12 +62,12 @@ const featured = [
  */
 const capabilities = [
   {
-    href: "/intelligence",
+    href: "/intelligence#licensing",
     name: "Intelligence",
     lead: "Clause-level records of who restricts what, who funds what, and what is being built.",
     engage:
       "License Controls, the dataset of export, import, investment, and production restrictions, for use inside a product or service under a written agreement. It arrives as a versioned snapshot with checksums, a data dictionary, and record IDs that join its four files. The public data is free under CC BY 4.0.",
-    action: "Records and licensing",
+    action: "License the Controls dataset",
   },
   {
     href: "/research",
@@ -82,7 +83,7 @@ const capabilities = [
     lead: "Founder-led research on one question your organization needs answered.",
     engage:
       "A brief might concern regulatory exposure in a supply chain, the public programs that could finance a project, a competitor’s financing, or the effect of a supply disruption. Each engagement is scoped individually.",
-    action: "How engagements work",
+    action: "Commission a study",
   },
 ] as const;
 
@@ -121,53 +122,37 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
       />
 
-      {/* Title block, centered on the light sheet. The opening photograph below belongs to the flagship. */}
-      <Container width="wide" className="pb-12 pt-14 sm:pb-16 sm:pt-20 lg:pt-24">
-        <div className="title-block settle mx-auto max-w-5xl">
+      <Container width="wide" className="grid items-center gap-8 pb-9 pt-10 sm:gap-10 sm:py-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
+        <div className="min-w-0">
           <p className="kicker">{site.descriptor}</p>
-          <h1 className="display-1 mx-auto mt-5 max-w-[14em] text-foreground">
+          <h1 className="display-1 mt-4 text-[clamp(2.5rem,4.5vw,4rem)]! text-foreground">
             Strategic materials, traced to the source.
           </h1>
-          <p className="standfirst mx-auto mt-7 max-w-2xl">
+          <p className="standfirst mt-5 max-w-lg">
             Stratellar documents how export controls, public financing, and industrial projects change the supply
             of critical minerals, and links every record to the document it came from.
           </p>
-          <p className="mx-auto mt-4 max-w-2xl font-display text-base font-medium text-foreground">
-            License the data, read the research, or commission a study.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/research" className="research-button">Read research</Link>
-            <Link href="/explore" className="research-button-secondary">Explore the data</Link>
+          <div className="mt-6">
+            <Link href="#capabilities" className="research-button">Work with Stratellar</Link>
           </div>
-          <p className="mt-5 flex flex-wrap justify-center gap-x-6 font-display text-sm">
-            <Link href="/intelligence#licensing" className="link-quiet inline-flex min-h-11 items-center text-muted">
-              License the Controls dataset
-            </Link>
-            <Link href="/advisory" className="link-quiet inline-flex min-h-11 items-center text-muted">
-              Commission a study
-            </Link>
-          </p>
-          <p className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1 font-display text-sm text-muted">
-            <span>
-              Founded and led by <Link href="/about" className="link-quiet text-foreground">{site.founder}</Link>
-            </span>
-            <span>
-              Last revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>
-            </span>
-          </p>
         </div>
+        <PhotoPlate
+          photo="escondida-tailings"
+          frame="aspect-[4/3] sm:aspect-[2/1] lg:aspect-[3/2]"
+          sizes="(min-width: 1280px) 610px, (min-width: 1024px) 49vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+          priority
+        />
       </Container>
 
-      {/* The three capabilities: what each is and what an organization can engage it for. */}
-      <section aria-labelledby="capabilities-heading" className="bg-card">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="capabilities-heading" className="display-2 mx-auto max-w-[18em] text-center text-foreground">What you can engage Stratellar for</h2>
+      <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20 border-t border-border bg-card">
+        <Container width="wide" className="py-10 sm:py-12">
+          <h2 id="capabilities-heading" className="display-2 text-foreground">What you can engage Stratellar for</h2>
           <ul className="m-0 mt-10 grid list-none gap-x-12 gap-y-12 p-0 md:grid-cols-3">
             {capabilities.map((c) => (
               <li key={c.href} className="flex min-w-0 flex-col border-t border-border-strong pt-5">
                 <h3 className="display-3 text-foreground">{c.name}</h3>
                 <p className="mt-3 font-editorial text-[1.3125rem] leading-[1.3] text-foreground">{c.lead}</p>
-                {c.href === "/intelligence" ? (
+                {c.name === "Intelligence" ? (
                   <p className="tnum mt-3 font-display text-sm leading-6 text-accent">
                     {summary.controlMeasures} control clauses · {summary.events} policy actions ·{" "}
                     {summary.financialCommitments} financial commitments · {summary.projects} projects
@@ -191,7 +176,7 @@ export default function Home() {
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="latest-heading" className="font-display text-base font-semibold">Latest research</h2>
             <Link href="/research" className="font-display text-sm text-accent underline underline-offset-4">
-              All research
+              Explore research
             </Link>
           </div>
           <ScrollReveal kind="cards" className="mt-6">
@@ -240,6 +225,7 @@ export default function Home() {
             <p className="mt-4 font-display text-[0.9375rem] leading-7 text-muted">
               Every record links to the document it comes from. Amounts stay in their original currency.
             </p>
+            <Link href="/explore" className="research-button-secondary mt-5">Explore the data</Link>
           </div>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
