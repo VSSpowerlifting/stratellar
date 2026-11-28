@@ -248,6 +248,8 @@
 - Invocation was simulated by following each skill by hand. Claude Code runtime discovery has not been verified. FI003/FI002 outputs, frozen models, seed data and the site are unchanged.
 - Gates: validate, lint, typecheck, test (1143/1143) and build all pass. They needed `npm ci` in the worktree first, because the worktree was resolving modules from the parent checkout.
 
+- Follow-up, 28 November 2026: the [institutional library](docs/institution/README.md) routes the strategy skills and canonical standards and adds public benchmarks, proposed methods and advisory procedures, and an FI002 worked example. The [founder review](docs/institution/founder-review-2026-11-28.md) records the adoption decisions.
+
 ## 2026-11-08: Phase III release (PR #227)
 
 - Branch `claude/smpt-phase-iii-adjudication`. Docs PR #226 merged first. Benjamin Yang approved P3-01 to P3-06, gave the per-check confirmations for those records, and authorized `site.lastUpdated` 2026-11-08 as a curated revision of the new evidence, not a reverification of the whole corpus.

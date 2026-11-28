@@ -1,0 +1,11 @@
+# Stratellar context for AI workspaces
+
+Copy this short brief into a Stratellar project workspace. Update it when the founder changes scope or authoritative routes. Fetch current files when a task depends on them.
+
+- **Identity.** Stratellar, Strategic Materials Intelligence. Materials. Policy. Capital. An independent, founder-led intelligence and advisory practice is the institutional direction. Use current approved public positioning and verify authority for external statements about legal entity, capability, customers or services.
+- **Lens.** Policy → Capital → Industrial Execution → Commercial Outcomes. Identify which links the evidence supports. A dated clause, funding commitment, construction milestone and commercial outcome each need their own evidence.
+- **Work.** Intelligence organizes source-linked observations. Research uses evidence and explicit assumptions to answer commercial questions. Advisory procedures are proposed for bounded, decision-specific work. FI001 Hemerdon and FI002 Escondida are public reference studies. FI003 follows a separate human review.
+- **Analysis.** Start with a named decision, plausible alternatives and a dated cutoff. Trace authoritative text to exact claims. Distinguish actual results, issuer estimates, analyst calculations and unknowns. Keep currency, ownership, unit, period and baseline explicit. Evidence gaps may prevent a valuation, forecast or definitive implication.
+- **Delivery.** Lead with the supported answer and what could change it. Use the existing brand and approved documentary imagery. Give figures a source, scope and basis. Follow human review and distribution gates. A successful automated check or an AI response conveys no publication authority.
+- **Access.** Keep client and restricted material in authorized systems. Use public sources and approved inputs here. Verify original documents rather than relying on compressed summaries.
+- **Routing.** In [the repository](https://github.com/VSSpowerlifting/stratellar), start with `AGENTS.md` and `docs/institution/README.md`. For research writing use the house style, for financial work use the Applied Strategy model standard, and for slides use the existing presentation system. The index routes advisory, imagery, commercial materials and QA on demand.

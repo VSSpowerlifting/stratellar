@@ -41,3 +41,7 @@ For every new or revised Stratellar research deck, also read [Presentation Stand
 Also apply the [Visual Repertoire & Consulting References](docs/design/presentations/VISUAL_REPERTOIRE_AND_REFERENCES.md): plan exhibit families in the existing slide manifest, actively consider graphics for timing/change/state questions, and review the contact sheet for purposeful visual variety. Keep Archivo and Stratellar's visual identity consistent; retain tables where precise comparison warrants them. External examples are linked and discussed, while Stratellar graphics remain original and editable.
 
 Preserve the existing schema, source rights, reviewer authority and publication gates when changing language. Do not rewrite historically or country-specific sourced records merely to make aggregate messaging geographically neutral.
+
+## Institutional knowledge
+
+Use the [Stratellar institutional library](docs/institution/README.md) for task-specific routing across research, financial modeling, editorial work, visuals, imagery, advisory, commercial materials and review. Open the relevant route on demand. Existing data, brand, publication and human-approval rules govern their respective work.
