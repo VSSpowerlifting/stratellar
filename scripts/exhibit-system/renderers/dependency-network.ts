@@ -1,12 +1,14 @@
 // J5 dependency-network — a small directed network of dependencies between
 // organisations, projects and programmes. Columns are computed layers (longest
 // path from a source); order within a column is a deterministic barycentre
-// sweep; one highlighted path is drawn in the accent. Native shapes; geometry
-// and text are editable, nothing is data-bound.
+// sweep. Nodes sit on a shared row grid: the highlighted path runs along the
+// top row as one straight malachite line, and every other node takes the row
+// nearest its suppliers, so most links are level. Native shapes; geometry and
+// text are editable, nothing is data-bound.
 import { arr, obj, oneOf, strList, str } from "../contract";
 import { edgesResolve, inVocabulary, maxItems, minItems, uniqueLabels } from "../integrity";
-import { C } from "../primitives";
-import type { IntegrityIssue, RenderHelpers, Renderer } from "../types";
+import { C, MARK, TYPE, legendItem, textWidth } from "../primitives";
+import type { IntegrityIssue, Renderer } from "../types";
 
 const TYPES = ["Organisation", "Project", "Programme"] as const;
 type NodeType = (typeof TYPES)[number];
@@ -17,6 +19,22 @@ export interface DependencyNetworkData {
   edges: { from: string; to: string }[];
   /** Node ids, in order, along one highlighted path. */
   highlightPath: string[];
+}
+
+/**
+ * Lines a name needs at `pt` in a box `w` inches wide: greedy word wrap, never inside a word.
+ * `textWidth` assumes 0.56 em for bold; Archivo Bold sets nearer 0.48 em in the rendered gallery, so
+ * names are measured at 92% of that estimate, which still leaves about 8% clearance.
+ */
+function wrap(text: string, pt: number, w: number, bold = false): string[] {
+  const out: string[] = [];
+  let line = "";
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && textWidth(next, pt, bold) * 0.92 > w) { out.push(line); line = word; } else line = next;
+  }
+  if (line) out.push(line);
+  return out.length ? out : [""];
 }
 
 /** Longest-path layer per node; null when the graph has a cycle. */
@@ -129,32 +147,82 @@ export const dependencyNetwork: Renderer<DependencyNetworkData> = {
     const layer = layerOf(d);
     if (!layer) throw new Error("dependency-network: cyclic graph reached render");
     const cols = orderLayers(d, layer);
-    const maxRows = Math.max(...cols.map((c) => c.length));
-    const nodeW = 2.0;
-    const gap = (A.w - cols.length * nodeW) / Math.max(cols.length - 1, 1);
-    const top = A.y + 0.42;
-    const blockH = A.h - 0.42;
-    const slot = blockH / maxRows;
-    const nodeH = Math.min(0.66, slot - 0.2);
-    const pos = new Map<string, { x: number; cy: number }>();
-    cols.forEach((c, l) => {
-      c.forEach((id, j) => {
-        pos.set(id, { x: A.x + l * (nodeW + gap), cy: top + slot * (j + (maxRows - c.length) / 2 + 0.5) });
-      });
-    });
-
+    const byId = new Map(d.nodes.map((n) => [n.id, n]));
+    const onPath = new Set(d.highlightPath);
     const pathEdges = new Set<string>();
     for (let i = 1; i < d.highlightPath.length; i++) pathEdges.add(`${d.highlightPath[i - 1]}>${d.highlightPath[i]}`);
-    const onPath = new Set(d.highlightPath);
 
-    // Legend
-    h.shape("legend-path-key", "legend", h.shapes.rect, { x: A.x, y: A.y + 0.07, w: 0.3, h: 0.04, fill: { color: C.accent }, line: { color: C.accent, width: 0 } });
-    h.text("legend-path-label", "legend", "Highlighted path", { x: A.x + 0.4, y: A.y, w: 1.6, h: 0.26, fontSize: 11, color: C.ink });
-    h.text("legend-edge", "legend", d.edgeMeaning, {
-      x: A.x + 2.2, y: A.y, w: A.w - 2.2, h: 0.26, fontSize: 11, color: C.muted, align: "right",
+    // Row grid. The path takes row 0 in every layer it crosses; other nodes keep their barycentre
+    // order and take the row nearest the mean row of their suppliers, never above an earlier peer.
+    // A spare row lets more links run level; a dense graph gives it up so its nodes keep their height.
+    const maxLen = Math.max(...cols.map((c) => c.length));
+    const assignRows = (rowCap: number) => {
+      const row = new Map<string, number>();
+      cols.forEach((c) => {
+        const ordered = [...c.filter((id) => onPath.has(id)), ...c.filter((id) => !onPath.has(id))];
+        let prev = -1;
+        ordered.forEach((id, j) => {
+          const sup = d.edges.filter((e) => e.to === id).map((e) => row.get(e.from)).filter((r): r is number => r !== undefined);
+          const want = onPath.has(id) || !sup.length ? prev + 1 : Math.round(sup.reduce((a, b) => a + b, 0) / sup.length);
+          // Leave room below for the peers still to place.
+          const r = Math.min(Math.max(want, prev + 1), rowCap - (ordered.length - j));
+          row.set(id, r);
+          prev = r;
+        });
+      });
+      return row;
+    };
+
+    // Fit: names wrap rather than shrink. The first setting whose nodes all hold their names wins:
+    // 12 pt names with a spare row, then 11 pt, then no spare row, then narrower gaps and wider nodes.
+    const L = cols.length;
+    const pad = 0.14;
+    const headH = 0.36; // caption row: path key and what an arrow means
+    const blockH = A.h - headH;
+    const vGap = 0.1;
+    const natural = (pt: number) => Math.max(1.7, ...d.nodes.map((n) => textWidth(n.label, pt, true) * 1.12 + 2 * pad + 0.04));
+    type Fit = { pt: number; nodeW: number; row: Map<string, number>; rows: number; nodeH: number; ok: boolean; over: number };
+    let fit: Fit | null = null;
+    for (const spare of [1, 0]) {
+      for (const pt of [TYPE.label, TYPE.dense]) {
+        for (const minGap of [0.95, 0.75, 0.6]) {
+          const nodeW = Math.min(2.7, L > 1 ? (A.w - (L - 1) * minGap) / L : A.w * 0.3, natural(pt));
+          const lines = Math.max(...d.nodes.map((n) => wrap(n.label, pt, nodeW - 2 * pad, true).length));
+          const need = 0.1 + lines * (pt === TYPE.label ? 0.2 : 0.185) + 0.18 + 0.04;
+          const row = assignRows(maxLen + spare);
+          const rows = Math.max(...row.values()) + 1;
+          const over = rows * need + (rows - 1) * vGap - blockH;
+          const ok = over <= 0.001;
+          // Keep the first setting that fits, or failing that the one that overflows least.
+          if (!fit || ok || over < fit.over) fit = { pt, nodeW, row, rows, nodeH: need, ok, over };
+          if (ok) break;
+        }
+        if (fit?.ok) break;
+      }
+      if (fit?.ok) break;
+    }
+    const { pt: namePt, nodeW, row, rows } = fit as Fit;
+    // Comfortable height when there is room; never taller than the slot a row can give.
+    const slot = (blockH - (rows - 1) * vGap) / rows;
+    // A graph too dense to hold its names keeps its boxes apart and lets the review flag the overflow.
+    const nodeH = Math.min(slot, Math.max((fit as Fit).nodeH, 0.66));
+    const gap = L > 1 ? Math.min(3.2, (A.w - L * nodeW) / (L - 1)) : 0;
+    // Fill the height: the grid spreads so the last row ends on the area's bottom edge.
+    const pitchY = rows > 1 ? Math.min(1.5, (blockH - nodeH) / (rows - 1)) : 0;
+    const top = A.y + headH;
+    const pos = new Map<string, { x: number; cy: number }>();
+    cols.forEach((c, l) => {
+      c.forEach((id) => pos.set(id, { x: A.x + l * (nodeW + gap), cy: top + nodeH / 2 + (row.get(id) ?? 0) * pitchY }));
     });
 
-    // Port offsets spread each node's edges along its side, ordered by the far end's height.
+    // Caption row, at the left edge where the path starts.
+    const lx = legendItem(h, "legend-path", A.x, A.y, "Highlighted path", { line: MARK.focus, kind: "line" });
+    h.text("legend-edge", "legend", d.edgeMeaning, {
+      x: lx + 0.1, y: A.y, w: A.x + A.w - lx - 0.1, h: 0.26, fontSize: TYPE.axis, color: C.muted, valign: "middle",
+    });
+
+    // Ports: a link to a node on the same row leaves and arrives at the centre, so it stays level;
+    // links to higher or lower rows step away from the centre in order.
     const portY = (id: string, dir: "out" | "in", other: string): number => {
       const me = pos.get(id);
       if (!me) return 0;
@@ -162,9 +230,14 @@ export const dependencyNetwork: Renderer<DependencyNetworkData> = {
         .filter((e) => (dir === "out" ? e.from === id : e.to === id))
         .map((e) => (dir === "out" ? e.to : e.from))
         .sort((a, b) => (pos.get(a)?.cy ?? 0) - (pos.get(b)?.cy ?? 0));
-      const m = list.length;
-      const step = Math.min(0.2, (nodeH * 0.6) / Math.max(m, 1));
-      return me.cy + (list.indexOf(other) - (m - 1) / 2) * step;
+      const upper = list.filter((o) => (pos.get(o)?.cy ?? 0) < me.cy - 0.001);
+      const lower = list.filter((o) => (pos.get(o)?.cy ?? 0) > me.cy + 0.001);
+      const step = Math.min(0.13, (nodeH * 0.36) / Math.max(upper.length, lower.length, 1));
+      const iu = upper.indexOf(other);
+      if (iu >= 0) return me.cy - (upper.length - iu) * step;
+      const il = lower.indexOf(other);
+      if (il >= 0) return me.cy + (il + 1) * step;
+      return me.cy;
     };
     for (const pass of [false, true]) {
       d.edges.forEach((e, i) => {
@@ -177,29 +250,42 @@ export const dependencyNetwork: Renderer<DependencyNetworkData> = {
         const y1 = portY(e.from, "out", e.to);
         const x2 = b.x;
         const y2 = portY(e.to, "in", e.from);
-        h.line(`edge-${i}`, "data", {
-          x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
-          flipH: x2 < x1, flipV: y2 < y1,
-          line: { color: hot ? C.accent : C.neutral, width: hot ? 2.25 : 1.25, endArrowType: "triangle" },
-        });
+        const style = { color: hot ? MARK.focus : MARK.base, width: hot ? 1.75 : 0.75 };
+        // A link between rows leaves and enters level, so every arrowhead meets the box edge square on.
+        const lead = Math.min(0.16, Math.max(0, (x2 - x1) * 0.18));
+        const ln = (name: string, xa: number, ya: number, xb: number, yb: number, arrow: boolean) =>
+          h.line(name, "data", {
+            x: Math.min(xa, xb), y: Math.min(ya, yb), w: Math.abs(xb - xa), h: Math.abs(yb - ya),
+            flipH: xb < xa, flipV: yb < ya,
+            line: arrow ? { ...style, endArrowType: "triangle" } : style,
+          });
+        if (Math.abs(y2 - y1) < 0.005 || lead === 0) {
+          ln(`edge-${i}`, x1, y1, x2, y2, true);
+        } else {
+          ln(`edge-${i}-out`, x1, y1, x1 + lead, y1, false);
+          ln(`edge-${i}`, x1 + lead, y1, x2 - lead, y2, false);
+          ln(`edge-${i}-in`, x2 - lead, y2, x2, y2, true);
+        }
       });
     }
 
-    const shapeFor = (t: NodeType, hh: RenderHelpers): string =>
-      t === "Organisation" ? hh.shapes.rect : t === "Project" ? hh.shapes.roundRect : hh.shapes.hexagon;
+    // Nodes: plain rectangles, name over entity type. Path nodes carry the malachite outline;
+    // the path's end, the entity the path leads to, is the one filled mark.
+    const endId = d.highlightPath[d.highlightPath.length - 1];
     d.nodes.forEach((n, i) => {
       const p = pos.get(n.id);
-      if (!p) return;
+      if (!p || !byId.has(n.id)) return;
       const hot = onPath.has(n.id);
-      h.shape(`node-box-${i}`, "data", shapeFor(n.type, h), {
+      const end = n.id === endId;
+      h.shape(`node-box-${i}`, "data", h.shapes.rect, {
         x: p.x, y: p.cy - nodeH / 2, w: nodeW, h: nodeH,
-        ...(n.type === "Project" ? { rectRadius: 0.1 } : {}),
-        fill: { color: C.plate }, line: { color: hot ? C.accent : C.neutral, width: hot ? 2.25 : 1.25 },
+        fill: { color: end ? MARK.focus : C.paper },
+        line: { color: hot ? MARK.focus : C.borderStrong, width: hot ? 1 : 0.75 },
       });
       h.text(`node-label-${i}`, "label", [
-        { text: n.type.toUpperCase(), options: { fontSize: 11, bold: true, color: C.muted, charSpacing: 1, breakLine: true } },
-        { text: n.label, options: { fontSize: 12, bold: true, color: C.ink } },
-      ], { x: p.x + (n.type === "Programme" ? 0.2 : 0.08), y: p.cy - nodeH / 2, w: nodeW - (n.type === "Programme" ? 0.4 : 0.16), h: nodeH, align: "center", valign: "middle" });
+        { text: n.label, options: { fontSize: namePt, bold: true, color: end ? C.plate : C.ink, breakLine: true } },
+        { text: n.type, options: { fontSize: TYPE.axis, color: end ? C.plate : C.muted } },
+      ], { x: p.x + pad, y: p.cy - nodeH / 2, w: nodeW - 2 * pad, h: nodeH, align: "left", valign: "middle" });
     });
   },
 };

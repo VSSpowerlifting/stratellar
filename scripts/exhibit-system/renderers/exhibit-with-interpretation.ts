@@ -3,7 +3,7 @@
 // row number; check() enforces that every reference resolves.
 import { arr, num, obj, optNum, str, strList } from "../contract";
 import { maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, fmt, hairline, HEAD_CELL } from "../primitives";
+import { C, fmt, hairline, HEAD_CELL, ROW_RULE, TYPE } from "../primitives";
 import type { IntegrityIssue, Renderer, TableCell } from "../types";
 
 export interface InterpretationData {
@@ -12,6 +12,37 @@ export interface InterpretationData {
   columns: string[];
   rows: { label: string; values: number[] }[];
   notes: { ref: number; text: string }[];
+}
+
+/** Approximate Archivo advance widths in em, by glyph class (calibrated against LibreOffice renders, within about 4%). */
+function glyphEm(ch: string): number {
+  if (ch === " " || "iljI.,:;'|!".includes(ch)) return 0.26;
+  if ("frt()-".includes(ch)) return 0.36;
+  if ("mwMW".includes(ch)) return 0.84;
+  if (/[A-Z]/.test(ch)) return 0.66;
+  if (/[0-9]/.test(ch)) return 0.58;
+  if ("sczvxyk".includes(ch)) return 0.5;
+  return 0.56;
+}
+/**
+ * Width in inches of `text` set in Archivo at `pt`, with 5% slack; bold runs about 6% wider. Used
+ * instead of the flat per-character textWidth, which runs 16% narrow on capitals and acronyms.
+ */
+function archivoWidth(text: string, pt: number, bold = false): number {
+  return ([...text].reduce((a, ch) => a + glyphEm(ch), 0) * pt * (bold ? 1.06 : 1) * 1.05) / 72;
+}
+/** Lines `text` takes in a column `w` inches wide, wrapping word by word as the renderer does. */
+function wrapLines(text: string, pt: number, w: number, bold = false): number {
+  const sp = archivoWidth(" ", pt, bold);
+  let n = 1;
+  let cur = -1;
+  for (const word of text.split(/\s+/)) {
+    const ww = archivoWidth(word, pt, bold);
+    if (cur < 0) cur = ww;
+    else if (cur + sp + ww <= w + 1e-6) cur += sp + ww;
+    else { n += 1; cur = ww; }
+  }
+  return n;
 }
 
 export const exhibitWithInterpretation: Renderer<InterpretationData> = {
@@ -63,52 +94,102 @@ export const exhibitWithInterpretation: Renderer<InterpretationData> = {
     return issues;
   },
   render(h, d) {
-    const { x, y } = h.area;
-    const numW = 0.4;
-    const labW = 2.1;
-    const valW = 1.3;
+    const a = h.area;
+    const { x, y } = a;
+    const lineH = (pt: number) => (pt * 1.22) / 72;
+    const lines = (text: string, pt: number, cw: number) => wrapLines(text, pt, Math.max(0.2, cw));
+    const cited = new Set(d.notes.map((n) => n.ref));
+    const vals = d.rows.flatMap((r) => r.values.map((v) => fmt(v, d.dp)));
+    const numW = 0.46;
+    const labW = Math.min(2.8, Math.max(1.9, ...d.rows.map((r) => archivoWidth(r.label, TYPE.label) + 0.24)));
+    const valW = Math.max(1.3, ...d.columns.map((c) => archivoWidth(c, HEAD_CELL.fontSize, true) + 0.26), ...vals.map((v) => archivoWidth(v, TYPE.value) + 0.3));
     const tableW = numW + labW + valW * d.columns.length;
-    const headH = 0.5;
-    const rowH = Math.min(0.66, (h.area.h - 0.9) / d.rows.length);
-    const rule = { type: "solid", pt: 0.75, color: C.border };
-    const none = { type: "none" };
+    const headH = 0.46;
+    const unitH = 0.36;
+    const rowH = Math.max(0.4, Math.min(0.68, (a.h - headH - unitH) / d.rows.length));
     const hdr = (text: string, align: "left" | "center" | "right"): TableCell => ({
-      text, options: { ...HEAD_CELL, align },
+      text, options: { ...HEAD_CELL, align, margin: [0.04, align === "right" ? 0.1 : 0.06, 0.08, align === "left" ? 0.06 : 0] },
     });
     const rows: TableCell[][] = [
-      [hdr("#", "center"), hdr("Item", "left"), ...d.columns.map((c) => hdr(c, "right"))],
+      [hdr("#", "left"), hdr("Item", "left"), ...d.columns.map((c) => hdr(c, "right"))],
       ...d.rows.map((r, i): TableCell[] => {
-        const fill = { color: i % 2 ? C.soft : C.paper };
+        const fill = { color: C.paper };
+        const isCited = cited.has(i + 1);
         return [
-          { text: String(i + 1), options: { fontSize: 11, bold: true, color: C.muted, align: "center", valign: "middle", fill, border: [none, none, rule, none] } },
-          { text: r.label, options: { fontSize: 11, bold: true, valign: "middle", fill, border: [none, none, rule, none] } },
+          {
+            text: String(i + 1),
+            options: { fontSize: TYPE.axis, bold: isCited, color: isCited ? C.ink : C.faint, align: "left", valign: "middle", fill, margin: [0, 0.04, 0, 0.06], border: ROW_RULE },
+          },
+          { text: r.label, options: { fontSize: TYPE.label, color: C.ink, valign: "middle", fill, margin: [0, 0.08, 0, 0.06], border: ROW_RULE } },
           ...r.values.map((v): TableCell => ({
-            text: fmt(v, d.dp), options: { fontSize: 11, align: "right", valign: "middle", fill, border: [none, none, rule, none] },
+            text: fmt(v, d.dp), options: { fontSize: TYPE.value, color: C.ink, align: "right", valign: "middle", fill, margin: [0, 0.1, 0, 0], border: ROW_RULE },
           })),
         ];
       }),
     ];
     h.table("figures-table", rows, {
-      x, y, w: tableW, colW: [numW, labW, ...d.columns.map(() => valW)], rowH: [headH, ...d.rows.map(() => rowH)], fontSize: 11,
+      x, y, w: tableW, colW: [numW, labW, ...d.columns.map(() => valW)], rowH: [headH, ...d.rows.map(() => rowH)], fontSize: TYPE.label,
     });
-    h.text("table-unit", "label", d.unit, { x, y: y + headH + rowH * d.rows.length + 0.1, w: tableW, h: 0.26, fontSize: 11, color: C.muted });
+    h.text("table-unit", "label", d.unit, {
+      x, y: y + headH + rowH * d.rows.length + 0.08, w: tableW, h: 0.26, fontSize: TYPE.axis, color: C.muted, valign: "middle",
+    });
 
-    // Interpretation block: each note carries the number of the row it cites.
-    const bx = x + tableW + 0.4;
-    const bw = h.area.x + h.area.w - bx;
-    const top = h.plain ? 0 : 0.5;
+    // Interpretation notes. The heading shares the table's head band and head rule, so table and
+    // notes read as one composition; each note then stands level with the row it cites, pushed
+    // down only where an earlier note would collide and pulled up where the area ends.
+    const bx = x + tableW + 0.5;
+    const bw = a.x + a.w - bx;
     if (!h.plain) {
-      h.text("reading-heading", "annot", "READING THE TABLE", { x: bx, y, w: bw, h: 0.3, fontSize: 11, bold: true, color: C.muted, charSpacing: 1, valign: "middle" });
-      hairline(h, "reading-rule", "annot", bx, y + 0.34, bw);
-    }
-    const noteH = (h.area.h - top) / d.notes.length;
-    d.notes.forEach((n, i) => {
-      const ny = y + top + i * noteH;
-      h.text(`note-ref-${i + 1}`, "annot", String(n.ref), {
-        x: bx, y: ny + 0.02, w: 0.3, h: 0.3, shape: h.shapes.ellipse, fill: { color: C.neutralDark },
-        fontSize: 11, bold: true, color: C.paper, align: "center", valign: "middle",
+      h.text("reading-heading", "annot", "READING THE TABLE", {
+        x: bx, y, w: bw, h: headH - 0.08, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "bottom",
       });
-      h.text(`note-text-${i + 1}`, "annot", n.text, { x: bx + 0.42, y: ny, w: bw - 0.42, h: noteH - 0.1, fontSize: 14, color: C.ink, valign: "top" });
+      hairline(h, "reading-rule", "annot", bx, y + headH - 0.006, bw, C.neutralDark);
+    }
+    const badge = 0.3;
+    const textX = bx + badge + 0.16;
+    const textW = a.x + a.w - textX;
+    const zoneTop = y + headH + 0.08;
+    const zoneBottom = a.y + a.h;
+    // Placed in row order (notes may be listed in any order; each cites a different row).
+    const order = [...d.notes.keys()].sort((p, q) => d.notes[p].ref - d.notes[q].ref);
+    const layout = (pt: number, gap: number) => {
+      const hs: number[] = [];
+      const ys: number[] = [];
+      order.forEach((k) => {
+        hs[k] = lines(d.notes[k].text, pt, textW) * lineH(pt) + 0.04;
+        ys[k] = y + headH + rowH * (d.notes[k].ref - 0.5) - lineH(pt) / 2;
+      });
+      order.forEach((k, i) => {
+        const prev = order[i - 1];
+        ys[k] = Math.max(ys[k], i === 0 ? zoneTop : ys[prev] + hs[prev] + gap);
+      });
+      let limit = zoneBottom;
+      [...order].reverse().forEach((k) => {
+        ys[k] = Math.min(ys[k], limit - hs[k]);
+        limit = ys[k] - gap;
+      });
+      return { pt, hs, ys, fits: ys[order[0]] >= zoneTop - 1e-6 };
+    };
+    // Notes are read as interpretation (15 pt); a long or crowded set steps down to the 13 pt value size.
+    // Four long notes then close their gaps before anything is stacked.
+    let L = layout(TYPE.body, 0.14);
+    if (!L.fits) L = layout(TYPE.value, 0.14);
+    if (!L.fits) L = layout(TYPE.value, 0.06);
+    if (!L.fits) {
+      // Still too tall: stack from the top of the zone.
+      let cy = zoneTop;
+      order.forEach((k) => { L.ys[k] = cy; cy += L.hs[k] + 0.06; });
+    }
+    d.notes.forEach((n, i) => {
+      const ny = L.ys[i];
+      const cy = ny + lineH(L.pt) / 2;
+      h.text(`note-ref-${i + 1}`, "annot", String(n.ref), {
+        x: bx, y: cy - badge / 2, w: badge, h: badge, shape: h.shapes.ellipse, fill: { color: C.paper },
+        line: { color: C.neutralDark, width: 0.75 }, fontSize: TYPE.axis, bold: true, color: C.ink, align: "center", valign: "middle",
+      });
+      h.text(`note-text-${i + 1}`, "annot", n.text, {
+        x: textX, y: ny, w: textW, h: L.hs[i], fontSize: L.pt, color: C.ink, valign: "top", lineSpacingMultiple: 1.0,
+      });
     });
   },
 };

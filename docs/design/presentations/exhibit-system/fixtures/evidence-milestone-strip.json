@@ -6,7 +6,7 @@
   "annotation": "Announced and targeted dates are intentions; only the filled accent marker has an independent check.",
   "source": "Synthetic fixture evidence-milestone-strip.json, constructed for the exhibit gallery",
   "layout": "wide",
-  "visual_text": ["Programme P announced", "ANNOUNCED", "INDEPENDENTLY VERIFIED", "10 Feb 2030", "Site 4 inspected"],
+  "visual_text": ["Programme P announced", "Announced", "Independently verified", "10 Feb 2030", "Site 4 inspected"],
   "data": {
     "milestones": [
       { "label": "Programme P announced", "date": "2030-02-10", "state": "announced" },
