@@ -22,7 +22,7 @@ export default function ResearchIndex() {
       <Container width="wide" className="py-14 sm:py-20">
         <header className="title-block settle">
           <h1 className="page-title text-foreground">Research</h1>
-          <hr className="sheet-rule rule-draw mt-10 w-full [--border-strong:var(--accent)]" data-centre="" />
+          <hr className="sheet-rule rule-draw mt-10 w-full" data-centre="" />
         </header>
         <div className="mt-12 sm:mt-16">
           <article className="grid gap-8 border-b border-border pb-14 lg:grid-cols-12 lg:items-center lg:gap-14 sm:pb-16">

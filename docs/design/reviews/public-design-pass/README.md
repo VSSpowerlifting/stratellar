@@ -1,26 +1,41 @@
 # Public-page design review
 
-The opening retains NASA’s 9 December 2009 view of the Escondida tailings impoundment. The feather follows the edge facing the text. The original photographic plate supplies the caption, limits, credit, catalogue link and rights link. [Photograph registry](../../../../lib/photography.ts) · [NASA frame ISS022-E-8282](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282)
+The homepage and Advisory share one visual system. Each preview is an evidence card drawn in the browser: a hairline frame on the paper plate, a small label, one statement that links to its destination, one graphic, and a source line. Malachite marks the single element that carries the finding; the rest is ink and rule. The cards replace the earlier slide crops, so no released deck, legacy imprint or raster chart appears on either page. The components live in [evidence-card.tsx](../../../../components/editorial/evidence-card.tsx), and their figures in [work-examples.ts](../../../../lib/work-examples.ts).
 
-## Work shown on the homepage
+## Opening
 
-| Preview | Source and treatment |
-| --- | --- |
-| Intelligence | The document number, measure type, clause and announcement date come from the public Controls record at render time. [Rare-earth export licensing, items 1–7](https://stratellar.com/controls/ctl-cn-ree-2025-04-export-licensing) |
-| Research | Title and series imprint from page 1 of the published Hemerdon presentation. Crop from (0, 0) to (808, 360) on a 1280 × 720 render. [FI001 presentation](https://stratellar.com/research/fi001/presentation-v2-archivo.pdf#page=1) |
-| Advisory | Five annual bars from an illustrative procurement model. The chart shows when domestic antimony could qualify and the buyer’s modeled share thereafter. [Applied Strategy 001, slide 6](https://stratellar.com/research/applied-001/antimony-supply-resilience-archivo-executive.pdf#page=6) |
-| Featured research | Published vector exhibit showing how long-term price and assumed net cash burden affect the modeled benefit needed at Escondida. Both the title and the exhibit open the study. [Exhibit 9](https://stratellar.com/research/fi002/figures/exhibit-09.svg) · [Study and downloads](https://stratellar.com/research/escondida-copper) |
+NASA’s 9 December 2009 view of the Escondida tailings impoundment sits at full strength to the right of the headline, with a clean edge and no overlay. A malachite rule runs above the text column, and a plaster strata band closes the section. The photographic plate supplies the caption, limits, credit, catalogue link and rights link. The text and photo settle in once on load; under reduced motion both appear at once. [Photograph registry](../../../../lib/photography.ts) · [NASA frame ISS022-E-8282](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282)
 
-## Advisory exhibit choices
+## Homepage previews
 
-Each detail links to its full published slide. Crop coordinates run from upper left to lower right on a 1600 × 900 PDF render. The four Advisory images and the homepage antimony chart fit a 1120 × 400 canvas with source-colored padding. The released decks retain their original imprint and colors.
-
-| Reader’s decision | Published example | Crop |
+| Preview | What it shows | Source |
 | --- | --- | --- |
-| Which tungsten product forms need a clause-level review? | The four item categories under the February 2025 controls. [Tungsten Supply Security, slide 7](https://stratellar.com/research/r001/tungsten-supply-security-archivo-executive.pdf#page=7) | (53, 256)–(1285, 696) |
-| How much financing is in the core package? | Hemerdon’s equity and core loan appear alongside its uncommitted borrowing. [FI001, slide 4](https://stratellar.com/research/fi001/presentation-v2-archivo.pdf#page=4) | (40, 229)–(1389, 680) |
-| Which designated project has reported construction? | El Moto and the EU APT Tungsten Plant at their respective reported stages. [Tungsten Supply Security, slide 5](https://stratellar.com/research/r001/tungsten-supply-security-archivo-executive.pdf#page=5) | (67, 272)–(1523, 757) |
-| What does five months of stock cost compared with nine? | The hypothetical buyer’s severe 2030 scenario separates inventory capital, annual expense and unfilled demand. [Applied Strategy 001, slide 5](https://stratellar.com/research/applied-001/antimony-supply-resilience-archivo-executive.pdf#page=5) | (72, 288)–(1530, 770) |
-| When could a domestic supplier contribute volume? (homepage) | Modeled share by qualification year. [Applied Strategy 001, slide 6](https://stratellar.com/research/applied-001/antimony-supply-resilience-archivo-executive.pdf#page=6) | (53, 267)–(1536, 699) |
+| Intelligence | One Controls record: measure, status and start date, clause and stages, read from the record at build time through `getLegalControlCase`. The statement names the seven elements and the magnets in the record’s stated product scope. | [Record ctl-cn-ree-2025-04-export-licensing](https://stratellar.com/controls/ctl-cn-ree-2025-04-export-licensing); source link to MOFCOM & GACC Announcement [2025] No. 18 |
+| Research | The £71 million Hemerdon headline split by instrument: £36m equity and £25m core loan (solid), £10m accordion drawn as an outline because the lender has yet to commit it. Nothing is summed in the graphic. | [Inside Tungsten West’s £71 Million Restart Financing](https://stratellar.com/research/hemerdon-financing) |
+| Advisory | A modeled trade-off for a hypothetical buyer, labeled illustrative: five months of stock ($2.30m) against nine months ($4.13m), on one zero-based scale with the $3m cash ceiling as a dashed rule. The condition (a second supplier qualifies) stays in the statement. | [U.S. Antimony Supply Resilience, 2027–2031](https://stratellar.com/research/antimony-supply-resilience) |
+| Featured research | One link holding the Escondida study’s title and a preview of its central result: the modeled yearly requirement under four screens (199, 275, 333 and 416 thousand tonnes of copper a year), bars on one fixed zero-based scale to 450. The qualifier states that the tonnes express financial value, not plant output. The assumptions and recommendation stay on the study page. | `fi002Screens` in [lib/fi002.ts](../../../../lib/fi002.ts) · [Study](https://stratellar.com/research/escondida-copper) |
 
-The selection follows the institutional library’s distinction between a dated record, a published study and an individually scoped decision. The exhibit gallery supplied comparison patterns. The figures come from issued research. [Practice guidance](../../../institution/practice.md) · [Advisory service briefs](../../../institution/advisory.md#service-briefs) · [Exhibit system](../../presentations/exhibit-system/README.md)
+## Advisory examples
+
+Each engagement carries one card, under the shared disclosure that the questions are illustrative and the examples come from published studies.
+
+| Engagement | Question or trade-off | Source |
+| --- | --- | --- |
+| Regulatory exposure | As of 9 November 2026, Announcement No. 18 of 2025 still applies while six October 2025 announcements are suspended through 10 January 2027. One filled square, six open. | [China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027](https://stratellar.com/research/china-export-control-suspension-extension) |
+| Public capital | The Hemerdon split, as on the homepage. | [Hemerdon financing study](https://stratellar.com/research/hemerdon-financing) |
+| Projects and competitors | Two EU tungsten Strategic Projects on one three-step ladder: El Moto under construction by its developer’s account, the EU APT Tungsten Plant designated with its investment decision pending. | [Tungsten Supply Security](https://stratellar.com/research/tungsten-supply-security) |
+| Supply disruption | The antimony trade-off, as on the homepage, labeled illustrative. | [Antimony study](https://stratellar.com/research/antimony-supply-resilience) |
+
+`tests/work-examples.test.ts` checks that every figure and phrase each card relies on appears in its study’s page source, so a correction to a study cannot drift from its preview.
+
+## Screenshots
+
+Captured from the local build at 1440 × 900 (desktop), 768 × 1024 (tablet) and 375 × 812 (mobile).
+
+- `home-desktop.jpg`: the first screen.
+- `home-capabilities.jpg`: the full capability row, with rows aligned across the three columns.
+- `home-feature.jpg`: the featured study.
+- `home-tablet.jpg`, `home-mobile.jpg`: the opening at tablet and mobile widths.
+- `advisory-desktop.jpg`, `advisory-tablet.jpg`, `advisory-mobile.jpg`: an engagement with its example at each width.
+
+Keyboard: each card is one tab stop with a malachite focus ring around the whole card, and the source link in its footer is the next stop.

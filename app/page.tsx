@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Container } from "@/components/ui/container";
 import { getAllMaterials, getDatasetSummary } from "@/lib/data";
 import { CapitalFlowExhibit } from "@/components/exhibits/capital-flow";
 import { PhotoPlate } from "@/components/editorial/photo-plate";
+import { AntimonyCard, EvidenceCard, Figure, HemerdonCard, RecordFields, StatusValue } from "@/components/editorial/evidence-card";
+import { StrataBand } from "@/components/ui/brand";
 import { ResearchCover } from "@/components/editorial/research-cover";
 import { FeaturedCase } from "@/components/home/featured-case";
 import { HomeMarketPreview } from "@/components/home/home-market-preview";
@@ -66,7 +68,6 @@ const capabilities = [
   {
     href: "/intelligence#licensing",
     name: "Intelligence",
-    preview: null,
     lead: "Clause-level records of who restricts what, who funds what, and what is being built.",
     engage:
       "License Controls, the dataset of export, import, investment, and production restrictions, for use inside a product or service under a written agreement. It arrives as a versioned snapshot with checksums, a data dictionary, and record IDs that join its four files. The public data is free under CC BY 4.0.",
@@ -75,12 +76,6 @@ const capabilities = [
   {
     href: "/research",
     name: "Research",
-    preview: {
-      src: "/images/work-examples/hemerdon-title.webp",
-      alt: "Title detail from Inside Tungsten West’s £71 Million Restart Financing.",
-      label: "Hemerdon financing · Presentation",
-      href: "/research/hemerdon-financing",
-    },
     lead: "Published studies that test one decision against the documents.",
     engage:
       "Recent studies examine BHP’s $5.4–6.3 billion concentrator replacement at Escondida, the £71 million financing behind Tungsten West’s Hemerdon restart, and China’s suspension of six export-control announcements. Every study is free to read, with its sources and method.",
@@ -89,12 +84,6 @@ const capabilities = [
   {
     href: "/advisory",
     name: "Advisory",
-    preview: {
-      src: "/images/work-examples/antimony-sourcing.webp",
-      alt: "Modeled domestic antimony sourcing share rising from zero in 2029 to 30% in 2031 after qualification.",
-      label: "Antimony · Modeled domestic share",
-      href: "/research/antimony-supply-resilience",
-    },
     lead: "Founder-led research on one question your organization needs answered.",
     engage:
       "A brief might concern regulatory exposure in a supply chain, the public programs that could finance a project, a competitor’s financing, or the effect of a supply disruption. Each engagement is scoped individually.",
@@ -137,71 +126,122 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
       />
 
-      <Container width="wide" className="home-opening grid items-center gap-6 pb-8 pt-8 sm:py-10 md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:gap-5 lg:gap-6">
-        <div className="min-w-0">
-          <p className="kicker">{site.descriptor}</p>
-          <h1 className="display-1 mt-4 text-[clamp(2.5rem,4.4vw,3.8125rem)]! text-accent">
-            Strategic materials, traced to the source.
-          </h1>
-          <p className="standfirst mt-5 max-w-lg">
-            Stratellar documents how export controls, public financing, and industrial projects change the supply
-            of critical minerals, and links every record to the document it came from.
-          </p>
-          <div className="mt-6">
-            <Link href="#capabilities" className="research-button">Work with Stratellar</Link>
+      {/* The opening: copy and photograph share one top line and one bottom line; nothing is laid over the image. */}
+      <section aria-labelledby="home-heading" className="home-opening">
+        <Container width="wide" className="grid gap-8 pt-8 pb-10 sm:pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.78fr)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:pb-12 xl:grid-cols-[minmax(0,1fr)_30rem]">
+          <div className="settle flex min-w-0 flex-col border-t-2 border-accent pt-4">
+            <p className="kicker">{site.descriptor}</p>
+            <h1 id="home-heading" className="display-1 mt-6 max-w-[13ch] text-foreground md:mt-auto md:pt-10">
+              Strategic materials, traced to the source.
+            </h1>
+            <p className="standfirst mt-5 max-w-xl">
+              Stratellar documents how export controls, public financing, and industrial projects change the supply
+              of critical minerals, and links every record to the document it came from.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="#capabilities" className="research-button">Work with Stratellar</Link>
+              <Link href="/research" className="link-quiet font-display text-sm">Read the research</Link>
+            </div>
           </div>
-        </div>
-        <PhotoPlate
-          photo="escondida-tailings"
-          className="home-opening-photo"
-          frame="aspect-[2/1] md:aspect-[1.4] lg:aspect-[1.85]"
-          sizes="(min-width: 1280px) 635px, (min-width: 768px) 51vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-          priority
-        />
-      </Container>
+          <div className="settle min-w-0">
+            <PhotoPlate
+              photo="escondida-tailings"
+              frame="aspect-[4/3] md:aspect-[4/5]"
+              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 448px, (min-width: 768px) 42vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+              priority
+            />
+          </div>
+        </Container>
+        <StrataBand ground="plaster" className="h-8 sm:h-12" />
+      </section>
 
-      <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20 border-t border-border bg-card">
-        <Container width="wide" className="py-10 sm:py-12">
+      <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20 bg-card">
+        <Container width="wide" className="py-12 sm:py-16">
           <h2 id="capabilities-heading" className="display-2 text-center text-foreground">What you can engage Stratellar for</h2>
-          <ScrollReveal kind="columns" className="mt-8 sm:mt-10">
-            <ul className="m-0 grid list-none gap-x-5 gap-y-10 p-0 md:grid-cols-3 lg:gap-x-10">
+          <ScrollReveal kind="columns" className="mt-10 sm:mt-12">
+            <ul className="m-0 grid list-none gap-y-14 p-0 lg:grid-cols-3 lg:gap-y-0 lg:gap-x-8 xl:gap-x-12">
               {capabilities.map((c) => (
-                <li key={c.name} className="work-column mx-auto flex w-full max-w-[26rem] min-w-0 flex-col items-center border-t border-border-strong pt-4 text-center">
-                  <h3 className="font-editorial text-[clamp(1.875rem,3.2vw,2.75rem)] leading-tight font-medium text-accent">{c.name}</h3>
-                  {c.preview ? (
-                    <Link href={c.preview.href} className="work-preview">
-                      <span className="work-preview-frame">
-                        <Image
-                          src={c.preview.src}
-                          alt={c.preview.alt}
-                          fill
-                          sizes="(min-width: 1280px) 380px, (min-width: 768px) 30vw, (min-width: 448px) 416px, calc(100vw - 32px)"
-                          className="object-contain"
-                        />
+                <li
+                  key={c.name}
+                  className="work-column mx-auto flex w-full max-w-[30rem] min-w-0 flex-col items-center text-center lg:row-span-5 lg:grid lg:max-w-none lg:grid-rows-subgrid lg:items-stretch lg:justify-items-center lg:gap-y-0"
+                >
+                  <h3 className="font-editorial text-[clamp(1.875rem,3vw,2.5rem)] leading-tight font-medium text-accent">{c.name}</h3>
+                  <div className="mt-5 w-full">
+                    {c.name === "Intelligence" ? (
+                      legal && (
+                        <EvidenceCard
+                          label="Source-linked record"
+                          tag="Controls dataset"
+                          href={`/controls/${legal.control.id}`}
+                          statement={
+                            <>
+                              China’s April 2025 export licensing on <Figure>seven rare-earth elements</Figure> and
+                              the magnets made with them.
+                            </>
+                          }
+                          source={
+                            <>
+                              Source:{" "}
+                              <a href={legal.source.url} className="relative z-10 link-quiet">
+                                {legal.event.documentNumber}
+                              </a>
+                              , {legal.source.publisher}
+                            </>
+                          }
+                        >
+                          <RecordFields
+                            caption="Fields of the control record"
+                            rows={[
+                              {
+                                label: "Record",
+                                value: (
+                                  <span className="font-mono text-xs">
+                                    {legal.control.id.split("-").map((part, i, all) => (
+                                      <Fragment key={i}>
+                                        {part}
+                                        {i < all.length - 1 ? (
+                                          <>
+                                            -<wbr />
+                                          </>
+                                        ) : null}
+                                      </Fragment>
+                                    ))}
+                                  </span>
+                                ),
+                              },
+                              { label: "Measure", value: controlMeasureTypeLabels[legal.control.measureType] },
+                              {
+                                label: "Status",
+                                value: (
+                                  <StatusValue>
+                                    {legal.status.label}
+                                    {legal.status.from ? ` since ${formatDateLongUS(legal.status.from)}` : null}
+                                  </StatusValue>
+                                ),
+                              },
+                              { label: "Clause", value: legal.control.clause },
+                              { label: "Stages", value: legal.stages.join(", ") },
+                            ]}
+                          />
+                        </EvidenceCard>
+                      )
+                    ) : c.name === "Research" ? (
+                      <HemerdonCard />
+                    ) : (
+                      <AntimonyCard />
+                    )}
+                  </div>
+                  <p className="mx-auto mt-6 max-w-[30ch] font-editorial text-[1.3125rem] leading-[1.3] text-foreground">
+                    {c.lead}
+                    {c.name === "Intelligence" && (
+                      <span className="tnum mt-3 block font-display text-sm leading-6 text-accent">
+                        {summary.controlMeasures} control clauses · {summary.events} policy actions ·{" "}
+                        {summary.financialCommitments} financial commitments · {summary.projects} projects
                       </span>
-                      <span className="work-preview-caption">{c.preview.label}</span>
-                    </Link>
-                  ) : legal && (
-                    <Link href={`/controls/${legal.control.id}`} className="work-preview">
-                      <span className="work-preview-frame work-record">
-                        <span className="font-display text-xs text-muted">{legal.event.documentNumber}</span>
-                        <span className="mt-1 font-editorial text-2xl leading-tight text-accent">{controlMeasureTypeLabels[legal.control.measureType]}</span>
-                        <span className="mt-2 border-t border-malachite-mist pt-2 font-display text-xs text-foreground">
-                          {legal.control.clause} · {formatDateLongUS(legal.event.date)}
-                        </span>
-                      </span>
-                      <span className="work-preview-caption">Rare-earth controls · Clause record</span>
-                    </Link>
-                  )}
-                  <p className="mt-4 max-w-[27ch] font-editorial text-[1.3125rem] leading-[1.3] text-foreground">{c.lead}</p>
-                  {c.name === "Intelligence" && (
-                    <p className="tnum mt-3 font-display text-sm leading-6 text-accent">
-                      {summary.controlMeasures} control clauses · {summary.events} policy actions ·{" "}
-                      {summary.financialCommitments} financial commitments · {summary.projects} projects
-                    </p>
-                  )}
-                  <p className="mt-3 max-w-[39ch] font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
-                  <p className="mt-auto pt-3 font-display text-sm">
+                    )}
+                  </p>
+                  <p className="mx-auto mt-3 max-w-[42ch] font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
+                  <p className="mt-2 font-display text-sm lg:self-end">
                     <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
                   </p>
                 </li>
