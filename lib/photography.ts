@@ -1,7 +1,8 @@
 /**
  * Photograph registry. Every image the site shows is listed here with what it depicts, when it was taken, its
  * catalogue identifier, the credit its publisher asks for and the basis on which it may be reused. A plate is
- * always rendered with its caption, so an image is never read as evidence of something it does not show.
+ * always rendered with its caption, so an image is never read as evidence of something it does not show; a
+ * compact plate shows a short line and keeps the full caption, credit and rights one disclosure away.
  *
  * Rules: public-domain or openly licensed documentary imagery only; no generated images; `shows` says exactly
  * what is in frame and `limits` says what a reader might wrongly assume is there. A file is added to
@@ -37,6 +38,8 @@ export interface Photograph {
   license?: string;
   /** Photographer or publisher as named in a compact caption. */
   byline?: string;
+  /** Short name of the site for a compact caption, such as "Escondida". */
+  shortSite?: string;
   /** A second, upright crop of the same original, used where the frame is taller than it is wide. */
   portrait?: { src: string; width: number; height: number };
   /** CSS `object-position` that keeps the subject in frame when the plate is cropped. */
@@ -56,6 +59,8 @@ export const photographs = {
     acquired: "2009-12-09",
     photoId: "ISS022-E-8282",
     credit: "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    shortSite: "Escondida",
+    byline: "NASA / ISS Expedition 22",
     sourceUrl: "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282",
     rights: {
       statement: "NASA astronaut photography is not protected by copyright unless noted.",
