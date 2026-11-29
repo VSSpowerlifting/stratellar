@@ -4,7 +4,7 @@
     npm run exhibits:previews
 
 Converts the gallery deck to PDF with headless LibreOffice, rasterises each
-page with pdftoppm at 72 dpi (960 x 540 px for a 13.333 x 7.5 in slide) and
+page with pdftoppm at 108 dpi (1440 x 810 px for a 13.333 x 7.5 in slide) and
 writes gallery/previews/<pattern-id>.png, using element-manifest.json to map
 each slide to its pattern. The cover slide is skipped.
 
@@ -12,9 +12,12 @@ Previews are LibreOffice renders. PowerPoint can differ in font metrics,
 label placement and bubble scaling, so a preview is a review aid, not proof of
 how the PPTX looks in PowerPoint.
 
-Archivo must be visible to fontconfig for faithful previews. Point
-FONTCONFIG_FILE at a config that includes the Archivo font directory (the
-fonts are not committed). Without it the script still runs and warns.
+Archivo and Spectral must be visible to LibreOffice for faithful previews. The
+fonts are not committed. Either install them, point FONTCONFIG_FILE at a
+config that includes their directories, or set EXHIBITS_FONT_DIRS to one or
+more directories of licensed .ttf/.otf files (separated like PATH); those
+files are copied into the temporary LibreOffice profile for this run only and
+are removed with it. Without any of these the script still runs and warns.
 """
 from __future__ import annotations
 
@@ -34,7 +37,8 @@ SYSTEM = REPO / "docs" / "design" / "presentations" / "exhibit-system"
 GALLERY = SYSTEM / "exhibit-gallery.pptx"
 MANIFEST = SYSTEM / "element-manifest.json"
 PREVIEWS = SYSTEM / "gallery" / "previews"
-DPI = "72"
+DPI = "108"
+FONT_SUFFIXES = {".ttf", ".otf"}
 
 
 def slide_patterns() -> list[tuple[int, str]]:
@@ -48,17 +52,36 @@ def slide_patterns() -> list[tuple[int, str]]:
     return [(s["slide"], s["pattern"]) for s in deck["slides"] if s["pattern"] != "cover"]
 
 
+def stage_fonts(profile: Path) -> int:
+    """Copy fonts named by EXHIBITS_FONT_DIRS into the throwaway LibreOffice profile."""
+    dirs = [Path(d).expanduser() for d in os.environ.get("EXHIBITS_FONT_DIRS", "").split(os.pathsep) if d]
+    staged = 0
+    for directory in dirs:
+        if not directory.is_dir():
+            print(f"render_previews: EXHIBITS_FONT_DIRS entry {directory} is not a directory; skipped", file=sys.stderr)
+            continue
+        target = profile / "user" / "fonts"
+        target.mkdir(parents=True, exist_ok=True)
+        for font in sorted(directory.iterdir()):
+            if font.suffix.lower() in FONT_SUFFIXES:
+                shutil.copyfile(font, target / font.name)
+                staged += 1
+    return staged
+
+
 def main() -> int:
     soffice, pdftoppm = find_tool("soffice"), find_tool("pdftoppm")
     if not soffice or not pdftoppm:
         print("render_previews: soffice and pdftoppm are required (see tools.py for install and SOFFICE/PDFTOPPM overrides); previews not rendered", file=sys.stderr)
         return 1
-    if not os.environ.get("FONTCONFIG_FILE"):
-        print("render_previews: FONTCONFIG_FILE not set; Archivo may fall back to another face", file=sys.stderr)
+    if not os.environ.get("FONTCONFIG_FILE") and not os.environ.get("EXHIBITS_FONT_DIRS"):
+        print("render_previews: neither EXHIBITS_FONT_DIRS nor FONTCONFIG_FILE is set; Archivo and Spectral may fall back to other faces", file=sys.stderr)
     slides = slide_patterns()
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
+        if os.environ.get("EXHIBITS_FONT_DIRS") and not stage_fonts(t / "profile"):
+            print("render_previews: EXHIBITS_FONT_DIRS held no .ttf or .otf files", file=sys.stderr)
         prof = f"-env:UserInstallation=file://{t / 'profile'}"
         subprocess.run(
             [soffice, "--headless", prof, "--convert-to", "pdf", "--outdir", str(t), str(GALLERY)],

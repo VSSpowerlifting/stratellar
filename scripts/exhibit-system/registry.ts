@@ -254,11 +254,35 @@ export function loadFixture(stem: string): Fixture {
   return parseFixture(JSON.parse(fs.readFileSync(file, "utf8")), `${stem}.json`);
 }
 
+/** A content slide: one fixture drawn by its registered renderer. */
+export interface DeckExhibitSlide {
+  fixture: string;
+  label: string;
+  /** Records why a table-tier exhibit is the right choice (deck review asks for it). */
+  table_reason?: string;
+}
+
+/**
+ * An editorial slide: a section divider or one closing statement. It carries
+ * words only (no chart, table or figure) and is drawn by build-gallery.ts.
+ */
+export const EDITORIAL_KINDS = ["divider", "statement"] as const;
+export type EditorialKind = (typeof EDITORIAL_KINDS)[number];
+export interface DeckEditorialSlide {
+  kind: EditorialKind;
+  /** Optional navigation marker above the title, for example "Part 1 of 4". Not an eyebrow: omit it when it names no place in the deck. */
+  marker?: string;
+  title: string;
+  lines: string[];
+}
+
+export type DeckSlide = DeckExhibitSlide | DeckEditorialSlide;
+export const isEditorialSlide = (s: DeckSlide): s is DeckEditorialSlide => "kind" in s;
+
 export interface DeckSpec {
   title: string;
   cover_lines: string[];
-  /** `table_reason` records why a table-tier exhibit is the right choice (deck review asks for it). */
-  slides: { fixture: string; label: string; table_reason?: string }[];
+  slides: DeckSlide[];
 }
 
 export function loadDeckSpec(file = DEMO_DECK_SPEC): DeckSpec {
@@ -266,12 +290,24 @@ export function loadDeckSpec(file = DEMO_DECK_SPEC): DeckSpec {
   return {
     title: str(o.title, "deck.title"),
     cover_lines: strList(o.cover_lines, "deck.cover_lines"),
-    slides: arr(o.slides, "deck.slides").map((s, i) => {
-      const so = obj(s, `deck.slides[${i}]`);
+    slides: arr(o.slides, "deck.slides").map((s, i): DeckSlide => {
+      const at = `deck.slides[${i}]`;
+      const so = obj(s, at);
+      if (so.kind !== undefined) {
+        if (so.fixture !== undefined) throw new ContractError(`${at}: an editorial slide (kind) cannot also name a fixture`);
+        const lines = strList(so.lines, `${at}.lines`, 0);
+        if (lines.length > 4) throw new ContractError(`${at}.lines: an editorial slide holds at most four lines`);
+        return {
+          kind: oneOf(so.kind, EDITORIAL_KINDS, `${at}.kind`),
+          marker: optStr(so.marker, `${at}.marker`),
+          title: str(so.title, `${at}.title`),
+          lines,
+        };
+      }
       return {
-        fixture: str(so.fixture, `deck.slides[${i}].fixture`),
-        label: str(so.label, `deck.slides[${i}].label`),
-        table_reason: optStr(so.table_reason, `deck.slides[${i}].table_reason`),
+        fixture: str(so.fixture, `${at}.fixture`),
+        label: str(so.label, `${at}.label`),
+        table_reason: optStr(so.table_reason, `${at}.table_reason`),
       };
     }),
   };
