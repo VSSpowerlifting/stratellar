@@ -26,11 +26,11 @@ Each engagement carries one card, under the shared disclosure that the questions
 | Projects and competitors | Two EU tungsten Strategic Projects on one three-step ladder: El Moto under construction by its developer’s account, the EU APT Tungsten Plant designated with its investment decision pending. | [Tungsten Supply Security](https://stratellar.com/research/tungsten-supply-security) |
 | Supply disruption | The antimony trade-off, as on the homepage, labeled illustrative. | [Antimony study](https://stratellar.com/research/antimony-supply-resilience) |
 
-`tests/work-examples.test.ts` checks that every figure and phrase each card relies on appears in its study’s page source, so a correction to a study cannot drift from its preview.
+`tests/work-examples.test.ts` checks that each figure and sourced phrase a card relies on (amounts, dates, provider, status wording) appears in its study’s page source, so a correction to a study cannot drift from its preview.
 
 ## Screenshots
 
-Captured from the local build at 1440 × 900 (desktop), 768 × 1024 (tablet) and 375 × 812 (mobile).
+Captured in Chromium from the local development server (`next dev`) at 1440 × 900 (desktop), 768 × 1024 (tablet) and 375 × 812 (mobile).
 
 - `home-desktop.jpg`: the first screen.
 - `home-capabilities.jpg`: the full capability row, with rows aligned across the three columns.
@@ -38,4 +38,4 @@ Captured from the local build at 1440 × 900 (desktop), 768 × 1024 (tablet) and
 - `home-tablet.jpg`, `home-mobile.jpg`: the opening at tablet and mobile widths.
 - `advisory-desktop.jpg`, `advisory-tablet.jpg`, `advisory-mobile.jpg`: an engagement with its example at each width.
 
-Keyboard: each card is one tab stop with a malachite focus ring around the whole card, and the source link in its footer is the next stop.
+Keyboard: each card is one tab stop with a malachite focus ring around the whole card. On the Intelligence card, the source line also links to the MOFCOM announcement; that link is the next tab stop and sits above the card's stretched link, so a pointer reaches it too.

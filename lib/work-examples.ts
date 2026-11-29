@@ -21,6 +21,9 @@ export const hemerdonFinding = {
   quoted: [
     "The £36 million equity investment and £25 million core loan make up £61 million of the package.",
     "The remaining £10 million is a financing option",
+    "National Wealth Fund",
+    "August 2026",
+    "fully drawn by the time its annual accounts were approved on 2 September 2026",
     "£36m",
     "£25m",
     "£10m",
@@ -44,6 +47,8 @@ export const antimonyTradeoff = {
     "$3 million cash ceiling",
     "provided the alternative supplier qualifies",
     "100 metric tons of contained antimony each year, an eight-month severe interruption in 2030",
+    "five months",
+    "A nine-month, inventory-led approach also covers the disruption",
   ],
 } as const;
 
@@ -67,6 +72,7 @@ export const suspensionStatus = {
     "April 4, 2025",
     "six October 2025 export-control announcements through January 10, 2027",
     "Buyers of those seven elements must therefore",
+    "leaving the April licensing regime operative as of the November 9 research cutoff",
   ],
 } as const;
 
@@ -92,5 +98,6 @@ export const tungstenStages = {
     "Its developer described the mine as under construction in 2026 and targeted first production in the first quarter of 2029",
     "The EU APT Tungsten Plant, added to the October 2026 list",
     "with a final investment decision pending",
+    "Strategic Project",
   ],
 } as const;

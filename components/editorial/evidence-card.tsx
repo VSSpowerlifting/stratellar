@@ -49,7 +49,8 @@ export function EvidenceCard({
       {note ? <p className="mt-4 font-display text-xs leading-5 text-muted">{note}</p> : null}
       {/* At least 1.25rem above the source line; when the card stretches to its row, the spare height goes here. */}
       <span aria-hidden className="block min-h-5 flex-1" />
-      <p className="border-t border-border pt-3 font-display text-xs leading-5 text-faint">
+      {/* Links in the source line sit above the stretched statement link so a pointer reaches them too. */}
+      <p className="border-t border-border pt-3 font-display text-xs leading-5 text-faint [&_a]:relative [&_a]:z-10">
         {source}
       </p>
     </article>
@@ -275,7 +276,7 @@ export function HemerdonCard({ label = "Research finding", className }: { label?
           <Figure>£10m</Figure> of the £71m Hemerdon headline is an option the lender has yet to commit.
         </>
       }
-      note="Equity and the core loan make up £61m. The core loan was fully drawn by September 2, 2026."
+      note="Equity and the core loan make up £61m. Tungsten West reported the core loan fully drawn by September 2, 2026."
       source={<>From {hemerdonFinding.studyTitle}</>}
       className={className}
     >
