@@ -11,6 +11,11 @@
   - The Intelligence coverage figures moved below its description, so the Research and Advisory summaries no longer sit above empty space. Below the summaries, each column runs to its own length.
   - Copy and destinations are unchanged.
   - Checks: targeted tests 40/40, `validate`, eslint and `editorial:check` pass. `tsc` shows only the known `jszip`/`pptxgenjs` errors. Chromium at 1440, 768 and 375 on both pages, and 1024 on the homepage, shows no overflow; Advisory at 1024 overflows by 1px in the existing studies list, which this PR does not change.
+- Final refinement (29 November 2026, same PR, before founder approval):
+  - Capability descriptions cut by about 45% (Intelligence 49 to 25 words, Research 37 to 20, Advisory 33 to 18). The actions read "License the Controls dataset" (`/intelligence#licensing`), "Explore research" and "Explore advisory", and sit in their own subgrid row, so all three share one line at desktop widths.
+  - The record-wide coverage figures (control clauses, policy actions, financial commitments, projects, as of `site.lastUpdated`) moved out of the Intelligence column into one hairline strip under all three columns. The figures are still computed at build.
+  - The hero caption is now one short line, "Escondida, Atacama Desert, Chile, 2009. · NASA / ISS Expedition 22", with a "Photo details" disclosure holding the full description, limits, the ISS022-E-8282 catalogue link, the NASA credit and the rights link. This is the opt-in `caption="compact"` mode of `PhotoPlate`; research covers keep the full caption. The hero is otherwise unchanged.
+  - Checks: targeted tests 50/50, full suite 1,351/1,357 (same missing-dependency failures), `validate`, eslint and `editorial:check` pass, `tsc` only the known TS2307 errors. Chromium at 1440, 1280, 1024, 768 and 375 shows no overflow (including with the disclosure open at 375) and a clean console. At 1024 the Intelligence description wraps to four lines against three, so its gap above the shared action line is one line shorter.
 
 ## 2026-11-28 — Intelligence, Research and Advisory presentation (draft PR, not merged)
 

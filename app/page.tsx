@@ -70,7 +70,7 @@ const capabilities = [
     name: "Intelligence",
     lead: "Clause-level records of who restricts what, who funds what, and what is being built.",
     engage:
-      "License Controls, the dataset of export, import, investment, and production restrictions, for use inside a product or service under a written agreement. It arrives as a versioned snapshot with checksums, a data dictionary, and record IDs that join its four files. The public data is free under CC BY 4.0.",
+      "Build the control records into your own product or service as a versioned, documented snapshot. The public data stays free under CC BY 4.0.",
     action: "License the Controls dataset",
   },
   {
@@ -78,16 +78,16 @@ const capabilities = [
     name: "Research",
     lead: "Published studies that test one decision against the documents.",
     engage:
-      "Recent studies examine BHP’s $5.4–6.3 billion concentrator replacement at Escondida, the £71 million financing behind Tungsten West’s Hemerdon restart, and China’s suspension of six export-control announcements. Every study is free to read, with its sources and method.",
-    action: "Research library",
+      "Check a capital, sourcing, or policy decision against the evidence. Every study is free, with its sources and method shown.",
+    action: "Explore research",
   },
   {
     href: "/advisory",
     name: "Advisory",
     lead: "Founder-led research on one question your organization needs answered.",
     engage:
-      "A brief might concern regulatory exposure in a supply chain, the public programs that could finance a project, a competitor’s financing, or the effect of a supply disruption. Each engagement is scoped individually.",
-    action: "Commission a study",
+      "A sourced answer on regulatory exposure, project finance, a competitor, or a supply disruption, scoped to your decision.",
+    action: "Explore advisory",
   },
 ] as const;
 
@@ -149,6 +149,7 @@ export default function Home() {
               frame="aspect-[4/3] md:aspect-square"
               sizes="(min-width: 1280px) 480px, (min-width: 1024px) 448px, (min-width: 768px) 42vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
               priority
+              caption="compact"
             />
           </div>
         </Container>
@@ -163,7 +164,7 @@ export default function Home() {
               {capabilities.map((c) => (
                 <li
                   key={c.name}
-                  className="work-column mx-auto flex w-full max-w-[30rem] min-w-0 flex-col items-center text-center lg:row-span-4 lg:grid lg:max-w-none lg:grid-rows-subgrid lg:items-stretch lg:justify-items-center lg:gap-y-0"
+                  className="work-column mx-auto flex w-full max-w-[30rem] min-w-0 flex-col items-center text-center lg:row-span-5 lg:grid lg:max-w-none lg:grid-rows-subgrid lg:items-stretch lg:justify-items-center lg:gap-y-0"
                 >
                   <h3 className="font-editorial text-[clamp(1.875rem,3vw,2.5rem)] leading-tight font-medium text-accent">{c.name}</h3>
                   <div className="mt-5 w-full">
@@ -234,23 +235,33 @@ export default function Home() {
                   <p className="mx-auto mt-6 max-w-[30ch] font-editorial text-[1.3125rem] leading-[1.3] text-foreground">
                     {c.lead}
                   </p>
-                  {/* Below the summaries each column runs to its own length, so no column waits on another's text. */}
-                  <div className="mt-3 flex flex-col items-center">
-                    <p className="mx-auto max-w-[42ch] font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
-                    {c.name === "Intelligence" && (
-                      <p className="tnum mx-auto mt-3 max-w-[42ch] border-t border-border pt-3 font-display text-sm leading-6 text-accent">
-                        {summary.controlMeasures} control clauses · {summary.events} policy actions ·{" "}
-                        {summary.financialCommitments} financial commitments · {summary.projects} projects
-                      </p>
-                    )}
-                    <p className="mt-2 font-display text-sm">
-                      <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
-                    </p>
-                  </div>
+                  <p className="mx-auto mt-3 max-w-[40ch] lg:self-start font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
+                  {/* Its own subgrid row, so the three actions share one line at desktop widths. */}
+                  <p className="mt-4 font-display text-sm">
+                    <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
+                  </p>
                 </li>
               ))}
             </ul>
           </ScrollReveal>
+          {/* Record-wide coverage, computed at build: one quiet line under all three columns. */}
+          <div className="mt-12 flex flex-col items-center gap-x-8 gap-y-2 border-y border-border py-4 text-center sm:mt-14 lg:flex-row lg:justify-center">
+            <p className="font-display text-xs text-faint">
+              Across the record, as of <time dateTime={site.lastUpdated}>{formatDateLongUS(site.lastUpdated)}</time>
+            </p>
+            <ul className="tnum m-0 flex list-none flex-wrap items-baseline justify-center gap-x-8 gap-y-1 p-0 font-display text-sm text-muted">
+              {[
+                [summary.controlMeasures, "control clauses"],
+                [summary.events, "policy actions"],
+                [summary.financialCommitments, "financial commitments"],
+                [summary.projects, "projects"],
+              ].map(([n, label]) => (
+                <li key={label}>
+                  <span className="font-editorial text-lg text-foreground">{n}</span> {label}
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 

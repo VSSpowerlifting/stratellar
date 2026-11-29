@@ -4,7 +4,7 @@ The homepage and Advisory share one visual system. Each preview is an evidence c
 
 ## Opening
 
-NASA’s 9 December 2009 view of the Escondida tailings impoundment sits at full strength to the right of the headline, as a square plate with a clean edge and no overlay. The headline runs to three lines at desktop widths, and the one primary button, Work with Stratellar, is malachite. A malachite rule runs above the text column, and a plaster strata band closes the section. The photographic plate supplies the caption, limits, credit, catalogue link and rights link. The text and photo settle in once on load; under reduced motion both appear at once. [Photograph registry](../../../../lib/photography.ts) · [NASA frame ISS022-E-8282](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282)
+NASA’s 9 December 2009 view of the Escondida tailings impoundment sits at full strength to the right of the headline, as a square plate with a clean edge and no overlay. The headline runs to three lines at desktop widths, and the one primary button, Work with Stratellar, is malachite. A malachite rule runs above the text column, and a plaster strata band closes the section. The visible caption is one short line, "Escondida, Atacama Desert, Chile, 2009. · NASA / ISS Expedition 22"; a "Photo details" disclosure beneath it opens the full description, limits, credit, catalogue link and rights link. The text and photo settle in once on load; under reduced motion both appear at once. [Photograph registry](../../../../lib/photography.ts) · [NASA frame ISS022-E-8282](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282)
 
 ## Homepage previews
 
@@ -33,7 +33,7 @@ Each engagement carries one card, under the shared disclosure that the questions
 Captured in Chromium from the local development server (`next dev`) at 1440 × 900 (desktop), 768 × 1024 (tablet) and 375 × 812 (mobile).
 
 - `home-desktop.jpg`: the first screen.
-- `home-capabilities.jpg`: the full capability row. Headings, cards and summaries align across the three columns; the text below each summary runs to its own length, and the coverage figures sit under the Intelligence description. Captured with reduced motion so the row shows its settled state.
+- `home-capabilities.jpg`: the full capability row. Headings, cards, summaries, descriptions and actions align across the three columns, so the three actions share one line. The record-wide coverage figures sit in one hairline strip beneath the columns. Captured with reduced motion so the row shows its settled state.
 - `home-feature.jpg`: the featured study.
 - `home-tablet.jpg`, `home-mobile.jpg`: the opening at tablet and mobile widths.
 - `advisory-desktop.jpg`, `advisory-tablet.jpg`, `advisory-mobile.jpg`: the Public capital engagement with its Hemerdon example at each width.
