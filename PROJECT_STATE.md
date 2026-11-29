@@ -10,7 +10,7 @@
   - Capability cards have more compact record and legend rows. Their internal spare space drops from 20/142/78px to 20/42/38px at 1440.
   - The Intelligence coverage figures moved below its description, so the Research and Advisory summaries no longer sit above empty space. Below the summaries, each column runs to its own length.
   - Copy and destinations are unchanged.
-  - Checks: targeted tests 40/40, `validate`, eslint and `editorial:check` pass. `tsc` shows only the known `jszip`/`pptxgenjs` errors. Chromium at 1440, 1024, 768 and 375 shows no overflow.
+  - Checks: targeted tests 40/40, `validate`, eslint and `editorial:check` pass. `tsc` shows only the known `jszip`/`pptxgenjs` errors. Chromium at 1440, 768 and 375 on both pages, and 1024 on the homepage, shows no overflow; Advisory at 1024 overflows by 1px in the existing studies list, which this PR does not change.
 
 ## 2026-11-28 — Intelligence, Research and Advisory presentation (draft PR, not merged)
 
