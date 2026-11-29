@@ -5,6 +5,7 @@ import { CallBand } from "@/components/firm/call-band";
 import { FirmCover } from "@/components/firm/firm-cover";
 import { FirmPlate } from "@/components/firm/firm-plate";
 import { InquiryLink } from "@/components/inquiry-link";
+import { AntimonyCard, HemerdonCard, SuspensionCard, TungstenCard } from "@/components/editorial/evidence-card";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -80,6 +81,14 @@ const engagements = [
       "Scenario model and decision memorandum: an editable spreadsheet, the options with what each depends on, and a short briefing for executives.",
   },
 ] as const;
+
+/** One published finding per engagement, in the evidence-card form the homepage uses. */
+function WorkExample({ id }: { id: (typeof engagements)[number]["id"] }) {
+  if (id === "regulatory") return <SuspensionCard label="Example · regulatory status" />;
+  if (id === "capital") return <HemerdonCard label="Example · financing terms" />;
+  if (id === "competitive") return <TungstenCard label="Example · project stages" />;
+  return <AntimonyCard label="Example · inventory decision" />;
+}
 
 /** Published studies, one figure each, taken from the standfirsts on the research index. */
 type Study = {
@@ -175,7 +184,7 @@ export default function AdvisoryPage() {
         <Container width="wide" className="py-14 sm:py-20">
           <h2 id="engagements-heading" className="display-2 text-foreground">Four kinds of engagement</h2>
           <p className="mt-4 max-w-[40rem] font-display text-[0.9375rem] leading-7 text-muted">
-            The questions below are illustrative, written to show scope. The deliverables are representative formats.
+            The questions below are illustrative, written to show scope. The deliverables are representative formats. The examples come from published studies.
           </p>
           <div id="research-support" className="mt-8 max-w-[40rem] scroll-mt-24">
             <h3 className="font-display text-[0.9375rem] font-semibold text-foreground">
@@ -201,6 +210,9 @@ export default function AdvisoryPage() {
                   </p>
                   <h3 id={`${e.id}-heading`} className="display-3 mt-3 text-foreground">{e.title}</h3>
                   <p className="mt-3 max-w-[26rem] font-display text-sm leading-6 text-muted">{e.audience}</p>
+                  <div className="mt-6 max-w-[27rem]">
+                    <WorkExample id={e.id} />
+                  </div>
                 </div>
                 <dl className="m-0 min-w-0">
                   <div className={partRow}>

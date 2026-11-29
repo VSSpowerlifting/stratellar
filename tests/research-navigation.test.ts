@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { headerNav, isNavCurrent, journeys, secondaryNav } from "../lib/site";
 
 const homepage = () => readFileSync("app/page.tsx", "utf8");
@@ -58,21 +58,18 @@ test("Escondida report downloads open separately without changing approved copy"
 
 test("Social previews serve the generated brand cards at their routes", () => {
   // The cards are drawn by `npm run brand:build` and committed; the routes return those files unchanged. The
-  // root `/opengraph-image` stays the default card. Four studies name their own card; FI002 uses the default.
+  // root `/opengraph-image` stays the default card. All five published studies name their own card.
   const root = readFileSync("app/opengraph-image.tsx", "utf8");
   assert.match(root, /socialCard\("og-default\.png"\)/);
   assert.match(root, /width: 1200, height: 630/);
   assert.match(root, /contentType = "image\/png"/);
   const studies = [
+    "escondida-copper",
     "china-export-control-suspension-extension",
     "hemerdon-financing",
     "antimony-supply-resilience",
     "tungsten-supply-security",
   ];
-  const fi002 = readFileSync("app/research/escondida-copper/page.tsx", "utf8");
-  assert.equal(fi002.split('"/opengraph-image"').length - 1, 2, "FI002: Open Graph and Twitter metadata both name the default card");
-  assert.ok(!fi002.includes("/research/escondida-copper/opengraph-image"), "FI002: no card of its own");
-  assert.ok(!existsSync("app/research/escondida-copper/opengraph-image.tsx"), "FI002: no card route");
   for (const slug of studies) {
     const route = readFileSync(`app/research/${slug}/opengraph-image.tsx`, "utf8");
     assert.ok(route.includes(`socialCard("research/${slug}.png")`), `${slug}: route serves its card`);

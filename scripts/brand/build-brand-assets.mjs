@@ -542,6 +542,7 @@ function brandOverview() {
 /* Titles, categories, dates and bylines as published on /research. */
 /** Research cards an `opengraph-image` route reads from `public/brand/social/research/`. */
 export const SERVED_RESEARCH_CARDS = [
+  "escondida-copper",
   "china-export-control-suspension-extension",
   "hemerdon-financing",
   "antimony-supply-resilience",
@@ -612,7 +613,7 @@ async function main() {
   for (const card of RESEARCH_CARDS) {
     write(`brand/social/research/${card.slug}.svg`, researchCard(card));
     await png(researchCard(card), `brand/social/research/${card.slug}.png`);
-    // Only cards a route serves are published. FI002 previews with the default card, so its card stays under brand/.
+    // Only cards a route serves are published.
     if (SERVED_RESEARCH_CARDS.includes(card.slug)) {
       await png(researchCard(card), `public/brand/social/research/${card.slug}.png`);
     }
