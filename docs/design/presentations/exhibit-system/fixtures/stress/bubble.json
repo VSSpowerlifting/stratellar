@@ -1,0 +1,31 @@
+{
+  "pattern": "bubble",
+  "classification": "synthetic-demonstration",
+  "stress": ["long-names", "max-items", "extreme-range", "long-source-note"],
+  "title": "Synthetic public support concentrates in one integrated magnet campus, while most projects receive under CU 100 million",
+  "subtitle": "Unit cost against capacity for 12 synthetic projects; bubble area shows announced public support, CU million",
+  "annotation": "Support ranges from CU 4 million to CU 4,800 million, so the smallest bubbles are barely visible at a true area scale. The integrated magnet campus is highlighted; announced support is not disbursement.",
+  "source": "Synthetic stress fixture bubble.json, constructed to test twelve long project names, a support range of more than three orders of magnitude and labels crowded near the axes; announced support is illustrative, not committed or disbursed, and no figure describes a real project",
+  "visual_text": ["Integrated Sintered Magnet Campus and Recycling Hub, phase 1", "4,800 CU million", "100 CU million", "Capacity, kt per year"],
+  "data": {
+    "xAxis": { "label": "Capacity, kt per year", "min": 0, "max": 40, "step": 10, "dp": 0 },
+    "yAxis": { "label": "Unit cost, CU per kg", "min": 0, "max": 120, "step": 20 },
+    "sizeLabel": "announced public support",
+    "sizeUnit": "CU million",
+    "legendSizes": [100, 4800],
+    "bubbles": [
+      { "label": "Integrated Sintered Magnet Campus and Recycling Hub, phase 1", "x": 32, "y": 38, "size": 4800, "highlight": true },
+      { "label": "Northern Separation Plant debottlenecking", "x": 6, "y": 95, "size": 4 },
+      { "label": "Coastal Mineral Sands Monazite Cracking Unit", "x": 8.5, "y": 88, "size": 22 },
+      { "label": "Upland Ionic Clay Pilot", "x": 1.2, "y": 112, "size": 9 },
+      { "label": "Metal and Alloy Reduction Line 2", "x": 14, "y": 64, "size": 180 },
+      { "label": "Heavy Rare Earth Solvent Extraction Train", "x": 17, "y": 71, "size": 310 },
+      { "label": "Regional Magnet Recycling Cooperative", "x": 4, "y": 52, "size": 35 },
+      { "label": "Western Plateau Concentrator Expansion", "x": 22, "y": 46, "size": 640 },
+      { "label": "Eastern Seaboard Oxide Refinery", "x": 27, "y": 58, "size": 1250 },
+      { "label": "Project K", "x": 38.5, "y": 22, "size": 95 },
+      { "label": "Project L", "x": 11, "y": 18, "size": 60 },
+      { "label": "Polishing Powder and Phosphor Recovery Line", "x": 2.5, "y": 6, "size": 14 }
+    ]
+  }
+}

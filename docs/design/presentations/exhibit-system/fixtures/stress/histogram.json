@@ -1,0 +1,34 @@
+{
+  "pattern": "histogram",
+  "classification": "synthetic-demonstration",
+  "stress": ["max-items", "dense-labels", "extreme-range", "mixed-signs", "long-source-note"],
+  "title": "Most synthetic producers changed output by less than 5 per cent; 11 of 286 grew by 30 per cent or more",
+  "subtitle": "Number of producers by change in output, 2024 to 2025, 286 synthetic producers, 5-point bins",
+  "annotation": "One bin holds 168 producers while the tails hold one or two each, so the tail columns are barely visible at this scale and their values are labelled. The 30 per cent reference sits on a bin edge.",
+  "source": "Synthetic stress fixture histogram.json, constructed to test sixteen bins, negative and positive bin edges, one dominant bin beside near-empty tails and a reference on a bin edge; producer counts are illustrative and the lowest bin starts at −40 per cent because no synthetic producer fell further",
+  "visual_text": ["Reference: +30%", "168", "Number of producers"],
+  "data": {
+    "measure": "Change in output, %",
+    "countLabel": "Number of producers",
+    "dp": 0,
+    "bins": [
+      { "from": -40, "to": -35, "count": 2 },
+      { "from": -35, "to": -30, "count": 0 },
+      { "from": -30, "to": -25, "count": 1 },
+      { "from": -25, "to": -20, "count": 3 },
+      { "from": -20, "to": -15, "count": 4 },
+      { "from": -15, "to": -10, "count": 9 },
+      { "from": -10, "to": -5, "count": 21 },
+      { "from": -5, "to": 0, "count": 168 },
+      { "from": 0, "to": 5, "count": 38 },
+      { "from": 5, "to": 10, "count": 14 },
+      { "from": 10, "to": 15, "count": 7 },
+      { "from": 15, "to": 20, "count": 4 },
+      { "from": 20, "to": 25, "count": 2 },
+      { "from": 25, "to": 30, "count": 2 },
+      { "from": 30, "to": 35, "count": 9 },
+      { "from": 35, "to": 40, "count": 2 }
+    ],
+    "reference": { "label": "Reference: +30%", "value": 30 }
+  }
+}
