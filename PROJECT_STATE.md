@@ -1,3 +1,9 @@
+## 2026-11-29 — Exhibit system v2 visual redesign (draft PR, not merged)
+
+- Branch `claude/stratellar-exhibit-visual-redesign-054761`, from `main` at e9d2b06. Internal exhibit tooling only: all 39 native-PowerPoint patterns redesigned under [VISUAL_SYSTEM_V2.md](docs/design/presentations/exhibit-system/VISUAL_SYSTEM_V2.md), with a per-pattern [improvement record](docs/design/presentations/exhibit-system/IMPROVEMENT_RECORD.md), a 28-entry [reference register](docs/design/presentations/exhibit-system/REFERENCE_REGISTER.md), one synthetic stress fixture per pattern (`npm run exhibits:stress`) and the [v2 review](docs/design/presentations/exhibit-system/V2_REVIEW.md). No seed data, website route, research deck, publication token or `check_deck.py` changed; the HTML gallery stays internal and noindex.
+- Checks and their limits are in the v2 review. Every gallery, demo and stress slide was rendered in LibreOffice and inspected; Microsoft PowerPoint was not run. Ratings: 4 strong, 34 solid, 1 adequate (`threshold-scatter`); these are agent self-assessments reviewed by the lead, not founder ratings.
+- Founder decisions: a hematite ramp in `publication-tokens.json` (shared with the publication gate; needs Codex coordination), acceptance of the v2 visual direction, the `threshold-scatter` rating, and a PowerPoint acceptance run before any research deck is rebuilt on v2.
+
 ## 2026-11-28 — Intelligence, Research and Advisory presentation (draft PR, not merged)
 
 - Branch `claude/stratellar-transformation-c8404d`, from `main` at cc3b881. Presentation, navigation and copy only: no seed data, export, API, snapshot, research text or review record changed. New pages `/intelligence`, `/advisory` and `/contact`; the header reads Intelligence, Research, Advisory, About with Explore and Markets as tools. Every inquiry is an email through the existing contact address.

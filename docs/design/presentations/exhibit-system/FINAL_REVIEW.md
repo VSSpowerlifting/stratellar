@@ -2,6 +2,8 @@
 
 7 November 2026 · PR [#224](https://github.com/VSSpowerlifting/strategic-materials-policy-tracker/pull/224) · Development reference, pending human acceptance.
 
+> This is the dated v1 record. The v2 visual redesign (November 2026) is reviewed in [V2_REVIEW.md](V2_REVIEW.md); where the two differ on renderer appearance, V2_REVIEW.md and [VISUAL_SYSTEM_V2.md](VISUAL_SYSTEM_V2.md) describe the current state.
+
 ## Recovery and scope
 
 The original Claude worktree `.claude/worktrees/smpt-presentation-gallery-9f36b1` was accessible and clean at `4df38d4996688e51b3028822fa6c2df17d2a1e2f`. Its reflog and commit ancestry confirmed the intact sequence:
