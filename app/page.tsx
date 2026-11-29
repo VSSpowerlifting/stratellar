@@ -70,7 +70,7 @@ const capabilities = [
     name: "Intelligence",
     lead: "Clause-level records of who restricts what, who funds what, and what is being built.",
     engage:
-      "Build the control records into your own product or service as a versioned, documented snapshot. The public data stays free under CC BY 4.0.",
+      "Build the control records into your product or service as a documented snapshot. The public data stays free under CC BY 4.0.",
     action: "License the Controls dataset",
   },
   {
@@ -247,7 +247,7 @@ export default function Home() {
           {/* Record-wide coverage, computed at build: one quiet line under all three columns. */}
           <div className="mt-12 flex flex-col items-center gap-x-8 gap-y-2 border-y border-border py-4 text-center sm:mt-14 lg:flex-row lg:justify-center">
             <p className="font-display text-xs text-faint">
-              Across the record, as of <time dateTime={site.lastUpdated}>{formatDateLongUS(site.lastUpdated)}</time>
+              Across the record
             </p>
             <ul className="tnum m-0 flex list-none flex-wrap items-baseline justify-center gap-x-8 gap-y-1 p-0 font-display text-sm text-muted">
               {[
