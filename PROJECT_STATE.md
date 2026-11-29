@@ -4,6 +4,13 @@
 - Homepage: Escondida at full strength beside the headline, with a clean edge and its plate caption and credit; the stepped feather is gone. The capability row previews one Controls record (read at build time), the Hemerdon financing split and the illustrative antimony trade-off, aligned row by row with CSS subgrid. The featured study is one link to `/research/escondida-copper` with a zero-based preview of its four modeled requirements. Advisory carries one card per engagement (suspension status as of November 9, 2026, Hemerdon, EU tungsten stages, antimony). The six slide-crop images in `public/images/work-examples/` were removed, and the Research index is unchanged from `main`.
 - `tests/work-examples.test.ts` checks that every figure and phrase a card uses appears in its study's page source.
 - Checks (29 November 2026): `validate`, `lint` and `editorial:check` pass. Tests: 1,351 of 1,357 pass; the 6 failures, and the `typecheck` and `build` errors, come from `jszip`, `fontkit` and `pptxgenjs` missing in this worktree's install, in files the branch does not touch. Chromium at 1440, 768 and 375 on both pages: no overflow and a clean console; keyboard focus rings and reduced motion were checked. Not tested: Safari, Firefox, real screen readers, touch devices. Screenshots and source notes are in `docs/design/reviews/public-design-pass/`.
+- Spacing refinement (29 November 2026, same PR, before founder approval):
+  - The hero is shorter (840 to 720px at 1440), with a square photograph, and the headline takes three lines at 1280 and 1440.
+  - The primary button now uses the existing `--accent` token (`.research-button-accent`).
+  - Capability cards have more compact record and legend rows. Their internal spare space drops from 20/142/78px to 20/42/38px at 1440.
+  - The Intelligence coverage figures moved below its description, so the Research and Advisory summaries no longer sit above empty space. Below the summaries, each column runs to its own length.
+  - Copy and destinations are unchanged.
+  - Checks: targeted tests 40/40, `validate`, eslint and `editorial:check` pass. `tsc` shows only the known `jszip`/`pptxgenjs` errors. Chromium at 1440, 1024, 768 and 375 shows no overflow.
 
 ## 2026-11-28 — Intelligence, Research and Advisory presentation (draft PR, not merged)
 

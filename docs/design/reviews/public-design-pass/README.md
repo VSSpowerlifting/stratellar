@@ -4,7 +4,7 @@ The homepage and Advisory share one visual system. Each preview is an evidence c
 
 ## Opening
 
-NASA’s 9 December 2009 view of the Escondida tailings impoundment sits at full strength to the right of the headline, with a clean edge and no overlay. A malachite rule runs above the text column, and a plaster strata band closes the section. The photographic plate supplies the caption, limits, credit, catalogue link and rights link. The text and photo settle in once on load; under reduced motion both appear at once. [Photograph registry](../../../../lib/photography.ts) · [NASA frame ISS022-E-8282](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282)
+NASA’s 9 December 2009 view of the Escondida tailings impoundment sits at full strength to the right of the headline, as a square plate with a clean edge and no overlay. The headline runs to three lines at desktop widths, and the one primary button, Work with Stratellar, is malachite. A malachite rule runs above the text column, and a plaster strata band closes the section. The photographic plate supplies the caption, limits, credit, catalogue link and rights link. The text and photo settle in once on load; under reduced motion both appear at once. [Photograph registry](../../../../lib/photography.ts) · [NASA frame ISS022-E-8282](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282)
 
 ## Homepage previews
 
@@ -33,9 +33,9 @@ Each engagement carries one card, under the shared disclosure that the questions
 Captured in Chromium from the local development server (`next dev`) at 1440 × 900 (desktop), 768 × 1024 (tablet) and 375 × 812 (mobile).
 
 - `home-desktop.jpg`: the first screen.
-- `home-capabilities.jpg`: the full capability row, with rows aligned across the three columns.
+- `home-capabilities.jpg`: the full capability row. Headings, cards and summaries align across the three columns; the text below each summary runs to its own length, and the coverage figures sit under the Intelligence description. Captured with reduced motion so the row shows its settled state.
 - `home-feature.jpg`: the featured study.
 - `home-tablet.jpg`, `home-mobile.jpg`: the opening at tablet and mobile widths.
-- `advisory-desktop.jpg`, `advisory-tablet.jpg`, `advisory-mobile.jpg`: an engagement with its example at each width.
+- `advisory-desktop.jpg`, `advisory-tablet.jpg`, `advisory-mobile.jpg`: the Public capital engagement with its Hemerdon example at each width.
 
 Keyboard: each card is one tab stop with a malachite focus ring around the whole card. On the Intelligence card, the source line also links to the MOFCOM announcement; that link is the next tab stop and sits above the card's stretched link, so a pointer reaches it too.

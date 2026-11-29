@@ -131,7 +131,7 @@ export default function Home() {
         <Container width="wide" className="grid gap-8 pt-8 pb-10 sm:pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.78fr)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:pb-12 xl:grid-cols-[minmax(0,1fr)_30rem]">
           <div className="settle flex min-w-0 flex-col border-t-2 border-accent pt-4">
             <p className="kicker">{site.descriptor}</p>
-            <h1 id="home-heading" className="display-1 mt-6 max-w-[13ch] text-foreground md:mt-auto md:pt-10">
+            <h1 id="home-heading" className="display-1 mt-6 max-w-[18ch] text-foreground">
               Strategic materials, traced to the source.
             </h1>
             <p className="standfirst mt-5 max-w-xl">
@@ -139,14 +139,14 @@ export default function Home() {
               of critical minerals, and links every record to the document it came from.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="#capabilities" className="research-button">Work with Stratellar</Link>
+              <Link href="#capabilities" className="research-button research-button-accent">Work with Stratellar</Link>
               <Link href="/research" className="link-quiet font-display text-sm">Read the research</Link>
             </div>
           </div>
           <div className="settle min-w-0">
             <PhotoPlate
               photo="escondida-tailings"
-              frame="aspect-[4/3] md:aspect-[4/5]"
+              frame="aspect-[4/3] md:aspect-square"
               sizes="(min-width: 1280px) 480px, (min-width: 1024px) 448px, (min-width: 768px) 42vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
               priority
             />
@@ -163,7 +163,7 @@ export default function Home() {
               {capabilities.map((c) => (
                 <li
                   key={c.name}
-                  className="work-column mx-auto flex w-full max-w-[30rem] min-w-0 flex-col items-center text-center lg:row-span-5 lg:grid lg:max-w-none lg:grid-rows-subgrid lg:items-stretch lg:justify-items-center lg:gap-y-0"
+                  className="work-column mx-auto flex w-full max-w-[30rem] min-w-0 flex-col items-center text-center lg:row-span-4 lg:grid lg:max-w-none lg:grid-rows-subgrid lg:items-stretch lg:justify-items-center lg:gap-y-0"
                 >
                   <h3 className="font-editorial text-[clamp(1.875rem,3vw,2.5rem)] leading-tight font-medium text-accent">{c.name}</h3>
                   <div className="mt-5 w-full">
@@ -233,17 +233,20 @@ export default function Home() {
                   </div>
                   <p className="mx-auto mt-6 max-w-[30ch] font-editorial text-[1.3125rem] leading-[1.3] text-foreground">
                     {c.lead}
+                  </p>
+                  {/* Below the summaries each column runs to its own length, so no column waits on another's text. */}
+                  <div className="mt-3 flex flex-col items-center">
+                    <p className="mx-auto max-w-[42ch] font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
                     {c.name === "Intelligence" && (
-                      <span className="tnum mt-3 block font-display text-sm leading-6 text-accent">
+                      <p className="tnum mx-auto mt-3 max-w-[42ch] border-t border-border pt-3 font-display text-sm leading-6 text-accent">
                         {summary.controlMeasures} control clauses · {summary.events} policy actions ·{" "}
                         {summary.financialCommitments} financial commitments · {summary.projects} projects
-                      </span>
+                      </p>
                     )}
-                  </p>
-                  <p className="mx-auto mt-3 max-w-[42ch] font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
-                  <p className="mt-2 font-display text-sm lg:self-end">
-                    <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
-                  </p>
+                    <p className="mt-2 font-display text-sm">
+                      <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>

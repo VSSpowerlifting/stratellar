@@ -72,10 +72,10 @@ export function RecordFields({ rows, caption }: { rows: { label: string; value: 
       <tbody>
         {rows.map((r) => (
           <tr key={r.label} className="border-t border-border align-baseline">
-            <th scope="row" className="w-[5.25rem] py-2 pr-3 font-display text-xs leading-5 font-normal text-muted">
+            <th scope="row" className="w-[4.25rem] py-1.5 pr-3 font-display text-xs leading-5 font-normal text-muted">
               {r.label}
             </th>
-            <td className="py-2 font-display text-[0.8125rem] leading-5 text-foreground">{r.value}</td>
+            <td className="py-1.5 font-display text-[0.8125rem] leading-5 text-foreground">{r.value}</td>
           </tr>
         ))}
       </tbody>
@@ -115,7 +115,7 @@ export function FinancingSplit() {
   const total = hemerdonFinding.parts.reduce((s, p) => s + p.value, 0);
   return (
     <figure className="m-0">
-      <div aria-hidden className="flex h-4 gap-[3px]">
+      <div aria-hidden className="flex h-7 gap-[3px]">
         {hemerdonFinding.parts.map((p) => (
           <span
             key={p.key}
@@ -130,9 +130,9 @@ export function FinancingSplit() {
         ))}
       </div>
       <figcaption>
-        <ul className="m-0 mt-3 list-none space-y-1 p-0 font-display text-xs leading-5">
+        <ul className="m-0 mt-4 list-none border-b border-border p-0 font-display text-xs leading-5">
           {hemerdonFinding.parts.map((p) => (
-            <li key={p.key} className="flex items-baseline justify-between gap-3">
+            <li key={p.key} className="flex items-baseline justify-between gap-3 border-t border-border py-1.5">
               <span className="inline-flex items-baseline gap-2 text-foreground">
                 <span
                   aria-hidden
@@ -145,7 +145,7 @@ export function FinancingSplit() {
                 />
                 {p.label}
               </span>
-              <span className={cn("tnum", p.committed ? "text-foreground" : "text-accent")}>{p.amount}</span>
+              <span className={cn("tnum font-editorial text-lg leading-6", p.committed ? "text-foreground" : "text-accent")}>{p.amount}</span>
             </li>
           ))}
         </ul>
@@ -177,7 +177,7 @@ export function CeilingComparison() {
             <div key={o.key} className="flex h-8 items-center">
               <span
                 style={{ width: at(o.value) }}
-                className={cn("block h-3", i === 0 ? "bg-accent" : "bg-foreground")}
+                className={cn("block h-4", i === 0 ? "bg-accent" : "bg-foreground")}
               />
             </div>
           ))}

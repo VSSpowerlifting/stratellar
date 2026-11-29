@@ -350,6 +350,9 @@
 .research-button, .research-button-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem 1.25rem; border-radius: 0; font-family: var(--font-display); font-size: .875rem; font-weight: 500; letter-spacing: .01em; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
 .research-button { background: var(--fg); color: var(--bg); }
 .research-button:hover { background: var(--accent); }
+/* The primary call to action where one malachite button leads a page (the homepage opening). */
+.research-button-accent { background: var(--accent); color: var(--bg); }
+.research-button-accent:hover { background: var(--seam); }
 .research-button-secondary { border: 1px solid var(--fg); }
 .research-button-secondary:hover { background: var(--fg); color: var(--bg); }
 .research-text-link { display: inline-block; margin-top: 1rem; font-family: var(--font-display); font-size: .875rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
