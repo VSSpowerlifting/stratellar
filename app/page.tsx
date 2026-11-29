@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { getAllMaterials, getDatasetSummary } from "@/lib/data";
@@ -8,6 +9,7 @@ import { ResearchCover } from "@/components/editorial/research-cover";
 import { FeaturedCase } from "@/components/home/featured-case";
 import { HomeMarketPreview } from "@/components/home/home-market-preview";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { controlMeasureTypeLabels } from "@/lib/labels";
 import { formatDateLongUS } from "@/lib/format";
 import { getFinancingCase, getLegalControlCase, getTungstenCase } from "@/lib/homepage-cases";
 import { journeys, site } from "@/lib/site";
@@ -64,6 +66,7 @@ const capabilities = [
   {
     href: "/intelligence#licensing",
     name: "Intelligence",
+    preview: null,
     lead: "Clause-level records of who restricts what, who funds what, and what is being built.",
     engage:
       "License Controls, the dataset of export, import, investment, and production restrictions, for use inside a product or service under a written agreement. It arrives as a versioned snapshot with checksums, a data dictionary, and record IDs that join its four files. The public data is free under CC BY 4.0.",
@@ -72,6 +75,12 @@ const capabilities = [
   {
     href: "/research",
     name: "Research",
+    preview: {
+      src: "/images/work-examples/hemerdon-title.webp",
+      alt: "Title detail from Inside Tungsten West’s £71 Million Restart Financing.",
+      label: "Hemerdon financing · Presentation",
+      href: "/research/hemerdon-financing",
+    },
     lead: "Published studies that test one decision against the documents.",
     engage:
       "Recent studies examine BHP’s $5.4–6.3 billion concentrator replacement at Escondida, the £71 million financing behind Tungsten West’s Hemerdon restart, and China’s suspension of six export-control announcements. Every study is free to read, with its sources and method.",
@@ -80,6 +89,12 @@ const capabilities = [
   {
     href: "/advisory",
     name: "Advisory",
+    preview: {
+      src: "/images/work-examples/antimony-sourcing.webp",
+      alt: "Modeled domestic antimony sourcing share rising from zero in 2029 to 30% in 2031 after qualification.",
+      label: "Antimony · Modeled domestic share",
+      href: "/research/antimony-supply-resilience",
+    },
     lead: "Founder-led research on one question your organization needs answered.",
     engage:
       "A brief might concern regulatory exposure in a supply chain, the public programs that could finance a project, a competitor’s financing, or the effect of a supply disruption. Each engagement is scoped individually.",
@@ -122,10 +137,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
       />
 
-      <Container width="wide" className="grid items-center gap-8 pb-9 pt-10 sm:gap-10 sm:py-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
+      <Container width="wide" className="home-opening grid items-center gap-6 pb-8 pt-8 sm:py-10 md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:gap-5 lg:gap-6">
         <div className="min-w-0">
           <p className="kicker">{site.descriptor}</p>
-          <h1 className="display-1 mt-4 text-[clamp(2.5rem,4.5vw,4rem)]! text-foreground">
+          <h1 className="display-1 mt-4 text-[clamp(2.5rem,4.4vw,3.8125rem)]! text-accent">
             Strategic materials, traced to the source.
           </h1>
           <p className="standfirst mt-5 max-w-lg">
@@ -138,33 +153,61 @@ export default function Home() {
         </div>
         <PhotoPlate
           photo="escondida-tailings"
-          frame="aspect-[4/3] sm:aspect-[2/1] lg:aspect-[3/2]"
-          sizes="(min-width: 1280px) 610px, (min-width: 1024px) 49vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+          className="home-opening-photo"
+          frame="aspect-[2/1] md:aspect-[1.4] lg:aspect-[1.85]"
+          sizes="(min-width: 1280px) 635px, (min-width: 768px) 51vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
           priority
         />
       </Container>
 
       <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20 border-t border-border bg-card">
         <Container width="wide" className="py-10 sm:py-12">
-          <h2 id="capabilities-heading" className="display-2 text-foreground">What you can engage Stratellar for</h2>
-          <ul className="m-0 mt-10 grid list-none gap-x-12 gap-y-12 p-0 md:grid-cols-3">
-            {capabilities.map((c) => (
-              <li key={c.href} className="flex min-w-0 flex-col border-t border-border-strong pt-5">
-                <h3 className="display-3 text-foreground">{c.name}</h3>
-                <p className="mt-3 font-editorial text-[1.3125rem] leading-[1.3] text-foreground">{c.lead}</p>
-                {c.name === "Intelligence" ? (
-                  <p className="tnum mt-3 font-display text-sm leading-6 text-accent">
-                    {summary.controlMeasures} control clauses · {summary.events} policy actions ·{" "}
-                    {summary.financialCommitments} financial commitments · {summary.projects} projects
+          <h2 id="capabilities-heading" className="display-2 text-center text-foreground">What you can engage Stratellar for</h2>
+          <ScrollReveal kind="columns" className="mt-8 sm:mt-10">
+            <ul className="m-0 grid list-none gap-x-5 gap-y-10 p-0 md:grid-cols-3 lg:gap-x-10">
+              {capabilities.map((c) => (
+                <li key={c.name} className="work-column mx-auto flex w-full max-w-[26rem] min-w-0 flex-col items-center border-t border-border-strong pt-4 text-center">
+                  <h3 className="font-editorial text-[clamp(1.875rem,3.2vw,2.75rem)] leading-tight font-medium text-accent">{c.name}</h3>
+                  {c.preview ? (
+                    <Link href={c.preview.href} className="work-preview">
+                      <span className="work-preview-frame">
+                        <Image
+                          src={c.preview.src}
+                          alt={c.preview.alt}
+                          fill
+                          sizes="(min-width: 1280px) 380px, (min-width: 768px) 30vw, (min-width: 448px) 416px, calc(100vw - 32px)"
+                          className="object-contain"
+                        />
+                      </span>
+                      <span className="work-preview-caption">{c.preview.label}</span>
+                    </Link>
+                  ) : legal && (
+                    <Link href={`/controls/${legal.control.id}`} className="work-preview">
+                      <span className="work-preview-frame work-record">
+                        <span className="font-display text-xs text-muted">{legal.event.documentNumber}</span>
+                        <span className="mt-1 font-editorial text-2xl leading-tight text-accent">{controlMeasureTypeLabels[legal.control.measureType]}</span>
+                        <span className="mt-2 border-t border-malachite-mist pt-2 font-display text-xs text-foreground">
+                          {legal.control.clause} · {formatDateLongUS(legal.event.date)}
+                        </span>
+                      </span>
+                      <span className="work-preview-caption">Rare-earth controls · Clause record</span>
+                    </Link>
+                  )}
+                  <p className="mt-4 max-w-[27ch] font-editorial text-[1.3125rem] leading-[1.3] text-foreground">{c.lead}</p>
+                  {c.name === "Intelligence" && (
+                    <p className="tnum mt-3 font-display text-sm leading-6 text-accent">
+                      {summary.controlMeasures} control clauses · {summary.events} policy actions ·{" "}
+                      {summary.financialCommitments} financial commitments · {summary.projects} projects
+                    </p>
+                  )}
+                  <p className="mt-3 max-w-[39ch] font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
+                  <p className="mt-auto pt-3 font-display text-sm">
+                    <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
                   </p>
-                ) : null}
-                <p className="mt-3 font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
-                <p className="mt-auto pt-3 font-display text-sm">
-                  <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
-                </p>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
         </Container>
       </section>
 

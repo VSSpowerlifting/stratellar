@@ -486,17 +486,65 @@ html { scroll-padding-top: 7rem; }
 .kicker { font-family: var(--font-display); font-size: .8125rem; font-weight: 500; line-height: 1.25rem; letter-spacing: .01em; color: var(--muted); }
 .on-paper .kicker { color: var(--paper-muted); }
 
-/* Homepage flagship exhibit: bars grow once when the figure enters view; static without JS or with reduced
-   motion (ScrollReveal only sets data-motion-ready when motion is allowed). */
-.exhibit-bar { transform-origin: left center; }
-/* Featured exhibit track: zero line in the structural rule, a hairline every 100 ktpa on the 0–450 scale. */
-.featured-track { border-left: 1px solid var(--border-strong); }
-@media (min-width: 40rem) {
-  .featured-track { background-image: repeating-linear-gradient(to right, transparent 0 calc(100% * 100 / 450 - 1px), var(--border) calc(100% * 100 / 450 - 1px) calc(100% * 100 / 450)); }
+/* Keep the opening copy on plaster. Only the edge facing the copy is feathered. */
+.home-opening .research-button { background: var(--accent); }
+.home-opening .research-button:hover { background: var(--seam); }
+.home-opening-photo .photo-plate {
+  mask-image: linear-gradient(to bottom, transparent, black 6%);
+}
+@media (max-width: 23.5rem) {
+  .home-opening { padding-top: 1.25rem; row-gap: 1rem; }
+  .home-opening .standfirst { margin-top: .75rem; font-size: 1rem; line-height: 1.45; }
+}
+@media (min-width: 48rem) {
+  .home-opening-photo .photo-plate {
+    /* Two small offsets in the feather echo the displacement in the marker bed. */
+    clip-path: polygon(1.3% 0, 100% 0, 100% 100%, 0 100%, .6% 59%, 1.8% 59%, 2.2% 35%, .9% 35%);
+    mask-image: linear-gradient(93deg, transparent, black 12%);
+  }
+}
+.work-preview {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+.work-preview-frame {
+  display: block;
+  position: relative;
+  aspect-ratio: 2.24;
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+.work-record {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: .5rem;
+  background: var(--malachite-tint);
+}
+.work-preview-caption {
+  display: block;
+  margin-top: .5rem;
+  font: 400 .8125rem/1.4 var(--font-display);
+  color: var(--muted);
+}
+.work-preview:is(:hover, :focus-visible) .work-preview-caption {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion-ready] .exhibit-bar { transform: scaleX(0); transition: transform 900ms cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--bar-order, 0) * 110ms + 120ms); }
-  [data-motion-entered] .exhibit-bar { transform: scaleX(1); }
+  @keyframes work-settle {
+    from { transform: translateY(5px); opacity: .93; }
+    to { transform: none; opacity: 1; }
+  }
+  .home-opening h1, .home-opening-photo .photo-plate,
+  [data-motion-kind="columns"][data-motion-entered] .work-column {
+    animation: work-settle 380ms ease-out both;
+  }
+  [data-motion-kind="columns"] .work-column:nth-child(2) { animation-delay: 45ms; }
+  [data-motion-kind="columns"] .work-column:nth-child(3) { animation-delay: 90ms; }
 }
 .research-button-paper { background: var(--paper-fg); color: var(--paper); }
 .research-button-paper:hover { background: var(--paper-accent); }

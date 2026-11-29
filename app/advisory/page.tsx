@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { CallBand } from "@/components/firm/call-band";
@@ -22,6 +23,11 @@ const engagements = [
   {
     id: "regulatory",
     title: "Regulatory exposure",
+    exhibit: {
+      href: "/research/r001/tungsten-supply-security-archivo-executive.pdf#page=7",
+      caption: "Tungsten product forms under the February 2025 controls",
+      alt: "Four categories in China’s February 2025 tungsten control, from chemical forms to related technology.",
+    },
     audience: "For manufacturers, procurement teams, and trade-compliance leads.",
     situation:
       "A licensing rule, export control, or suspension has changed, and you need to know which of your materials, suppliers, and shipments it reaches before the next purchase order or contract renewal.",
@@ -37,6 +43,11 @@ const engagements = [
   {
     id: "capital",
     title: "Public capital",
+    exhibit: {
+      href: "/research/fi001/presentation-v2-archivo.pdf#page=4",
+      caption: "Core financing and uncommitted borrowing at Hemerdon",
+      alt: "The Hemerdon financing exhibit separates £36m of equity and a £25m core loan from £10m of uncommitted borrowing.",
+    },
     audience: "For mining, processing, and industrial companies and their strategy and finance teams.",
     situation:
       "A project needs government money, or a competitor has just received it. An announced figure can include amounts that are not yet committed, drawable, or repayable on the terms the headline suggests.",
@@ -52,6 +63,11 @@ const engagements = [
   {
     id: "competitive",
     title: "Projects and competitors",
+    exhibit: {
+      href: "/research/r001/tungsten-supply-security-archivo-executive.pdf#page=5",
+      caption: "EU tungsten designations and reported project stages",
+      alt: "Two designated EU tungsten projects side by side. Construction was reported at El Moto. The EU APT Tungsten Plant was proposed, pending a final investment decision.",
+    },
     audience: "For corporate strategy functions, business development teams, and specialist consultancies.",
     situation:
       "You are weighing an investment, a partnership, or a market entry, and the answer depends on which announced projects will be producing material, at what stage, and with whose backing.",
@@ -67,6 +83,11 @@ const engagements = [
   {
     id: "disruption",
     title: "Supply disruption",
+    exhibit: {
+      href: "/research/applied-001/antimony-supply-resilience-archivo-executive.pdf#page=5",
+      caption: "Five or nine months of antimony inventory in a modeled disruption",
+      alt: "In the hypothetical buyer’s 2030 severe case, five months of stock frees $1.84m of inventory capital and costs about $110k more per year than nine months. Both strategies fill demand.",
+    },
     audience: "For procurement, operations, and risk teams with a single-source material.",
     situation:
       "You depend on one supplier country for a material, and the board wants to know what an interruption would cost and what to do now.",
@@ -175,7 +196,7 @@ export default function AdvisoryPage() {
         <Container width="wide" className="py-14 sm:py-20">
           <h2 id="engagements-heading" className="display-2 text-foreground">Four kinds of engagement</h2>
           <p className="mt-4 max-w-[40rem] font-display text-[0.9375rem] leading-7 text-muted">
-            The questions below are illustrative, written to show scope. The deliverables are representative formats.
+            The questions below are illustrative, written to show scope. The deliverables are representative formats. The exhibits come from published studies.
           </p>
           <div id="research-support" className="mt-8 max-w-[40rem] scroll-mt-24">
             <h3 className="font-display text-[0.9375rem] font-semibold text-foreground">
@@ -201,6 +222,19 @@ export default function AdvisoryPage() {
                   </p>
                   <h3 id={`${e.id}-heading`} className="display-3 mt-3 text-foreground">{e.title}</h3>
                   <p className="mt-3 max-w-[26rem] font-display text-sm leading-6 text-muted">{e.audience}</p>
+                  <a href={e.exhibit.href} className="group mt-6 block max-w-[27rem] text-accent">
+                    <Image
+                      src={`/images/work-examples/advisory-${e.id}.webp`}
+                      alt={e.exhibit.alt}
+                      width={1120}
+                      height={400}
+                      sizes="(max-width: 464px) calc(100vw - 32px), (min-width: 1024px) and (max-width: 1240px) 35vw, 432px"
+                      className="block h-auto w-full border border-border"
+                    />
+                    <span className="mt-2 block font-display text-sm leading-5 underline decoration-border-strong underline-offset-4 group-hover:decoration-current">
+                      {e.exhibit.caption} <span className="whitespace-nowrap">(PDF)</span>
+                    </span>
+                  </a>
                 </div>
                 <dl className="m-0 min-w-0">
                   <div className={partRow}>
