@@ -3,7 +3,7 @@ import { test } from "node:test";
 import {
   extractProseBlocks, pageHash, parseChangedLineRanges,
   scanChangedProse, validateReview, unresolvedFindings, reviewPathForPage, pageForReviewPath,
-  isDefaultFi002SocialPreview,
+  isDefaultFi002SocialPreview, isDedicatedFi002SocialPreview,
 } from "../scripts/editorial-style-gate.mjs";
 
 const source = [
@@ -550,4 +550,36 @@ test("FI002 default social preview permits only the exact artwork migration", ()
     after.replace("Architectural research studio", "Different caption"),
     before.replace('url: `${fi002.assets}/social.png`,', 'url: "/opengraph-image",'),
   ]) assert.equal(isDefaultFi002SocialPreview(file, before, edited), false);
+});
+
+test("FI002 dedicated social preview permits only the exact approved artwork migration", () => {
+  const file = "app/research/escondida-copper/page.tsx";
+  const before = [
+    'export const metadata = { title: "Copper decision", openGraph: { images: [{',
+    '  url: "/opengraph-image",',
+    '  width: 1200, height: 630,',
+    '  alt: "Stratellar: Strategic Materials Intelligence. Materials. Policy. Capital.",',
+    '}] }, twitter: {',
+    '  images: ["/opengraph-image"],',
+    '} };',
+    '<p>Capital cost: $6 billion. <a href="/source">Evidence</a></p>',
+  ].join("\n");
+  const after = before
+    .replace('url: "/opengraph-image",', 'url: "/research/escondida-copper/opengraph-image",')
+    .replace('alt: "Stratellar: Strategic Materials Intelligence. Materials. Policy. Capital.",',
+      'alt: "Stratellar Strategy & Finance: Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision",')
+    .replace('images: ["/opengraph-image"],', 'images: ["/research/escondida-copper/opengraph-image"],');
+  assert.equal(isDedicatedFi002SocialPreview(file, before, after), true);
+  assert.notEqual(contentFingerprint(before), contentFingerprint(after));
+  assert.equal(isDedicatedFi002SocialPreview("app/research/other/page.tsx", before, after), false);
+  assert.equal(isDedicatedFi002SocialPreview(file, after, before), false);
+  assert.equal(isDedicatedFi002SocialPreview(file, null, after), false);
+  for (const edited of [
+    after.replace("$6 billion", "$7 billion"),
+    after.replace("Copper decision", "Changed title"),
+    after.replace('href="/source"', 'href="/other-source"'),
+    after.replace('url: "/research/escondida-copper/opengraph-image"', 'url: "https://example.com/image.png"'),
+    after.replace("Stratellar Strategy & Finance:", "Different caption:"),
+    before.replace('url: "/opengraph-image",', 'url: "/research/escondida-copper/opengraph-image",'),
+  ]) assert.equal(isDedicatedFi002SocialPreview(file, before, edited), false);
 });
