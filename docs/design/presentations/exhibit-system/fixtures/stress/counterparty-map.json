@@ -1,0 +1,25 @@
+{
+  "pattern": "counterparty-map",
+  "classification": "synthetic-demonstration",
+  "title": "The Kestrel Ridge refinery links eight counterparties across lending, equity, offtake, feedstock, engineering and permitting roles",
+  "subtitle": "Declared relationships in project filings at one cut-off; spokes show links, not amount, direction or rank",
+  "annotation": "Two lenders and two offtakers share one point of exposure. A declared role does not show that a loan was drawn, a tonne delivered or a permit issued; links among the counterparties themselves are not recorded.",
+  "source": "Synthetic stress fixture counterparty-map.json, constructed to test the eight-counterparty maximum with names at the 28-character limit, roles at the 44-character limit and a 28-character hub; every organisation is invented",
+  "layout": "wide",
+  "stress": ["max-items", "long-names", "long-title", "long-source-note"],
+  "visual_text": ["Kestrel Ridge Oxide Refinery", "Nordvik Export Credit Agency", "No quantities or direction"],
+  "data": {
+    "hub": "Kestrel Ridge Oxide Refinery",
+    "relationship": "Declared roles in project filings · No quantities or direction",
+    "parties": [
+      { "label": "Nordvik Export Credit Agency", "role": "Senior lender under a covered loan guarantee" },
+      { "label": "Harrowgate Development Bank", "role": "Subordinated lender, construction tranche" },
+      { "label": "Talmont Critical Metals Fund", "role": "Minority equity sponsor with board seat" },
+      { "label": "Osterfeld Magnetwerke GmbH", "role": "Offtake counterparty for 60% of NdPr oxide" },
+      { "label": "Sakuragawa Motor Components", "role": "Offtake counterparty for the balance" },
+      { "label": "Bramblecote Mining Pty Ltd", "role": "Concentrate feedstock supplier, ten years" },
+      { "label": "Veyrac Process Engineering", "role": "EPCM contractor for the separation circuit" },
+      { "label": "Provincial Mines Directorate", "role": "Permitting authority for tailings storage" }
+    ]
+  }
+}

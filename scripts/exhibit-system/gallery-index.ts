@@ -25,9 +25,9 @@ function card(p: PatternSpec, slide: number): string {
   const e = p.editability;
   return `
 <article class="pattern" id="${esc(p.id)}" data-family="${p.family_code}" data-tier="${esc(e.tier)}">
-  <a class="preview" href="${previewHref(p.id)}" aria-label="Enlarge ${esc(p.name)}"><img src="${previewHref(p.id)}" alt="${esc(p.name)} with synthetic demonstration data" loading="lazy" width="960" height="540"></a>
+  <a class="preview" href="${previewHref(p.id)}" aria-label="Enlarge ${esc(p.name)}"><img src="${previewHref(p.id)}" alt="${esc(p.name)} with synthetic demonstration data" loading="lazy" width="1440" height="810"></a>
   <header>
-    <p class="code">${esc(p.family_code)}${p.order} · <code>${esc(p.id)}</code> · gallery slide ${slide}</p>
+    <p class="code">${esc(p.family_code)}${p.order} · <code>${esc(p.id)}</code> · slide ${slide}</p>
     <h3>${esc(p.name)}</h3>
     <p class="question">${esc(p.reader_question)}</p>
   </header>
@@ -59,7 +59,7 @@ function card(p: PatternSpec, slide: number): string {
 export function renderGalleryHtml(registry: readonly PatternSpec[]): string {
   const families = (Object.keys(FAMILIES) as FamilyCode[]).filter((f) => registry.some((p) => p.family_code === f));
   const nav = families
-    .map((f) => `<li><a data-family-link="${f}" href="#family-${f}">${f}. ${esc(FAMILIES[f])}</a> (${registry.filter((p) => p.family_code === f).length})</li>`)
+    .map((f) => `<li><a data-family-link="${f}" href="#family-${f}">${f}. ${esc(FAMILIES[f])}</a> <span>${registry.filter((p) => p.family_code === f).length}</span></li>`)
     .join("");
   const sections = families
     .map((f) => {
@@ -68,7 +68,8 @@ export function renderGalleryHtml(registry: readonly PatternSpec[]): string {
         .filter(({ p }) => p.family_code === f)
         .map(({ p, slide }) => card(p, slide))
         .join("");
-      return `<section class="family" id="family-${f}"><h2>${f}. ${esc(FAMILIES[f])}</h2><div class="pattern-grid">${cards}</div></section>`;
+      const n = registry.filter((p) => p.family_code === f).length;
+      return `<section class="family" id="family-${f}"><div class="family-head"><span class="letter">${f}</span><h2>${esc(FAMILIES[f])}</h2><span class="n">${n} ${n === 1 ? "pattern" : "patterns"}</span></div><div class="pattern-grid">${cards}</div></section>`;
     })
     .join("\n");
   const tiers = new Map<string, number>();
@@ -80,31 +81,34 @@ export function renderGalleryHtml(registry: readonly PatternSpec[]): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SMPT exhibit pattern gallery (development reference)</title>
+<title>Stratellar exhibit pattern gallery (development reference)</title>
 <style>
 ${fs.readFileSync(path.join(REPO, "scripts/exhibit-system/gallery.css"), "utf8")}
 </style>
 </head>
 <body>
-<div class="masthead">SMPT / Presentation library</div>
+<div class="masthead"><strong>Stratellar · Presentation library</strong><span>Internal development reference</span></div>
 <main>
-<p class="banner"><strong>Development reference — not for publication.</strong> All figures and entities are synthetic demonstration data.</p>
+<header class="intro">
 <h1>Exhibit pattern gallery</h1>
-<p>${registry.length} editable patterns across ${families.length} analytical families. Browse by the comparison your reader needs to make.</p>
-<div class="downloads"><a href="../exhibit-gallery.pptx" download>Download editable gallery</a><a href="../demo-deck.pptx" download>Download demonstration deck</a><a href="../exhibit-registry.json">Pattern registry</a><a href="../README.md">Build and review guide</a></div>
-<p class="banner">Previews use LibreOffice. Microsoft PowerPoint open / Edit Data / save / reopen remains unverified. ${tierLine}. No raster exhibits.</p>
+<p class="lede">Native, editable PowerPoint exhibits, grouped by the comparison a reader needs to make. Every figure and entity shown is synthetic demonstration data.</p>
+<ul class="facts"><li><b>${registry.length}</b>patterns</li><li><b>${families.length}</b>analytical families</li><li><b>${tiers.get("native-chart") ?? 0}</b>native charts with workbooks</li><li><b>0</b>raster exhibits</li></ul>
+<div class="downloads"><a href="../exhibit-gallery.pptx" download>Download editable gallery</a><a href="../demo-deck.pptx" download>Download demonstration deck</a><a href="../exhibit-registry.json">Pattern registry</a><a href="../VISUAL_SYSTEM_V2.md">Visual standard</a><a href="../README.md">Build and review guide</a></div>
+<p class="banner"><strong>Development reference — not for publication.</strong> Previews are LibreOffice renders; Microsoft PowerPoint open / Edit Data / save / reopen remains unverified. Editability tiers: ${tierLine}.</p>
+</header>
 <nav aria-label="Families"><ul>${nav}</ul></nav>
 <section id="controls" hidden aria-label="Find and compare patterns">
 <div class="filters"><label>Search patterns<input id="search" type="search" placeholder="Name, question, data or integrity rule"></label>
 <label>Family<select id="family"><option value="">All families</option>${families.map((f) => `<option value="${f}">${f}. ${esc(FAMILIES[f])}</option>`).join("")}</select></label>
-<label>Editability<select id="tier"><option value="">All tiers</option>${[...tiers.keys()].map((t) => `<option>${esc(t)}</option>`).join("")}</select></label><button id="reset" type="button">Reset filters</button></div>
+<label>Editability<select id="tier"><option value="">All tiers</option>${[...tiers.keys()].map((t) => `<option>${esc(t)}</option>`).join("")}</select></label>
+<label>View<select id="view"><option value="">Full reference</option><option value="sheet">Contact sheet</option></select></label><button id="reset" type="button">Reset filters</button></div>
 <div class="compare-bar"><output id="result-count" aria-live="polite"></output><button id="compare" type="button" disabled>Compare (0/2)</button><button id="clear-comparison" type="button">Clear selection</button></div>
 <p id="selection-status" aria-live="polite"></p>
 </section>
 <p id="empty" hidden>No patterns match. Try fewer search terms or reset the filters.</p>
 ${sections}
 </main>
-<dialog id="preview-dialog" aria-labelledby="preview-title"><div class="dialog-header"><h2 id="preview-title">Pattern preview · synthetic demonstration</h2><button id="close-preview" type="button" autofocus>Close preview</button></div><div id="preview-contents"></div></dialog>
+<dialog id="preview-dialog" aria-labelledby="preview-title"><div class="dialog-header"><h2 id="preview-title">Pattern preview · synthetic demonstration</h2><button id="prev-preview" type="button" hidden aria-label="Previous pattern (left arrow)">← Previous</button><button id="next-preview" type="button" hidden aria-label="Next pattern (right arrow)">Next →</button><button id="close-preview" type="button" autofocus>Close preview</button></div><div id="preview-contents"></div></dialog>
 <script>${fs.readFileSync(path.join(REPO, "scripts/exhibit-system/gallery-browser.js"), "utf8")}</script>
 </body>
 </html>

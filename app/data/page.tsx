@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Container, PageHeading } from "@/components/ui/container";
 import { getDatasetSummary } from "@/lib/data";
+import { formatDate } from "@/lib/format";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Data export",
@@ -10,91 +12,91 @@ export const metadata: Metadata = {
 
 const downloads = [
   {
-    file: "smpt-dataset.json",
+    file: "stratellar-dataset.json",
     href: "/api/export/dataset.json",
     fmt: "JSON",
     desc: "The complete dataset in one structured file — events, framing anchors, materials, jurisdictions, sources, financial commitments, control measures, organizations, projects, programmes, project designations and source-reviewed project milestones, plus the capital-and-control and capital-intelligence summaries, counts and the data notice.",
   },
   {
-    file: "smpt-financial-commitments.csv",
+    file: "stratellar-financial-commitments.csv",
     href: "/api/export/financial-commitments.csv",
     fmt: "CSV",
     desc: "One row per financial instrument: value role, capital source, amount in the source's currency with its qualifier and wording, provider, recipient, stages, materials, parent links and current status. Amounts retain their source currency and instrument classification.",
   },
   {
-    file: "smpt-control-measures.csv",
+    file: "stratellar-control-measures.csv",
     href: "/api/export/control-measures.csv",
     fmt: "CSV",
     desc: "One row per control clause: measure type, direction, targets, materials, product scope in the source's words, product codes, legal basis and current status with any stated end date.",
   },
   {
-    file: "smpt-organizations.csv",
+    file: "stratellar-organizations.csv",
     href: "/api/export/organizations.csv",
     fmt: "CSV",
     desc: "One row per provider, recipient, sponsor or holder: kind, country, the government it belongs to, the bodies it is part of or was established by, and how many financial rows it provides and receives.",
   },
   {
-    file: "smpt-projects.csv",
+    file: "stratellar-projects.csv",
     href: "/api/export/projects.csv",
     fmt: "CSV",
     desc: "One row per physical project: sponsors, stated location, stages, materials, and the financial rows and designations that point to it. Financial amounts remain in the linked instruments.",
   },
   {
-    file: "smpt-programmes.csv",
+    file: "stratellar-programmes.csv",
     href: "/api/export/programmes.csv",
     fmt: "CSV",
     desc: "One row per named programme or scheme: its government, kind, administering bodies, parent programme, legal authority, and the rows and designations recorded under it.",
   },
   {
-    file: "smpt-project-milestones.json",
+    file: "stratellar-project-milestones.json",
     href: "/api/v1/project-milestones",
     fmt: "JSON",
     desc: "The public human-reviewed industrial milestone register, retaining named-facility scope, original publisher statement, pinpoint, event or target date, and real reviewer attribution. Facility operations and disbursements require their own supporting records.",
   },
   {
-    file: "smpt-project-designations.csv",
+    file: "stratellar-project-designations.csv",
     href: "/api/export/project-designations.csv",
     fmt: "CSV",
     desc: "One row per project recognized under a designation scheme, such as an EU strategic project: the scheme, project, holders, location, stages, materials and current status. Designation status is recorded separately from financing.",
   },
   {
-    file: "smpt-financial-status-history.csv",
+    file: "stratellar-financial-status-history.csv",
     href: "/api/export/financial-status-history.csv",
     fmt: "CSV",
     desc: "One row per financial or implementation status entry, in order, with its date, source and whether it is current.",
   },
   {
-    file: "smpt-control-status-history.csv",
+    file: "stratellar-control-status-history.csv",
     href: "/api/export/control-status-history.csv",
     fmt: "CSV",
     desc: "One row per control status entry, in order, with its date, stated end, source and whether it is current.",
   },
   {
-    file: "smpt-events.csv",
+    file: "stratellar-events.csv",
     href: "/api/export/events.csv",
     fmt: "CSV",
     desc: "One row per policy event, with mechanisms, affected materials and sectors, status, document number and source IDs.",
   },
   {
-    file: "smpt-framing.csv",
+    file: "stratellar-framing.csv",
     href: "/api/export/framing.csv",
     fmt: "CSV",
     desc: "One row per framing claim, with the original-language quote, its translation, the translation provenance and the source ID.",
   },
   {
-    file: "smpt-materials.csv",
+    file: "stratellar-materials.csv",
     href: "/api/export/materials.csv",
     fmt: "CSV",
     desc: "One row per material, with the China-position note, downstream industries and linked events.",
   },
   {
-    file: "smpt-jurisdictions.csv",
+    file: "stratellar-jurisdictions.csv",
     href: "/api/export/jurisdictions.csv",
     fmt: "CSV",
     desc: "One row per actor, with roles, supply-chain position, key bodies and framing posture.",
   },
   {
-    file: "smpt-sources.csv",
+    file: "stratellar-sources.csv",
     href: "/api/export/sources.csv",
     fmt: "CSV",
     desc: "The full source register, with publisher, URL, language, dates, type and confidence.",
@@ -115,6 +117,26 @@ export default function DataPage() {
         {s.organizations} organizations · {s.projects} projects · {s.programmes} programmes ·{" "}
         {s.projectDesignations} project designations · {s.projectMilestones} reviewed industrial milestones.
       </p>
+
+      <section id="controls-snapshot" aria-labelledby="controls-snapshot-heading" className="mt-8 grid gap-4 border border-border-strong bg-plate p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+        <div>
+          <h2 id="controls-snapshot-heading" className="font-display text-base font-semibold text-foreground">Export controls snapshot</h2>
+          <p className="mt-2 max-w-prose text-sm leading-6 text-muted">
+            Download {s.controlMeasures} export-control clauses with linked policy events, dated status histories, and sources.
+            The ZIP includes a versioned manifest with checksums, a data dictionary, and a worked import example.
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            Status as of <time dateTime={site.legalStatusAsOf}>{formatDate(site.legalStatusAsOf)}</time> · Selective coverage
+          </p>
+        </div>
+        <a
+          href="/api/export/controls-snapshot.zip"
+          download
+          className="inline-flex min-h-11 w-fit items-center border border-border-strong bg-elevated px-3 font-display text-sm font-medium transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Download snapshot (ZIP)
+        </a>
+      </section>
 
       <ul className="mt-8 border-y border-border-strong">
         {downloads.map((d) => (
@@ -168,7 +190,9 @@ export default function DataPage() {
           Terms of use
         </h2>
         <p>
-          The data is provided as-is for research and journalism. Categorical
+          The public data is free to use under CC BY 4.0 with attribution, including commercially, and is
+          provided as-is. A commercial license is a separate written agreement, described under{" "}
+          <a href="/intelligence#licensing" className="link-quiet">Public and licensed use</a>. Categorical
           labels are research classifications grounded in the cited sources.
           Formal legal determinations require qualified legal assessment. Quotations are reproduced from the linked
           originals under fair-use for commentary; please cite the original

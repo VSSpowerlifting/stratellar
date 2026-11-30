@@ -1,0 +1,27 @@
+{
+  "pattern": "tornado",
+  "classification": "synthetic-demonstration",
+  "title": "In the illustrative model, four of eight drivers can each turn the result negative, the NdPr offtake price furthest",
+  "subtitle": "Model output: net present value of a demonstration refinery, CU million, one driver varied at a time around the base case",
+  "annotation": "Model output, not an observation. Four drivers push the result below zero; the ramp-up delay and royalty drivers move it in one direction only.",
+  "source": "Synthetic stress fixture tornado.json, constructed to test eight drivers, long driver names, outcomes below zero and one-sided ranges",
+  "layout": "wide",
+  "stress": ["max-items", "long-names", "mixed-signs", "negative-values"],
+  "visual_text": ["Model output — illustrative", "Base case: 35.0", "−118.4", "196.2"],
+  "data": {
+    "unit": "CU million, model output",
+    "dp": 1,
+    "baseLabel": "Base case",
+    "base": 35.0,
+    "drivers": [
+      { "label": "Offtake price for NdPr oxide under the binding take-or-pay contract (±25%)", "low": -118.4, "high": 196.2 },
+      { "label": "Discount rate (±2 percentage points)", "low": -42.0, "high": 121.7 },
+      { "label": "Capital cost of the solvent extraction circuit (−10% to +30%)", "low": -61.3, "high": 58.9 },
+      { "label": "Ramp-up delay to nameplate capacity (0 to 18 months)", "low": -75.0, "high": 35.0 },
+      { "label": "Recovery rate (±5 pts)", "low": 5.2, "high": 64.8 },
+      { "label": "Exchange rate, local currency per CU (±10%)", "low": 12.0, "high": 58.0 },
+      { "label": "Reagent and energy cost (±15%)", "low": 20.1, "high": 49.8 },
+      { "label": "Royalty holiday granted (no / yes)", "low": 35.0, "high": 41.5 }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "pattern": "stacked-bar",
+  "classification": "synthetic-demonstration",
+  "stress": [
+    "long-names",
+    "extreme-range",
+    "max-items"
+  ],
+  "title": "Magnet-scrap recycling holds 1,180 kt of the integrated zone's 4,850 kt; the two smallest districts hold under 20 kt between them",
+  "subtitle": "Licensed processing capacity by process route, kt per year, one cut-off; six districts, four routes",
+  "annotation": "The largest total is about 1,200 times the smallest, so the two smallest bars are a few pixels wide and their segments are unlabelled; their totals remain printed.",
+  "source": "Synthetic stress fixture stacked-bar.json, constructed to test long route names, six bars and a three-order-of-magnitude range",
+  "visual_text": [
+    "Magnet-scrap recycling",
+    "Integrated processing zone, Northern Province",
+    "4,850",
+    "Remote territory (provisional licences only)",
+    "kt per year, licensed"
+  ],
+  "data": {
+    "unit": "kt per year, licensed",
+    "dp": 0,
+    "components": [
+      "Solvent-extraction separation",
+      "Ion-exchange and chromatographic separation",
+      "Molten-salt electrolysis to metal",
+      "Magnet-scrap recycling"
+    ],
+    "accent": "Magnet-scrap recycling",
+    "rows": [
+      {
+        "label": "Integrated processing zone, Northern Province",
+        "values": [
+          1820,
+          640,
+          1210,
+          1180
+        ]
+      },
+      {
+        "label": "Free-trade processing enclave",
+        "values": [
+          410,
+          120,
+          88,
+          36
+        ]
+      },
+      {
+        "label": "Federal licensing district",
+        "values": [
+          260,
+          0,
+          74,
+          12
+        ]
+      },
+      {
+        "label": "Coastal special economic zone",
+        "values": [
+          96,
+          42,
+          18,
+          9
+        ]
+      },
+      {
+        "label": "Pilot cluster",
+        "values": [
+          8,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "label": "Remote territory (provisional licences only)",
+        "values": [
+          3,
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}
