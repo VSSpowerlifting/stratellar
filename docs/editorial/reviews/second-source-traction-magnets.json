@@ -10,11 +10,11 @@
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested the desktop check. The PR #305 preview served the page with HTTP 200, and a 1440 px render showed no horizontal overflow, no broken images and no console errors."
+      "notes": "Benjamin Yang attested the desktop check. The PR #305 preview served the page with HTTP 200 (fetched with vercel curl). A 1440 px render of the same page content on the local dev server showed no horizontal overflow, no broken images and no console errors."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested the mobile check. At 375 px the page has no horizontal overflow; the comparison table scrolls inside its own bordered container."
+      "notes": "Benjamin Yang attested the mobile check. A 375 px render on the local dev server, same page content, showed no horizontal overflow; the comparison table scrolls inside its own bordered container."
     },
     "sourceLinksAndFacts": {
       "verified": true,
