@@ -29,7 +29,7 @@ from reportlab.platypus import (  # noqa: E402
     Paragraph, Spacer, Table, TableStyle,
 )
 
-HEADER_RIGHT = "AS001 Decision Memo · Internal draft 0.5.2"
+HEADER_RIGHT = "AS001 Decision Memo · Internal draft 0.5.3"
 FOOTER = "Internal research draft. Not approved for publication."
 
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -204,7 +204,7 @@ def build(src: Path, out: Path) -> None:
 
     doc = BaseDocTemplate(
         str(out), pagesize=letter, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=MARGIN,
-        bottomMargin=MARGIN, title=h1, author="Stratellar", subject="AS001 decision memo, internal draft 0.5.2",
+        bottomMargin=MARGIN, title=h1, author="Stratellar", subject="AS001 decision memo, internal draft 0.5.3",
         creator="Stratellar AS001 renderer", initialFontName=f["text"],
     )
     doc.addPageTemplates([PageTemplate(id="memo", frames=[
