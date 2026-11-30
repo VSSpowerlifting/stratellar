@@ -1,0 +1,159 @@
+{
+  "pattern": "condition-tree",
+  "classification": "synthetic-demonstration",
+  "title": "Five tests sort applications into nine outcomes, and only one route, through four of them, reaches full due diligence",
+  "subtitle": "Synthetic eligibility rules for the Programme P secondary-materials window; highlighted route is the example application",
+  "annotation": "Three of the five tests have a third branch for undecided or undisclosed facts, and each of those branches ends in a hold, a deferral or a return rather than a refusal.",
+  "layout": "wide",
+  "source": "Synthetic stress fixture condition-tree.json, constructed to test the maximum of nine outcomes, the maximum depth of four tests, three-way branches and questions over 80 characters; no real programme is represented",
+  "stress": [
+    "max-items",
+    "long-names",
+    "dense-labels",
+    "long-title",
+    "long-source-note"
+  ],
+  "visual_text": [
+    "Registered in a participating jurisdiction and in good standing with the tax authority?",
+    "Full technical and financial due-diligence review",
+    "Registration under appeal",
+    "Defer to the next call for proposals"
+  ],
+  "data": {
+    "highlightOutcomeId": "o-full",
+    "nodes": [
+      {
+        "id": "c1",
+        "label": "Registered in a participating jurisdiction and in good standing with the tax authority?",
+        "kind": "condition",
+        "branches": [
+          {
+            "label": "Yes",
+            "to": "c2"
+          },
+          {
+            "label": "No",
+            "to": "o-reg"
+          },
+          {
+            "label": "Registration under appeal",
+            "to": "o-hold"
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "label": "At least 30 per cent recycled or secondary rare-earth content by mass?",
+        "kind": "condition",
+        "branches": [
+          {
+            "label": "Yes",
+            "to": "c3"
+          },
+          {
+            "label": "No",
+            "to": "c4"
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "label": "Requested support above 250 million currency units?",
+        "kind": "condition",
+        "branches": [
+          {
+            "label": "Yes",
+            "to": "c5"
+          },
+          {
+            "label": "No",
+            "to": "o-short"
+          },
+          {
+            "label": "Not disclosed",
+            "to": "o-return"
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "label": "Binding offtake agreement signed with an end user in a participating jurisdiction?",
+        "kind": "condition",
+        "branches": [
+          {
+            "label": "Yes",
+            "to": "o-full"
+          },
+          {
+            "label": "No",
+            "to": "o-resubmit"
+          }
+        ]
+      },
+      {
+        "id": "o-full",
+        "label": "Full technical and financial due-diligence review",
+        "kind": "outcome"
+      },
+      {
+        "id": "o-resubmit",
+        "label": "Resubmit once the offtake agreement is binding",
+        "kind": "outcome"
+      },
+      {
+        "id": "o-short",
+        "label": "Short-form review by the programme secretariat",
+        "kind": "outcome"
+      },
+      {
+        "id": "o-return",
+        "label": "Returned as incomplete",
+        "kind": "outcome"
+      },
+      {
+        "id": "c4",
+        "label": "Facility inside an approved industrial-transition zone?",
+        "kind": "condition",
+        "branches": [
+          {
+            "label": "Yes",
+            "to": "o-zone"
+          },
+          {
+            "label": "No",
+            "to": "o-no"
+          },
+          {
+            "label": "Zone designation pending",
+            "to": "o-defer"
+          }
+        ]
+      },
+      {
+        "id": "o-zone",
+        "label": "Refer to the regional transition fund",
+        "kind": "outcome"
+      },
+      {
+        "id": "o-no",
+        "label": "Not eligible under this window",
+        "kind": "outcome"
+      },
+      {
+        "id": "o-defer",
+        "label": "Defer to the next call for proposals",
+        "kind": "outcome"
+      },
+      {
+        "id": "o-reg",
+        "label": "Not eligible until registered",
+        "kind": "outcome"
+      },
+      {
+        "id": "o-hold",
+        "label": "Hold until the appeal is decided",
+        "kind": "outcome"
+      }
+    ]
+  }
+}

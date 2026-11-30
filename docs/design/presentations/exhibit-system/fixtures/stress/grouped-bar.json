@@ -1,0 +1,23 @@
+{
+  "pattern": "grouped-bar",
+  "classification": "synthetic-demonstration",
+  "title": "Licensed separation capacity exceeds operating throughput at every demonstration stage, by up to 550 tonnes",
+  "subtitle": "Capacity and throughput by processing stage at one cut-off, tonnes of contained oxide per year; zero-based axis",
+  "annotation": "Operating throughput is zero at the metal-making stage. The planned series is announced capacity and is not licensed.",
+  "source": "Synthetic stress fixture grouped-bar.json, constructed to test six categories with three series, stage names up to 34 characters, series names up to 30 characters, zero values and a range from 0 to 2,400; no real facility is represented",
+  "stress": ["max-items", "long-names", "extreme-range"],
+  "visual_text": ["Mixed rare-earth carbonate", "Licensed separation capacity", "Operating throughput (reported)", "2,400", "0"],
+  "data": {
+    "unit": "Tonnes of contained oxide per year",
+    "dp": 0,
+    "series": ["Licensed separation capacity", "Operating throughput (reported)", "Planned capacity (announced)"],
+    "categories": [
+      { "label": "Mixed rare-earth carbonate", "values": [2400, 1850, 3100] },
+      { "label": "Light rare-earth oxide separation", "values": [1600, 1210, 2000] },
+      { "label": "Heavy rare-earth oxide separation", "values": [240, 85, 600] },
+      { "label": "Metal and alloy making", "values": [180, 0, 450] },
+      { "label": "Magnet scrap recycling", "values": [60, 22, 15] },
+      { "label": "Research and pilot lines", "values": [12, 9, 40] }
+    ]
+  }
+}

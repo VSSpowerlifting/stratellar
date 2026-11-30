@@ -1,10 +1,12 @@
-// I4 stage ladder — ordered stages of a process drawn as a rising ladder of steps.
-// Each stage shows the date it was reached, or "not yet reached" (hollow, dashed).
+// I4 stage ladder — ordered stages of a process drawn as a rising stair of treads.
+// Each stage stands on its tread with the date it was reached, or "not yet reached"
+// (dashed tread and riser). The latest stage reached carries the focus colour; the
+// days between consecutive reached stages are written beside each riser.
 // Order is never skipped: a stage reached implies every earlier stage was reached.
 // Native shapes: step geometry is derived from the fixture at build time, NOT data-bound.
 import { arr, isoDate, obj, str } from "../contract";
 import { datesAscending, maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, hairline } from "../primitives";
+import { C, MARK, TYPE, fmt, hairline, textWidth, vline } from "../primitives";
 import type { IntegrityIssue, RenderHelpers, Renderer } from "../types";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -23,6 +25,10 @@ export interface StageLadderData {
 const longDate = (iso: string): string => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
+};
+const dayNum = (iso: string): number => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return Date.UTC(y, m - 1, d) / 86_400_000;
 };
 const LABEL_MAX = 24;
 
@@ -64,45 +70,70 @@ export const stageLadder: Renderer<StageLadderData> = {
   render(h: RenderHelpers, d) {
     const a = h.area;
     const n = d.stages.length;
-    const gap = 0.08;
-    const colW = (a.w - gap * (n - 1)) / n;
-    const base = a.y + a.h;
-    const top = a.y + 0.5;
-    const minH = 1.15;
-    const stepH = (base - top - minH) / (n - 1);
+    const colW = a.w / n;
     const reachedCount = d.stages.filter((s) => s.date !== undefined).length;
+    const textW = colW - 0.1;
+    // Stage names step down a size only when the longest single word would otherwise break.
+    const longestWord = Math.max(...d.stages.flatMap((s) => s.label.split(/\s+/).map((w) => w.length)));
+    const namePt = [TYPE.value, TYPE.label, TYPE.dense].find((pt) => textWidth("x".repeat(longestWord), pt, true) * 1.06 <= textW) ?? TYPE.dense;
+    const textH = 1.16;
+    // The current-stage tag stays on one line: the full phrase where the column holds it, else the short form.
+    const currentTag = textWidth("Latest stage reached", TYPE.dense, true) * 0.9 <= textW ? "Latest stage reached" : "Latest stage";
+    const yBase = a.y + a.h - 0.02;
+    const yTop = a.y + 0.18 + textH;
+    const rise = (yBase - yTop) / (n - 1);
+    const treadY = (i: number): number => yBase - i * rise;
 
-    // Legend and as-of note.
-    let lx = a.x;
-    h.shape("legend-reached", "legend", h.shapes.rect, { x: lx, y: a.y + 0.06, w: 0.3, h: 0.15, fill: { color: C.neutralLight }, line: { color: C.neutralDark, width: 0.75 } });
-    h.text("legend-reached-label", "legend", "Reached", { x: lx + 0.38, y: a.y, w: 0.9, h: 0.26, fontSize: 11, color: C.ink });
-    lx += 1.35;
-    h.shape("legend-current", "legend", h.shapes.rect, { x: lx, y: a.y + 0.06, w: 0.3, h: 0.15, fill: { color: C.accent }, line: { color: C.accent, width: 0.75 } });
-    h.text("legend-current-label", "legend", "Latest stage reached", { x: lx + 0.38, y: a.y, w: 1.7, h: 0.26, fontSize: 11, color: C.ink });
-    lx += 2.2;
-    h.shape("legend-pending", "legend", h.shapes.rect, { x: lx, y: a.y + 0.06, w: 0.3, h: 0.15, fill: { color: C.paper }, line: { color: C.neutralDark, width: 1.25, dashType: "dash" } });
-    h.text("legend-pending-label", "legend", "Not yet reached", { x: lx + 0.38, y: a.y, w: 1.4, h: 0.26, fontSize: 11, color: C.ink });
-    h.text("as-of", "axis", `Status as of ${longDate(d.asOf)}`, {
-      x: a.x + a.w - 2.6, y: a.y, w: 2.6, h: 0.26, fontSize: 11, color: C.muted, align: "right",
+    // The one figure the ladder exists to show, set in the open corner above the lower steps.
+    h.text("as-of", "label", [
+      { text: `${reachedCount} of ${n}`, options: { fontSize: TYPE.figure, bold: true, color: C.ink, breakLine: true } },
+      { text: `stages reached as of ${longDate(d.asOf)}`, options: { fontSize: TYPE.label, color: C.muted } },
+    ], { x: a.x, y: a.y, w: Math.min(3.6, a.w * 0.45), h: 0.7, valign: "top", paraSpaceAfter: 2 });
+
+    // Stair mass under the reached steps: a soft band, so the climb reads before the labels do.
+    d.stages.forEach((s, i) => {
+      if (s.date === undefined || i === 0) return;
+      h.shape(`step-mass-${i}`, "data", h.shapes.rect, {
+        x: a.x + i * colW, y: treadY(i), w: colW, h: yBase - treadY(i), fill: { color: MARK.band }, line: { color: MARK.band, width: 0 },
+      });
     });
+    hairline(h, "ladder-base", "axis", a.x, yBase - 0.006, a.w, C.border);
 
     d.stages.forEach((s, i) => {
-      const x = a.x + i * (colW + gap);
-      const hh = minH + i * stepH;
-      const y = base - hh;
+      const x = a.x + i * colW;
+      const y = treadY(i);
       const reached = s.date !== undefined;
       const current = reached && i === reachedCount - 1;
-      const ink = current ? C.plate : C.ink;
-      const sub = current ? C.plate : C.muted;
-      h.shape(`step-${i}`, "data", h.shapes.rect, reached
-        ? { x, y, w: colW, h: hh, fill: { color: current ? C.accent : C.neutralLight }, line: { color: current ? C.accent : C.neutralDark, width: 0.75 } }
-        : { x, y, w: colW, h: hh, fill: { color: C.paper }, line: { color: C.neutralDark, width: 1.25, dashType: "dash" } });
+      const prev = i > 0 ? d.stages[i - 1] : undefined;
+
+      // Riser from the previous tread, then this stage's tread. Not-yet-reached steps are dashed.
+      if (i > 0) {
+        if (reached) {
+          vline(h, `riser-${i}`, "data", x - 0.006, y, rise, C.borderStrong);
+        } else {
+          h.line(`riser-${i}`, "data", { x, y, w: 0, h: rise, line: { color: MARK.context, width: 1, dashType: "dash" } });
+        }
+        if (reached && prev?.date !== undefined) {
+          const gap = dayNum(s.date as string) - dayNum(prev.date);
+          h.text(`interval-${i}`, "label", gap === 0 ? "same day" : `${fmt(gap)} ${gap === 1 ? "day" : "days"} later`, {
+            x: x + 0.1, y: y + 0.06, w: colW - 0.18, h: 0.24, fontSize: TYPE.dense, color: C.muted, valign: "top",
+          });
+        }
+      }
+      if (reached) {
+        const t = current ? 0.034 : 0.022;
+        const color = current ? MARK.focus : MARK.base;
+        h.shape(`step-${i}`, "data", h.shapes.rect, { x, y: y - t / 2, w: colW, h: t, fill: { color }, line: { color, width: 0 } });
+      } else {
+        h.line(`step-${i}`, "data", { x, y, w: colW, h: 0, line: { color: MARK.context, width: 1.25, dashType: "dash" } });
+      }
+
       h.text(`step-label-${i}`, "label", [
-        { text: `STAGE ${i + 1}`, options: { bold: true, fontSize: 11, color: sub, charSpacing: 1, breakLine: true } },
-        { text: s.label, options: { bold: true, fontSize: 13, color: ink, breakLine: true } },
-        { text: s.date !== undefined ? longDate(s.date) : "not yet reached", options: { fontSize: 11, color: sub } },
-      ], { x: x + 0.12, y: y + 0.1, w: colW - 0.2, h: 1.0, valign: "top", paraSpaceAfter: 2 });
+        { text: `Stage ${i + 1}`, options: { fontSize: TYPE.dense, color: C.faint, breakLine: true } },
+        { text: s.label, options: { bold: true, fontSize: namePt, color: reached ? C.ink : C.muted, breakLine: true } },
+        { text: reached ? longDate(s.date as string) : "not yet reached", options: { fontSize: TYPE.label, color: reached ? C.ink : C.muted, breakLine: current } },
+        ...(current ? [{ text: currentTag, options: { fontSize: TYPE.dense, bold: true, color: MARK.focus } }] : []),
+      ], { x: x + (i === 0 ? 0 : 0.1), y: y - 0.09 - textH, w: textW, h: textH, valign: "bottom", paraSpaceAfter: 2 });
     });
-    hairline(h, "ladder-base", "axis", a.x, base, a.w, C.neutral);
   },
 };

@@ -1,0 +1,63 @@
+{
+  "pattern": "conversion-flow",
+  "classification": "synthetic-demonstration",
+  "title": "Of 1,250.0 t of contained oxide, 349.7 t reaches magnet alloy; separation removes 620.5 t while leaching loses only 0.4 t",
+  "subtitle": "Contained rare-earth oxide through five conversion steps, tonnes; losses as stated, including non-target elements",
+  "annotation": "Every step reconciles to one decimal. The separation loss is mostly lanthanum and cerium leaving the NdPr stream, not material destroyed; the leaching loss is too small to draw and is carried by its label.",
+  "source": "Synthetic stress fixture conversion-flow.json, constructed to test the five-step maximum, long process and product names, a 0.4 t loss beside a 620.5 t loss, near-equal adjacent quantities (1,012.5 and 1,012.1) and one-decimal reconciliation; no real plant or flowsheet is represented",
+  "layout": "wide",
+  "stress": [
+    "max-items",
+    "long-names",
+    "close-values",
+    "extreme-range",
+    "long-source-note"
+  ],
+  "visual_text": [
+    "Run-of-mine ore",
+    "1,250.0",
+    "349.7",
+    "−0.4",
+    "Strip casting and grain-boundary diffusion"
+  ],
+  "data": {
+    "unit": "t of contained rare-earth oxide",
+    "dp": 1,
+    "input": {
+      "label": "Run-of-mine ore",
+      "value": 1250.0
+    },
+    "steps": [
+      {
+        "process": "Flotation and magnetic beneficiation",
+        "label": "Mineral concentrate",
+        "out": 1012.5,
+        "loss": 237.5
+      },
+      {
+        "process": "Acid cracking and leaching",
+        "label": "Mixed chloride solution",
+        "out": 1012.1,
+        "loss": 0.4
+      },
+      {
+        "process": "Solvent-extraction separation",
+        "label": "Separated NdPr oxide",
+        "out": 391.6,
+        "loss": 620.5
+      },
+      {
+        "process": "Molten-salt electrolysis",
+        "label": "NdPr metal",
+        "out": 362.0,
+        "loss": 29.6
+      },
+      {
+        "process": "Strip casting and grain-boundary diffusion",
+        "label": "Magnet alloy flake",
+        "out": 349.7,
+        "loss": 12.3
+      }
+    ]
+  }
+}
