@@ -7,6 +7,12 @@
 - Private files stay off the site: registers, review record, mandate, internal PDF; `design-proof/` and `AS001_Revision_Proposal_0.5.2.md` are not committed.
 - Next action: the human source rechecks in the review record; correct the published memo if any changes a finding.
 
+## 2026-11-30 — Targeted Controls public-release candidate (PR #296)
+
+- Named-human source review and public promotion authorized November 30. The private review record is retained outside the published artifacts. The candidate admits the single No. 72 event, the No. 59 continuation and limited graphite legal-basis crosswalk. No new global legal-status or corpus cutoff; November 12 issued download remains immutable. The source check was November 27.
+- This branch is a release candidate until exact-head verification, merge and production verification. #283 remains open until the replacement is verified and merged. No integration-ready feed is issued or commercially distributed by this change.
+- Historical corpus tests read the pinned pre-promotion record; the current audit separately identifies the targeted post-cutoff observations. [Review packet](docs/analysis/controls-targeted-release-decision-2026-11-27.md).
+
 ## 2026-11-29 — Exhibit system v2 visual redesign (draft PR, not merged)
 
 - Branch `claude/stratellar-exhibit-visual-redesign-054761`, from `main` at e9d2b06. Internal exhibit tooling only: all 39 native-PowerPoint patterns redesigned under [VISUAL_SYSTEM_V2.md](docs/design/presentations/exhibit-system/VISUAL_SYSTEM_V2.md), with a per-pattern [improvement record](docs/design/presentations/exhibit-system/IMPROVEMENT_RECORD.md), a 28-entry [reference register](docs/design/presentations/exhibit-system/REFERENCE_REGISTER.md), one synthetic stress fixture per pattern (`npm run exhibits:stress`) and the [v2 review](docs/design/presentations/exhibit-system/V2_REVIEW.md). No seed data, website route, research deck, publication token or `check_deck.py` changed; the HTML gallery stays internal and noindex.

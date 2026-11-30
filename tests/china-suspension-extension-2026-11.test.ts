@@ -254,9 +254,9 @@ test("the US-specific gallium, germanium and antimony suspension keeps its own s
   const suspended = rows.filter((m) => m.statusHistory.some((h) => h.sourceId === "src-mofcom-72"));
   assert.ok(suspended.length >= 2);
   for (const m of suspended) {
-    const last = m.statusHistory.at(-1);
-    assert.equal(last?.sourceId, "src-mofcom-72", m.id);
-    assert.equal(last?.until, "2026-11-27", m.id);
+    const original = m.statusHistory.find((entry) => entry.sourceId === "src-mofcom-72");
+    assert.equal(original?.sourceId, "src-mofcom-72", m.id);
+    assert.equal(original?.until, "2026-11-27", m.id);
   }
 });
 
@@ -264,7 +264,7 @@ test("the 9 November legal continuation is the only post-Phase III status change
   // No. 55 was separately admitted on 12 November, and is checked in its own
   // clause-level regression test. It must not rewrite the 9 November cohort.
   const afterCutoff = measures().filter((m) => m.eventId !== "evt-cn-mofcom-55-2025").flatMap((m) =>
-    m.statusHistory.filter((h) => h.date !== null && h.date > PHASE_III_RELEASE_CUTOFF)
+    m.statusHistory.filter((h) => h.date !== null && h.date > PHASE_III_RELEASE_CUTOFF && h.date <= "2026-11-12")
       .map((h) => ({ id: m.id, h })),
   );
   assert.ok(afterCutoff.length > 0);

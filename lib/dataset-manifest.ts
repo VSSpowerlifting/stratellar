@@ -190,6 +190,7 @@ export function buildDatasetManifest() {
         "Unknown values are null or \"Not yet coded\"; they are never estimated.",
         "Categorical labels are research classifications grounded in cited sources, not legal determinations.",
         "Status reflects the dates above, not the day the data is read.",
+        `Targeted Controls revision reviewed ${site.controlsTargetedRevision.date} (source check ${site.controlsTargetedRevision.sourceCheckedOn}): ${site.controlsTargetedRevision.scope}. Global legal-status and corpus reference dates remain unchanged; the issued historical ZIP excludes this revision.`,
         "Not legal or compliance advice.",
       ],
       links: {

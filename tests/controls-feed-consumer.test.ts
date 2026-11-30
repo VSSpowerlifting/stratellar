@@ -8,6 +8,7 @@ import { buildControlsFeed } from "../lib/controls-feed";
 import { buildFeedRelease, loadFeedRelease, loadReviewOverlay, writeFeedDir } from "../lib/controls-feed-io";
 import { readControlsArchive, snapshotFromRows, type ControlsSnapshotRows } from "../lib/controls-release-archive";
 import { periodCounts, qualifyingMeasures, standing, vintageReport } from "../lib/controls-standing";
+import { site } from "../lib/site";
 
 const overlayPath = "research/controls-review/rc-cn-mofcom-59-2026.json";
 const graphite = "ctl-cn-us-2024-graphite-end-use-review";
@@ -229,4 +230,66 @@ test("correction overlays require the archived release for a published-only answ
   const { view } = loadFeedRelease(releaseDir);
   assert.throws(() => standing(view, graphite, "2025-01-01", { vintage: "release" }), /baseline/);
   assert.match(run("standing", "--release", "latest", "--measure", graphite, "--on", "2025-01-01").stderr, /baseline/);
+});
+
+// Build the separately identified, adjudicated candidate only in a disposable
+// test workspace. Never commit the private review record or issue this feed.
+test("the founder-authorized targeted candidate is reproducible and independently ingestible", (t) => {
+  const { dir, request } = workspace(t);
+  const baseDir = join(dir, "base");
+  const pendingDir = join(dir, "pending");
+  const reviewedDir = join(dir, "reviewed");
+  const base = buildFeedRelease({ curatedOn: "2026-11-27" });
+  writeFeedDir(baseDir, base.files);
+  const pending = buildFeedRelease({ curatedOn: "2026-11-27", overlayPath, previousDir: baseDir });
+  writeFeedDir(pendingDir, pending.files);
+  assert.equal(pending.manifest.releaseId, "stratellar-controls-feed-p1-2026-11-12-rc-cn-mofcom-59-2026-2e3940626b48c740ae533fd022ab2d694b65ba62c0e44ee7573a030f44172999");
+  const review = loadReviewOverlay(overlayPath);
+  assert.equal(review.reviewState, "pending_human_adjudication");
+  review.overlayId = "rc-cn-mofcom-59-2026-adjudicated-2026-11-30";
+  review.reviewState = "adjudicated";
+  review.reviewer = site.founder;
+  review.approvedBy = site.founder;
+  review.reviewedAt = site.controlsTargetedRevision.date;
+  const reviewedPath = join(dir, "adjudicated.local.json");
+  writeFileSync(reviewedPath, JSON.stringify(review));
+  const options = { curatedOn: site.controlsTargetedRevision.date, overlayPath: reviewedPath, previousDir: baseDir };
+  const first = buildFeedRelease(options);
+  const repeat = buildFeedRelease(options);
+  assert.deepEqual(first.files, repeat.files);
+  assert.notEqual(first.manifest.releaseId, pending.manifest.releaseId);
+  assert.equal(first.manifest.reviewState, "review_candidate_adjudicated_unpublished");
+  assert.equal(first.manifest.excluded.unreviewedUpstreamPathCount, 0);
+  assert.ok(Object.values(first.files).every(file => !file.includes(site.founder)));
+  writeFeedDir(reviewedDir, first.files);
+  assert.equal(loadFeedRelease(reviewedDir).manifest.releaseId, first.manifest.releaseId);
+  assert.equal(request("load", baseDir).rowsWritten, 383);
+  assert.equal(request("load", baseDir).rowsWritten, 0);
+  assert.equal(request("load", pendingDir).rowsWritten, 408);
+  assert.equal(request("load", reviewedDir).rowsWritten, 408);
+  assert.equal(request("load", reviewedDir).rowsWritten, 0);
+  const release = first.manifest.releaseId;
+  assert.equal(request("diff", "--from", base.manifest.releaseId, "--to", release).publisherChanges.agrees, true);
+  const view = loadFeedRelease(reviewedDir).view;
+  for (const [measure, day, vintage, state, sourceId] of [
+    [graphite, "2026-11-27", "2026-11-25", "projected", "src-mofcom-72"],
+    [graphite, "2026-11-28", "2026-11-23", "unresolved", "src-mofcom-72"],
+    [graphite, "2026-11-28", "2026-11-25", "projected", successor],
+    [denial, "2027-01-27", "2027-02-01", "projected", successor],
+    [denial, "2027-01-28", "2027-02-01", "unresolved", successor],
+    [military, cutoff, "release", "in_force", "src-mofcom-46"],
+    [rareEarth, "2027-01-10", "2026-11-25", "projected", "src-mofcom-2026-58"],
+    [rareEarth, "2027-01-11", "2026-11-25", "unresolved", "src-mofcom-2026-58"],
+  ]) {
+    const local = standing(view, measure, day, { vintage, includePending: true });
+    const independent = request("standing", "--release", release, "--measure", measure, "--on", day, "--vintage", vintage, "--include-pending");
+    for (const [key, value] of Object.entries(local)) assert.deepEqual(independent[key], value, key);
+    assert.deepEqual([local.state, local.sourceId], [state, sourceId]);
+  }
+  const query = { material: "graphite", destination: "US", onDate: "2025-11-09", vintage: "2025-11-09", issuer: "china", includePending: true };
+  assert.deepEqual(qualifyingMeasures(view, query).inForceCoded, [replacement]);
+  const counts = periodCounts(view, "2026-11-24", "2026-11-28", { vintage: "release", includePending: true });
+  assert.deepEqual(counts.introducedClauses, []);
+  assert.deepEqual(counts.introducedInstruments, []);
+  assert.equal(loadReviewOverlay(overlayPath).reviewState, "pending_human_adjudication");
 });

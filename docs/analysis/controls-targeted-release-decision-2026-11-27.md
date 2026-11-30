@@ -19,3 +19,19 @@ The founder approved the recommendations of the AI-assisted source review on Nov
 5. Public seed changes and private integration-ready distribution are separate decisions and must be independently verified. This preparatory PR freezes the historical download and records the approved scope; it does not modify seed records, change the candidate's state, create a new issued artifact, or distribute it. No commercial terms or customer data are included.
 
 See [the source-to-claim matrix](mofcom-59-continuation-source-adjudication-2026-11-26.md) and [#294](https://github.com/VSSpowerlifting/stratellar/pull/294).
+
+## Named reviewer handoff
+
+Use the [source-to-claim matrix](mofcom-59-continuation-source-adjudication-2026-11-26.md) alongside the original-language texts. The tests reproduce the proposal from the original, unchanged pending overlay. The December 2024 crosswalk and the November 2026 continuation remain out of the public seed. The earlier seed proposal can be recovered with `git diff cc3b8815bb451897bd17f41ef7534dd41221a0f4 efab79ce1582ddeab6e4542ca9195b0724717452 -- data/seed` for line-level review before any admission.
+
+| Human decision | Exact text to examine | Proposed record change |
+| --- | --- | --- |
+| Confirm scope and the two suspension windows | No. 46 of 2024, items 1 and 2 and closing transfer provision. No. 72 of 2025 and No. 59 of 2026, each operative sentence, signature and issue header. | One No. 72 event with ID `evt-cn-mofcom-72-2025`. No. 59 continues the two paragraph-2 clauses from November 28, 2026 through January 27, 2027 inclusive. Item 1 remains in force. Keep post-window standing unresolved. |
+| Confirm the independent six-instrument schedule | Nos. 70 of 2025 and 58 of 2026, operative sentences and signatures. No. 61 of 2025, items 2–4 and 8. | Preserve the January 10, 2027 inclusive end and three unresolved original No. 61 commencement dates. |
+| Confirm the limited historical graphite correction and dating | No. 39 of 2023, items 1 and 9. No. 51 of 2024, Annex 1 pp. 8–9, entries 1C108.b–c, and Annex 2 p. 2, item VIII. Compare the announcement and Gazette dates. | Revoke the two coded predecessor rows on December 1, 2024, and record the successor licensing provision for 1C108.b–c. Use November 15 for first public knowledge pending review of the November 12 Gazette date and the unresolved signature date. |
+
+The named reviewer should record the actual examination date, a disposition for each row, and any corrected locators or dates in the private decision record. The maintainer can then preserve the original pending overlay and prepare a separately identified adjudicated overlay with `reviewer`, `reviewedAt` and `approvedBy`. The founder's decisions on public seed promotion, targeted coverage and rights or distribution follow that review. The November 12 issued ZIP and global legal-status cutoff remain the reference.
+
+## November 30 public-promotion candidate
+
+The maintainer supplied confirmation of approval of all three named-human review items on November 30, 2026 and explicitly authorized public promotion. The source-check date remains November 27; the private review record is not part of the repository or distributed artifacts. The proposed public records are the limited cohort above. The issued November 12 archive and global reference date remain pinned. The original pending overlay stays intact. No separate integration-ready distribution is authorized. Merge and deployment require exact-head verification; this entry does not assert that either has happened.
