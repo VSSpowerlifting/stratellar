@@ -1,0 +1,117 @@
+{
+  "pattern": "location-table",
+  "classification": "synthetic-demonstration",
+  "title": "Ten synthetic sites span four jurisdictions; only two are operational and three state no capacity",
+  "subtitle": "Sites by jurisdiction, stage and status; capacity in each site's own unit, never comparable or added across rows",
+  "annotation": "Every capacity is in the unit its source uses, so the column cannot be read as a ranking. Three sites state no capacity at all, which is shown as Not stated rather than as zero.",
+  "source": "Synthetic stress fixture location-table.json, constructed to test ten sites in four jurisdiction groups, site names long enough to wrap, three unstated capacities, a 0.5 to 48,000 range and capacity units that differ between rows; no figure describes a real site, operator or jurisdiction",
+  "stress": [
+    "max-items",
+    "missing-observations",
+    "long-names",
+    "long-source-note",
+    "extreme-range"
+  ],
+  "visual_text": [
+    "Lake Tarn heavy rare earth refinery and metals plant",
+    "Northern Basin Territories",
+    "Not stated",
+    "48,000",
+    "Operational"
+  ],
+  "layout": "wide",
+  "data": {
+    "sites": [
+      {
+        "id": "Bayport magnet recycling plant",
+        "jurisdiction": "Coastal Federation",
+        "region": "Bayport district",
+        "stage": "Recycling",
+        "status": "operational",
+        "capacity": 1500,
+        "unit": "tonnes scrap per year"
+      },
+      {
+        "id": "Bayport oxide separation hub",
+        "jurisdiction": "Coastal Federation",
+        "region": "Bayport district",
+        "stage": "Separation",
+        "status": "binding",
+        "capacity": null,
+        "unit": "tonnes REO per year"
+      },
+      {
+        "id": "Cape Ridge mine and concentrator",
+        "jurisdiction": "Coastal Federation",
+        "region": "Cape Ridge uplands",
+        "stage": "Mine and concentrate",
+        "status": "authorization",
+        "capacity": 48000,
+        "unit": "tonnes ore per year"
+      },
+      {
+        "id": "Lake Tarn heavy rare earth refinery and metals plant",
+        "jurisdiction": "Northern Basin Territories",
+        "region": "Upper Tarn valley",
+        "stage": "Metal and alloy",
+        "status": "drawdown",
+        "capacity": 2200,
+        "unit": "tonnes metal per year"
+      },
+      {
+        "id": "Northfield tailings reprocessing",
+        "jurisdiction": "Northern Basin Territories",
+        "region": "Northfield",
+        "stage": "Tailings reprocess",
+        "status": "announcement",
+        "capacity": null,
+        "unit": "tonnes tailings per day"
+      },
+      {
+        "id": "Kestrel Bay alloy works",
+        "jurisdiction": "Republic of Kestrel",
+        "region": "Kestrel Bay",
+        "stage": "Metal and alloy",
+        "status": "expenditure",
+        "capacity": 0.5,
+        "unit": "kilotonnes alloy per month"
+      },
+      {
+        "id": "Kestrel Hills open pit",
+        "jurisdiction": "Republic of Kestrel",
+        "region": "Kestrel Hills",
+        "stage": "Mine and concentrate",
+        "status": "operational",
+        "capacity": 12,
+        "unit": "kilotonnes ore per day"
+      },
+      {
+        "id": "Delta Point stockpile depot",
+        "jurisdiction": "Southern Provinces Union",
+        "region": "Delta Point port zone",
+        "stage": "Stockpile",
+        "status": "binding",
+        "capacity": 900,
+        "unit": "tonnes oxide held"
+      },
+      {
+        "id": "Red Plains in-situ leach pilot",
+        "jurisdiction": "Southern Provinces Union",
+        "region": "Red Plains",
+        "stage": "Mine and concentrate",
+        "status": "announcement",
+        "capacity": null,
+        "unit": "tonnes REO per year"
+      },
+      {
+        "id": "Sunvale magnet line 2",
+        "jurisdiction": "Southern Provinces Union",
+        "region": "Sunvale works zone",
+        "stage": "Magnet making",
+        "status": "authorization",
+        "capacity": 3000,
+        "unit": "tonnes magnet per year"
+      }
+    ]
+  }
+}

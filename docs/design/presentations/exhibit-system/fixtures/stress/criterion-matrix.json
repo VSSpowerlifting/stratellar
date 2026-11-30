@@ -1,0 +1,94 @@
+{
+  "pattern": "criterion-matrix",
+  "classification": "synthetic-demonstration",
+  "title": "Coastal Magnet Works meets five of seven stated criteria; the State Reserve Agency's sources are silent on three",
+  "subtitle": "Categorical marks as stated in the synthetic sources, four options by seven criteria; no scores, weights or totals",
+  "annotation": "Every cell records what one source states about one option. Three of the State Reserve Agency's cells are Not stated, which is a gap in the record rather than a failure, and no row or column is added up.",
+  "source": "Synthetic stress fixture criterion-matrix.json, constructed to test four options with 20-character names against seven criteria with labels at the 40-character limit",
+  "stress": [
+    "max-items",
+    "long-names",
+    "long-title"
+  ],
+  "visual_text": [
+    "Coastal Magnet Works",
+    "State Reserve Agency",
+    "Capacity verified by independent auditor",
+    "Not stated",
+    "Does not"
+  ],
+  "data": {
+    "options": [
+      "NBRC–KMW HREE SPV",
+      "Kestrel Oxide Ltd",
+      "Coastal Magnet Works",
+      "State Reserve Agency"
+    ],
+    "accent": "Coastal Magnet Works",
+    "criteria": [
+      {
+        "label": "Binding offtake with a named buyer",
+        "marks": [
+          "Meets",
+          "Partly",
+          "Meets",
+          "Not stated"
+        ]
+      },
+      {
+        "label": "Public funding source identified",
+        "marks": [
+          "Partly",
+          "Meets",
+          "Meets",
+          "Meets"
+        ]
+      },
+      {
+        "label": "Commissioning date stated by operator",
+        "marks": [
+          "Does not",
+          "Meets",
+          "Meets",
+          "Not stated"
+        ]
+      },
+      {
+        "label": "Environmental permit granted in full",
+        "marks": [
+          "Meets",
+          "Does not",
+          "Partly",
+          "Meets"
+        ]
+      },
+      {
+        "label": "Capacity verified by independent auditor",
+        "marks": [
+          "Not stated",
+          "Partly",
+          "Meets",
+          "Not stated"
+        ]
+      },
+      {
+        "label": "Feedstock sourced outside the region",
+        "marks": [
+          "Meets",
+          "Meets",
+          "Does not",
+          "Partly"
+        ]
+      },
+      {
+        "label": "Export licence conditions disclosed",
+        "marks": [
+          "Partly",
+          "Does not",
+          "Meets",
+          "Does not"
+        ]
+      }
+    ]
+  }
+}

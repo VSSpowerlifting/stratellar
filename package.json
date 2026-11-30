@@ -51,6 +51,7 @@
     "exhibits:select": "tsx scripts/exhibit-system/select.ts",
     "exhibits:gallery": "tsx scripts/exhibit-system/gallery-index.ts",
     "exhibits:previews": "python3 scripts/exhibit-system/render_previews.py",
+    "exhibits:stress": "tsx scripts/exhibit-system/stress.ts",
     "exhibits:render": "tsx scripts/exhibit-system/research-deck.ts",
     "exhibits:lineage:check": "tsx scripts/exhibit-system/check-lineage.ts",
     "exhibits:browser": "node scripts/exhibit-system/check-gallery-browser.mjs",

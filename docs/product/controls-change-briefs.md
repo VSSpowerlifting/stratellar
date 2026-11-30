@@ -44,9 +44,19 @@ Start at [Controls](http://127.0.0.1:4312/controls) and choose **Open change bri
 
 Both the page and attachment use the same server-side projection. It reads and verifies the published archive, normalizes it with #294’s baseline builder, and calls its standing function for each selected day. Each date uses the status evidence published by that day. The result reflects the archive’s retrospective curation, and the timeline lists the full archived history. The comparison and download use the same validated date parameters. Date selection ends at the legal-status cutoff even when a notice states a later end date. The server rejects unknown cases and duplicate, invalid, reversed or post-cutoff dates. The native date form and clause disclosures also work with JavaScript off.
 
-The workflow renders a human-readable excerpt for two selected instruments. The integration release, corpus, original ZIP, existing API contracts, researcher review files and legal-status cutoff retain their existing release controls. The case register accepts only pinned published archives. It does not expose a candidate mode or read staged records. Further commercial integration or redistribution requires separate permission. No Capital or Projects relationships are shown because the verified provisions here establish no such links.
+The workflow renders a human-readable excerpt for two selected instruments. The integration release, corpus, original ZIP, existing API contracts, researcher review files and legal-status cutoff retain their existing release controls. The case register accepts only pinned published archives. It does not expose a candidate mode or read staged records. The draft rights statement keeps the public dataset’s CC BY 4.0 attribution terms and points readers to separate licensing for maintained Controls data. No Capital or Projects relationships are shown because the verified provisions here establish no such links.
 
 The founder’s review should cover the two case descriptions, the unresolved-date and applicability wording, the text attachment’s research-use language, and the **Licensing and research inquiries** copy linking to the existing contact page. Named-human adjudication, candidate promotion, private feed distribution and any change to commercial terms remain separate decisions under #295. The visual reference was the published Escondida executive deck and the live Stratellar design system. A publication-cleared MP Materials carousel was not available in the authorized review materials.
+
+## Copy awaiting founder review
+
+- **No. 55 scope.** No. 55 names six categories covering certain synthetic diamond powders, single crystals, wire saws and grinding wheels, as well as DCPCVD deposition equipment and process technology. It also contains a customs declaration provision for exporters.
+- **No. 61 scope.** The brief covers Item 1’s licensing provisions for certain rare-earth items traded between jurisdictions outside China and the end-user and end-use decision rules in Items 2–4.
+- **Method.** Each comparison date uses status sources published by that day and preserved in this release. The comparison uses calendar days and reflects the archive’s later editorial curation.
+- **Applicability and rights on the page and in the attachment.** Research reference. Transaction applicability requires case-specific verification. The public dataset is available under CC BY 4.0 with attribution. Licensing for maintained Controls data is available separately.
+- **Licensing and research inquiries.** Discuss licensing maintained Controls histories for your team’s workflow, or request a scoped analysis of a specific regulatory question. “Contact Stratellar” leads to the current contact page.
+
+Review the two cases’ [full scope and investigation prompts](../../lib/control-brief-cases.ts) and confirm whether the attachment itself needs an explicit rights notice beyond the terms for the underlying public data.
 
 ## Buyer evaluation
 

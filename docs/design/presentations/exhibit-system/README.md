@@ -18,7 +18,13 @@ The system turns a JSON fixture into a native, editable PowerPoint exhibit. It c
 | `element-manifest.json` | Every named object on every slide, with its editability tier |
 | `editability-report.json` | Verification results, one entry per tier and deck |
 | `gallery/index.html` | Static development gallery (noindex), generated from the registry |
-| `gallery/previews/<id>.png` | LibreOffice renders of the gallery slides at 72 dpi |
+| `gallery/previews/<id>.png` | LibreOffice renders of the gallery slides at 1440 × 810 |
+| `fixtures/stress/<id>.json` | One stress fixture per pattern: long names, maximum items, negative and mixed signs, extreme ranges, missing observations, long titles and source notes |
+| `VISUAL_SYSTEM_V2.md` | The v2 visual standard: reading order, colour roles, type scale, geometry, charts, tables, diagrams, real-data rules |
+| `IMPROVEMENT_RECORD.md` | Per-pattern design record for the v2 redesign: baseline weaknesses, changes, stress result, residual limitations, rating |
+| `REFERENCE_REGISTER.md` | 28 public benchmark exhibits that informed v2, with URL, location and lesson |
+| `review/` | Founder review aids: `before-after.html` (v1 render beside v2 preview) and `portfolio-contact-sheet.png` |
+| `V2_REVIEW.md` | v2 verification results, limitations, founder decisions and follow-ups |
 
 Code lives in `scripts/exhibit-system/`, and tests in `tests/exhibit-system.test.ts`, which runs as part of `npm test`.
 
@@ -48,6 +54,8 @@ npm run exhibits:previews   # render gallery/previews/*.png (needs soffice and p
 npm run exhibits:gallery    # write gallery/index.html
 npm run exhibits:select -- --question rank --traits single-measure --items 7
 npm run exhibits:review     # deck-composition review of demo-deck.json (or pass a manifest path)
+npm run exhibits:stress -- --check            # validate every stress fixture against its contract
+npm run exhibits:stress -- --out <file.pptx>  # build the stress deck for visual review (not committed)
 ```
 
 Run them in that order after changing a pattern or fixture. Builds are deterministic: zip timestamps and document dates are fixed, so an unchanged input rebuilds byte for byte.
@@ -64,7 +72,7 @@ sudo apt-get install libreoffice-impress poppler-utils
 
 An environment may provide these executables on `PATH`; this does not change the portable installation requirements.
 
-**Fonts.** Decks name Archivo and embed no font files. Font binaries must not be committed. For faithful previews, point `FONTCONFIG_FILE` at a fontconfig file that includes a local Archivo directory. Without it, `render_previews.py` warns and LibreOffice substitutes another face.
+**Fonts.** Decks use Archivo for all exhibit text, and Spectral only on cover, divider and statement titles at 28 pt or larger. They embed no font files. Font binaries must not be committed. For faithful previews, point `FONTCONFIG_FILE` at a fontconfig file that includes a local Archivo directory. Without it, `render_previews.py` warns and LibreOffice substitutes another face.
 
 ## Selecting a pattern
 
@@ -111,7 +119,7 @@ Each pattern spec states what is editable, what is positioned but not data-bound
    - tables as `a:tbl`
    - fixture `visual_text` present
    - the synthetic notice on every non-cover slide
-   - Archivo as the only explicit Latin typeface
+   - Archivo for every explicit Latin typeface, except Spectral on cover, divider and statement titles at 28 pt or larger
 2. **LibreOffice (automated, passing).** Headless conversion to PDF must give one page per slide. A re-save to PPTX must keep the same number of chart parts and no images.
 3. **PowerPoint (manual, not performed).** Opening, using Edit Data and saving in Microsoft PowerPoint has not been tested. Treat PowerPoint behaviour as unverified until someone records that test. Font metrics, label placement and bubble scaling may differ from the LibreOffice previews.
 
@@ -195,4 +203,4 @@ The library has no pattern-count quota. Add a pattern only when its analytical r
 
 The original radial **counterparty-map** adds an unweighted ego network around one project. Equal spokes make the shared exposure easy to see without inventing a directional chain. Angle and radius carry no analytical meaning. Use the dependency network for directed chains, the role matrix for several organisations across roles, and a table when amounts or edge-specific evidence must be read precisely. A radar chart would impose artificial common scales on qualitative roles; a donut would suggest parts of a whole. Neither is added for visual novelty.
 
-See [the final engineering review](FINAL_REVIEW.md) for recovery provenance, checks, remaining limits and the manual PowerPoint acceptance procedure.
+See [the final engineering review](FINAL_REVIEW.md) for v1 recovery provenance, checks and the manual PowerPoint acceptance procedure, and [the v2 review](V2_REVIEW.md) for the visual redesign's verification, limits and open decisions.

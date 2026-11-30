@@ -1,0 +1,28 @@
+{
+  "pattern": "dumbbell",
+  "classification": "synthetic-demonstration",
+  "title": "Licensed capacity rose in six demonstration jurisdictions, fell in three and did not change in one between the two cut-offs",
+  "subtitle": "Licensed processing capacity at two cut-offs, kilotonnes of contained oxide per year",
+  "annotation": "Two licences lapsed, so those jurisdictions fall to or near zero. Licensed capacity is a permit term, not operating output.",
+  "source": "Synthetic stress fixture dumbbell.json, constructed to test the maximum of ten rows, names up to 46 characters, rises and falls, an unchanged pair, values at zero and pairs 0.5 apart; no real jurisdiction or licence is represented",
+  "stress": ["max-items", "mixed-signs", "long-names", "close-values", "long-title"],
+  "visual_text": ["Federated Northern Territories (provisional)", "Licence register, 31 Dec 2030", "Licence register, 31 Dec 2032", "0.0"],
+  "data": {
+    "unit": "kt per year of contained oxide, licensed",
+    "dp": 1,
+    "fromLabel": "Licence register, 31 Dec 2030",
+    "toLabel": "Licence register, 31 Dec 2032",
+    "items": [
+      { "label": "Jurisdiction A", "from": 42, "to": 55.5 },
+      { "label": "Federated Northern Territories (provisional)", "from": 12, "to": 61.2 },
+      { "label": "Jurisdiction C, western processing zone", "from": 30, "to": 30.5 },
+      { "label": "Jurisdiction D", "from": 25, "to": 21 },
+      { "label": "Jurisdiction E", "from": 8, "to": 14 },
+      { "label": "Jurisdiction F (licence lapsed)", "from": 18.4, "to": 0 },
+      { "label": "Jurisdiction G", "from": 0, "to": 3.2 },
+      { "label": "Jurisdiction H", "from": 22, "to": 22 },
+      { "label": "Jurisdiction I (licence lapsed)", "from": 5.5, "to": 0.4 },
+      { "label": "Jurisdiction J", "from": 33.3, "to": 47.9 }
+    ]
+  }
+}

@@ -6,7 +6,7 @@
   "annotation": "Model output, not an observation: drivers move one at a time, so interactions are not shown.",
   "source": "Synthetic fixture tornado.json, constructed for the exhibit gallery",
   "layout": "wide",
-  "visual_text": ["MODEL OUTPUT — illustrative", "Offtake price (±20%)", "Base case: 240", "150", "330"],
+  "visual_text": ["Model output — illustrative", "Offtake price (±20%)", "Base case: 240", "150", "330"],
   "data": {
     "unit": "CU million, model output",
     "dp": 0,

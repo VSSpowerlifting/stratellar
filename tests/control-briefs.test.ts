@@ -70,7 +70,7 @@ test("both notes are reproducible projections of the issued archive and omit pen
     const note = renderControlBrief(brief);
     assert.equal(note, renderControlBrief(brief));
     assert.match(note, /2026-11-12/);
-    assert.match(note, /Commercial integration and redistribution require separate permission/);
+    assert.match(note, /The public dataset is available under CC BY 4\.0 with attribution\. Licensing for maintained Controls data is available separately/);
     assert.doesNotMatch(note, /FI003|research\/fi003|rc-cn-mofcom-59-2026|src-mofcom-2026-59|src-mofcom-51|pending_human_adjudication/i);
     assert.equal(brief.sources.size, 3);
     for (const source of brief.sources.values()) {

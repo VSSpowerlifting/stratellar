@@ -43,7 +43,7 @@ export type BriefDates = { from: string; to: string };
 type DateInput = { from?: string | string[]; to?: string | string[] };
 
 export const comparisonMethod = "Each comparison date uses status sources published by that day and preserved in this release. The comparison uses calendar days and reflects the archive’s later editorial curation.";
-export const briefUse = "Research reference. Transaction applicability requires case-specific verification. Commercial integration and redistribution require separate permission.";
+export const briefUse = "Research reference. Transaction applicability requires case-specific verification. The public dataset is available under CC BY 4.0 with attribution. Licensing for maintained Controls data is available separately.";
 
 function resolveDates(input: DateInput, item: ControlBriefCase, firstDate: string, cutoff: string) {
   const { from = item.defaultDates.from, to = item.defaultDates.to } = input;

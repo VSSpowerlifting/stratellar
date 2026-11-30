@@ -1,0 +1,42 @@
+{
+  "classification": "research",
+  "title": "Escondida replacement economics",
+  "cover_lines": ["Escondida replacement economics", "FI002 · Internal worked example"],
+  "evidence": [
+    {
+      "id": "E3",
+      "url": "https://stratellar.com/research/fi002/methodology.md",
+      "title": "FI002 published methodology",
+      "locator": "Replacement capital screen and Scenarios and sensitivities"
+    },
+    {
+      "id": "E4",
+      "url": "https://stratellar.com/research/fi002/threshold-sensitivities.csv",
+      "title": "FI002 threshold sensitivities",
+      "locator": "kt column for 20 years from 2032, 10 years from 2032, 10 years from 2034 and Combined stress"
+    }
+  ],
+  "slides": [
+    {
+      "label": "Capital recovery under four assumptions",
+      "pattern": "ranked-bar",
+      "exhibit": {
+        "title": "Shorter, later benefits raise Escondida's capital-recovery hurdle",
+        "subtitle": "Annual after-tax benefit expressed as copper-equivalent ktpa · FI002 cut-off 5 Nov 2026",
+        "annotation": "The 333 case has a shorter benefit period and later start. Combined stress tests lower copper prices, higher capex and later benefits.",
+        "source": "Stratellar FI002 · Published methodology and threshold sensitivity CSV, kt column",
+        "evidence_refs": ["E3", "E4"],
+        "data": {
+          "unit": "Annual capital-recovery hurdle, ktpa equivalent",
+          "dp": 0,
+          "items": [
+            { "label": "Base: 20 years from 2032", "value": 198.76566490611626 },
+            { "label": "10 years from 2032", "value": 275.3984331796683 },
+            { "label": "10 years from 2034", "value": 333.2321041473987, "highlight": true },
+            { "label": "Combined stress", "value": 416.4932802195037 }
+          ]
+        }
+      }
+    }
+  ]
+}

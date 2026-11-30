@@ -1,29 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Container } from "@/components/ui/container";
-import { getAllMaterials } from "@/lib/data";
+import { getAllMaterials, getDatasetSummary } from "@/lib/data";
 import { CapitalFlowExhibit } from "@/components/exhibits/capital-flow";
+import { PhotoPlate } from "@/components/editorial/photo-plate";
+import { AntimonyCard, EvidenceCard, Figure, HemerdonCard, RecordFields, StatusValue } from "@/components/editorial/evidence-card";
+import { StrataBand } from "@/components/ui/brand";
+import { ResearchCover } from "@/components/editorial/research-cover";
 import { FeaturedCase } from "@/components/home/featured-case";
 import { HomeMarketPreview } from "@/components/home/home-market-preview";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { formatDateLong } from "@/lib/format";
+import { controlMeasureTypeLabels } from "@/lib/labels";
+import { formatDateLongUS } from "@/lib/format";
 import { getFinancingCase, getLegalControlCase, getTungstenCase } from "@/lib/homepage-cases";
 import { journeys, site } from "@/lib/site";
-import { datasetJsonLd, jsonLdScript } from "@/lib/structured-data";
+import { datasetJsonLd, jsonLdScript, websiteJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   // `absolute`: the root layout's title template does not reach the page of its own segment.
   title: { absolute: `${site.name}: ${site.descriptor}` },
   description:
-    "Original research and source-linked data on export controls, public financing and industrial projects in strategic-material supply chains.",
+    "Stratellar documents export controls, public financing, and industrial projects in strategic materials, with licensed data, published research, and scoped advisory work.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.url,
     siteName: site.name,
     title: `${site.name}: ${site.descriptor}`,
-    description:
-      "Research on strategic-materials policy, financing and industrial development.",
+    description: "Strategic materials, traced to the source.",
   },
 };
 
@@ -55,21 +60,52 @@ const featured = [
   },
 ] as const;
 
+/**
+ * The three capabilities, each with the same anatomy: what it is, what an organization can engage it for, and
+ * where to go. Record counts are computed at build; no clients, prices, or license terms belong here.
+ */
+const capabilities = [
+  {
+    href: "/intelligence#licensing",
+    name: "Intelligence",
+    lead: "Clause-level records of who restricts what, who funds what, and what is being built.",
+    engage:
+      "Build the control records into your product or service as a documented snapshot. The public data stays free under CC BY 4.0.",
+    action: "License the Controls dataset",
+  },
+  {
+    href: "/research",
+    name: "Research",
+    lead: "Published studies that test one decision against the documents.",
+    engage:
+      "Check a capital, sourcing, or policy decision against the evidence. Every study is free, with its sources and method shown.",
+    action: "Explore research",
+  },
+  {
+    href: "/advisory",
+    name: "Advisory",
+    lead: "Founder-led research on one question your organization needs answered.",
+    engage:
+      "A sourced answer on regulatory exposure, project finance, a competitor, or a supply disruption, scoped to your decision.",
+    action: "Explore advisory",
+  },
+] as const;
+
 /** One concrete line per record journey: what a reader finds there, in the record's own terms. */
 const journeyNotes: Record<(typeof journeys)[number]["href"], string> = {
-  "/events": "Export controls, laws, funding decisions and official statements, with legal status by date.",
-  "/capital": "Grants, loans, equity and guarantees, each dated from announcement through contract to disbursement.",
-  "/projects": "Mines, refineries and plants, with their financing and reported milestones.",
-  "/compare": "Governments side by side by instrument, material and supply-chain stage.",
-  "/sources": "The source register, methodology, coverage limits and downloadable data.",
+  "/events": "Export controls, laws, funding decisions, and official statements, with legal status by date.",
+  "/capital": "Grants, loans, equity, and guarantees, each dated from announcement through contract to disbursement.",
+  "/projects": "Mines, refineries, and plants, with their financing and reported milestones.",
+  "/compare": "Governments side by side by instrument, material, and supply-chain stage.",
+  "/sources": "The source register, methodology, coverage limits, and downloadable data.",
 };
 
-/** The four analytical layers from the Applied Strategy standard, in the order the analysis tests them. */
-const layers = [
-  ["Government policy", "What a law, regulation or funding decision requires, and from when."],
-  ["Capital allocation", "Who commits money, through which instrument, and when it becomes available."],
-  ["Industrial execution", "Permits, construction and output, separating operator reports from verification."],
-  ["Commercial implications", "What the facts mean for a specific decision, with assumptions labelled."],
+/** The analytical framework, in the order each study and record follows it. */
+const framework = [
+  ["Policy", "What a measure requires, and from which date."],
+  ["Capital", "Who commits money, through which instrument."],
+  ["Industrial execution", "Permits, construction, and output."],
+  ["Commercial outcomes", "What changed for supply, cost, and access, with anticipated implications kept apart from observed results."],
 ] as const;
 
 export default function Home() {
@@ -77,6 +113,7 @@ export default function Home() {
   const legal = getLegalControlCase();
   const financing = getFinancingCase();
   const tungsten = getTungstenCase();
+  const summary = getDatasetSummary();
 
   return (
     <div data-flush-footer>
@@ -84,31 +121,149 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(datasetJsonLd()) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
+      />
 
-      {/* Title block: what the site is and who writes it. The opening plate below belongs to the flagship. */}
-      <Container width="wide" className="pb-12 pt-14 sm:pb-16 sm:pt-20 lg:pt-24">
-        <div className="title-block settle max-w-5xl">
-          <h1 className="display-1 max-w-[15em] text-foreground">
-            Research on critical-minerals policy, public finance and industrial projects
-          </h1>
-          <p className="standfirst mt-7 max-w-2xl">
-            Original analysis built on a source-linked database of export controls, government financing and
-            project milestones, from the official document to its current status.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/research" className="research-button">Read research</Link>
-            <Link href="/explore" className="research-button-secondary">Explore the data</Link>
+      {/* The opening: copy and photograph share one top line and one bottom line; nothing is laid over the image. */}
+      <section aria-labelledby="home-heading" className="home-opening">
+        <Container width="wide" className="grid gap-8 pt-8 pb-10 sm:pt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.78fr)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:pb-12 xl:grid-cols-[minmax(0,1fr)_30rem]">
+          <div className="settle flex min-w-0 flex-col border-t-2 border-accent pt-4">
+            <p className="kicker">{site.descriptor}</p>
+            <h1 id="home-heading" className="display-1 mt-6 max-w-[18ch] text-foreground">
+              Strategic materials, traced to the source.
+            </h1>
+            <p className="standfirst mt-5 max-w-xl">
+              Stratellar documents how export controls, public financing, and industrial projects change the supply
+              of critical minerals, and links every record to the document it came from.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="#capabilities" className="research-button research-button-accent">Work with Stratellar</Link>
+              <Link href="/research" className="link-quiet font-display text-sm">Read the research</Link>
+            </div>
           </div>
-          <p className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-1 font-display text-sm text-muted">
-            <span>
-              By <Link href="/about" className="link-quiet text-foreground">Benjamin Yang</Link>
-            </span>
-            <span>
-              Last revised <time dateTime={site.revisedOn}>{formatDateLong(site.revisedOn)}</time>
-            </span>
-          </p>
-        </div>
-      </Container>
+          <div className="settle min-w-0">
+            <PhotoPlate
+              photo="escondida-tailings"
+              frame="aspect-[4/3] md:aspect-square"
+              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 448px, (min-width: 768px) 42vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+              priority
+              caption="compact"
+            />
+          </div>
+        </Container>
+        <StrataBand ground="plaster" className="h-8 sm:h-12" />
+      </section>
+
+      <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20 bg-card">
+        <Container width="wide" className="py-12 sm:py-16">
+          <h2 id="capabilities-heading" className="display-2 text-center text-foreground">What you can engage Stratellar for</h2>
+          <ScrollReveal kind="columns" className="mt-10 sm:mt-12">
+            <ul className="m-0 grid list-none gap-y-14 p-0 lg:grid-cols-3 lg:gap-y-0 lg:gap-x-8 xl:gap-x-12">
+              {capabilities.map((c) => (
+                <li
+                  key={c.name}
+                  className="work-column mx-auto flex w-full max-w-[30rem] min-w-0 flex-col items-center text-center lg:row-span-5 lg:grid lg:max-w-none lg:grid-rows-subgrid lg:items-stretch lg:justify-items-center lg:gap-y-0"
+                >
+                  <h3 className="font-editorial text-[clamp(1.875rem,3vw,2.5rem)] leading-tight font-medium text-accent">{c.name}</h3>
+                  <div className="mt-5 w-full">
+                    {c.name === "Intelligence" ? (
+                      legal && (
+                        <EvidenceCard
+                          label="Source-linked record"
+                          tag="Controls dataset"
+                          href={`/controls/${legal.control.id}`}
+                          statement={
+                            <>
+                              China’s April 2025 export licensing on <Figure>seven rare-earth elements</Figure> and
+                              the magnets made with them.
+                            </>
+                          }
+                          source={
+                            <>
+                              Source:{" "}
+                              <a href={legal.source.url} className="relative z-10 link-quiet">
+                                {legal.event.documentNumber}
+                              </a>
+                              , {legal.source.publisher}
+                            </>
+                          }
+                        >
+                          <RecordFields
+                            caption="Fields of the control record"
+                            rows={[
+                              {
+                                label: "Record",
+                                value: (
+                                  <span className="font-mono text-xs">
+                                    {legal.control.id.split("-").map((part, i, all) => (
+                                      <Fragment key={i}>
+                                        {part}
+                                        {i < all.length - 1 ? (
+                                          <>
+                                            -<wbr />
+                                          </>
+                                        ) : null}
+                                      </Fragment>
+                                    ))}
+                                  </span>
+                                ),
+                              },
+                              { label: "Measure", value: controlMeasureTypeLabels[legal.control.measureType] },
+                              {
+                                label: "Status",
+                                value: (
+                                  <StatusValue>
+                                    {legal.status.label}
+                                    {legal.status.from ? ` since ${formatDateLongUS(legal.status.from)}` : null}
+                                  </StatusValue>
+                                ),
+                              },
+                              { label: "Clause", value: legal.control.clause },
+                              { label: "Stages", value: legal.stages.join(", ") },
+                            ]}
+                          />
+                        </EvidenceCard>
+                      )
+                    ) : c.name === "Research" ? (
+                      <HemerdonCard />
+                    ) : (
+                      <AntimonyCard />
+                    )}
+                  </div>
+                  <p className="mx-auto mt-6 max-w-[30ch] font-editorial text-[1.3125rem] leading-[1.3] text-foreground">
+                    {c.lead}
+                  </p>
+                  <p className="mx-auto mt-3 max-w-[40ch] lg:self-start font-display text-[0.9375rem] leading-7 text-muted">{c.engage}</p>
+                  {/* Its own subgrid row, so the three actions share one line at desktop widths. */}
+                  <p className="mt-4 font-display text-sm">
+                    <Link href={c.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">{c.action}</Link>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
+          {/* Record-wide coverage, computed at build: one quiet line under all three columns. */}
+          <div className="mt-12 flex flex-col items-center gap-x-8 gap-y-2 border-y border-border py-4 text-center sm:mt-14 lg:flex-row lg:justify-center">
+            <p className="font-display text-xs text-faint">
+              Across the record
+            </p>
+            <ul className="tnum m-0 flex list-none flex-wrap items-baseline justify-center gap-x-8 gap-y-1 p-0 font-display text-sm text-muted">
+              {[
+                [summary.controlMeasures, "control clauses"],
+                [summary.events, "policy actions"],
+                [summary.financialCommitments, "financial commitments"],
+                [summary.projects, "projects"],
+              ].map(([n, label]) => (
+                <li key={label}>
+                  <span className="font-editorial text-lg text-foreground">{n}</span> {label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
 
       <FeaturedCase />
 
@@ -118,7 +273,7 @@ export default function Home() {
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="latest-heading" className="font-display text-base font-semibold">Latest research</h2>
             <Link href="/research" className="font-display text-sm text-accent underline underline-offset-4">
-              All research
+              Explore research
             </Link>
           </div>
           <ScrollReveal kind="cards" className="mt-6">
@@ -130,12 +285,13 @@ export default function Home() {
                   style={{ "--reveal-order": i } as React.CSSProperties}
                   className="flex min-w-0 flex-col border-t border-border-strong pt-4"
                 >
+                  <ResearchCover data-cover={item.href.split("/").pop()!} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw" className="mb-4" />
                   <p className="label">{item.category}</p>
                   <h3 className="mt-3 font-editorial text-[1.3125rem] leading-[1.22] text-balance text-foreground">
                     <Link href={item.href} className="hover:text-accent">{item.title}</Link>
                   </h3>
                   <p className="mt-auto pt-4 font-display text-xs text-faint">
-                    <time dateTime={item.date}>{formatDateLong(item.date)}</time>
+                    <time dateTime={item.date}>{formatDateLongUS(item.date)}</time>
                   </p>
                 </li>
               ))}
@@ -164,8 +320,9 @@ export default function Home() {
           <div className="title-block max-w-2xl">
             <h2 id="tools-heading" className="display-2 text-foreground">Explore</h2>
             <p className="mt-4 font-display text-[0.9375rem] leading-7 text-muted">
-              Policy actions, financing and industrial projects each link to the official document they come from. Amounts stay in their original currency.
+              Every record links to the document it comes from. Amounts stay in their original currency.
             </p>
+            <Link href="/explore" className="research-button-secondary mt-5">Explore the data</Link>
           </div>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
@@ -221,7 +378,7 @@ export default function Home() {
                   <ul className="mt-3 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 font-display text-sm text-muted">
                     <li>{legal.status.label}</li>
                     <li>
-                      <time dateTime={legal.event.date}>{formatDateLong(legal.event.date)}</time>
+                      <time dateTime={legal.event.date}>{formatDateLongUS(legal.event.date)}</time>
                     </li>
                     <li>
                       <Link href={`/controls/${legal.control.id}`} className="link-quiet">View clause</Link>
@@ -278,11 +435,9 @@ export default function Home() {
         <Container width="wide" className="py-14 sm:py-20">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-16">
             <div className="min-w-0">
-              <h2 id="method-heading" className="font-display text-base font-semibold">
-                How each analysis is built
-              </h2>
-              <ol className="m-0 mt-5 grid list-none gap-x-8 gap-y-6 p-0 sm:grid-cols-2 xl:grid-cols-4">
-                {layers.map(([name, note], i) => (
+              <h2 id="method-heading" className="display-3 text-foreground">Method and evidence</h2>
+              <ol className="m-0 mt-6 grid list-none gap-x-8 gap-y-6 p-0 sm:grid-cols-2 xl:grid-cols-4">
+                {framework.map(([name, note], i) => (
                   <li key={name} className="border-t border-border-strong pt-3">
                     <p className="font-display text-sm font-semibold">
                       <span aria-hidden className="tnum mr-2 text-accent">{i + 1}</span>
@@ -300,18 +455,12 @@ export default function Home() {
             </div>
 
             <div className="min-w-0 lg:border-l lg:border-border-strong lg:pl-12">
-              <h2 className="font-display text-base font-semibold">Research inquiries</h2>
+              <h2 className="display-3 text-foreground">Bring a question</h2>
               <p className="mt-4 font-display text-[0.9375rem] leading-7 text-muted">
-                For research collaboration or a commissioned analysis of critical-minerals policy or finance,
-                write to Benjamin Yang.
+                Every inquiry goes to the founder by email.
               </p>
               <p className="mt-5">
-                <a
-                  href="mailto:ben.yang@gwmail.gwu.edu?subject=Stratellar%20research%20inquiry"
-                  className="research-button-secondary"
-                >
-                  ben.yang@gwmail.gwu.edu
-                </a>
+                <Link href="/contact" className="research-button-secondary">Contact Stratellar</Link>
               </p>
             </div>
           </div>

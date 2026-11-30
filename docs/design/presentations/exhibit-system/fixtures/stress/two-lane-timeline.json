@@ -1,0 +1,106 @@
+{
+  "pattern": "two-lane-timeline",
+  "classification": "synthetic-demonstration",
+  "title": "Jurisdiction A's export controls come in three bursts, while Jurisdiction B's magnet tariff took 15 months to implement",
+  "subtitle": "Dated measures by jurisdiction, 2029–2032; one rule took effect on the day it was announced",
+  "annotation": "Dates share one scale; a same-day announcement and entry into force are drawn as one ringed marker, and the order of events across lanes does not show that one measure caused another.",
+  "source": "Synthetic stress fixture two-lane-timeline.json, constructed to test the maximum of 14 events, 26-character measure names, long lane names and coincident dates; no real measure or date is represented",
+  "layout": "wide",
+  "stress": [
+    "max-items",
+    "long-names",
+    "dense-labels",
+    "close-values",
+    "long-title"
+  ],
+  "visual_text": [
+    "Materials Y and Z rule",
+    "Magnet supply-chain tariff",
+    "announced 2 Apr 2029",
+    "effective 2 Apr 2029"
+  ],
+  "data": {
+    "lanes": [
+      {
+        "name": "Jurisdiction A, commerce ministry and customs administration",
+        "events": [
+          {
+            "label": "Materials Y and Z rule",
+            "date": "2029-01-10",
+            "kind": "announcement"
+          },
+          {
+            "label": "Materials Y and Z rule",
+            "date": "2029-05-15",
+            "kind": "effective"
+          },
+          {
+            "label": "Material W export licence",
+            "date": "2029-09-20",
+            "kind": "announcement"
+          },
+          {
+            "label": "Material W export licence",
+            "date": "2030-08-15",
+            "kind": "effective"
+          },
+          {
+            "label": "Rare-earth technology ban",
+            "date": "2030-11-20",
+            "kind": "announcement"
+          },
+          {
+            "label": "Rare-earth technology ban",
+            "date": "2031-03-25",
+            "kind": "effective"
+          },
+          {
+            "label": "Material V control list",
+            "date": "2032-02-10",
+            "kind": "announcement"
+          },
+          {
+            "label": "Review notice",
+            "date": "2032-05-01",
+            "kind": "implementation"
+          }
+        ]
+      },
+      {
+        "name": "Jurisdiction B, Bureau of Industry and Security and trade representative",
+        "events": [
+          {
+            "label": "Direct product rule",
+            "date": "2029-04-02",
+            "kind": "announcement"
+          },
+          {
+            "label": "Direct product rule",
+            "date": "2029-04-02",
+            "kind": "effective"
+          },
+          {
+            "label": "Magnet supply-chain tariff",
+            "date": "2029-12-08",
+            "kind": "announcement"
+          },
+          {
+            "label": "Magnet supply-chain tariff",
+            "date": "2030-10-15",
+            "kind": "effective"
+          },
+          {
+            "label": "Magnet supply-chain tariff",
+            "date": "2031-03-15",
+            "kind": "implementation"
+          },
+          {
+            "label": "Stockpile acquisition plan",
+            "date": "2032-02-20",
+            "kind": "announcement"
+          }
+        ]
+      }
+    ]
+  }
+}

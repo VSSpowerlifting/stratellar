@@ -184,7 +184,7 @@ function Comparison({ brief }: { brief: ControlBrief }) {
           Discuss licensing maintained Controls histories for your team’s workflow, or request a scoped analysis of a specific regulatory question.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-4">
-          <Link className="research-button-secondary" href="/about#contact-heading">Contact Stratellar</Link>
+          <Link className="research-button-secondary" href="/contact">Contact Stratellar</Link>
           <Link className="link-quiet text-sm" href="/data">View public data formats</Link>
         </div>
       </Section>
