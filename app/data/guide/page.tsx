@@ -101,7 +101,7 @@ export default function IntegrationGuidePage() {
             <li>
               <p>
                 Find its control clauses by filtering <C>/api/v1/control-measures</C> (or{" "}
-                <C>smpt-control-measures.csv</C>) on <C>eventId</C>. This event has {w.clauses.length} clauses. The
+                <C>stratellar-control-measures.csv</C>) on <C>eventId</C>. This event has {w.clauses.length} clauses. The
                 example follows clause {w.measure.clause}:{" "}
                 <a href={`/api/v1/control-measures/${w.measure.id}`} className="link-quiet"><C>/api/v1/control-measures/{w.measure.id}</C></a>.
               </p>
@@ -109,7 +109,7 @@ export default function IntegrationGuidePage() {
             <li>
               <p>
                 Read <C>measure.statusHistory</C> in order. The same entries are rows of{" "}
-                <C>smpt-control-status-history.csv</C>, where <C>sequence</C> counts from 0.
+                <C>stratellar-control-status-history.csv</C>, where <C>sequence</C> counts from 0.
               </p>
               <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Status history of the example clause">
                 <table className={table}>
@@ -206,12 +206,12 @@ export default function IntegrationGuidePage() {
         <section aria-labelledby="current" className="space-y-3">
           <h2 id="current" className={h2}>Status at the cutoff and the last recorded entry</h2>
           <p>
-            In <C>smpt-control-status-history.csv</C>, <C>isCurrent</C> is <C>true</C> on the last recorded entry of
+            In <C>stratellar-control-status-history.csv</C>, <C>isCurrent</C> is <C>true</C> on the last recorded entry of
             each clause. It is not evaluated against a date, so when a source has already announced a change that
             starts later, the last entry is that future change.
           </p>
           <p>
-            For legal status on the cutoff, use <C>smpt-control-measures.csv</C>. Its <C>statusAsOf</C> column carries
+            For legal status on the cutoff, use <C>stratellar-control-measures.csv</C>. Its <C>statusAsOf</C> column carries
             the cutoff, <C>currentStatus</C>, <C>currentStatusDate</C> and <C>currentStatusUntil</C> give the entry in
             effect on that date, and <C>scheduledStatus</C>, <C>scheduledStatusFrom</C> and{" "}
             <C>scheduledStatusUntil</C> give an announced change that has not started.
@@ -235,11 +235,11 @@ export default function IntegrationGuidePage() {
           <h2 id="gaps" className={h2}>Null dates, stated ends and missing records</h2>
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              A status entry with a <C>null</C> date has no date in its source. It counts as in effect only after an
-              earlier dated entry; it never moves a clause into effect on its own.
+              A status entry with a <C>null</C> date has no dated start in its source. The export can select it only
+              after an eligible dated entry in the recorded sequence. Its effective date remains unknown.
             </li>
             <li>
-              <C>until</C> is inclusive.{" "}
+              For a suspension or an in-force restriction, <C>until</C> includes the last day of the window. A scheduled entry uses <C>until</C> for its stated effective day.{" "}
               {w.latest.until ? (
                 <>
                   The example&apos;s suspension, with an <C>until</C> of {formatDate(w.latest.until)}, is still in effect

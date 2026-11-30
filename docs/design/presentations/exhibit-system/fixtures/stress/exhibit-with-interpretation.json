@@ -1,0 +1,92 @@
+{
+  "pattern": "exhibit-with-interpretation",
+  "classification": "synthetic-demonstration",
+  "title": "The Strategic Materials Fund added 12,450.0 to its authorisation while export credit cover fell by 9,810.0",
+  "subtitle": "Change in authorised and drawn amounts per programme between two cut-offs, CU million; statuses are never netted",
+  "annotation": "Changes run from −9,810.0 to 12,450.0, and two rows record no change in one column. Each note cites one row by number.",
+  "layout": "wide",
+  "source": "Synthetic stress fixture exhibit-with-interpretation.json, constructed to test six rows of mixed-sign changes across four orders of magnitude, zero changes and four notes at the 130-character limit",
+  "stress": [
+    "mixed-signs",
+    "extreme-range",
+    "max-items",
+    "negative-values"
+  ],
+  "visual_text": [
+    "READING THE TABLE",
+    "Strategic Materials Fund",
+    "−9,810.0",
+    "12,450.0",
+    "Drawn change"
+  ],
+  "data": {
+    "unit": "CU million, change between 2031-12-31 and 2032-12-31",
+    "dp": 1,
+    "columns": [
+      "Authorised change",
+      "Drawn change"
+    ],
+    "rows": [
+      {
+        "label": "Strategic Materials Fund",
+        "values": [
+          12450.0,
+          3.5
+        ]
+      },
+      {
+        "label": "Northern Basin guarantee",
+        "values": [
+          -380.2,
+          -12.0
+        ]
+      },
+      {
+        "label": "Coastal magnet grant line",
+        "values": [
+          0.4,
+          0.0
+        ]
+      },
+      {
+        "label": "Reserve purchase facility",
+        "values": [
+          -2.5,
+          145.8
+        ]
+      },
+      {
+        "label": "Lakeside equity window",
+        "values": [
+          61.0,
+          -61.0
+        ]
+      },
+      {
+        "label": "Export credit cover, oxide",
+        "values": [
+          -9810.0,
+          0.0
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "ref": 1,
+        "text": "The Fund's authorisation rose by 12,450.0 but only 3.5 more was drawn, so nearly all of the new authority is undrawn at cut-off."
+      },
+      {
+        "ref": 2,
+        "text": "The guarantee shrank in both columns; the source puts the lower drawn amount down to a scheduled repayment, not a cancellation."
+      },
+      {
+        "ref": 4,
+        "text": "Drawn rose by 145.8 while authorised fell by 2.5: the facility drew on authority granted before the first cut-off, not new money."
+      },
+      {
+        "ref": 6,
+        "text": "Export credit cover fell by 9,810.0 when one policy lapsed; nothing was drawn under it in either year, so drawn change is zero."
+      }
+    ]
+  }
+}

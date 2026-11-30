@@ -1,0 +1,76 @@
+{
+  "pattern": "duration-bars",
+  "classification": "synthetic-demonstration",
+  "title": "Licensing decisions took from the same day to almost four years; the slowest took 1,423 days from application to decision",
+  "subtitle": "Elapsed calendar days from application to licence decision, per applicant, longest first",
+  "annotation": "Elapsed time says nothing about which stage was delayed or why; two applications were decided on the day they were filed.",
+  "source": "Synthetic stress fixture duration-bars.json, constructed to test the maximum of ten items, 28-character names, a 0-to-1,423-day range and tied values; no real applicant is represented",
+  "stress": [
+    "max-items",
+    "long-names",
+    "extreme-range",
+    "close-values"
+  ],
+  "visual_text": [
+    "Northern Rare Earth Refining",
+    "1,423 days",
+    "0 days",
+    "Elapsed days, application to licence decision"
+  ],
+  "data": {
+    "fromLabel": "Application",
+    "toLabel": "Licence decision",
+    "items": [
+      {
+        "label": "Northern Rare Earth Refining",
+        "from": "2029-01-08",
+        "to": "2032-12-01"
+      },
+      {
+        "label": "Applicant B, magnet maker",
+        "from": "2030-02-11",
+        "to": "2031-07-30"
+      },
+      {
+        "label": "Applicant C, alloy producer",
+        "from": "2030-06-01",
+        "to": "2031-01-15"
+      },
+      {
+        "label": "Applicant D, recycler",
+        "from": "2031-03-03",
+        "to": "2031-07-01"
+      },
+      {
+        "label": "Applicant E, trading house",
+        "from": "2031-04-14",
+        "to": "2031-08-12"
+      },
+      {
+        "label": "Applicant F, separation site",
+        "from": "2031-05-05",
+        "to": "2031-06-04"
+      },
+      {
+        "label": "Applicant G, catalyst maker",
+        "from": "2031-09-01",
+        "to": "2031-09-08"
+      },
+      {
+        "label": "Applicant H, research lab",
+        "from": "2032-01-10",
+        "to": "2032-01-11"
+      },
+      {
+        "label": "Applicant I, defence firm",
+        "from": "2032-02-02",
+        "to": "2032-02-02"
+      },
+      {
+        "label": "Applicant J, battery maker",
+        "from": "2032-03-09",
+        "to": "2032-03-09"
+      }
+    ]
+  }
+}

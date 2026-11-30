@@ -13,7 +13,7 @@
 // `reviewDeck` is pure so it is unit-tested without the CLI.
 import fs from "node:fs";
 import path from "node:path";
-import { loadDeckSpec, loadFixture, loadRegistry, type PatternSpec } from "./registry";
+import { EDITORIAL_KINDS, loadDeckSpec, loadFixture, loadRegistry, type PatternSpec } from "./registry";
 import { DEMO_DECK_SPEC, REPO } from "./paths";
 
 export type Severity = "HOLD" | "REVIEW" | "INFO";
@@ -138,6 +138,14 @@ export function normaliseManifest(
   if ("cover_lines" in o) {
     const slides = list.map((s, i): ReviewSlide => {
       const so = (s ?? {}) as Record<string, unknown>;
+      // Divider and statement slides carry words only: structural, but their titles still count for duplicates.
+      const editorial = asStr(so.kind);
+      if (editorial) {
+        if (!(EDITORIAL_KINDS as readonly string[]).includes(editorial)) {
+          findings.push({ severity: "HOLD", rule: "editorial-kind", slide: i + 2, message: `unknown editorial slide kind "${editorial}"` });
+        }
+        return { index: i + 2, title: asStr(so.title) ?? "", kind: editorial, structural: true };
+      }
       const stem = String(so.fixture ?? "");
       let f: ReturnType<typeof fixtureLoader> | undefined;
       try {
@@ -223,6 +231,17 @@ export function reviewSlides(slides: readonly ReviewSlide[], shape: DeckReview["
     if (tableish && !s.tableReason) add("REVIEW", "table-reason", `table-type exhibit (${s.kind}) without a recorded reason a chart would not serve`, s.index);
     if (shape !== "deck-spec" && !s.family) add("INFO", "unmapped-kind", `kind "${s.kind}" matches no registry pattern`, s.index);
   }
+
+  // A divider announces a section: it needs a headline and at least one exhibit before the next structural slide.
+  slides.forEach((s, i) => {
+    if (s.kind !== "divider" && s.kind !== "statement") return;
+    if (!s.title.trim()) add("HOLD", "title", `${s.kind} slide has no headline`, s.index);
+    if (s.kind !== "divider") return;
+    const next = slides[i + 1];
+    if (!next || next.structural) add("REVIEW", "empty-section", "divider is not followed by an exhibit slide", s.index);
+  });
+  const statements = slides.filter((s) => s.kind === "statement");
+  if (statements.length > 1) add("REVIEW", "statement-count", `${statements.length} statement slides; a deck carries one governing statement`, statements[1].index);
 
   // Runs of the same exhibit family (or kind, when unmapped) across content slides.
   const content = slides.filter((s) => !s.structural);

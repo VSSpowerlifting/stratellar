@@ -1,0 +1,26 @@
+{
+  "pattern": "sources-and-uses",
+  "classification": "synthetic-demonstration",
+  "title": "Export-credit-backed debt carries 70% of the Kestrel Ridge package; vendor finance is under 0.5%",
+  "subtitle": "Financing plan at financial close of one demonstration separation project, CU million, one decimal",
+  "annotation": "Both columns total 1,700.0. Sponsor equity and vendor finance are private capital and are not public support; the grant is conditional on commissioning.",
+  "source": "Synthetic stress fixture sources-and-uses.json, constructed to test four components per side, long instrument names and a component under 0.5% of the total",
+  "stress": ["max-items", "long-names", "extreme-range", "close-values"],
+  "visual_text": ["Vendor financing", "Contingency", "Total 1,700.0 on each side"],
+  "data": {
+    "unit": "CU million, nominal",
+    "dp": 1,
+    "sources": [
+      { "label": "Senior secured term loan with export credit agency cover (tranches A and B)", "value": 1184.0 },
+      { "label": "Sponsor equity, Kestrel Ridge Holdings and minority partners", "value": 412.5 },
+      { "label": "Conditional public grant, critical minerals production programme", "value": 96.0 },
+      { "label": "Vendor financing", "value": 7.5 }
+    ],
+    "uses": [
+      { "label": "Construction of the separation and refining plant, including utilities and site works", "value": 1021.0 },
+      { "label": "Long-lead equipment (solvent extraction trains, calciners)", "value": 488.0 },
+      { "label": "Capitalised interest during construction", "value": 112.5 },
+      { "label": "Contingency", "value": 78.5 }
+    ]
+  }
+}

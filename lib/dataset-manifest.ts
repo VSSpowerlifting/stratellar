@@ -55,17 +55,17 @@ export type ManifestJoin = {
 const JSON_HEADERS = "application/json; charset=utf-8";
 
 const collections: ManifestCollection[] = [
-  { key: "events", label: "Policy events", idPrefix: null, json: "/api/v1/events", record: "/api/v1/events/{id}", csv: { url: "/api/export/events.csv", filename: "smpt-events.csv" }, recordBundlesSources: true },
-  { key: "framing", label: "Framing claims", idPrefix: "fc-", json: "/api/v1/framing", record: null, csv: { url: "/api/export/framing.csv", filename: "smpt-framing.csv" }, recordBundlesSources: false },
-  { key: "materials", label: "Materials", idPrefix: null, json: "/api/v1/materials", record: null, csv: { url: "/api/export/materials.csv", filename: "smpt-materials.csv" }, recordBundlesSources: false },
-  { key: "jurisdictions", label: "Jurisdictions (served as actors)", idPrefix: null, json: "/api/v1/actors", record: null, csv: { url: "/api/export/jurisdictions.csv", filename: "smpt-jurisdictions.csv" }, recordBundlesSources: false },
-  { key: "sources", label: "Source register", idPrefix: "src-", json: "/api/v1/sources", record: null, csv: { url: "/api/export/sources.csv", filename: "smpt-sources.csv" }, recordBundlesSources: false },
-  { key: "financialCommitments", label: "Financial commitments", idPrefix: "fin-", json: "/api/v1/financial-commitments", record: "/api/v1/financial-commitments/{id}", csv: { url: "/api/export/financial-commitments.csv", filename: "smpt-financial-commitments.csv" }, recordBundlesSources: true },
-  { key: "controlMeasures", label: "Control clauses", idPrefix: "ctl-", json: "/api/v1/control-measures", record: "/api/v1/control-measures/{id}", csv: { url: "/api/export/control-measures.csv", filename: "smpt-control-measures.csv" }, recordBundlesSources: true },
-  { key: "organizations", label: "Organizations", idPrefix: "org-", json: "/api/v1/organizations", record: "/api/v1/organizations/{id}", csv: { url: "/api/export/organizations.csv", filename: "smpt-organizations.csv" }, recordBundlesSources: true },
-  { key: "projects", label: "Projects", idPrefix: "prj-", json: "/api/v1/projects", record: "/api/v1/projects/{id}", csv: { url: "/api/export/projects.csv", filename: "smpt-projects.csv" }, recordBundlesSources: true },
-  { key: "programmes", label: "Programmes", idPrefix: "prg-", json: "/api/v1/programmes", record: "/api/v1/programmes/{id}", csv: { url: "/api/export/programmes.csv", filename: "smpt-programmes.csv" }, recordBundlesSources: true },
-  { key: "projectDesignations", label: "Project designations", idPrefix: "dsg-", json: "/api/v1/project-designations", record: "/api/v1/project-designations/{id}", csv: { url: "/api/export/project-designations.csv", filename: "smpt-project-designations.csv" }, recordBundlesSources: true },
+  { key: "events", label: "Policy events", idPrefix: null, json: "/api/v1/events", record: "/api/v1/events/{id}", csv: { url: "/api/export/events.csv", filename: "stratellar-events.csv" }, recordBundlesSources: true },
+  { key: "framing", label: "Framing claims", idPrefix: "fc-", json: "/api/v1/framing", record: null, csv: { url: "/api/export/framing.csv", filename: "stratellar-framing.csv" }, recordBundlesSources: false },
+  { key: "materials", label: "Materials", idPrefix: null, json: "/api/v1/materials", record: null, csv: { url: "/api/export/materials.csv", filename: "stratellar-materials.csv" }, recordBundlesSources: false },
+  { key: "jurisdictions", label: "Jurisdictions (served as actors)", idPrefix: null, json: "/api/v1/actors", record: null, csv: { url: "/api/export/jurisdictions.csv", filename: "stratellar-jurisdictions.csv" }, recordBundlesSources: false },
+  { key: "sources", label: "Source register", idPrefix: "src-", json: "/api/v1/sources", record: null, csv: { url: "/api/export/sources.csv", filename: "stratellar-sources.csv" }, recordBundlesSources: false },
+  { key: "financialCommitments", label: "Financial commitments", idPrefix: "fin-", json: "/api/v1/financial-commitments", record: "/api/v1/financial-commitments/{id}", csv: { url: "/api/export/financial-commitments.csv", filename: "stratellar-financial-commitments.csv" }, recordBundlesSources: true },
+  { key: "controlMeasures", label: "Control clauses", idPrefix: "ctl-", json: "/api/v1/control-measures", record: "/api/v1/control-measures/{id}", csv: { url: "/api/export/control-measures.csv", filename: "stratellar-control-measures.csv" }, recordBundlesSources: true },
+  { key: "organizations", label: "Organizations", idPrefix: "org-", json: "/api/v1/organizations", record: "/api/v1/organizations/{id}", csv: { url: "/api/export/organizations.csv", filename: "stratellar-organizations.csv" }, recordBundlesSources: true },
+  { key: "projects", label: "Projects", idPrefix: "prj-", json: "/api/v1/projects", record: "/api/v1/projects/{id}", csv: { url: "/api/export/projects.csv", filename: "stratellar-projects.csv" }, recordBundlesSources: true },
+  { key: "programmes", label: "Programmes", idPrefix: "prg-", json: "/api/v1/programmes", record: "/api/v1/programmes/{id}", csv: { url: "/api/export/programmes.csv", filename: "stratellar-programmes.csv" }, recordBundlesSources: true },
+  { key: "projectDesignations", label: "Project designations", idPrefix: "dsg-", json: "/api/v1/project-designations", record: "/api/v1/project-designations/{id}", csv: { url: "/api/export/project-designations.csv", filename: "stratellar-project-designations.csv" }, recordBundlesSources: true },
   { key: "projectMilestones", label: "Reviewed project milestones", idPrefix: "mil-", json: "/api/v1/project-milestones", record: null, csv: null, recordBundlesSources: false },
 ];
 
@@ -180,7 +180,7 @@ export function buildDatasetManifest() {
         "sources.datePublished": "The source document's publication date; null when the source states none.",
         "sources.dateAccessed": "Date the source was read for this corpus.",
         "statusHistory[].date": "Date that status took effect, per its source; null when the source gives no date.",
-        "statusHistory[].until": "Stated end of that status, inclusive: for scheduled, the date it is due to take effect; for a suspension, its end; for a measure in force, its expiry. Null when none is stated.",
+        "statusHistory[].until": "For scheduled status, the stated effective day. For suspension or an in-force restriction, the last day of the window, inclusive. Null when the source gives no date.",
       },
     },
     coverage: {
@@ -206,7 +206,7 @@ export function buildDatasetManifest() {
     counts,
     fullExport: {
       url: "/api/export/dataset.json",
-      filename: "smpt-dataset.json",
+      filename: "stratellar-dataset.json",
       note: "Every collection in counts, plus capitalControlSummary and capitalIntelligenceSummary.",
     },
     formats: {
@@ -217,13 +217,13 @@ export function buildDatasetManifest() {
     histories: [
       {
         key: "financialStatusHistory",
-        csv: { url: "/api/export/financial-status-history.csv", filename: "smpt-financial-status-history.csv" },
+        csv: { url: "/api/export/financial-status-history.csv", filename: "stratellar-financial-status-history.csv" },
         joinsTo: "financialCommitments",
         isCurrent: "Marks the last recorded entry of each history. It is not evaluated against a date.",
       },
       {
         key: "controlStatusHistory",
-        csv: { url: "/api/export/control-status-history.csv", filename: "smpt-control-status-history.csv" },
+        csv: { url: "/api/export/control-status-history.csv", filename: "stratellar-control-status-history.csv" },
         joinsTo: "controlMeasures",
         isCurrent: "Marks the last recorded entry, which can be a scheduled change. For legal status on legalStatusAsOf use the control-measures CSV statusAsOf, currentStatus, currentStatusDate and currentStatusUntil, and its separate scheduledStatus, scheduledStatusFrom and scheduledStatusUntil.",
       },
@@ -238,7 +238,7 @@ export function buildDatasetManifest() {
     outOfCorpusFields,
     controlStatus: {
       asOfDate: site.legalStatusAsOf,
-      inEffect: "The last dated status entry on or before the as-of date. An undated entry takes effect only after an earlier dated entry.",
+      inEffect: "The last dated status entry on or before the as-of date. An undated entry can follow an eligible dated entry in the recorded sequence. Its effective date remains unknown.",
       scheduled: "The first status entry dated after the as-of date. It is not in effect yet.",
       notYetEffective: "When no entry is in effect on the as-of date, the control-measures CSV currentStatus columns show the first recorded entry and the scheduled columns show the first future entry, so both can describe the same entry. Compare currentStatusDate with statusAsOf.",
       statedEnd: "until is inclusive: a status whose until equals the as-of date is still in effect. A passed end with no later entry means the corpus records no operative status after it; it does not infer renewal or expiry.",
@@ -247,7 +247,7 @@ export function buildDatasetManifest() {
       rulesUrl: "/methodology#capital-counting",
       summaryUrl: "/api/v1/capital-control/summary",
       rules: [
-        "Do not add every amount: a package and its part_of components, and an authority and the rows drawn_from it, describe the same money.",
+        "Check partOf and drawnFrom before summing. Package components and draws against an authority can overlap amounts recorded on their parent rows.",
         "Keep amounts in their source currency (amount.currency); nothing is converted.",
         "Keep instruments apart (instrument): a grant, loan and equity stake are not summed together.",
         "Only the commitment value role (valueRole) is summed; envelopes, appropriations and lending authorities are listed.",
@@ -257,6 +257,7 @@ export function buildDatasetManifest() {
     },
     outOfScope: [
       { key: "markets", note: "Published price series are a separate research-data layer at /markets with their own releases, terms and validator; they are not part of this corpus and never join to its records." },
+      { key: "controlsSnapshot", note: "The issued Controls research ZIP at /api/export/controls-snapshot.zip has its own pinned manifest, legal-status cutoff and checksums." },
       { key: "watchlist", note: "Monitored sources at /api/v1/watchlist are a work register, not corpus records, and are not counted." },
     ],
   };
