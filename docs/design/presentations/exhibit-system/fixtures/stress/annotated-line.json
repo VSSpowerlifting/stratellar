@@ -1,0 +1,143 @@
+{
+  "pattern": "annotated-line",
+  "classification": "synthetic-demonstration",
+  "stress": [
+    "long-names",
+    "max-items",
+    "long-title",
+    "long-source-note"
+  ],
+  "title": "Oxide shipments fell by more than half to 1,702 tonnes within five months of licensing, then recovered to 3,096 by December 2030",
+  "subtitle": "Monthly separated rare-earth oxide shipments, tonnes, 2029-01 to 2030-12; vertical axis 1,500 to 4,000 (not zero-based)",
+  "annotation": "Three dated measures fall within seven weeks of one another; the chart fixes their order against the series, not which of them, if any, moved shipments.",
+  "source": "Synthetic stress fixture annotated-line.json, constructed to test 24 monthly points with three closely spaced, long event labels; figures, measures and dates are invented and do not describe any jurisdiction, customs series or company disclosure",
+  "layout": "wide",
+  "visual_text": [
+    "Provisional licensing requirement for heavy rare-earth oxide exports published",
+    "2029-09-12",
+    "1,702",
+    "3,096",
+    "Licensing requirement takes effect for all listed oxides and carbonates"
+  ],
+  "data": {
+    "unit": "Tonnes per month, separated oxide shipments",
+    "dp": 0,
+    "axisMin": 1500,
+    "axisMax": 4000,
+    "majorUnit": 500,
+    "tickEvery": 3,
+    "points": [
+      {
+        "date": "2029-01-01",
+        "value": 3412
+      },
+      {
+        "date": "2029-02-01",
+        "value": 3388
+      },
+      {
+        "date": "2029-03-01",
+        "value": 3450
+      },
+      {
+        "date": "2029-04-01",
+        "value": 3502
+      },
+      {
+        "date": "2029-05-01",
+        "value": 3476
+      },
+      {
+        "date": "2029-06-01",
+        "value": 3530
+      },
+      {
+        "date": "2029-07-01",
+        "value": 3611
+      },
+      {
+        "date": "2029-08-01",
+        "value": 3580
+      },
+      {
+        "date": "2029-09-01",
+        "value": 3498
+      },
+      {
+        "date": "2029-10-01",
+        "value": 3205
+      },
+      {
+        "date": "2029-11-01",
+        "value": 2870
+      },
+      {
+        "date": "2029-12-01",
+        "value": 2410
+      },
+      {
+        "date": "2030-01-01",
+        "value": 1986
+      },
+      {
+        "date": "2030-02-01",
+        "value": 1750
+      },
+      {
+        "date": "2030-03-01",
+        "value": 1702
+      },
+      {
+        "date": "2030-04-01",
+        "value": 1815
+      },
+      {
+        "date": "2030-05-01",
+        "value": 2044
+      },
+      {
+        "date": "2030-06-01",
+        "value": 2290
+      },
+      {
+        "date": "2030-07-01",
+        "value": 2512
+      },
+      {
+        "date": "2030-08-01",
+        "value": 2705
+      },
+      {
+        "date": "2030-09-01",
+        "value": 2860
+      },
+      {
+        "date": "2030-10-01",
+        "value": 2931
+      },
+      {
+        "date": "2030-11-01",
+        "value": 3010
+      },
+      {
+        "date": "2030-12-01",
+        "value": 3096
+      }
+    ],
+    "events": [
+      {
+        "date": "2029-09-12",
+        "label": "Provisional licensing requirement for heavy rare-earth oxide exports published"
+      },
+      {
+        "date": "2029-10-01",
+        "label": "Licensing requirement takes effect for all listed oxides and carbonates",
+        "highlight": true
+      },
+      {
+        "date": "2029-10-28",
+        "label": "First licences issued under the general-licence procedure"
+      }
+    ]
+  }
+}

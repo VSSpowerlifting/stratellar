@@ -11,7 +11,7 @@ Version 1.0 · 24 November 2026 · See the [production cutover record](STRATELLA
 | Source of truth in code | `lib/site.ts` (name, descriptor, tagline), `lib/brand-mark.ts` (mark), `app/globals.css` (colour), `docs/design/publication-tokens.json` (off-site colour) |
 | Asset build | `npm run brand:build` regenerates the brand artwork and the copies the site serves |
 
-Stratellar is a publishing name. It is not described anywhere as an incorporated company, a firm with clients or a licensed adviser. Trademark clearance and domain acquisition are separate launch dependencies and are not established by this document.
+The company is Stratellar LLC; public copy uses "Stratellar" and gives the legal name in the footer, About, contact and publisher metadata. Copy does not name or imply clients, describe staff the company does not have, or present Stratellar as a licensed or regulated adviser. (Until 28 November 2026 this document described Stratellar only as a publishing name.) Trademark clearance and domain acquisition are separate launch dependencies and are not established by this document.
 
 ![Brand overview](../../brand/brand-overview.png)
 
@@ -112,7 +112,7 @@ Malachite stays the brand's one green. The rebrand adds a dark ground and four s
 
 Rules of use:
 
-1. The site is a light sheet. Seam is for covers, social artwork, document title pages and reversed lockups. It is not an interface theme.
+1. The site is a light sheet. Seam is for covers, social artwork, document title pages and reversed lockups. On the website it appears in three places only, all on the firm pages: the opening cover (`FirmCover`) on Intelligence and Advisory, the closing band (`CallBand`) on Intelligence, Advisory, and About, and the closing strata band on Contact. The homepage, About, and Contact open on the light sheet (the homepage with a centered title block, About and Contact with `FirmHead`). Data workspaces, record pages and research articles stay on the light sheet. Seam is not an interface theme.
 2. One green per composition carries meaning. On a light ground that is Malachite; on Seam it is Malachite Light.
 3. Status colours (Hematite, Ochre) keep the meanings the data pages already give them. They are never decoration.
 4. Chart series colours come from the categorical set in `docs/design/publication-tokens.json` and `components/markets/types.ts`. Brand colours do not replace them.
@@ -151,7 +151,7 @@ Measured contrast (WCAG 2.x):
 - **Hairlines.** One-pixel rules in Rule or Rule strong separate content. Shadows are not used.
 - **Strata bands.** Covers and social cards carry a band of beds built with the same construction as the mark (`markerBed` with a wide width and an off-centre fault). A band always includes exactly one marker bed and one fault. It runs along an edge and never sits behind text.
 - **Spacing.** A 4 px base. Lockup gaps, card padding and cover margins are multiples of it; covers use 64 px margins at 1200 px wide and scale proportionally.
-- **Photography.** Documentary images with registered provenance only, as the automatic cover policy requires. No stock mining imagery, no synthetic imagery, no geographically misleading photographs.
+- **Photography.** Documentary images with registered provenance only, as the automatic cover policy requires. No stock mining imagery, no synthetic imagery, no geographically misleading photographs. Firm pages take theirs from `firmPhotographs` in `lib/photography.ts` through `FirmPlate`: one photograph on the Intelligence cover, one on the Advisory cover, and one beside the evidence links on About, each a local crop with a caption naming the site, place, date, photographer, and license. A cover photograph sits beside the type from 1024 px and after the actions below that. Color stays as photographed, and nothing is laid over the image. A photograph of a place that is not the page's subject carries the registry's `limits` sentence in its caption.
 - **Charts.** Unchanged. Exhibits keep their plate ground, direct labels, source lines and status vocabulary.
 
 ## 6. Voice

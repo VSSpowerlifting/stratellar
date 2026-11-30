@@ -4,8 +4,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 
 import { renderGalleryHtml, previewHref } from "../scripts/exhibit-system/gallery-index";
 import {
@@ -22,9 +23,10 @@ import {
   STATUS_TAXONOMY,
 } from "../scripts/exhibit-system/integrity";
 import { reviewDeck, reviewSlides, SLIDE_CAP, type ReviewSlide } from "../scripts/exhibit-system/deck-review";
-import { loadDeckSpec, loadFixture, loadRegistry, parseFixture, registryJson } from "../scripts/exhibit-system/registry";
+import { isEditorialSlide, loadDeckSpec, loadFixture, loadRegistry, parseFixture, registryJson } from "../scripts/exhibit-system/registry";
 import { RENDERERS } from "../scripts/exhibit-system/renderers";
 import { selectPatterns } from "../scripts/exhibit-system/select";
+import { checkStressFixtures, loadStressFixtures, STRESS_DIMENSIONS } from "../scripts/exhibit-system/stress";
 
 const SYSTEM = "docs/design/presentations/exhibit-system";
 const registry = loadRegistry();
@@ -75,7 +77,10 @@ test("synthetic fixtures name no SMPT organization, project, programme, jurisdic
   }
   assert.ok(names.size > 50, "seed names loaded");
   const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const fixtures = readdirSync(resolve(`${SYSTEM}/fixtures`)).filter((f) => f.endsWith(".json"));
+  const fixtures = [
+    ...readdirSync(resolve(`${SYSTEM}/fixtures`)).filter((f) => f.endsWith(".json")),
+    ...readdirSync(resolve(`${SYSTEM}/fixtures/stress`)).filter((f) => f.endsWith(".json")).map((f) => `stress/${f}`),
+  ];
   for (const f of fixtures) {
     const text = read(`${SYSTEM}/fixtures/${f}`);
     for (const n of names) assert.doesNotMatch(text, new RegExp(`\\b${escape(n)}\\b`, "i"), `${f} mentions seed name "${n}"`);
@@ -216,4 +221,77 @@ test("editability evidence covers both decks, current hashes, zero raster, Power
     registry.map((p) => p.id),
     "gallery slide order follows the registry",
   );
+});
+
+// Editorial slides: dividers and one closing statement give a synthetic deck its sequence.
+const deckFile = (slides: unknown[]): string => {
+  const dir = mkdtempSync(join(tmpdir(), "exhibit-deck-"));
+  const file = join(dir, "deck.json");
+  writeFileSync(file, JSON.stringify({ title: "A synthetic deck", cover_lines: ["Synthetic demonstration"], slides }));
+  return file;
+};
+
+test("deck spec accepts dividers and statements and rejects malformed editorial slides", () => {
+  const spec = loadDeckSpec();
+  const editorial = spec.slides.filter(isEditorialSlide);
+  assert.ok(editorial.some((s) => s.kind === "divider"), "demo deck has section dividers");
+  assert.equal(editorial.filter((s) => s.kind === "statement").length, 1, "demo deck closes on one statement");
+  assert.ok(isEditorialSlide(spec.slides.at(-1)!) && (spec.slides.at(-1) as { kind: string }).kind === "statement", "the statement is the last slide");
+
+  const divider = { kind: "divider", marker: "Part 1 of 2", title: "What has been committed", lines: ["One line"] };
+  assert.equal(loadDeckSpec(deckFile([divider, { fixture: "ranked-bar", label: "Comparison" }])).slides.length, 2);
+  assert.equal(loadDeckSpec(deckFile([{ kind: "statement", title: "A closing finding", lines: [] }])).slides.length, 1, "the marker is optional");
+  assert.throws(() => loadDeckSpec(deckFile([{ ...divider, kind: "agenda" }])), /kind/);
+  assert.throws(() => loadDeckSpec(deckFile([{ ...divider, fixture: "ranked-bar" }])), /cannot also name a fixture/);
+  assert.throws(() => loadDeckSpec(deckFile([{ ...divider, lines: ["1", "2", "3", "4", "5"] }])), /at most four lines/);
+  assert.throws(() => loadDeckSpec(deckFile([{ kind: "divider", marker: "Part 1", lines: [] }])), /title/);
+});
+
+test("deck review holds an untitled editorial slide and flags an empty section or a second statement", () => {
+  const exhibit = { fixture: "ranked-bar", label: "Comparison" };
+  const divider = (title: string) => ({ kind: "divider", marker: "Part", title, lines: [] });
+  const statement = (title: string) => ({ kind: "statement", title, lines: [] });
+  const found = (slides: unknown[]) =>
+    reviewDeck({ title: "A synthetic deck", cover_lines: [], slides }).findings.map((f) => `${f.severity}:${f.rule}`);
+  assert.deepEqual(found([divider("What has been committed"), exhibit, statement("Committed capital runs ahead of drawn capital")]), []);
+  assert.ok(found([divider(""), exhibit]).includes("HOLD:title"));
+  assert.ok(found([{ kind: "agenda", title: "Contents", lines: [] }, exhibit]).includes("HOLD:editorial-kind"));
+  assert.ok(found([divider("What has been committed"), divider("Where the capital goes"), exhibit]).includes("REVIEW:empty-section"));
+  assert.ok(found([exhibit, divider("What the decision rests on")]).includes("REVIEW:empty-section"), "a divider cannot close the deck");
+  assert.ok(found([exhibit, statement("First closing finding of this deck"), statement("Second closing finding of this deck")]).includes("REVIEW:statement-count"));
+});
+
+test("committed decks record editorial slides as text-only, with the words the verifier checks", () => {
+  type Deck = { file: string; slides: { slide: number; pattern: string; visual_text?: string[]; elements: { name: string; tier: string; kind: string }[] }[] };
+  const decks = json<{ decks: Deck[] }>(`${SYSTEM}/element-manifest.json`).decks;
+  const demo = decks.find((d) => d.file.endsWith("demo-deck.pptx"))!;
+  const editorial = demo.slides.filter((s) => s.pattern === "divider" || s.pattern === "statement");
+  assert.equal(editorial.length, loadDeckSpec().slides.filter(isEditorialSlide).length);
+  for (const s of editorial) {
+    assert.ok(s.visual_text && s.visual_text.length > 0, `slide ${s.slide}: visual_text`);
+    assert.ok(s.elements.every((e) => e.kind === "text" || e.kind === "shape"), `slide ${s.slide}: words and rules only`);
+    assert.ok(s.elements.some((e) => e.name === (s.pattern === "divider" ? "frame:divider-title" : "frame:statement")), `slide ${s.slide}: named headline`);
+  }
+  const gallery = decks.find((d) => d.file.endsWith("exhibit-gallery.pptx"))!;
+  assert.ok(gallery.slides.every((s) => s.pattern !== "divider" && s.pattern !== "statement"), "the gallery holds patterns only");
+});
+
+test("every pattern has a stress fixture that passes the same contract and integrity rules", () => {
+  const stress = loadStressFixtures();
+  assert.deepEqual(checkStressFixtures(stress, registry), []);
+  assert.equal(stress.length, registry.length, "one stress fixture per pattern");
+  const used = new Set(stress.flatMap((s) => s.dimensions));
+  for (const d of STRESS_DIMENSIONS) assert.ok(used.has(d), `no stress fixture tests ${d}`);
+  for (const s of stress) assert.equal(s.fixture.classification, "synthetic-demonstration");
+});
+
+test("stress checks report a missing fixture, a wrong stem and broken data", () => {
+  const base = loadFixture("ranked-bar");
+  const one = [{ stem: "ranked-bar", dimensions: ["long-names" as const], fixture: base }];
+  assert.ok(checkStressFixtures(one, registry).some((p) => /no stress fixture/.test(p)), "uncovered patterns are listed");
+  const only = registry.filter((p) => p.id === "ranked-bar");
+  assert.deepEqual(checkStressFixtures(one, only), []);
+  assert.ok(checkStressFixtures([{ ...one[0], stem: "other" }], only).some((p) => /file stem/.test(p)));
+  assert.ok(checkStressFixtures([{ ...one[0], fixture: { ...base, data: {} } }], only).length > 0, "a contract violation is a problem");
+  assert.ok(checkStressFixtures([{ ...one[0], fixture: { ...base, source: "Company filings" } }], only).some((p) => /synthetic/.test(p)));
 });

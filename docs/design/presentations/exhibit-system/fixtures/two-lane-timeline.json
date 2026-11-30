@@ -1,7 +1,7 @@
 {
   "pattern": "two-lane-timeline",
   "classification": "synthetic-demonstration",
-  "title": "Jurisdiction B's measures bunch into 2031 while Jurisdiction A's run from 2030 to 2032",
+  "title": "Jurisdiction A's measures bunch into 2031 while Jurisdiction B's run evenly from 2030 to 2032",
   "subtitle": "Dated measures by jurisdiction, announcement, effective and implementation dates, 2030–2032",
   "annotation": "Dates share one scale; the order of events across lanes does not show that one measure caused another.",
   "source": "Synthetic fixture two-lane-timeline.json, constructed for the exhibit gallery",

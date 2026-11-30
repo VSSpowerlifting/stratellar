@@ -1,0 +1,118 @@
+{
+  "pattern": "sensitivity-grid",
+  "classification": "synthetic-demonstration",
+  "title": "Below a price of 85 the illustrative result is positive only at a 5% cost of capital",
+  "subtitle": "Model output: net present value of a demonstration refinery, CU million, by realised oxide price and cost of capital",
+  "annotation": "Each cell is one model run with both drivers set as shown; intervals on both axes are uneven. Results range from −672.9 to 823.6; shading scales the positive results to 823.6, and negative results are unshaded, with the figure in red.",
+  "source": "Synthetic stress fixture sensitivity-grid.json, constructed to test a 7 × 7 grid, long driver names, uneven intervals, mixed signs and a near-zero cell",
+  "stress": [
+    "max-items",
+    "long-names",
+    "mixed-signs",
+    "extreme-range"
+  ],
+  "visual_text": [
+    "Model output — illustrative",
+    "Realised NdPr oxide price, CU per kg, delivered basis",
+    "−672.9",
+    "823.6",
+    "Base case: 85, 8.0%"
+  ],
+  "data": {
+    "unit": "CU million, model output",
+    "dp": 1,
+    "rowDriver": {
+      "name": "Realised NdPr oxide price, CU per kg, delivered basis",
+      "values": [
+        "55",
+        "65",
+        "75",
+        "85",
+        "95",
+        "110",
+        "130"
+      ]
+    },
+    "colDriver": {
+      "name": "Weighted average cost of capital, real, post-tax",
+      "values": [
+        "5.0%",
+        "6.5%",
+        "8.0%",
+        "9.5%",
+        "11.0%",
+        "12.5%",
+        "15.0%"
+      ]
+    },
+    "cells": [
+      [
+        -287.9,
+        -345.6,
+        -403.4,
+        -461.1,
+        -518.9,
+        -576.6,
+        -672.9
+      ],
+      [
+        -114.9,
+        -172.6,
+        -230.4,
+        -288.1,
+        -345.9,
+        -403.6,
+        -499.9
+      ],
+      [
+        42.6,
+        -15.2,
+        -72.9,
+        -130.7,
+        -188.4,
+        -246.2,
+        -342.4
+      ],
+      [
+        184.6,
+        126.8,
+        69.1,
+        0.4,
+        -46.4,
+        -104.2,
+        -200.4
+      ],
+      [
+        326.6,
+        268.8,
+        211.1,
+        153.3,
+        95.6,
+        37.8,
+        -58.4
+      ],
+      [
+        539.6,
+        481.9,
+        424.1,
+        366.4,
+        308.6,
+        250.9,
+        154.6
+      ],
+      [
+        823.6,
+        765.8,
+        708.1,
+        650.3,
+        592.6,
+        534.8,
+        438.6
+      ]
+    ],
+    "base": {
+      "row": "85",
+      "col": "8.0%"
+    }
+  }
+}

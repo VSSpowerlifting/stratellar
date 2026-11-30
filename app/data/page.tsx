@@ -123,11 +123,11 @@ export default function DataPage() {
         <div>
           <h2 id="controls-snapshot-heading" className="font-display text-base font-semibold text-foreground">Export controls snapshot</h2>
           <p className="mt-2 max-w-prose text-sm leading-6 text-muted">
-            Download the issued historical snapshot of {PUBLIC_CONTROLS_DOWNLOAD_CLAUSES} export-control clauses with linked policy events, dated status histories, and sources.
+            Download the issued snapshot of {PUBLIC_CONTROLS_DOWNLOAD_CLAUSES} export-control clauses with linked policy events, dated status histories, and sources.
             The ZIP includes a versioned manifest with checksums, a data dictionary, and a worked import example.
           </p>
           <p className="mt-2 text-sm text-muted">
-            Snapshot status as of <time dateTime={PUBLIC_CONTROLS_DOWNLOAD_AS_OF}>{formatDate(PUBLIC_CONTROLS_DOWNLOAD_AS_OF)}</time> · Immutable historical release · Selective coverage
+            Snapshot status as of <time dateTime={PUBLIC_CONTROLS_DOWNLOAD_AS_OF}>{formatDate(PUBLIC_CONTROLS_DOWNLOAD_AS_OF)}</time> · Selective coverage
           </p>
         </div>
         <a
@@ -138,8 +138,6 @@ export default function DataPage() {
           Download snapshot (ZIP)
         </a>
       </section>
-
-      <p className="mt-4 max-w-prose text-sm text-muted">Live record: targeted revision {formatDate(site.controlsTargetedRevision.date)} ({site.controlsTargetedRevision.scope}). The global legal-status cutoff remains {formatDate(site.legalStatusAsOf)}. The historical ZIP does not include this revision.</p>
 
       <ul className="mt-8 border-y border-border-strong">
         {downloads.map((d) => (
@@ -193,7 +191,9 @@ export default function DataPage() {
           Terms of use
         </h2>
         <p>
-          The data is provided as-is for research and journalism. Categorical
+          The public data is free to use under CC BY 4.0 with attribution, including commercially, and is
+          provided as-is. A commercial license is a separate written agreement, described under{" "}
+          <a href="/intelligence#licensing" className="link-quiet">Public and licensed use</a>. Categorical
           labels are research classifications grounded in the cited sources.
           Formal legal determinations require qualified legal assessment. Quotations are reproduced from the linked
           originals under fair-use for commentary; please cite the original

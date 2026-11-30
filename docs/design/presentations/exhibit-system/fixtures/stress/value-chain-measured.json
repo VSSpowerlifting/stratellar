@@ -1,0 +1,26 @@
+{
+  "pattern": "value-chain-measured",
+  "classification": "synthetic-demonstration",
+  "title": "Contained NdPr handled domestically falls from 4,180 t at the mine to a measured zero at metal reduction, and three stages are not measured",
+  "subtitle": "Contained NdPr oxide equivalent at each stage, tonnes, fiscal 2030–31; stages follow the source's twelve-step chain",
+  "annotation": "Alloy, the highlighted stage, holds 3 t, less than the 41 t recorded for sintered magnets, so magnet makers draw on feed the series does not record; the carbonate, calcining and motor stages have no figure and cannot be assigned any share.",
+  "source": "Synthetic stress fixture value-chain-measured.json, constructed to test the eight-stage maximum, long stage names, three unmeasured stages, a measured zero, a range from 3 t to 4,180 t and uneven step numbers in the narrow split layout",
+  "layout": "split",
+  "stress": ["max-items", "long-names", "missing-observations", "extreme-range", "long-title", "long-source-note"],
+  "visual_text": ["Mixed rare-earth carbonate precipitation", "Sintered NdFeB magnet", "4,180", "not measured", "41"],
+  "data": {
+    "unit": "t of contained NdPr oxide equivalent, fiscal 2030–31",
+    "dp": 0,
+    "highlightStageId": "alloy",
+    "stages": [
+      { "id": "mine", "step": 1, "label": "Mine and concentrator", "value": 4180 },
+      { "id": "carbonate", "step": 2, "label": "Mixed rare-earth carbonate precipitation", "value": null },
+      { "id": "separation", "step": 3, "label": "Solvent-extraction separation", "value": 2950 },
+      { "id": "calcining", "step": 5, "label": "Oxide calcining", "value": null },
+      { "id": "metal", "step": 6, "label": "Metal reduction and casting", "value": 0 },
+      { "id": "alloy", "step": 8, "label": "Strip-cast alloy", "value": 3 },
+      { "id": "magnet", "step": 9, "label": "Sintered NdFeB magnet", "value": 41 },
+      { "id": "motor", "step": 12, "label": "Traction motor assembly", "value": null }
+    ]
+  }
+}

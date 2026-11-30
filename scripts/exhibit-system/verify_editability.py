@@ -18,6 +18,8 @@ Three tiers, reported separately and never merged:
                   a:noFill with deleted labels; every table element is an a:tbl;
                   every fixture `visual_text` string appears verbatim in a:t or
                   c:v text; every non-cover slide carries the synthetic notice;
+                  divider and statement slides hold words only (their text
+                  comes from the manifest, and a chart or table fails them);
                   every explicit latin typeface is Archivo, except Spectral on cover, divider and statement shapes at 28 pt or larger.
 2. libreoffice  - headless soffice converts each deck to PDF (page count must
                   equal slide count) and re-saves it as PPTX; the re-saved file
@@ -67,6 +69,8 @@ FONT_EDITORIAL = "Spectral"
 # Spectral is for covers, dividers and one governing statement; never inside an exhibit.
 SERIF_SHAPES = ("cover-title", "divider-title", "statement")
 SERIF_MIN_SZ = 2800  # hundredths of a point
+# Editorial slides hold words only. Each must carry the shape that names it.
+EDITORIAL_TITLE_SHAPE = {"divider": "frame:divider-title", "statement": "frame:statement"}
 CHART_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart"
 PACKAGE_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/package"
 
@@ -255,6 +259,8 @@ def structural(deck: Path, manifest_slides: list[dict], mode: str = "synthetic")
         if pattern != "cover":
             wanted: list[str] | None = None
             if mode == "research":
+                if pattern in EDITORIAL_TITLE_SHAPE:
+                    issues.append(f"{pattern} slide in a research deck; editorial slides are synthetic-deck only")
                 if SYNTHETIC_NOTICE in slide_text:
                     issues.append("synthetic-data notice present on a research slide")
                 if not man.get("evidence_refs"):
@@ -266,7 +272,18 @@ def structural(deck: Path, manifest_slides: list[dict], mode: str = "synthetic")
                 if SYNTHETIC_NOTICE not in slide_text:
                     issues.append("synthetic-data notice absent")
                 fx = FIXTURES / f"{pattern}.json"
-                if not fx.exists():
+                if pattern in EDITORIAL_TITLE_SHAPE:
+                    wanted = man.get("visual_text")
+                    if not wanted:
+                        issues.append(f"{pattern} slide has no visual_text in its manifest entry")
+                    if EDITORIAL_TITLE_SHAPE[pattern] not in named:
+                        issues.append(f"{pattern} slide has no {EDITORIAL_TITLE_SHAPE[pattern]} shape")
+                    if charts or any(t == "graphicFrame" for t in named.values()):
+                        issues.append(f"{pattern} slide carries a chart or table; editorial slides hold words only")
+                    non_text = sorted(e["name"] for e in man["elements"] if e["tier"] not in ("text", "native-shapes"))
+                    if non_text:
+                        issues.append(f"{pattern} slide declares data elements: {', '.join(non_text)}")
+                elif not fx.exists():
                     issues.append(f"fixture {fx.name} not found")
                 else:
                     wanted = json.loads(fx.read_text())["visual_text"]

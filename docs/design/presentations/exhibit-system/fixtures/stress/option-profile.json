@@ -1,0 +1,61 @@
+{
+  "pattern": "option-profile",
+  "classification": "synthetic-demonstration",
+  "title": "Only the Strategic reserve purchase is still at announcement; the grant and the guarantee carry binding or authorised terms",
+  "subtitle": "Instrument, status, timing, conditions and open question per option, each text field near its limit",
+  "annotation": "Every field is written to its character limit, so the rows hold three lines of text. Status follows the transaction taxonomy; an announcement is not a commitment and a drawdown is not an expenditure.",
+  "layout": "wide",
+  "source": "Synthetic stress fixture option-profile.json, constructed to test four options whose labels, instruments, conditions and open questions sit at the 26, 48 and 64-character limits",
+  "stress": [
+    "long-names",
+    "long-title",
+    "max-items"
+  ],
+  "visual_text": [
+    "Coastal Magnet Works grant",
+    "Capital grant under the Strategic Materials Fund",
+    "Announcement",
+    "Drawdown",
+    "2030-11-01 to 2036-10-31"
+  ],
+  "data": {
+    "options": [
+      {
+        "label": "Coastal Magnet Works grant",
+        "instrument": "Capital grant under the Strategic Materials Fund",
+        "status": "binding",
+        "start": "2031-02-01",
+        "end": "2034-01-31",
+        "conditions": "Magnet line commissioned and 60 jobs retained at Bayport to 2034",
+        "open": "Clawback terms if the line closes early are not stated anywhere"
+      },
+      {
+        "label": "Strategic reserve purchase",
+        "instrument": "Stockpile purchase agreement, oxide and metal",
+        "status": "announcement",
+        "start": "2031-07-01",
+        "end": "2033-06-30",
+        "conditions": "None stated",
+        "open": "Legal basis, purchase volume and price formula are not stated"
+      },
+      {
+        "label": "Kestrel Oxide guarantee",
+        "instrument": "Sovereign guarantee on a commercial bank loan",
+        "status": "authorization",
+        "start": "2030-11-01",
+        "end": "2036-10-31",
+        "conditions": "Lender syndicate closes; separation plant reaches first oxide",
+        "open": "Guarantee fee and cap on the covered share have not yet been set"
+      },
+      {
+        "label": "Lakeside separation equity",
+        "instrument": "Minority equity stake via state investor",
+        "status": "drawdown",
+        "start": "2030-09-15",
+        "end": "2035-09-14",
+        "conditions": "Board seat and a right of first refusal on any sale of the stake",
+        "open": "Exit terms and treatment of later dilution are not stated"
+      }
+    ]
+  }
+}

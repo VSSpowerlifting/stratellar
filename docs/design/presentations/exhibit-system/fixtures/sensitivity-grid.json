@@ -3,9 +3,9 @@
   "classification": "synthetic-demonstration",
   "title": "The illustrative result is negative at a price of 80 and, at 100, once the discount rate reaches 10%",
   "subtitle": "Model output: net present value of Project 3, CU million, by offtake price and discount rate",
-  "annotation": "Each cell is one model run with both drivers set as shown. Shading is relative to this grid's range, not an absolute scale.",
+  "annotation": "Each cell is one model run with both drivers set as shown. Shading scales positive results to this grid's range; negative results are unshaded, with the figure in red.",
   "source": "Synthetic fixture sensitivity-grid.json, constructed for the exhibit gallery",
-  "visual_text": ["MODEL OUTPUT — illustrative", "Offtake price, CU per unit", "94", "−10", "Base case: 120, 8%"],
+  "visual_text": ["Model output — illustrative", "Offtake price, CU per unit", "94", "−10", "Base case: 120, 8%"],
   "data": {
     "unit": "CU million, model output",
     "dp": 0,

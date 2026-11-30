@@ -3,7 +3,7 @@
 // renderer passes the same axis min/max/major unit to every panel.
 import { arr, bool, num, obj, optNum, str, strList } from "../contract";
 import { maxItems, minItems, sameLength, uniqueLabels, within } from "../integrity";
-import { C, chartDefaults, fmt, formatCode } from "../primitives";
+import { C, GRID_LINE, MARK, TYPE, chartDefaults, fmt, formatCode, hairline, scale, textWidth } from "../primitives";
 import type { IntegrityIssue, Renderer } from "../types";
 
 export interface SmallMultiplesData {
@@ -58,44 +58,124 @@ export const smallMultiples: Renderer<SmallMultiplesData> = {
   render(h, d) {
     const a = h.area;
     const n = d.panels.length;
-    const cols = n === 4 ? 2 : 3;
+    const nPer = d.periods.length;
+    // Four panels run in one row on the wide layout and two by two on the split layout.
+    const cols = n === 4 ? (a.w > 10 ? 4 : 2) : 3;
     const rows = Math.ceil(n / cols);
-    const gapX = 0.3;
-    const gapY = 0.14;
+
+    // One shared scale, stated once above the grid instead of tick labels repeated on every panel.
+    // Every panel draws the same gridlines; the first and last value of each line are printed.
+    const ticks: number[] = [];
+    for (let v = d.axisMin; v <= d.axisMax + 1e-9; v += d.majorUnit) ticks.push(Math.round(v * 1e6) / 1e6);
+    const zeroInside = d.axisMin < 0 && d.axisMax > 0;
+    const list = (xs: string[]) => (xs.length <= 2 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+    const grid = ticks.length <= 5
+      ? `gridlines at ${list(ticks.map((v) => fmt(v, d.dp)))}`
+      : `${fmt(d.axisMin, d.dp)} to ${fmt(d.axisMax, d.dp)}, gridlines every ${fmt(d.majorUnit, d.dp)}`;
+    const scaleText = `Same scale in every panel: ${grid}${zeroInside ? "; the darker rule is zero" : ""}`;
+    const noteH = 0.3;
+
+    const gapX = 0.42;
+    const gapY = 0.2;
+    const top = a.y + noteH;
     const cellW = (a.w - gapX * (cols - 1)) / cols;
-    const cellH = (a.h - gapY * (rows - 1)) / rows;
-    const titleH = 0.26;
-    const skip = Math.max(d.periods.length - 1, 1);
+    const cellH = (a.h - noteH - gapY * (rows - 1)) / rows;
+    const titleLines = Math.max(...d.panels.map((p) => Math.ceil((textWidth(p.title, TYPE.label, true) * 1.12) / cellW)));
+    const titleH = 0.08 + 0.2 * titleLines;
+    const footH = 0.26;
+
+    // Room at both ends of every line for its first and last value, identical in every panel.
+    const need =
+      Math.max(
+        ...d.panels.flatMap((p) => [
+          textWidth(fmt(p.values[0], d.dp), TYPE.label),
+          textWidth(fmt(p.values[nPer - 1], d.dp), TYPE.value, true),
+        ]),
+      ) * 1.15 + 0.16;
+    const inset = need <= cellW / nPer / 2 ? 0 : need - (cellW - 2 * need) / (1 - 1 / nPer) / nPer / 2;
+    const pw = cellW - 2 * inset;
+    const slot = pw / nPer;
+    const R = 0.05;
+
+    h.text("scale-note", "axis", scaleText, {
+      x: a.x, y: a.y, w: a.w, h: 0.24, fontSize: TYPE.axis, color: C.faint, valign: "top",
+    });
 
     d.panels.forEach((p, i) => {
-      const cx = a.x + (i % cols) * (cellW + gapX);
-      const cy = a.y + Math.floor(i / cols) * (cellH + gapY);
-      const col = p.highlight ? C.accent : C.neutralDark;
+      const c = i % cols;
+      const r = Math.floor(i / cols);
+      const cx = a.x + c * (cellW + gapX);
+      const cy = top + r * (cellH + gapY);
+      const lastInColumn = i + cols >= n;
+      const col = p.highlight ? MARK.focus : MARK.base;
+      const px = cx + inset;
+      const py = cy + titleH + 0.04;
+      const ph = cellH - titleH - footH - 0.04;
+      const sy = scale(d.axisMin, d.axisMax, py + ph, py);
+
       h.text(`panel-title-${i}`, "label", p.title, {
-        x: cx, y: cy, w: cellW - 0.9, h: titleH, fontSize: 11, bold: true, color: p.highlight ? C.accent : C.ink, valign: "middle",
-      });
-      h.text(`panel-last-${i}`, "label", fmt(p.values[p.values.length - 1], d.dp), {
-        x: cx + cellW - 0.9, y: cy, w: 0.9, h: titleH, fontSize: 11, bold: true, color: col, align: "right", valign: "middle",
+        x: cx, y: cy, w: cellW, h: titleH, fontSize: TYPE.label, bold: true, color: p.highlight ? MARK.focus : C.ink, valign: "top",
       });
       h.chart(
         `panel-${i}`,
         h.charts.line,
         [{ name: p.title, labels: d.periods, values: p.values }],
-        chartDefaults({ x: cx, y: cy + titleH, w: cellW, h: cellH - titleH }, {
+        chartDefaults({ x: cx, y: py, w: cellW, h: ph }, {
+          layout: { x: inset / cellW, y: 0, w: pw / cellW, h: 1 },
           chartColors: [col],
-          lineSize: p.highlight ? 3 : 2,
+          lineSize: p.highlight ? 2.25 : 1.75,
           lineDataSymbol: "none",
           valAxisMinVal: d.axisMin,
           valAxisMaxVal: d.axisMax,
           valAxisMajorUnit: d.majorUnit,
           valAxisLabelFormatCode: formatCode(d.dp),
-          valAxisLabelFontSize: 11,
-          valGridLine: { color: C.border, size: 0.5 },
-          catAxisLabelFrequency: skip,
-          catAxisLabelFontSize: 11,
+          // The shared scale and the period range are printed once as positioned text; native
+          // tick labels are off so every panel has the same plot rectangle.
+          valAxisLabelPos: "none",
+          catAxisLabelPos: "none",
+          // The baseline (zero, or the axis floor) is a positioned rule, so it sits at zero when the axis spans it.
+          catAxisLineShow: false,
+          valGridLine: GRID_LINE,
           altText: `Panel ${p.title}, ${d.unit}, shared axis ${d.axisMin} to ${d.axisMax}`,
         }),
       );
+      const baseY = zeroInside ? sy(0) : sy(d.axisMin);
+      hairline(h, `panel-baseline-${i}`, "axis", cx, baseY - 0.006, cellW, zeroInside ? C.neutralDark : C.borderStrong);
+
+      // First and last value at the ends of the line; the box is filled so a gridline never runs through a figure.
+      const x0 = px + slot / 2;
+      const x1 = px + pw - slot / 2;
+      const v0 = p.values[0];
+      const v1 = p.values[nPer - 1];
+      const ends: [string, number, number, boolean][] = [["first", x0, v0, false], ["last", x1, v1, true]];
+      for (const [tag, x, v, end] of ends) {
+        const pt = end ? TYPE.value : TYPE.label;
+        const w = textWidth(fmt(v, d.dp), pt, end) * 1.15 + 0.06;
+        // A figure near the baseline or the top gridline is lifted (or dropped) clear of the rule.
+        // Values below a zero rule move down from it; values above move up. Neither crosses it.
+        const ly = sy(v) <= baseY ? Math.max(Math.min(sy(v), baseY - 0.14), py + 0.02) : Math.min(Math.max(sy(v), baseY + 0.14), py + ph - 0.02);
+        h.shape(`panel-${tag}-dot-${i}`, "annot", h.shapes.ellipse, {
+          x: x - R, y: sy(v) - R, w: 2 * R, h: 2 * R,
+          fill: { color: end ? col : C.paper }, line: { color: col, width: end ? 0.5 : 1.25 },
+        });
+        h.text(`panel-${tag}-${i}`, "label", fmt(v, d.dp), {
+          x: end ? x + R + 0.05 : x - R - 0.05 - w, y: ly - 0.1, w, h: 0.2,
+          fontSize: pt, bold: end && p.highlight, color: end ? (p.highlight ? MARK.focus : C.ink) : C.muted,
+          align: end ? "left" : "right", valign: "middle", fill: { color: C.paper },
+        });
+      }
+
+      if (lastInColumn) {
+        const lw = 1.2;
+        h.text(`period-first-${i}`, "axis", d.periods[0], {
+          x: Math.max(x0 - lw / 2, cx), y: py + ph + 0.04, w: lw, h: 0.22, fontSize: TYPE.axis, color: C.faint,
+          align: x0 - lw / 2 < cx ? "left" : "center", valign: "middle",
+        });
+        h.text(`period-last-${i}`, "axis", d.periods[nPer - 1], {
+          x: Math.min(x1 - lw / 2, cx + cellW - lw), y: py + ph + 0.04, w: lw, h: 0.22, fontSize: TYPE.axis, color: C.faint,
+          align: x1 - lw / 2 > cx + cellW - lw ? "right" : "center", valign: "middle",
+        });
+      }
     });
   },
 };

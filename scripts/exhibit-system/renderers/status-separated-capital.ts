@@ -1,11 +1,11 @@
 // D3 status-separated-capital — the Stratellar signature. Amounts at each transaction
 // status sit in separate panels that are never summed. Statuses short of a
-// binding commitment are drawn hollow and dashed. Native shapes on a scale
+// binding commitment are drawn soft-filled inside a dashed outline. Native shapes on a scale
 // shared by every panel (one unit): geometry and labels are editable, values
 // are NOT data-bound.
 import { arr, num, obj, optNum, str, strList } from "../contract";
 import { inVocabulary, maxItems, minItems, nonNegative, sameLength, STATUS_TAXONOMY, uniqueLabels } from "../integrity";
-import { C, fmt, hairline, legendItem, niceMax, scale, vline } from "../primitives";
+import { C, MARK, TYPE, fmt, hairline, legendItem, niceMax, scale, textWidth, vline } from "../primitives";
 import type { IntegrityIssue, Renderer } from "../types";
 
 export interface StatusCapitalData {
@@ -20,8 +20,31 @@ export interface StatusCapitalData {
 }
 
 const FORBIDDEN = /^(total|sum|grand_?total|combined|all_?statuses)$/i;
-/** Statuses before "binding" are not yet a commitment: drawn hollow and dashed. */
-const HOLLOW = new Set<string>(["announcement", "authorization"]);
+/**
+ * Phase of each status. The phase sets the mark: before a binding commitment the bar is an
+ * outline, a binding amount is a graphite fill, money that has moved carries the focus colour.
+ */
+type Phase = "pre" | "binding" | "moved" | "operating";
+const PHASE: Record<string, Phase> = {
+  announcement: "pre",
+  authorization: "pre",
+  binding: "binding",
+  drawdown: "moved",
+  expenditure: "moved",
+  operational: "operating",
+};
+const PHASE_LABEL: Record<Phase, string> = {
+  pre: "Not yet binding",
+  binding: "Legal commitment",
+  moved: "Money moved",
+  operating: "In operation",
+};
+const PHASE_FILL: Record<Phase, string | null> = { pre: null, binding: MARK.base, moved: MARK.focus, operating: C.neutralDark };
+/**
+ * Before a binding commitment: a soft pending fill inside a dashed graphite outline. The fill gives the
+ * bar enough weight to be read as a measured length; the dashed edge says the amount is not yet binding.
+ */
+const PRE = { fill: MARK.pending, line: C.neutralDark, dash: "dash" } as const;
 const TITLE: Record<string, string> = {
   announcement: "Announcement",
   authorization: "Authorization",
@@ -79,65 +102,106 @@ export const statusSeparatedCapital: Renderer<StatusCapitalData> = {
     return issues;
   },
   render(h, d) {
+    const a = h.area;
     const nP = d.statuses.length;
-    const labelW = 2.0;
-    const panelW = (h.area.w - labelW) / nP;
-    const inset = 0.2;
-    const valueRoom = 0.7;
-    const barMax = panelW - inset - valueRoom - 0.05;
-    const all = d.rows.flatMap((r) => r.amounts.filter((a): a is number => a !== null));
-    const max = niceMax(Math.max(...all) * 1.02);
-    const top = h.area.y + 0.86;
-    const bottom = h.area.y + h.area.h - 0.04;
-    const rowH = (bottom - top) / d.rows.length;
-    const barH = Math.min(0.26, rowH * 0.52);
+    const nR = d.rows.length;
+    const phases = d.statuses.map((s) => PHASE[s] ?? "pre");
+    const all = d.rows.flatMap((r) => r.amounts.filter((v): v is number => v !== null));
+    const max = niceMax(Math.max(...all, 0) * 1.02);
 
-    let lx = h.area.x;
-    lx = legendItem(h, "legend-hollow", lx, h.area.y, "Not yet binding", { line: C.neutralDark, dash: "dash" }, 1.75);
-    lx = legendItem(h, "legend-binding", lx, h.area.y, "Binding", { fill: C.neutral }, 1.2);
-    legendItem(h, "legend-later", lx, h.area.y, "Drawn or spent", { fill: C.neutralDark }, 1.75);
-    h.text("unit", "axis", `${d.unit} · one scale for every panel · "—" = no amount stated`, {
-      x: h.area.x + h.area.w - 6.2, y: h.area.y, w: 6.2, h: 0.26, fontSize: 11, color: C.muted, align: "right",
-    });
-
-    hairline(h, "header-rule", "axis", h.area.x, top - 0.08, h.area.w, C.border);
-    d.statuses.forEach((s, p) => {
-      const px = h.area.x + labelW + p * panelW;
-      if (p > 0) vline(h, `panel-rule-${p}`, "axis", px - 0.02, h.area.y + 0.38, bottom - h.area.y - 0.38, C.border);
-      h.text(`panel-title-${p}`, "label", TITLE[s] ?? s, {
-        x: px + inset, y: h.area.y + 0.4, w: panelW - inset, h: 0.26, fontSize: 12, bold: true, color: C.ink,
-      });
-      h.text(`panel-note-${p}`, "axis", HOLLOW.has(s) ? "not yet binding" : s === "binding" ? "legal commitment" : "money moved", {
-        x: px + inset, y: h.area.y + 0.62, w: panelW - inset, h: 0.2, fontSize: 11, color: C.muted,
-      });
-    });
-
+    // Columns: row labels sized from the longest label, then one panel per status with a gutter between.
+    const labelNatural = Math.max(...d.rows.map((r) => textWidth(r.label, TYPE.label)), textWidth(d.unit, TYPE.axis, true)) * 1.14 + 0.3;
+    const labelW = Math.min(Math.max(labelNatural, 1.5), a.w * 0.24);
+    const gutter = 0.3;
+    const panelW = (a.w - labelW - gutter * (nP - 1)) / nP;
+    const valueRoom = textWidth(fmt(Math.max(...all, 0), d.dp), TYPE.value, true) * 1.15 + 0.16;
+    const barMax = panelW - valueRoom;
+    const xP = (p: number) => a.x + labelW + p * (panelW + gutter);
     const sx = scale(0, max, 0, barMax);
-    d.rows.forEach((r, i) => {
-      const cy = top + rowH * (i + 0.5);
-      if (i > 0) hairline(h, `row-rule-${i}`, "axis", h.area.x, top + rowH * i, h.area.w, C.soft);
-      h.text(`row-label-${i}`, "label", r.label, {
-        x: h.area.x, y: cy - 0.15, w: labelW - 0.15, h: 0.3, fontSize: 11, color: C.ink, valign: "middle",
+
+    // Head: a phase spanner (key glyph, word, rule across its panels), the status names, then one graphite rule.
+    const spanY = a.y;
+    const titleY = a.y + 0.34;
+    const headRule = titleY + 0.32;
+    let p0 = 0;
+    for (let p = 1; p <= nP; p++) {
+      if (p < nP && phases[p] === phases[p0]) continue;
+      const ph = phases[p0];
+      const fill = PHASE_FILL[ph];
+      const x = xP(p0);
+      const w = xP(p - 1) + panelW - x;
+      legendItem(h, `legend-${ph}`, x, spanY, PHASE_LABEL[ph], fill ? { fill } : { kind: "box", fill: PRE.fill, line: PRE.line, dash: PRE.dash }, w);
+      hairline(h, `phase-rule-${p0}`, "axis", x, spanY + 0.29, w, ph === "moved" ? MARK.focus : C.borderStrong);
+      p0 = p;
+    }
+    h.text("unit", "axis", d.unit, {
+      x: a.x, y: titleY, w: labelW - 0.15, h: 0.28, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "bottom",
+    });
+    d.statuses.forEach((s, p) => {
+      h.text(`panel-title-${p}`, "label", TITLE[s] ?? s, {
+        x: xP(p), y: titleY, w: panelW, h: 0.28, fontSize: TYPE.label, bold: true, color: phases[p] === "moved" ? MARK.focus : C.ink, valign: "bottom",
       });
-      d.statuses.forEach((s, p) => {
-        const px = h.area.x + labelW + p * panelW + inset;
-        const a = r.amounts[p];
-        if (a === null) {
+    });
+    hairline(h, "header-rule", "axis", a.x, headRule, a.w, C.neutralDark);
+
+    const noteH = 0.3;
+    const top = headRule + 0.02;
+    const avail = a.y + a.h - noteH - top;
+    // Rows take the height their wrapped label needs, then share what is left; a long name never spills
+    // into the next row. If 12 pt labels cannot fit, the labels step down to the 11 pt floor.
+    const linesAt = (pt: number) =>
+      d.rows.map((r) => Math.max(1, Math.ceil((textWidth(r.label, pt) * 1.1) / (labelW - 0.2))));
+    const needOf = (lines: number[], pt: number) => lines.map((l) => Math.max(0.4, 0.12 + l * pt * 1.2 / 72));
+    let labelPt: number = TYPE.label;
+    let lines = linesAt(labelPt);
+    let need = needOf(lines, labelPt);
+    if (need.reduce((s, v) => s + v, 0) > avail) {
+      labelPt = TYPE.axis;
+      lines = linesAt(labelPt);
+      need = needOf(lines, labelPt);
+    }
+    const needSum = need.reduce((s, v) => s + v, 0);
+    const extra = (avail - needSum) / nR;
+    const rowHs = need.map((v) => (extra >= 0 ? Math.min(v + extra, Math.max(v, 0.86)) : (v * avail) / needSum));
+    const rowTop = rowHs.map((_, i) => top + rowHs.slice(0, i).reduce((s, v) => s + v, 0));
+    const bottom = top + rowHs.reduce((s, v) => s + v, 0);
+    const barH = Math.min(0.28, Math.min(...rowHs) * 0.46);
+
+    // One zero line per panel: every bar in a panel starts on it, and the scale is the same in each.
+    d.statuses.forEach((_, p) => {
+      vline(h, `panel-rule-${p}`, "axis", xP(p) - 0.006, top + 0.06, bottom - top - 0.12, C.borderStrong);
+    });
+
+    d.rows.forEach((r, i) => {
+      const cy = rowTop[i] + rowHs[i] / 2;
+      if (i < nR - 1) hairline(h, `row-rule-${i + 1}`, "axis", a.x, rowTop[i] + rowHs[i], a.w, C.border);
+      const lh = rowHs[i] - 0.04;
+      h.text(`row-label-${i}`, "label", r.label, {
+        x: a.x, y: cy - lh / 2, w: labelW - 0.2, h: lh, fontSize: labelPt, color: C.ink, valign: "middle",
+      });
+      d.statuses.forEach((_, p) => {
+        const x = xP(p);
+        const v = r.amounts[p];
+        if (v === null) {
           h.text(`value-${i}-${p}`, "label", "—", {
-            x: px, y: cy - 0.14, w: 0.6, h: 0.28, fontSize: 11, color: C.muted, valign: "middle",
+            x: x + 0.1, y: cy - 0.14, w: 0.6, h: 0.28, fontSize: TYPE.value, color: C.faint, valign: "middle",
           });
           return;
         }
-        const w = Math.max(sx(a), 0.02);
-        const hollow = HOLLOW.has(s);
-        const fill = s === "binding" ? C.neutral : C.neutralDark;
-        h.shape(`bar-${i}-${p}`, "data", h.shapes.rect, hollow
-          ? { x: px, y: cy - barH / 2, w, h: barH, fill: { color: C.paper, transparency: 100 }, line: { color: C.neutralDark, width: 1.25, dashType: "dash" } }
-          : { x: px, y: cy - barH / 2, w, h: barH, fill: { color: fill }, line: { color: fill, width: 0.75 } });
-        h.text(`value-${i}-${p}`, "label", fmt(a, d.dp), {
-          x: px + w + 0.08, y: cy - 0.14, w: valueRoom - 0.1, h: 0.28, fontSize: 11, color: C.ink, valign: "middle",
+        const w = Math.max(sx(v), 0.02);
+        const fill = PHASE_FILL[phases[p]];
+        h.shape(`bar-${i}-${p}`, "data", h.shapes.rect, fill
+          ? { x, y: cy - barH / 2, w, h: barH, fill: { color: fill }, line: { color: fill, width: 0 } }
+          : { x, y: cy - barH / 2, w, h: barH, fill: { color: PRE.fill }, line: { color: PRE.line, width: 1, dashType: PRE.dash } });
+        h.text(`value-${i}-${p}`, "label", fmt(v, d.dp), {
+          x: x + w + 0.09, y: cy - 0.14, w: valueRoom, h: 0.28, fontSize: TYPE.value,
+          bold: phases[p] === "moved", color: phases[p] === "moved" ? MARK.focus : C.ink, valign: "middle",
         });
       });
+    });
+    hairline(h, "foot-rule", "axis", a.x, bottom, a.w, C.border);
+    h.text("scale-note", "axis", "One scale for every panel; panels are not added together. — = no amount stated, not zero.", {
+      x: a.x, y: bottom + 0.05, w: a.w, h: 0.24, fontSize: TYPE.axis, color: C.faint, valign: "middle",
     });
   },
 };

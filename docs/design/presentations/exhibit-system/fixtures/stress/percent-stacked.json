@@ -1,0 +1,90 @@
+{
+  "pattern": "percent-stacked",
+  "classification": "synthetic-demonstration",
+  "stress": [
+    "extreme-range",
+    "dense-labels",
+    "max-items",
+    "long-source-note",
+    "long-names"
+  ],
+  "title": "State-owned enterprises hold every award in Jurisdiction B, but B's base is three awards against 4,212 in the largest jurisdiction",
+  "subtitle": "Share of awards by recipient ownership, per cent of each jurisdiction's own awards; shares derived from counts",
+  "annotation": "Bases run from 3 to 4,212 awards. A 100% share on a base of three is three awards; read every share against its n.",
+  "source": "Synthetic stress fixture percent-stacked.json, constructed to test raw-count input, bases spanning three orders of magnitude, zero and one-award cells, four long component names and six bars; ownership categories follow no official classification and the counts are invented",
+  "visual_text": [
+    "n = 4,212",
+    "n = 3",
+    "State-owned enterprise",
+    "Joint venture with foreign partner",
+    "Jurisdiction with the longest official name in the set"
+  ],
+  "data": {
+    "unit": "% of awards",
+    "baseLabel": "awards",
+    "input": "counts",
+    "components": [
+      "State-owned enterprise",
+      "Listed private company",
+      "Unlisted private company",
+      "Joint venture with foreign partner"
+    ],
+    "accent": "State-owned enterprise",
+    "rows": [
+      {
+        "label": "Jurisdiction with the longest official name in the set",
+        "values": [
+          1410,
+          1688,
+          902,
+          212
+        ]
+      },
+      {
+        "label": "Jurisdiction B",
+        "values": [
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Jurisdiction C",
+        "values": [
+          44,
+          31,
+          19,
+          6
+        ]
+      },
+      {
+        "label": "Jurisdiction D",
+        "values": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Jurisdiction E",
+        "values": [
+          208,
+          95,
+          77,
+          40
+        ]
+      },
+      {
+        "label": "Jurisdiction F",
+        "values": [
+          12,
+          18,
+          1,
+          0
+        ]
+      }
+    ]
+  }
+}
