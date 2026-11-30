@@ -29,7 +29,7 @@ from reportlab.platypus import (  # noqa: E402
     Paragraph, Spacer, Table, TableStyle,
 )
 
-HEADER_RIGHT = "AS001 Decision Memo · Internal draft 0.5.1"
+HEADER_RIGHT = "AS001 Decision Memo · Internal draft 0.5.2"
 FOOTER = "Internal research draft. Not approved for publication."
 
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -50,11 +50,11 @@ CJK_FONT = "AS001-CJK"
 
 
 def register_cjk() -> None:
-    """Archivo has no CJK glyphs; set Chinese runs (limb labels) in the system Arial Unicode."""
+    """Archivo has no CJK glyphs; set Chinese runs (limb labels) in the system Heiti SC Light (house style excludes Arial)."""
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     if CJK_FONT not in pdfmetrics.getRegisteredFontNames():
-        pdfmetrics.registerFont(TTFont(CJK_FONT, "/Library/Fonts/Arial Unicode.ttf"))
+        pdfmetrics.registerFont(TTFont(CJK_FONT, "/System/Library/Fonts/STHeiti Light.ttc", subfontIndex=1))
 
 
 def cjk(s: str) -> str:
@@ -204,7 +204,7 @@ def build(src: Path, out: Path) -> None:
 
     doc = BaseDocTemplate(
         str(out), pagesize=letter, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=MARGIN,
-        bottomMargin=MARGIN, title=h1, author="Stratellar", subject="AS001 decision memo, internal draft 0.5.1",
+        bottomMargin=MARGIN, title=h1, author="Stratellar", subject="AS001 decision memo, internal draft 0.5.2",
         creator="Stratellar AS001 renderer", initialFontName=f["text"],
     )
     doc.addPageTemplates([PageTemplate(id="memo", frames=[
