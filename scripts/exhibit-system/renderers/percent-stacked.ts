@@ -3,7 +3,7 @@
 // chart (data-bound shares). Row bases are positioned text, not data-bound.
 import { arr, num, obj, oneOf, optNum, optStr, str } from "../contract";
 import { maxItems, minItems, nonNegative, sameLength, sumsTo, uniqueLabels } from "../integrity";
-import { C, chartDefaults, fmt, legendItem } from "../primitives";
+import { C, MARK, TYPE, chartDefaults, fmt, legendItem, textWidth, tint } from "../primitives";
 import type { Renderer } from "../types";
 
 export interface PercentStackedData {
@@ -17,7 +17,12 @@ export interface PercentStackedData {
   rows: { label: string; n?: number; values: number[] }[];
 }
 
-const NEUTRALS = [C.soft, C.neutralLight, C.neutral, C.neutralDark];
+/** Non-focus segment fills, dark to mid; each keeps 3:1 on plaster and carries a light label. */
+function greys(k: number): string[] {
+  if (k <= 1) return [MARK.base];
+  if (k === 2) return [C.neutralDark, MARK.base];
+  return [C.neutralDark, tint(C.neutralDark, 0.17), MARK.base, C.neutral].slice(0, k);
+}
 
 interface Row {
   label: string;
@@ -86,28 +91,69 @@ export const percentStacked: Renderer<PercentStackedData> = {
     return issues;
   },
   render(h, d) {
+    const a = h.area;
     const key = d.components.length - 1;
     const accentIdx = d.accent ? d.components.indexOf(d.accent) : key;
-    const rows = resolve(d).sort((a, b) => b.shares[accentIdx] - a.shares[accentIdx]);
+    const rows = resolve(d).sort((x, y) => y.shares[accentIdx] - x.shares[accentIdx]);
     const n = rows.length;
 
-    let ni = 0;
-    const colors = d.components.map((c) => (c === d.accent ? C.accent : NEUTRALS[ni++]));
-    let lx = h.area.x;
-    d.components.forEach((c, i) => {
-      lx = legendItem(h, `legend-${i}`, lx, h.area.y, c, { fill: colors[i], line: C.neutralDark }, 1.55);
-    });
-    h.text("unit", "axis", d.unit, {
-      x: h.area.x + h.area.w - 1.15 - 2.2, y: h.area.y, w: 2.1, h: 0.26, fontSize: 11, color: C.muted, align: "right",
-    });
+    const g = greys(d.components.filter((c) => c !== d.accent).length);
+    let gi = 0;
+    const colors = d.components.map((c) => (c === d.accent ? MARK.focus : g[gi++]));
 
-    const baseW = 1.15;
-    const note =
+    // Columns: row labels, the 100% bars, then each row's base as a figure over a bar drawn to scale.
+    const labelW = Math.min(Math.max(...rows.map((r) => textWidth(r.label, TYPE.label))) * 1.14 + 0.22, a.w * 0.3);
+    const baseHead = `Base (${d.baseLabel})`;
+    const maxN = Math.max(...rows.map((r) => r.n)) || 1;
+    const baseTextW = Math.max(textWidth(baseHead, TYPE.axis, true), ...rows.map((r) => textWidth(`n = ${fmt(r.n, 0)}`, TYPE.label))) * 1.14 + 0.06;
+    const baseW = Math.max(baseTextW, 1.1);
+    const baseGap = 0.3;
+    const px0 = a.x + labelW;
+    const pw = a.w - labelW - baseGap - baseW;
+    const bx = px0 + pw + baseGap;
+
+    const hidePct = Math.max(5, Math.ceil(((textWidth("100%", TYPE.label, true) + 0.1) / pw) * 100));
+    const anyHidden = rows.some((r) => r.shares.some((v) => v > 0 && v < hidePct));
+    const basis =
       d.input === "counts"
         ? `Shares derived from raw counts; n is the sum of each row's counts.`
         : `Bases differ: each row is its own ${d.baseLabel} total, not a share of one population.`;
-    const box = { x: h.area.x, y: h.area.y + 0.4, w: h.area.w, h: h.area.h - 0.4 - 0.34 };
-    const lay = { x: 1.55 / box.w, y: 0.02, w: 1 - (1.6 + baseW) / box.w, h: 0.96 };
+
+    const unitH = 0.26;
+    const headH = 0.3;
+    const noteH = 0.32;
+    const box = { x: a.x, y: a.y + unitH + headH, w: a.w, h: a.h - unitH - headH - noteH };
+    const rowH = box.h / n;
+    const gap = Math.min(Math.max(60, Math.round((rowH / 0.52 - 1) * 100)), 300);
+    const barH = rowH / (1 + gap / 100);
+
+    h.text("unit", "axis", d.unit, {
+      x: px0, y: a.y, w: pw, h: unitH, fontSize: TYPE.axis, color: C.faint, valign: "middle",
+    });
+
+    // Component names stand over the segments of the first bar; a key row is the fallback when one would not fit.
+    let cum = 0;
+    const spans = d.components.map((c, j) => {
+      const x = px0 + (cum / 100) * pw;
+      cum += rows[0].shares[j];
+      return { c, x, w: (rows[0].shares[j] / 100) * pw };
+    });
+    const direct = spans.every((sp) => textWidth(sp.c, TYPE.axis, true) * 1.12 + 0.06 <= sp.w);
+    const headY = box.y + (rowH - barH) / 2 - 0.3;
+    if (direct) {
+      spans.forEach((sp, j) => {
+        const focus = sp.c === d.accent;
+        h.text(`legend-${j}-label`, "legend", sp.c, {
+          x: sp.x + 0.02, y: headY, w: sp.w, h: 0.26, fontSize: TYPE.axis, bold: focus, color: focus ? MARK.focus : C.muted, valign: "bottom",
+        });
+      });
+    } else {
+      let lx = px0;
+      d.components.forEach((c, j) => {
+        lx = legendItem(h, `legend-${j}`, lx, headY, c, { fill: colors[j] });
+      });
+    }
+
     h.chart(
       "percent-bars",
       h.charts.bar,
@@ -116,36 +162,41 @@ export const percentStacked: Renderer<PercentStackedData> = {
         barDir: "bar",
         barGrouping: "percentStacked",
         barOverlapPct: 100,
-        barGapWidthPct: 38,
+        barGapWidthPct: gap,
         catAxisOrientation: "maxMin",
+        catAxisLabelFontSize: TYPE.label,
         valAxisHidden: true,
         valAxisMinVal: 0,
         valAxisMaxVal: 1,
-        layout: lay,
+        layout: { x: labelW / box.w, y: 0, w: pw / box.w, h: 1 },
         chartColors: colors,
         dataBorder: { pt: 1, color: C.paper },
         showValue: true,
         dataLabelPosition: "ctr",
-        dataLabelFontSize: 11,
-        dataLabelColor: C.ink,
-        dataLabelFormatCode: `[<7]"";0"%"`,
+        dataLabelFontSize: TYPE.label,
+        dataLabelFontBold: true,
+        dataLabelColor: C.plate,
+        dataLabelFormatCode: `[<${hidePct}]"";0"%"`,
         altText: `100% stacked bar chart of ${d.components.join(", ")}`,
       }),
     );
 
-    const px1 = box.x + (lay.x + lay.w) * box.w;
-    const py0 = box.y + lay.y * box.h;
-    const rowH = (lay.h * box.h) / n;
-    h.text("base-heading", "axis", `Base (${d.baseLabel})`, {
-      x: px1 + 0.12, y: h.area.y, w: baseW, h: 0.26, fontSize: 11, bold: true, color: C.muted,
+    // Base column: the count as text, and beneath it a thin bar drawn to scale so unequal bases are seen, not only read.
+    h.text("base-heading", "axis", baseHead, {
+      x: bx, y: headY, w: baseW, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "bottom",
     });
     rows.forEach((r, i) => {
+      const cy = box.y + rowH * (i + 0.5);
       h.text(`base-${i}`, "label", `n = ${fmt(r.n, 0)}`, {
-        x: px1 + 0.12, y: py0 + rowH * (i + 0.5) - 0.14, w: baseW, h: 0.28, fontSize: 11, color: C.ink, valign: "middle",
+        x: bx, y: cy - 0.2, w: baseW, h: 0.26, fontSize: TYPE.label, color: C.ink, valign: "middle",
+      });
+      h.shape(`base-bar-${i}`, "data", h.shapes.rect, {
+        x: bx, y: cy + 0.1, w: Math.max((r.n / maxN) * baseW, 0.02), h: 0.07,
+        fill: { color: MARK.base }, line: { color: MARK.base, width: 0 },
       });
     });
-    h.text("basis-note", "axis", `Labels under 7% omitted. ${note}`, {
-      x: h.area.x, y: h.area.y + h.area.h - 0.28, w: h.area.w, h: 0.26, fontSize: 11, color: C.muted,
+    h.text("basis-note", "axis", `${anyHidden ? `Shares under ${hidePct}% are not labelled. ` : ""}${basis}`, {
+      x: px0, y: a.y + a.h - 0.26, w: a.w - labelW, h: 0.26, fontSize: TYPE.axis, color: C.faint, valign: "middle",
     });
   },
 };

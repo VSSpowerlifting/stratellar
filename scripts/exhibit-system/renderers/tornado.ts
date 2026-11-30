@@ -4,7 +4,7 @@
 // positioned shapes/text (not data-bound).
 import { arr, num, obj, optStr, str } from "../contract";
 import { maxItems, minItems, ordered, uniqueLabels } from "../integrity";
-import { C, chartDefaults, fmt, legendItem, niceMax } from "../primitives";
+import { C, chartDefaults, fmt, hairline, MARK, textWidth, TYPE, vline } from "../primitives";
 import type { IntegrityIssue, Renderer } from "../types";
 
 export interface TornadoData {
@@ -53,72 +53,114 @@ export const tornado: Renderer<TornadoData> = {
     return issues;
   },
   render(h, d) {
-    const drivers = [...d.drivers].sort((a, b) => b.high - b.low - (a.high - a.low));
+    const a = h.area;
+    const drivers = [...d.drivers].sort((p, q) => q.high - q.low - (p.high - p.low));
     const n = drivers.length;
-    const maxDev = Math.max(...drivers.flatMap((x) => [d.base - x.low, x.high - d.base]));
-    const M = niceMax(maxDev * 1.45);
+    const maxDev = Math.max(...drivers.flatMap((x) => [d.base - x.low, x.high - d.base]), 1e-9);
 
-    let lx = h.area.x;
-    lx = legendItem(h, "legend-low", lx, h.area.y, d.lowLabel ?? "Outcome below base", { fill: C.neutralLight, line: C.neutralDark }, 2.1);
-    legendItem(h, "legend-high", lx, h.area.y, d.highLabel ?? "Outcome above base", { fill: C.neutral }, 2.0);
-    h.shape("model-tag-box", "annot", h.shapes.rect, {
-      x: h.area.x + h.area.w - 2.75, y: h.area.y - 0.01, w: 2.75, h: 0.28,
-      fill: { color: C.paper, transparency: 100 }, line: { color: C.neutralDark, width: 0.75, dashType: "dash" },
+    // Composition, read as a table with bars: driver | deviation bars around the base | swing.
+    const headH = 0.86;
+    const swingW = 0.95;
+    const longest = Math.max(...drivers.map((x) => textWidth(x.label, TYPE.label, true)));
+    const rowH = Math.min(0.58, (a.h - headH) / n);
+    // Rows too short for a second line get a wider driver column rather than a clipped label.
+    const labCap = rowH < 0.46 ? a.w * 0.42 : 3.3;
+    const labW = Math.min(labCap, Math.max(1.6, longest * 1.1 + 0.3));
+    const plotX = a.x + labW;
+    const plotW = a.w - labW - swingW;
+    const plotY = a.y + headH;
+    const plotH = rowH * n;
+    // The axis half-width leaves room for the outcome value beyond the longest bar on each side.
+    const room = Math.max(...drivers.flatMap((x) => [x.low, x.high]).map((v) => textWidth(fmt(v, d.dp), TYPE.value, true))) + 0.22;
+    const M = (maxDev * (plotW / 2)) / Math.max(plotW / 2 - room, plotW * 0.2);
+    const at = (dev: number) => plotX + ((dev + M) / (2 * M)) * plotW;
+    const baseX = at(0);
+
+    h.text("unit", "axis", d.unit, {
+      x: a.x, y: a.y, w: 4.2, h: 0.26, fontSize: TYPE.axis, color: C.faint, valign: "middle",
     });
-    h.text("model-tag", "annot", "MODEL OUTPUT — illustrative", {
-      x: h.area.x + h.area.w - 2.75, y: h.area.y - 0.01, w: 2.75, h: 0.28, fontSize: 11, bold: true, color: C.neutralDark, align: "center", valign: "middle", charSpacing: 1,
+    modelTag(h, a.x + a.w, a.y);
+
+    // Column heads: the two sides are named where they sit, so no legend is needed.
+    const headY = a.y + 0.52;
+    h.text("head-driver", "axis", "Driver and tested range", {
+      x: a.x, y: headY, w: labW - 0.1, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "bottom",
+    });
+    h.text("legend-low-label", "legend", d.lowLabel ?? "Outcome below base", {
+      x: plotX, y: headY, w: baseX - plotX - 0.14, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, align: "right", valign: "bottom",
+    });
+    h.text("legend-high-label", "legend", d.highLabel ?? "Outcome above base", {
+      x: baseX + 0.14, y: headY, w: plotX + plotW - baseX - 0.14, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "bottom",
+    });
+    h.text("head-swing", "axis", "Swing", {
+      x: a.x + a.w - swingW, y: headY, w: swingW, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, align: "right", valign: "bottom",
+    });
+    h.text("base-label", "axis", `${d.baseLabel}: ${fmt(d.base, d.dp)}`, {
+      x: baseX - 1.6, y: a.y + 0.22, w: 3.2, h: 0.28, fontSize: TYPE.label, bold: true, color: C.ink, align: "center", valign: "middle",
     });
 
-    const top = 0.78;
-    const box = { x: h.area.x, y: h.area.y + top, w: h.area.w, h: h.area.h - top - 0.02 };
-    const lay = { x: 2.7 / box.w, y: 0.02, w: 1 - 2.8 / box.w, h: 0.96 };
-    const lows = drivers.map((x) => x.low - d.base);
-    const highs = drivers.map((x) => x.high - d.base);
+    // The widest swing (first after sorting) is the exhibit's one focus; it has its own pair of series.
+    const names = drivers.map((x) => x.label);
+    const pick = (f: (x: (typeof drivers)[number]) => number, focus: boolean) => drivers.map((x, i) => ((i === 0) === focus ? f(x) : 0));
     h.chart(
       "tornado-bars",
       h.charts.bar,
       [
-        { name: "Downside: outcome minus base", labels: drivers.map((x) => x.label), values: lows },
-        { name: "Upside: outcome minus base", labels: drivers.map((x) => x.label), values: highs },
+        { name: "Downside: outcome minus base", labels: names, values: pick((x) => x.low - d.base, false) },
+        { name: "Upside: outcome minus base", labels: names, values: pick((x) => x.high - d.base, false) },
+        { name: "Downside, widest swing: outcome minus base", labels: names, values: pick((x) => x.low - d.base, true) },
+        { name: "Upside, widest swing: outcome minus base", labels: names, values: pick((x) => x.high - d.base, true) },
       ],
-      chartDefaults(box, {
+      chartDefaults({ x: plotX, y: plotY, w: plotW, h: plotH }, {
         barDir: "bar",
         barGrouping: "stacked",
         barOverlapPct: 100,
-        barGapWidthPct: 42,
+        barGapWidthPct: 62,
         catAxisOrientation: "maxMin",
-        catAxisLabelPos: "low",
-        catAxisLineColor: C.ink,
+        catAxisLabelPos: "none",
+        catAxisLineColor: C.neutralDark,
         valAxisHidden: true,
         valAxisMinVal: -M,
         valAxisMaxVal: M,
-        layout: lay,
-        chartColors: [C.neutralLight, C.neutral],
-        dataBorder: { pt: 0.75, color: C.neutralDark },
+        layout: { x: 0, y: 0, w: 1, h: 1 },
+        chartColors: [MARK.context, MARK.base, MARK.focusMid, MARK.focus],
         showValue: false,
         altText: `Tornado chart of model output sensitivity around a base of ${fmt(d.base, d.dp)}`,
       }),
     );
-
-    const px0 = box.x + lay.x * box.w;
-    const pw = lay.w * box.w;
-    const py0 = box.y + lay.y * box.h;
-    const rowH = (lay.h * box.h) / n;
-    const at = (dev: number) => px0 + ((dev + M) / (2 * M)) * pw;
+    // Head rule, row rules and the base-case tick that joins the label to the axis.
+    hairline(h, "head-rule", "axis", a.x, plotY - 0.012, a.w, C.neutralDark);
+    vline(h, "base-tick", "axis", baseX - 0.006, a.y + 0.5, plotY - (a.y + 0.5), C.neutralDark);
     drivers.forEach((x, i) => {
-      const cy = py0 + rowH * (i + 0.5);
+      const y = plotY + rowH * i;
+      const focus = i === 0;
+      if (i > 0) hairline(h, `row-rule-${i}`, "axis", a.x, y - 0.006, a.w, C.border);
+      h.text(`driver-${i}`, "label", x.label, {
+        x: a.x, y, w: labW - 0.2, h: rowH, fontSize: TYPE.label, bold: focus, color: C.ink, valign: "middle",
+      });
       h.text(`low-value-${i}`, "label", fmt(x.low, d.dp), {
-        x: at(x.low - d.base) - 0.78, y: cy - 0.14, w: 0.7, h: 0.28, fontSize: 11, color: C.ink, align: "right", valign: "middle",
+        x: at(x.low - d.base) - room - 0.08, y, w: room, h: rowH, fontSize: focus ? TYPE.value : TYPE.label, bold: focus, color: C.ink, align: "right", valign: "middle",
       });
       h.text(`high-value-${i}`, "label", fmt(x.high, d.dp), {
-        x: at(x.high - d.base) + 0.08, y: cy - 0.14, w: 0.7, h: 0.28, fontSize: 11, color: C.ink, valign: "middle",
+        x: at(x.high - d.base) + 0.08, y, w: room, h: rowH, fontSize: focus ? TYPE.value : TYPE.label, bold: focus, color: C.ink, valign: "middle",
       });
-    });
-    h.text("base-label", "axis", `${d.baseLabel}: ${fmt(d.base, d.dp)}`, {
-      x: at(0) - 1.5, y: box.y - 0.3, w: 3, h: 0.26, fontSize: 11, bold: true, color: C.ink, align: "center",
-    });
-    h.text("unit", "axis", d.unit, {
-      x: h.area.x, y: h.area.y + 0.3, w: 2.6, h: 0.26, fontSize: 11, color: C.muted,
+      h.text(`swing-${i}`, "label", fmt(x.high - x.low, d.dp), {
+        x: a.x + a.w - swingW, y, w: swingW, h: rowH, fontSize: focus ? TYPE.value : TYPE.label, bold: focus,
+        color: focus ? MARK.focus : C.ink, align: "right", valign: "middle",
+      });
     });
   },
 };
+
+/** Model-output qualifier: plain bold text behind a short ochre rule (a caution marker, not a badge). Right edge at `right`. */
+function modelTag(h: Parameters<Renderer<TornadoData>["render"]>[0], right: number, y: number): void {
+  const text = "MODEL OUTPUT — illustrative";
+  const est = textWidth(text, TYPE.axis, true);
+  const w = est * 1.08 + 0.1;
+  h.shape("model-tag-rule", "annot", h.shapes.rect, {
+    x: right - est * 0.97 - 0.38, y: y + 0.12, w: 0.26, h: 0.02, fill: { color: MARK.caution }, line: { color: MARK.caution, width: 0 },
+  });
+  h.text("model-tag", "annot", text, {
+    x: right - w, y, w, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, align: "right", valign: "middle",
+  });
+}

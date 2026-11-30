@@ -2,9 +2,11 @@
 // start at zero days and are sorted by duration. Native shapes on a computed linear
 // scale (day counts via Date.UTC): lengths are derived at build time, NOT data-bound.
 // The two stage dates are written under each item name so the bar stays checkable.
+// v2: a ruled list. The longest bar runs the full track and carries the focus colour;
+// every bar is labelled with its day count, so there is no axis, legend or gridline.
 import { arr, isoDate, obj, str } from "../contract";
 import { dateOrder, maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, fmt, legendItem, niceMax, scale, vline, hairline } from "../primitives";
+import { C, MARK, TYPE, fmt, hairline, scale, textWidth, vline } from "../primitives";
 import type { IntegrityIssue, RenderHelpers, Renderer } from "../types";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -60,41 +62,58 @@ export const durationBars: Renderer<DurationBarsData> = {
   render(h: RenderHelpers, d) {
     const a = h.area;
     const items = [...d.items].sort((p, q) => days(q) - days(p) || p.label.localeCompare(q.label));
-    const labelW = 2.55;
-    const valueW = 1.85;
-    const top = a.y + 0.5;
-    const bottom = a.y + a.h - 0.34;
+    const n = items.length;
+    const headH = 0.32;
+    const top = a.y + headH;
+    const rowH = Math.min((a.y + a.h - top) / n, 0.8);
+    const bottom = top + rowH * n;
+    const dense = rowH < 0.46;
+    const namePt = dense ? TYPE.dense : TYPE.label;
+    const valuePt = dense ? TYPE.label : TYPE.value;
+    const dates = (it: DurationItem): string => `${longDate(it.from)} → ${longDate(it.to)}`;
+    const valueText = (it: DurationItem): [string, string] => [`${fmt(days(it))} days`, `${fmt(days(it) / 30.4375, 1)} months`];
+
+    // Columns are sized from the content: the label column from the longest name or date pair,
+    // the value gutter from the widest value label, so the longest bar runs the full track.
+    const labelW = Math.min(3.4, Math.max(2.1, ...items.map((it) => Math.max(textWidth(it.label, namePt, true), textWidth(dates(it), TYPE.dense)) * 1.1 + 0.3)));
+    const valueW = Math.max(...items.map((it) => {
+      const [v, m] = valueText(it);
+      return textWidth(v, valuePt, true) * 1.1 + textWidth(m, TYPE.dense) * 1.1 + 0.34;
+    }));
     const x0 = a.x + labelW;
     const x1 = a.x + a.w - valueW;
-    const max = niceMax(days(items[0]));
-    const sx = scale(0, max, x0, x1);
-    const rowH = (bottom - top) / items.length;
-    const barH = Math.min(0.28, rowH * 0.5);
+    const maxDays = Math.max(days(items[0]), 1);
+    const sx = scale(0, maxDays, x0, x1);
+    const barH = Math.min(0.26, Math.max(0.14, rowH * 0.4));
 
-    legendItem(h, "legend-measure", a.x, a.y, `Elapsed days, ${d.fromLabel} to ${d.toLabel}`, { fill: C.neutral }, 4.6);
-
-    // Zero baseline.
-    vline(h, "baseline-zero", "axis", x0, top - 0.06, bottom - top + 0.06, C.neutral);
-    h.text("axis-zero", "axis", "0", { x: x0 - 0.3, y: bottom + 0.04, w: 0.6, h: 0.24, fontSize: 11, color: C.muted, align: "center" });
-    h.text("axis-max", "axis", `${fmt(max)} days`, { x: x1 - 0.7, y: bottom + 0.04, w: 1.4, h: 0.24, fontSize: 11, color: C.muted, align: "center" });
-    h.text("axis-note", "axis", "Bars start at zero days", { x: x0 + 0.5, y: bottom + 0.04, w: 2.4, h: 0.24, fontSize: 11, color: C.muted, align: "left" });
+    // Head: the measure is named once, over the bars, on a single graphite rule.
+    h.text("measure-head", "axis", `Elapsed days, ${d.fromLabel} to ${d.toLabel}`, {
+      x: x0, y: a.y, w: a.x + a.w - x0, h: headH - 0.07, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "bottom",
+    });
+    h.shape("head-rule", "axis", h.shapes.rect, {
+      x: a.x, y: top - 0.014, w: a.w, h: 0.014, fill: { color: C.neutralDark }, line: { color: C.neutralDark, width: 0 },
+    });
 
     items.forEach((it, i) => {
       const cy = top + rowH * (i + 0.5);
-      const n = days(it);
-      if (i > 0) hairline(h, `row-rule-${i}`, "axis", a.x, top + rowH * i, a.w, C.soft);
+      const focus = i === 0;
+      if (i > 0) hairline(h, `row-rule-${i}`, "axis", a.x, top + rowH * i - 0.006, a.w, C.border);
       h.text(`row-label-${i}`, "label", [
-        { text: it.label, options: { fontSize: 11, color: C.ink, breakLine: true } },
-        { text: `${longDate(it.from)} → ${longDate(it.to)}`, options: { fontSize: 11, color: C.muted } },
-      ], { x: a.x, y: cy - 0.22, w: labelW - 0.15, h: 0.44, valign: "middle" });
-      const color = i === 0 ? C.accent : C.neutral;
+        { text: it.label, options: { fontSize: namePt, bold: focus, color: C.ink, breakLine: true } },
+        { text: dates(it), options: { fontSize: TYPE.dense, color: C.muted } },
+      ], { x: a.x, y: top + rowH * i, w: labelW - 0.15, h: rowH, valign: "middle" });
+      const color = focus ? MARK.focus : MARK.base;
+      const xe = Math.max(sx(days(it)), x0 + 0.02);
       h.shape(`bar-${i}`, "data", h.shapes.rect, {
-        x: x0, y: cy - barH / 2, w: Math.max(sx(n) - x0, 0.012), h: barH, fill: { color }, line: { color, width: 0 },
+        x: x0, y: cy - barH / 2, w: xe - x0, h: barH, fill: { color }, line: { color, width: 0 },
       });
+      const [v, m] = valueText(it);
       h.text(`value-${i}`, "label", [
-        { text: `${fmt(n)} days`, options: { bold: true, fontSize: 11, color: C.ink } },
-        { text: `  ${fmt(n / 30.4375, 1)} mo`, options: { fontSize: 11, color: C.muted } },
-      ], { x: sx(n) + 0.1, y: cy - 0.14, w: valueW + 0.5, h: 0.28, valign: "middle" });
+        { text: v, options: { bold: focus, fontSize: valuePt, color: C.ink } },
+        { text: `   ${m}`, options: { fontSize: TYPE.dense, color: C.muted } },
+      ], { x: xe + 0.1, y: cy - 0.15, w: a.x + a.w - xe - 0.1, h: 0.3, valign: "middle", wrap: false, fit: "none" });
     });
+    // Zero baseline, drawn last so it sits over the row rules.
+    vline(h, "baseline-zero", "axis", x0 - 0.006, top, bottom - top, C.borderStrong);
   },
 };

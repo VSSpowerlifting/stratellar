@@ -4,7 +4,7 @@
 import { arr, num, obj, optNum, str, strList } from "../contract";
 import { maxItems, minItems, sameLength, uniqueLabels } from "../integrity";
 import { contrastRatio } from "../../publication/tokens";
-import { C, fmt, RAMP } from "../primitives";
+import { C, fmt, HEAD_CELL, legendItem, MARK, RAMP, textWidth, TYPE } from "../primitives";
 import type { IntegrityIssue, Renderer, TableCell } from "../types";
 
 export interface SensitivityGridData {
@@ -24,8 +24,10 @@ const textOn = (fill: string): string => (contrastRatio(C.ink, fill) >= contrast
 function hex(c: string): [number, number, number] {
   return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
 }
+/** Restrained ramp: the darkest step stops short of the ramp's end so every cell keeps graphite text and the grid stays light. */
+const RAMP_TOP = 2.55;
 function shade(t: number): string {
-  const x = Math.min(1, Math.max(0, t)) * (RAMP.length - 1);
+  const x = Math.min(1, Math.max(0, t)) * Math.min(RAMP_TOP, RAMP.length - 1);
   const i = Math.min(RAMP.length - 2, Math.floor(x));
   const f = x - i;
   const a = hex(RAMP[i]);
@@ -71,6 +73,7 @@ export const sensitivityGrid: Renderer<SensitivityGridData> = {
     return issues;
   },
   render(h, d) {
+    const a = h.area;
     const R = d.rowDriver.values.length;
     const K = d.colDriver.values.length;
     const all = d.cells.flat();
@@ -78,75 +81,112 @@ export const sensitivityGrid: Renderer<SensitivityGridData> = {
     const hi = Math.max(...all);
     const br = d.rowDriver.values.indexOf(d.base.row);
     const bc = d.colDriver.values.indexOf(d.base.col);
+    const neg = (i: number, j: number) => d.cells[i][j] < 0;
 
-    h.text("unit", "axis", d.unit, { x: h.area.x, y: h.area.y, w: 4.5, h: 0.26, fontSize: 11, color: C.muted });
-    h.shape("model-tag-box", "annot", h.shapes.rect, {
-      x: h.area.x + h.area.w - 2.75, y: h.area.y - 0.01, w: 2.75, h: 0.28,
-      fill: { color: C.paper, transparency: 100 }, line: { color: C.neutralDark, width: 0.75, dashType: "dash" },
+    h.text("unit", "axis", d.unit, { x: a.x, y: a.y, w: 4.5, h: 0.26, fontSize: TYPE.axis, color: C.faint, valign: "middle" });
+    const tag = "MODEL OUTPUT — illustrative";
+    const tagEst = textWidth(tag, TYPE.axis, true);
+    const tagW = tagEst * 1.08 + 0.1;
+    h.shape("model-tag-rule", "annot", h.shapes.rect, {
+      x: a.x + a.w - tagEst * 0.97 - 0.38, y: a.y + 0.12, w: 0.26, h: 0.02, fill: { color: MARK.caution }, line: { color: MARK.caution, width: 0 },
     });
-    h.text("model-tag", "annot", "MODEL OUTPUT — illustrative", {
-      x: h.area.x + h.area.w - 2.75, y: h.area.y - 0.01, w: 2.75, h: 0.28, fontSize: 11, bold: true, color: C.neutralDark, align: "center", valign: "middle", charSpacing: 1,
+    h.text("model-tag", "annot", tag, {
+      x: a.x + a.w - tagW, y: a.y, w: tagW, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, align: "right", valign: "middle",
     });
 
-    const grid = { color: C.paper, pt: 1.5, type: "solid" };
-    const head = (text: string, extra: Record<string, unknown> = {}): TableCell => ({
-      text,
-      options: { bold: true, fontSize: 11, color: C.ink, fill: { color: C.soft }, align: "center", valign: "middle", border: grid, ...extra },
-    });
+    // Geometry: label column sized from the row driver's name and values; the grid takes the rest.
+    const labelW = Math.min(2.5, Math.max(1.3,
+      textWidth(d.rowDriver.name, 11, true) * 0.6 + 0.3,
+      ...d.rowDriver.values.map((v) => textWidth(v, TYPE.label, true) * 1.1 + 0.3),
+    ));
+    const cellW = (a.w - labelW) / K;
+    const tableTop = a.y + 0.4;
+    const keyBand = 0.5;
+    const headHs = [0.3, 0.46];
+    const rowH = Math.min(0.6, (a.h - 0.4 - headHs[0] - headHs[1] - keyBand) / R);
+    const numW = Math.max(...all.map((v) => textWidth(fmt(v, d.dp), TYPE.value, true))) + 0.06;
+    const pad = Math.max(0.06, (cellW - numW) / 2);
+
+    // Edges are resolved once per shared side so both neighbouring cells state the same border:
+    // base-case outline, then the sign-change boundary, then a plaster gap.
+    const GAP = { type: "solid", pt: 1.5, color: C.paper };
+    const BASE = { type: "solid", pt: 2, color: C.ink };
+    const SIGN = { type: "solid", pt: 1.5, color: MARK.negative };
+    const HEAD = { type: "solid", pt: 1, color: C.neutralDark };
+    const NONE = { type: "none" };
+    const inGrid = (i: number, j: number) => i >= 0 && i < R && j >= 0 && j < K;
+    const edge = (i: number, j: number, i2: number, j2: number) => {
+      if ((i === br && j === bc) || (i2 === br && j2 === bc)) return BASE;
+      if (inGrid(i2, j2) && neg(i, j) !== neg(i2, j2)) return SIGN;
+      if (i2 < 0) return HEAD;
+      return GAP;
+    };
+    const anySign = d.cells.some((r, i) => r.some((_, j) => (j + 1 < K && neg(i, j) !== neg(i, j + 1)) || (i + 1 < R && neg(i, j) !== neg(i + 1, j))));
+
     const rows: TableCell[][] = [];
-    const first: TableCell[] = [
-      { text: "", options: { fill: { color: C.paper }, border: grid } },
-      head(`${d.colDriver.name} →`, { colspan: K, fill: { color: C.paper }, color: C.muted, fontSize: 11 }),
-    ];
-    rows.push(first);
-    rows.push([head(`${d.rowDriver.name} ↓`, { align: "left", fontSize: 11 }), ...d.colDriver.values.map((v) => head(v))]);
+    rows.push([
+      { text: "", options: { fill: { color: C.paper }, border: NONE } },
+      { text: d.colDriver.name, options: { ...HEAD_CELL, colspan: K, align: "center", border: NONE } },
+    ]);
+    rows.push([
+      { text: d.rowDriver.name, options: { ...HEAD_CELL, align: "left" } },
+      ...d.colDriver.values.map((v, j): TableCell => ({
+        text: v,
+        options: { ...HEAD_CELL, fontSize: TYPE.label, color: j === bc ? C.ink : C.muted, align: "right", margin: [0, pad, 0.05, 0] },
+      })),
+    ]);
     d.cells.forEach((r, i) => {
       rows.push([
-        head(d.rowDriver.values[i], { align: "left", fontSize: 11 }),
+        {
+          text: d.rowDriver.values[i],
+          options: {
+            fontSize: TYPE.label, bold: true, color: i === br ? C.ink : C.muted, align: "left", valign: "middle", fill: { color: C.paper },
+            border: [i === 0 ? HEAD : NONE, NONE, NONE, NONE],
+          },
+        },
         ...r.map((v, j): TableCell => {
           const isBase = i === br && j === bc;
           const fill = shade(hi === lo ? 0 : (v - lo) / (hi - lo));
+          // Sign is carried by the minus sign and the boundary rule; hematite text reinforces it where it stays legible.
+          const color = v < 0 && contrastRatio(MARK.negative, fill) >= 4.5 ? MARK.negative : textOn(fill);
           return {
             text: fmt(v, d.dp),
             options: {
-              fontSize: 12,
+              fontSize: TYPE.value,
               bold: isBase,
-              color: textOn(fill),
-              align: "center",
+              color,
+              align: "right",
               valign: "middle",
               fill: { color: fill },
-              border: isBase ? { color: C.accent, pt: 3, type: "solid" } : grid,
+              margin: [0, pad, 0, 0],
+              border: [edge(i, j, i - 1, j), edge(i, j, i, j + 1), edge(i, j, i + 1, j), edge(i, j, i, j - 1)],
             },
           };
         }),
       ]);
     });
-    const labelW = 2.15;
-    const tableTop = h.area.y + 0.4;
-    const rowHs = [0.3, 0.42, ...Array.from({ length: R }, () => 0.5)];
     h.table("sensitivity-table", rows, {
-      x: h.area.x, y: tableTop, w: h.area.w,
-      colW: [labelW, ...Array.from({ length: K }, () => (h.area.w - labelW) / K)],
-      rowH: rowHs,
-      margin: [0, 0.08, 0, 0.1],
+      x: a.x, y: tableTop, w: a.w,
+      colW: [labelW, ...Array.from({ length: K }, () => cellW)],
+      rowH: [...headHs, ...Array.from({ length: R }, () => rowH)],
+      margin: [0, 0.08, 0, 0],
     });
 
-    // Sequential key: low to high output, plus the base-case marker.
-    const keyY = tableTop + rowHs.reduce((s, v) => s + v, 0) + 0.2;
-    const steps = 8;
-    const kw = 0.3;
-    h.text("key-low", "legend", fmt(lo, d.dp), { x: h.area.x, y: keyY, w: 0.6, h: 0.24, fontSize: 11, color: C.muted, align: "right", valign: "middle" });
-    for (let s = 0; s < steps; s++) {
-      h.shape(`key-${s}`, "legend", h.shapes.rect, {
-        x: h.area.x + 0.68 + s * kw, y: keyY + 0.04, w: kw, h: 0.16, fill: { color: shade(s / (steps - 1)) }, line: { color: C.paper, width: 0 },
+    // Key, directly under the grid: the ramp with its end values, the base-case outline and the sign boundary.
+    const keyY = tableTop + headHs[0] + headHs[1] + rowH * R + 0.18;
+    const steps = 6;
+    const kw = 0.24;
+    const loW = textWidth(fmt(lo, d.dp), TYPE.dense) + 0.1;
+    h.text("key-low", "legend", fmt(lo, d.dp), { x: a.x, y: keyY, w: loW, h: 0.26, fontSize: TYPE.dense, color: C.muted, valign: "middle" });
+    for (let s2 = 0; s2 < steps; s2++) {
+      h.shape(`key-${s2}`, "legend", h.shapes.rect, {
+        x: a.x + loW + s2 * kw, y: keyY + 0.065, w: kw, h: 0.13, fill: { color: shade(s2 / (steps - 1)) }, line: { color: C.paper, width: 0 },
       });
     }
-    h.text("key-high", "legend", fmt(hi, d.dp), { x: h.area.x + 0.76 + steps * kw, y: keyY, w: 0.6, h: 0.24, fontSize: 11, color: C.muted, valign: "middle" });
-    h.shape("key-base-box", "legend", h.shapes.rect, {
-      x: h.area.x + 3.9, y: keyY + 0.03, w: 0.3, h: 0.18, fill: { color: C.paper, transparency: 100 }, line: { color: C.accent, width: 2.25 },
-    });
-    h.text("key-base-label", "legend", `Base case: ${d.base.row}, ${d.base.col}`, {
-      x: h.area.x + 4.3, y: keyY, w: 4.4, h: 0.24, fontSize: 11, color: C.ink, valign: "middle",
-    });
+    const hiX = a.x + loW + steps * kw + 0.08;
+    const hiW = textWidth(fmt(hi, d.dp), TYPE.dense) + 0.3;
+    h.text("key-high", "legend", fmt(hi, d.dp), { x: hiX, y: keyY, w: hiW, h: 0.26, fontSize: TYPE.dense, color: C.muted, valign: "middle" });
+    let kx = legendItem(h, "key-base", hiX + hiW + 0.1, keyY, `Base case: ${d.base.row}, ${d.base.col}`, { kind: "box", line: C.ink });
+    if (anySign) kx = legendItem(h, "key-sign", kx, keyY, "Result changes sign", { kind: "line", line: MARK.negative });
   },
 };

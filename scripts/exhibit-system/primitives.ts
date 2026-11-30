@@ -1,9 +1,11 @@
 // Shared slide frame, design tokens and the recording helper factory.
 //
-// Geometry follows the accepted master (create_master.py): 13.333 x 7.5 in on a
-// plaster ground, sentence-case section label, 26pt Archivo assertion title, 14pt
-// measure subtitle, hairline rules at y = 2.47 (with a registration tick) and 6.91,
-// 10pt source footer. Colours and type families come from the single publication
+// Geometry (exhibit system v2): 13.333 x 7.5 in on a plaster ground, sentence-case
+// section label, 26pt Archivo assertion title, 14pt measure subtitle, hairline
+// rules at y = 2.26 (with a registration tick) and 6.88, 10pt source footer. The
+// header block is tightened from the first master so the exhibit holds about 60%
+// of the slide height; the interpretation is a ruled reading column (split) or a
+// ruled strip (wide). See VISUAL_SYSTEM_V2.md for the reasoning. Colours and type families come from the single publication
 // token file (docs/design/publication-tokens.json), the Architectural Research
 // Studio identity shared with the website. Spectral appears only on covers and
 // dividers (never inside an exhibit) and never below 28 pt.
@@ -54,6 +56,50 @@ export const C = {
   neutralDark: neutralHex("dark"),
 } as const;
 
+/** Mix a token colour toward another (default: the plaster ground). t = 0 keeps `color`, 1 returns `toward`. Deterministic. */
+export function tint(color: string, t: number, toward: string = C.paper): string {
+  const ch = (hx: string, i: number) => parseInt(hx.slice(i, i + 2), 16);
+  return [0, 2, 4]
+    .map((i) => Math.round(ch(color, i) + (ch(toward, i) - ch(color, i)) * t).toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase();
+}
+
+/**
+ * Semantic mark colours (visual system v2). Every value is a token or a tint of one, so the
+ * palette still has a single source. Meaning is fixed across the portfolio:
+ * - focus: the one result the title is about (malachite). Never decoration.
+ * - base: the ordinary measured mark, a quiet graphite-grey that lets the focus carry.
+ * - context: comparison, prior period, reference or "other" marks.
+ * - positive / negative: signed movements (malachite-tint rise, hematite fall).
+ * - caution: thresholds, designations and conditional states (ochre), rules and markers first.
+ * - pending: not-yet-reached or unknown states; drawn hollow or in the soft neutral, never as zero.
+ * - grid: gridlines and guide rules that must sit behind the data.
+ */
+export const MARK = {
+  focus: C.accent,
+  focusSoft: tint(C.accent, 0.78),
+  focusMid: tint(C.accent, 0.45),
+  base: tint(C.neutralDark, 0.32),
+  context: tint(C.neutral, 0.42),
+  contextSoft: tint(C.neutral, 0.74),
+  positive: tint(C.accent, 0.3),
+  negative: C.negative,
+  negativeSoft: tint(C.negative, 0.8),
+  caution: C.ochre,
+  cautionSoft: tint(C.ochre, 0.8),
+  pending: tint(C.neutral, 0.74),
+  grid: tint(C.border, 0.35),
+  band: tint(C.soft, 0.35),
+} as const;
+
+/**
+ * Categorical series order for the few exhibits that need more than focus + context
+ * (multi-series lines, grouped bars). Use in order; stop at four series and switch to
+ * small multiples beyond that.
+ */
+export const SERIES: readonly string[] = [C.accent, C.neutralDark, C.ochre, tint(C.neutral, 0.2)];
+
 /** Single-hue malachite ramp for ordered magnitude, light to dark (step 5 is the series malachite). */
 export const RAMP: readonly string[] = rampHex();
 
@@ -62,10 +108,20 @@ export const SLIDE_H = 7.5;
 
 const LEFT = 0.62;
 const RIGHT_EDGE = 12.67;
-const CONTENT_TOP = 2.62;
+const CONTENT_TOP = 2.46;
+const CONTENT_BOTTOM = 6.72;
+const RULE_TOP = 2.26;
+const RULE_BOTTOM = 6.88;
+/** Reading column (split layout): a ruled column to the right of the exhibit. */
+const COLUMN_RULE_X = 9.74;
+const COLUMN_X = 9.96;
+const COLUMN_W = RIGHT_EDGE - COLUMN_X;
+/** Interpretation strip (wide layout). */
+const STRIP_H = 0.6;
+const STRIP_GAP = 0.14;
 
-export const SPLIT_AREA: Area = { x: LEFT, y: CONTENT_TOP, w: 8.75, h: 4.15 };
-export const WIDE_AREA: Area = { x: LEFT, y: CONTENT_TOP, w: RIGHT_EDGE - LEFT, h: 3.42 };
+export const SPLIT_AREA: Area = { x: LEFT, y: CONTENT_TOP, w: 8.8, h: CONTENT_BOTTOM - CONTENT_TOP };
+export const WIDE_AREA: Area = { x: LEFT, y: CONTENT_TOP, w: RIGHT_EDGE - LEFT, h: CONTENT_BOTTOM - CONTENT_TOP - STRIP_H - STRIP_GAP };
 
 /**
  * Type scale in points, from Presentation Standard v2 (type ranges) and the accepted master.
@@ -75,8 +131,10 @@ export const WIDE_AREA: Area = { x: LEFT, y: CONTENT_TOP, w: RIGHT_EDGE - LEFT, 
 export const TYPE = {
   title: 26,
   subtitle: 14,
-  body: 16, // interpretation panel (split layout)
+  body: 15, // interpretation column (split layout)
   strip: 15, // interpretation strip (wide layout)
+  figure: 20, // the one emphasised figure an exhibit may carry (focus value, total, closing level)
+  value: 13, // emphasised data label
   label: 12, // preferred data label
   axis: 11,
   dense: 11, // smallest exhibit text: axis ticks, legends, dense node labels
@@ -221,68 +279,75 @@ export function makeHelpers(
 export function drawFrame(h: RenderHelpers, spec: FrameSpec): void {
   const f = spec.fixture;
   const wide = f.layout === "wide";
+  const W = RIGHT_EDGE - LEFT;
   if (spec.label.trim()) {
     h.text("section-label", "frame", spec.label, {
-      x: LEFT, y: 0.35, w: 8.6, h: 0.3, fontSize: 11, bold: true, color: C.accent,
+      x: LEFT, y: 0.4, w: 8.2, h: 0.28, fontSize: 11, bold: true, color: C.accent, valign: "middle",
     });
   }
   const heading = spec.annotationHeading !== false;
   const synthetic = f.classification === "synthetic-demonstration";
   // Status stamps stay all-caps because tests and review checks pin the exact strings; no tracking.
+  // The synthetic stamp is quiet (the footer repeats it in full); the research draft stamp stays prominent.
   if (synthetic) {
     h.text("synthetic-badge", "frame", "SYNTHETIC DEMONSTRATION DATA", {
-      x: 8.9, y: 0.35, w: 2.9, h: 0.3, fontSize: TYPE.footnote, bold: true, color: C.muted, align: "right",
+      x: 8.9, y: 0.4, w: 3.05, h: 0.28, fontSize: TYPE.footnote, color: C.faint, align: "right", valign: "middle",
     });
   } else {
     h.text("draft-badge", "frame", DRAFT_BADGE, {
-      x: 8.9, y: 0.35, w: 2.9, h: 0.3, fontSize: TYPE.footnote, bold: true, color: C.accent, align: "right",
+      x: 8.9, y: 0.4, w: 3.05, h: 0.28, fontSize: TYPE.footnote, bold: true, color: C.accent, align: "right", valign: "middle",
     });
   }
   h.text("slide-number", "frame", String(spec.slideNumber), {
-    x: 12.0, y: 0.35, w: 0.67, h: 0.3, fontSize: 11, color: C.muted, align: "right",
+    x: 12.07, y: 0.4, w: 0.6, h: 0.28, fontSize: 11, color: C.muted, align: "right", valign: "middle",
   });
   h.text("title", "frame", f.title, {
-    x: LEFT, y: 0.84, w: 12.05, h: 1.14, fontSize: TYPE.title, bold: true, color: C.ink, valign: "top", fit: "none",
+    x: LEFT, y: 0.78, w: W, h: 0.98, fontSize: TYPE.title, bold: true, color: C.ink, valign: "top", fit: "none",
+    lineSpacingMultiple: 0.94,
   });
   h.text("subtitle", "frame", f.subtitle, {
-    x: LEFT, y: 2.02, w: 12.05, h: 0.38, fontSize: TYPE.subtitle, color: C.muted, valign: "top",
+    x: LEFT, y: 1.8, w: W, h: 0.34, fontSize: TYPE.subtitle, color: C.muted, valign: "top",
   });
-  for (const [n, y] of [["rule-top", 2.47], ["rule-bottom", 6.91]] as const) {
+  for (const [n, y] of [["rule-top", RULE_TOP], ["rule-bottom", RULE_BOTTOM]] as const) {
     h.shape(n, "frame", h.shapes.rect, {
-      x: LEFT, y, w: 12.05, h: 0.015, fill: { color: C.border }, line: { color: C.border, width: 0 },
+      x: LEFT, y, w: W, h: 0.012, fill: { color: C.border }, line: { color: C.border, width: 0 },
     });
   }
   // Registration tick: the site's sheet rule carries one at its centre.
   h.shape("rule-tick", "frame", h.shapes.rect, {
-    x: LEFT + 12.05 / 2 - 0.006, y: 2.47 - 0.05, w: 0.012, h: 0.115,
+    x: LEFT + W / 2 - 0.006, y: RULE_TOP - 0.05, w: 0.012, h: 0.112,
     fill: { color: C.borderStrong }, line: { color: C.borderStrong, width: 0 },
   });
   h.text("source-footer", "frame", synthetic ? `Source: ${f.source} · ${SYNTHETIC_NOTICE}` : `Source: ${f.source}`, {
-    x: LEFT, y: 7.0, w: 12.05, h: 0.32, fontSize: TYPE.footnote, color: C.faint, valign: "top",
+    x: LEFT, y: RULE_BOTTOM + 0.08, w: W, h: 0.36, fontSize: TYPE.footnote, color: C.faint, valign: "top",
   });
 
   if (wide) {
-    const y = WIDE_AREA.y + WIDE_AREA.h + 0.16;
+    const y = WIDE_AREA.y + WIDE_AREA.h + STRIP_GAP;
     h.shape("interpretation-bar", "annot", h.shapes.rect, {
-      x: LEFT, y, w: 0.05, h: 0.62, fill: { color: C.accent }, line: { color: C.accent, width: 0 },
+      x: LEFT, y: y + 0.04, w: 0.035, h: STRIP_H - 0.08, fill: { color: C.accent }, line: { color: C.accent, width: 0 },
     });
     h.text("interpretation", "annot", [
       ...(heading ? [{ text: "Interpretation  ", options: { bold: true, color: C.accent, fontSize: TYPE.strip } }] : []),
       { text: f.annotation, options: { color: C.ink, fontSize: TYPE.strip } },
-    ], { x: LEFT + 0.2, y, w: 11.85, h: 0.62, valign: "middle" });
+    ], { x: LEFT + 0.2, y, w: W - 0.2, h: STRIP_H, valign: "middle", lineSpacingMultiple: 1.04 });
   } else {
-    const x = 9.62;
+    // Reading column: a full-height hairline defines the column; a short malachite cap marks its head.
+    h.shape("interpretation-rule", "annot", h.shapes.rect, {
+      x: COLUMN_RULE_X, y: CONTENT_TOP, w: 0.012, h: CONTENT_BOTTOM - CONTENT_TOP,
+      fill: { color: C.border }, line: { color: C.border, width: 0 },
+    });
     h.shape("interpretation-bar", "annot", h.shapes.rect, {
-      x, y: CONTENT_TOP, w: 0.05, h: 1.1, fill: { color: C.accent }, line: { color: C.accent, width: 0 },
+      x: COLUMN_RULE_X - 0.012, y: CONTENT_TOP, w: 0.035, h: 0.46, fill: { color: C.accent }, line: { color: C.accent, width: 0 },
     });
     if (heading) {
       h.text("interpretation-heading", "annot", "Interpretation", {
-        x: x + 0.2, y: CONTENT_TOP, w: 2.85, h: 0.26, fontSize: 12, bold: true, color: C.accent,
+        x: COLUMN_X, y: CONTENT_TOP, w: COLUMN_W, h: 0.26, fontSize: 11, bold: true, color: C.accent, valign: "top",
       });
     }
     h.text("interpretation", "annot", f.annotation, {
-      x: x + 0.2, y: heading ? CONTENT_TOP + 0.34 : CONTENT_TOP, w: 2.85, h: 3.8, fontSize: TYPE.body, color: C.ink, valign: "top",
-      paraSpaceAfter: 4,
+      x: COLUMN_X, y: heading ? CONTENT_TOP + 0.36 : CONTENT_TOP, w: COLUMN_W, h: 3.7, fontSize: TYPE.body, color: C.ink, valign: "top",
+      lineSpacingMultiple: 1.08, paraSpaceAfter: 4,
     });
   }
 }
@@ -291,7 +356,10 @@ export function contentArea(f: Fixture): Area {
   return f.layout === "wide" ? WIDE_AREA : SPLIT_AREA;
 }
 
-/** Standard native-chart options: Archivo, ink/muted, no gridlines, no legend, no chart border. */
+/** Light value gridline for charts whose reader needs to read level against a scale. */
+export const GRID_LINE = { style: "solid", size: 0.5, color: MARK.grid } as const;
+
+/** Standard native-chart options: Archivo, ink/muted, no gridlines, no tick marks, no legend, no chart border. */
 export function chartDefaults(area: Area, extra: Opts = {}): Opts {
   return {
     x: area.x,
@@ -308,6 +376,11 @@ export function chartDefaults(area: Area, extra: Opts = {}): Opts {
     valAxisLabelColor: C.faint,
     catAxisLineShow: true,
     catAxisLineColor: C.borderStrong,
+    catAxisLineSize: 0.75,
+    catAxisMajorTickMark: "none",
+    catAxisMinorTickMark: "none",
+    valAxisMajorTickMark: "none",
+    valAxisMinorTickMark: "none",
     valAxisLineShow: false,
     valGridLine: { style: "none" },
     catGridLine: { style: "none" },
@@ -323,15 +396,21 @@ export function chartDefaults(area: Area, extra: Opts = {}): Opts {
   };
 }
 
-/** Table-head cell options: elevated fill, graphite text, a strong rule beneath. Plate text only on graphite or malachite fills. */
+/**
+ * Table-head cell options: no fill, muted semibold label, one graphite rule beneath. The rule,
+ * not a tinted band, separates head from body (v2: tinted head bands read as spreadsheet chrome).
+ */
 export const HEAD_CELL = {
   bold: true,
   fontSize: 11,
-  color: C.ink,
-  fill: { color: C.soft },
-  valign: "middle",
-  border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 1, color: C.borderStrong }, { type: "none" }],
+  color: C.muted,
+  fill: { color: C.paper },
+  valign: "bottom",
+  border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 1, color: C.neutralDark }, { type: "none" }],
 } as const;
+
+/** Table-body row rule: a hairline under each row; no vertical rules, no zebra. */
+export const ROW_RULE = [{ type: "none" }, { type: "none" }, { type: "solid", pt: 0.5, color: C.border }, { type: "none" }] as const;
 
 /** Horizontal hairline across a span (a zero-height rect renders more reliably than a connector). */
 export function hairline(h: RenderHelpers, name: string, role: ElementRole, x: number, y: number, w: number, color: string = C.border): void {
@@ -367,23 +446,76 @@ export function formatCode(dp: number, suffix = ""): string {
   return suffix ? `${base}"${suffix}"` : base;
 }
 
-/** Small colour-keyed legend chip + label, laid out left to right. Returns next x. */
+/**
+ * Estimated rendered width (inches) of a string in Archivo at `pt`. A deterministic
+ * approximation (average advance 0.5 em, 0.56 em bold) for placing direct labels and
+ * sizing legend items; allow about 10% slack where a clip would lose meaning.
+ */
+export function textWidth(text: string, pt: number, bold = false): number {
+  return (text.length * pt * (bold ? 0.56 : 0.5)) / 72;
+}
+
+export interface LegendStyle {
+  fill?: string;
+  line?: string;
+  dash?: string;
+  /** Key glyph: "swatch" (default, a small square), "dot", "ring" (hollow dot), "line" or "box" (outlined rectangle for hollow or dashed states). */
+  kind?: "swatch" | "dot" | "ring" | "line" | "box";
+}
+
+/**
+ * Colour-keyed legend item, laid out left to right. Returns the next x.
+ * Keys are small and unboxed so the legend reads as a caption, not as chrome; prefer
+ * direct labels on the marks and use a legend only when direct labelling would collide.
+ * With no explicit `width` the item is sized to its label.
+ */
 export function legendItem(
   h: RenderHelpers,
   name: string,
   x: number,
   y: number,
   label: string,
-  style: { fill?: string; line?: string; dash?: string },
-  width = 1.8,
+  style: LegendStyle,
+  width?: number,
 ): number {
-  h.shape(`${name}-key`, "legend", h.shapes.rect, {
-    x, y: y + 0.06, w: 0.22, h: 0.14,
-    fill: style.fill ? { color: style.fill } : { color: C.paper, transparency: 100 },
-    line: { color: style.line ?? style.fill ?? C.ink, width: 1, dashType: style.dash ?? "solid" },
+  const kind = style.kind ?? "swatch";
+  const cy = y + 0.13;
+  const stroke = style.line ?? style.fill ?? C.ink;
+  if (kind === "line") {
+    h.shape(`${name}-key`, "legend", h.shapes.line, {
+      x, y: cy, w: 0.26, h: 0, line: { color: stroke, width: 1.75, dashType: style.dash ?? "solid" },
+    });
+  } else if (kind === "dot" || kind === "ring") {
+    h.shape(`${name}-key`, "legend", h.shapes.ellipse, {
+      x: x + 0.05, y: cy - 0.065, w: 0.13, h: 0.13,
+      fill: kind === "ring" || !style.fill ? { color: C.paper } : { color: style.fill },
+      line: { color: stroke, width: kind === "ring" ? 1.25 : 0.5 },
+    });
+  } else if (kind === "box") {
+    h.shape(`${name}-key`, "legend", h.shapes.rect, {
+      x, y: cy - 0.065, w: 0.22, h: 0.13,
+      fill: style.fill ? { color: style.fill } : { color: C.paper },
+      line: { color: stroke, width: 0.75, dashType: style.dash ?? "solid" },
+    });
+  } else {
+    h.shape(`${name}-key`, "legend", h.shapes.rect, {
+      x: x + 0.02, y: cy - 0.065, w: 0.13, h: 0.13,
+      fill: { color: style.fill ?? C.ink }, line: { color: style.fill ?? C.ink, width: 0 },
+    });
+  }
+  const keyW = kind === "line" || kind === "box" ? 0.34 : 0.26;
+  const w = width ?? keyW + textWidth(label, TYPE.dense) * 1.12 + 0.34;
+  h.text(`${name}-label`, "legend", label, {
+    x: x + keyW, y, w: w - keyW, h: 0.26, fontSize: TYPE.dense, color: C.muted, valign: "middle",
   });
-  h.text(`${name}-label`, "legend", label, { x: x + 0.3, y, w: width - 0.3, h: 0.26, fontSize: TYPE.dense, color: C.ink });
-  return x + width;
+  return x + w;
+}
+
+/** Unit or scale note, right-aligned on the top edge of an area: muted, upright, 11 pt. */
+export function unitNote(h: RenderHelpers, name: string, text: string, area: Area, y: number = area.y): void {
+  h.text(name, "axis", text, {
+    x: area.x + area.w - 4.2, y, w: 4.2, h: 0.26, fontSize: TYPE.axis, color: C.faint, align: "right", valign: "middle",
+  });
 }
 
 /** Smallest "nice" axis maximum (1, 2, 2.5, 5 × 10^k) at or above v. */

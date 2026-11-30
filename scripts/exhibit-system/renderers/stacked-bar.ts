@@ -4,7 +4,7 @@
 // the total at each bar end is positioned text (not data-bound).
 import { arr, num, obj, oneOf, optNum, optStr, str } from "../contract";
 import { maxItems, minItems, nonNegative, sameLength, uniqueLabels } from "../integrity";
-import { C, chartDefaults, fmt, legendItem } from "../primitives";
+import { C, MARK, TYPE, chartDefaults, fmt, legendItem, textWidth, tint } from "../primitives";
 import type { Renderer } from "../types";
 
 export interface StackedBarData {
@@ -16,8 +16,15 @@ export interface StackedBarData {
   rows: { label: string; values: number[] }[];
 }
 
-/** Light-to-mid neutrals keep ink segment labels legible; the accent component uses gold. */
-const NEUTRALS = [C.soft, C.neutralLight, C.neutral, C.neutralDark];
+/**
+ * Non-focus segment fills, dark to mid. Every step keeps 3:1 against the plaster ground and
+ * carries a light value label, so one native label colour serves all segments and the focus.
+ */
+function greys(k: number): string[] {
+  if (k <= 1) return [MARK.base];
+  if (k === 2) return [C.neutralDark, MARK.base];
+  return [C.neutralDark, tint(C.neutralDark, 0.17), MARK.base, C.neutral].slice(0, k);
+}
 
 export const stackedBar: Renderer<StackedBarData> = {
   id: "stacked-bar",
@@ -53,29 +60,67 @@ export const stackedBar: Renderer<StackedBarData> = {
     ];
   },
   render(h, d) {
+    const a = h.area;
     const rows = d.rows
       .map((r) => ({ ...r, total: r.values.reduce((s, v) => s + v, 0) }))
-      .sort((a, b) => b.total - a.total);
+      .sort((x, y) => y.total - x.total);
     const n = rows.length;
-    const maxTotal = Math.max(...rows.map((r) => r.total));
-    const axisMax = maxTotal * 1.14;
-    const hideBelow = Math.round(axisMax * 0.07 * 10 ** d.dp) / 10 ** d.dp;
+    const maxTotal = Math.max(...rows.map((r) => r.total)) || 1;
+
+    // Label column from the longest row label; total column from the largest total.
+    const labelW = Math.min(Math.max(...rows.map((r) => textWidth(r.label, TYPE.label))) * 1.14 + 0.22, a.w * 0.32);
+    const totalW = textWidth(fmt(maxTotal, d.dp), TYPE.value, true) * 1.15 + 0.22;
+    const px0 = a.x + labelW;
+    const pw = a.w - labelW - totalW;
+    const axisMax = maxTotal;
+
+    // A segment is labelled only when its figure fits inside it.
+    const widest = Math.max(...rows.flatMap((r) => r.values.map((v) => textWidth(fmt(v, d.dp), TYPE.label, true))));
+    const k = 10 ** d.dp;
+    const hideBelow = Math.ceil(((widest + 0.12) / pw) * axisMax * k) / k;
     const anyHidden = rows.some((r) => r.values.some((v) => v > 0 && v < hideBelow));
 
-    // Colours: neutrals in order, gold for the single accent component.
-    let ni = 0;
-    const colors = d.components.map((c) => (c === d.accent ? C.accent : NEUTRALS[ni++]));
+    const g = greys(d.components.filter((c) => c !== d.accent).length);
+    let gi = 0;
+    const colors = d.components.map((c) => (c === d.accent ? MARK.focus : g[gi++]));
 
-    let lx = h.area.x;
-    d.components.forEach((c, i) => {
-      lx = legendItem(h, `legend-${i}`, lx, h.area.y, c, { fill: colors[i], line: C.neutralDark }, 1.55);
-    });
+    const unitH = 0.26;
+    const headH = 0.3;
+    const noteH = anyHidden ? 0.32 : 0;
+    const box = { x: a.x, y: a.y + unitH + headH, w: a.w, h: a.h - unitH - headH - noteH };
+    const rowH = box.h / n;
+    // Bars read as a set: gap about 60% of bar width, opened further only to stop few bars growing fat.
+    const gap = Math.min(Math.max(60, Math.round((rowH / 0.52 - 1) * 100)), 300);
+    const barH = rowH / (1 + gap / 100);
+
     h.text("unit", "axis", d.unit, {
-      x: h.area.x + h.area.w - 2.4, y: h.area.y, w: 2.4, h: 0.26, fontSize: 11, color: C.muted, align: "right",
+      x: px0, y: a.y, w: a.w - labelW, h: unitH, fontSize: TYPE.axis, color: C.faint, valign: "middle",
     });
 
-    const box = { x: h.area.x, y: h.area.y + 0.4, w: h.area.w, h: h.area.h - 0.4 - (anyHidden ? 0.34 : 0.05) };
-    const lay = { x: 1.55 / box.w, y: 0.02, w: 1 - 1.6 / box.w, h: 0.96 };
+    // Component names stand directly over the segments of the longest bar; a key row is the fallback when one would not fit.
+    const top = rows[0];
+    let cum = 0;
+    const spans = d.components.map((c, j) => {
+      const x = px0 + (cum / axisMax) * pw;
+      cum += top.values[j];
+      return { c, x, w: (top.values[j] / axisMax) * pw };
+    });
+    const direct = spans.every((sp) => textWidth(sp.c, TYPE.axis, true) * 1.12 + 0.06 <= sp.w);
+    const headY = box.y + (rowH - barH) / 2 - 0.3;
+    if (direct) {
+      spans.forEach((sp, j) => {
+        const focus = sp.c === d.accent;
+        h.text(`legend-${j}-label`, "legend", sp.c, {
+          x: sp.x + 0.02, y: headY, w: sp.w, h: 0.26, fontSize: TYPE.axis, bold: focus, color: focus ? MARK.focus : C.muted, valign: "bottom",
+        });
+      });
+    } else {
+      let lx = px0;
+      d.components.forEach((c, j) => {
+        lx = legendItem(h, `legend-${j}`, lx, headY, c, { fill: colors[j] });
+      });
+    }
+
     h.chart(
       "stacked-bars",
       h.charts.bar,
@@ -84,37 +129,35 @@ export const stackedBar: Renderer<StackedBarData> = {
         barDir: "bar",
         barGrouping: "stacked",
         barOverlapPct: 100,
-        barGapWidthPct: 38,
+        barGapWidthPct: gap,
         catAxisOrientation: "maxMin",
+        catAxisLabelFontSize: TYPE.label,
         valAxisHidden: true,
         valAxisMinVal: 0,
         valAxisMaxVal: axisMax,
-        layout: lay,
+        layout: { x: labelW / box.w, y: 0, w: pw / box.w, h: 1 },
         chartColors: colors,
         dataBorder: { pt: 1, color: C.paper },
         showValue: true,
         dataLabelPosition: "ctr",
-        dataLabelFontSize: 11,
-        dataLabelColor: C.ink,
+        dataLabelFontSize: TYPE.label,
+        dataLabelFontBold: true,
+        dataLabelColor: C.plate,
         dataLabelFormatCode: `[<${hideBelow}]"";#,##0${d.dp > 0 ? "." + "0".repeat(d.dp) : ""}`,
         altText: `Stacked bar chart of ${d.components.join(", ")}, ${d.unit}`,
       }),
     );
 
     // Positioned totals at each bar end (geometry derived from the explicit axis range and plot layout).
-    const px0 = box.x + lay.x * box.w;
-    const pw = lay.w * box.w;
-    const py0 = box.y + lay.y * box.h;
-    const rowH = (lay.h * box.h) / n;
     rows.forEach((r, i) => {
       h.text(`total-${i}`, "label", fmt(r.total, d.dp), {
-        x: px0 + (r.total / axisMax) * pw + 0.08, y: py0 + rowH * (i + 0.5) - 0.14, w: 0.8, h: 0.28,
-        fontSize: 11, bold: true, color: C.ink, valign: "middle",
+        x: px0 + (r.total / axisMax) * pw + 0.1, y: box.y + rowH * (i + 0.5) - 0.14, w: totalW, h: 0.28,
+        fontSize: TYPE.value, bold: true, color: C.ink, valign: "middle",
       });
     });
     if (anyHidden) {
-      h.text("label-note", "axis", `Segment labels omitted below ${fmt(hideBelow, d.dp)}; bar-end figure is the row total.`, {
-        x: h.area.x, y: h.area.y + h.area.h - 0.28, w: h.area.w, h: 0.26, fontSize: 11, color: C.muted,
+      h.text("label-note", "axis", `Segments under ${fmt(hideBelow, d.dp)} are not labelled; the bar-end figure is the row total.`, {
+        x: px0, y: a.y + a.h - 0.26, w: a.w - labelW, h: 0.26, fontSize: TYPE.axis, color: C.faint, valign: "middle",
       });
     }
   },

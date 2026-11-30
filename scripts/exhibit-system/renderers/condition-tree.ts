@@ -1,12 +1,14 @@
-// J2 condition-tree — a decision or eligibility tree: condition nodes with named
-// branches leading to terminal outcome boxes, laid out left to right by depth.
+// J2 condition-tree — a decision or eligibility tree. Each condition is a question
+// standing on its own rule; a decision point splits the rule into named branches;
+// every outcome ends in one aligned column on the right. A condition shares the
+// row of its first branch, so a run of sequential tests reads as one line.
 // Native shapes; geometry and text are editable, nothing is data-bound.
 // Opt-in `form: "rows"` lists the outcomes instead, as a native table of
 // outcome and the evidence each needs, the highlighted outcome first; it draws
 // no connectors, branch labels, legend or node boxes.
 import { arr, obj, oneOf, optStr, str } from "../contract";
 import { edgesResolve, maxItems, minItems, uniqueLabels } from "../integrity";
-import { C } from "../primitives";
+import { C, MARK, ROW_RULE, TYPE, legendItem, textWidth } from "../primitives";
 import type { IntegrityIssue, RenderHelpers, Renderer, TableCell } from "../types";
 
 const KINDS = ["condition", "outcome"] as const;
@@ -62,15 +64,20 @@ function walk(d: ConditionTreeData): { depth: Map<string, number>; parent: Map<s
   return { depth, parent, issues };
 }
 
-function seg(h: RenderHelpers, name: string, x1: number, y1: number, x2: number, y2: number, arrow: boolean, accent: boolean): void {
+/** Off-route connector: one quiet grey step above the border so long leaders stay legible on plaster. */
+const EDGE = MARK.base;
+
+function seg(h: RenderHelpers, name: string, x1: number, y1: number, x2: number, y2: number, accent: boolean): void {
   h.line(name, "data", {
     x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
     flipH: x2 < x1, flipV: y2 < y1,
-    line: {
-      color: accent ? C.accent : C.neutral, width: accent ? 2.25 : 1.25,
-      ...(arrow ? { endArrowType: "triangle" } : {}),
-    },
+    line: { color: accent ? MARK.focus : EDGE, width: accent ? 1.75 : 0.75 },
   });
+}
+
+/** Lines a label needs at `pt` in a box `w` inches wide (deterministic estimate with 10% slack). */
+function linesFor(text: string, pt: number, w: number, bold = false): number {
+  return Math.max(1, Math.ceil((textWidth(text, pt, bold) * 1.1) / Math.max(w, 0.2)));
 }
 
 export const conditionTree: Renderer<ConditionTreeData> = {
@@ -142,42 +149,123 @@ export const conditionTree: Renderer<ConditionTreeData> = {
     const A = h.area;
     const byId = new Map(d.nodes.map((n) => [n.id, n]));
     const { depth } = walk(d);
-    const maxDepth = Math.max(...depth.values());
-    const cols = maxDepth + 1;
-    const gap = 0.62;
-    const pitch = (A.w + gap) / cols;
-    const boxW = pitch - gap;
+    const root = d.nodes[0];
+    const isLeaf = (n: TreeNode) => n.branches.length === 0;
+    const conditions = d.nodes.filter((n) => !isLeaf(n));
+    const leaves = d.nodes.filter(isLeaf);
+    const condCols = Math.max(1, ...conditions.map((n) => (depth.get(n.id) ?? 0) + 1));
 
-    // Leaf rows in depth-first order; internal nodes centre on their branches.
-    const leafCount = d.nodes.filter((n) => n.branches.length === 0).length;
-    const topPad = 0.34;
-    const rowH = (A.h - topPad) / leafCount;
+    // Columns: one per condition depth, then one outcome column sized from its longest label.
+    const longestWord = (t: string) => t.split(/\s+/).reduce((m, w) => (w.length > m.length ? w : m), "");
+    const outPad = 0.14;
+    const outW = Math.min(
+      3.3, A.w * 0.27,
+      Math.max(1.9, ...leaves.map((n) => textWidth(n.label, TYPE.label, true) * 1.12 + 2 * outPad + 0.06)),
+    );
+    const depthOf = (n: TreeNode) => depth.get(n.id) ?? 0;
+    const atDepth = (k: number) => conditions.filter((n) => depthOf(n) === k);
+    // The stub after a decision point carries the branch label, so each column's stub is sized
+    // from its longest branch word: a branch label wraps between words, never inside one.
+    const stubs = Array.from({ length: condCols }, (_, k) =>
+      Math.max(0.6, ...atDepth(k).flatMap((n) => n.branches.map((b) => textWidth(longestWord(b.label), TYPE.axis, true) * 1.18 + 0.26))));
+    const qGap = 0.12; // clear space between a question and its decision point
+    // Question widths: share the remaining width so every column needs about the same number of lines.
+    const single = Array.from({ length: condCols }, (_, k) =>
+      Math.max(0.5, ...atDepth(k).map((n) => textWidth(n.label, TYPE.label) * 1.1)));
+    const qTotal = Math.max(condCols * 0.7, A.w - outW - stubs.reduce((s, v) => s + v + qGap, 0));
+    const lineCount = single.map(() => 1);
+    const needW = () => single.reduce((s, w, k) => s + w / lineCount[k], 0);
+    for (let guard = 0; guard < 40 && needW() > qTotal; guard++) {
+      let worst = 0;
+      single.forEach((w, k) => { if (w / lineCount[k] > single[worst] / lineCount[worst]) worst = k; });
+      lineCount[worst] += 1;
+    }
+    const spread = qTotal / needW();
+    const qWs = single.map((w, k) => (w / lineCount[k]) * spread);
+    const colX: number[] = [];
+    let cx = A.x;
+    for (let k = 0; k < condCols; k++) {
+      colX.push(cx);
+      cx += qWs[k] + qGap + stubs[k];
+    }
+    const xOut = A.x + A.w - outW;
+    const xCol = (dep: number) => colX[Math.min(dep, condCols - 1)];
+    const qW = (n: TreeNode) => qWs[depthOf(n)];
+    const stubOf = (n: TreeNode) => stubs[depthOf(n)];
+    const xJoin = (n: TreeNode) => xCol(depthOf(n)) + qW(n) + qGap;
 
-    const cy = new Map<string, number>();
-    let leaf = 0;
-    const place = (id: string): number => {
+    const LINE = 0.195; // 12 pt line pitch in inches
+    const qH = (n: TreeNode) => linesFor(n.label, TYPE.label, qW(n)) * LINE + 0.03;
+    const bH = (n: TreeNode, t: string) => linesFor(t, TYPE.axis, stubOf(n) - 0.18, true) * 0.18 + 0.02;
+    const outLines = (n: TreeNode) => linesFor(n.label, TYPE.label, outW - 2 * outPad, true);
+
+    // Rows: one per outcome in depth-first order. A condition sits on the row of its first branch.
+    const rowOf = new Map<string, number>();
+    const parentOf = new Map<string, TreeNode>();
+    for (const n of d.nodes) for (const b of n.branches) parentOf.set(b.to, n);
+    let next = 0;
+    const assign = (id: string): number => {
       const n = byId.get(id);
       if (!n) return 0;
-      let y: number;
-      if (n.branches.length === 0) {
-        y = A.y + topPad + rowH * (leaf + 0.5);
-        leaf += 1;
-      } else {
-        const ys = n.branches.map((b) => place(b.to));
-        y = (ys[0] + ys[ys.length - 1]) / 2;
-      }
-      cy.set(id, y);
-      return y;
+      const r = isLeaf(n) ? next++ : n.branches.map((b) => assign(b.to))[0];
+      rowOf.set(id, r);
+      return r;
     };
-    place(d.nodes[0].id);
+    assign(root.id);
+    const rowCount = leaves.length;
+    const leafAt: TreeNode[] = [];
+    for (const n of leaves) leafAt[rowOf.get(n.id) ?? 0] = n;
+    // Where each row's line starts: at the area edge for the root row, otherwise at the decision
+    // point the row drops from. Text standing on a lower row must clear every line that passes over it.
+    const rowStart: number[] = Array.from({ length: rowCount }, () => A.x);
+    for (const n of d.nodes) {
+      const p = parentOf.get(n.id);
+      if (p && rowOf.get(p.id) !== rowOf.get(n.id)) rowStart[rowOf.get(n.id) ?? 0] = xJoin(p);
+    }
 
-    // Use the vertical space available at each depth, rather than forcing every
-    // condition into the smallest terminal box in the whole tree.
-    const heightOf = (id: string): number => {
-      const peers = d.nodes.filter((n) => depth.get(n.id) === depth.get(id)).map((n) => cy.get(n.id)!).sort((a, b) => a - b);
-      const minGap = peers.length > 1 ? Math.min(...peers.slice(1).map((y, i) => y - peers[i])) : 1.1;
-      return Math.min(0.92, minGap - 0.1, 2 * (cy.get(id)! - A.y - topPad), 2 * (A.y + A.h - cy.get(id)!));
+    // Vertical placement, top to bottom: each row sits as high as its own text and the row above allow.
+    const headH = 0.36; // caption row: route key and column head
+    const place = (tight: boolean): { y: number[]; boxH: number[]; end: number } => {
+      const padBox = tight ? 0.08 : 0.24;
+      const gap = tight ? 0.04 : 0.12;
+      const boxH = leafAt.map((n) => Math.max(tight ? 0.28 : 0.46, outLines(n) * LINE + padBox));
+      const y: number[] = [];
+      for (let r = 0; r < rowCount; r++) {
+        let min = r === 0 ? A.y + headH + boxH[0] / 2 : y[r - 1] + (boxH[r - 1] + boxH[r]) / 2 + gap;
+        for (const n of conditions) {
+          const span = xCol(depthOf(n)) + qW(n);
+          if (rowOf.get(n.id) === r) {
+            // The question stands on this row: clear the nearest line above that runs over it.
+            let over = A.y + headH;
+            for (let q = r - 1; q >= 0; q--) if (rowStart[q] < span) { over = y[q]; break; }
+            min = Math.max(min, over + qH(n) + (tight ? 0.07 : 0.12));
+          }
+          n.branches.forEach((b) => {
+            if (rowOf.get(b.to) === r && r > 0) min = Math.max(min, y[r - 1] + bH(n, b.label) + (tight ? 0.06 : 0.1));
+          });
+        }
+        y.push(min);
+      }
+      return { y, boxH, end: y[rowCount - 1] + boxH[rowCount - 1] / 2 };
     };
+    const bottom = A.y + A.h;
+    let laid = place(false);
+    if (laid.end > bottom) laid = place(true);
+    const top0 = A.y + headH;
+    let rowY = laid.y;
+    let boxHs = laid.boxH;
+    if (laid.end > bottom) {
+      // Past capacity even when tight: scale the whole block into the area. Text keeps its size, so a
+      // tree this dense crowds; the review should split it or use the rows form.
+      const k = (bottom - top0) / (laid.end - top0);
+      rowY = laid.y.map((v) => top0 + (v - top0) * k);
+      boxHs = laid.boxH.map((v) => Math.max(0.24, v * k));
+    } else if (rowCount > 1) {
+      // Spare height opens the rows evenly so the last outcome ends on the area's bottom edge.
+      const extra = Math.min(0.42, (bottom - laid.end) / (rowCount - 1));
+      rowY = laid.y.map((v, r) => v + r * extra);
+    }
+    const yOf = (id: string) => rowY[rowOf.get(id) ?? 0];
 
     // Highlighted route: root to the chosen outcome.
     const onPath = new Set<string>();
@@ -190,62 +278,80 @@ export const conditionTree: Renderer<ConditionTreeData> = {
         cur = parent.get(cur);
       }
     }
+    const hot = (a: string, b: string) => onPath.has(a) && onPath.has(b);
 
-    // Legend
-    h.shape("legend-path-key", "legend", h.shapes.rect, { x: A.x, y: A.y + 0.07, w: 0.3, h: 0.04, fill: { color: C.accent }, line: { color: C.accent, width: 0 } });
-    h.text("legend-path-label", "legend", "Route to the example outcome", { x: A.x + 0.4, y: A.y, w: 2.6, h: 0.26, fontSize: 11, color: C.ink });
-    h.text("legend-kind", "legend", "Rounded boxes: conditions · square boxes: outcomes", {
-      x: A.x + A.w - 4.5, y: A.y, w: 4.5, h: 0.26, fontSize: 11, color: C.muted, align: "right",
-    });
+    // Caption row: the route key sits at the left edge, the outcome column is named once.
+    if (d.highlightOutcomeId) {
+      legendItem(h, "legend-path", A.x, A.y, "Route to the example outcome", { line: MARK.focus, kind: "line" });
+    }
+    if (!h.plain) {
+      h.text("outcome-head", "label", "Outcome", {
+        x: xOut, y: A.y, w: outW, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "middle",
+      });
+    }
 
-    const xOf = (id: string) => A.x + (depth.get(id) ?? 0) * pitch;
-    // Edges: neutral first, then the highlighted route on top.
+    // Lines, neutral first so the highlighted route is drawn on top.
     for (const pass of [false, true]) {
       d.nodes.forEach((n, i) => {
+        if (isLeaf(n)) return;
+        const y = yOf(n.id);
+        const xj = xJoin(n);
+        // The rule the question stands on.
+        if (onPath.has(n.id) === pass) seg(h, `edge-${i}-rule`, xCol(depthOf(n)), y, xj, y, pass);
+        const lastHot = n.branches.reduce((m, b, j) => (hot(n.id, b.to) ? j : m), -1);
         n.branches.forEach((b, j) => {
-          const accent = onPath.has(n.id) && onPath.has(b.to);
-          if (accent !== pass) return;
-          const y1 = cy.get(n.id);
-          const y2 = cy.get(b.to);
-          if (y1 === undefined || y2 === undefined) return;
-          const xa = xOf(n.id) + boxW;
-          const xb = xOf(b.to);
-          const xm = xa + gap / 2;
-          const nm = `edge-${i}-${j}`;
-          seg(h, `${nm}-a`, xa, y1, xm, y1, false, accent);
-          if (Math.abs(y2 - y1) > 0.001) seg(h, `${nm}-b`, xm, y1, xm, y2, false, accent);
-          seg(h, `${nm}-c`, xm, y2, xb, y2, true, accent);
+          const child = byId.get(b.to);
+          if (!child) return;
+          const cy = yOf(b.to);
+          const xEnd = isLeaf(child) ? xOut : xCol(depthOf(child));
+          if (j > 0) {
+            // Drop from the decision point, drawn piece by piece so the route colours only its own part.
+            const py = yOf(n.branches[j - 1].to);
+            if ((lastHot >= j) === pass && cy - py > 0.001) seg(h, `edge-${i}-${j}-drop`, xj, py, xj, cy, pass);
+          }
+          if (hot(n.id, b.to) === pass) seg(h, `edge-${i}-${j}`, xj, cy, xEnd, cy, pass);
         });
       });
     }
+
+    // Decision points, questions and branch labels.
     d.nodes.forEach((n, i) => {
+      if (isLeaf(n)) return;
+      const y = yOf(n.id);
+      const xj = xJoin(n);
+      const on = onPath.has(n.id);
+      const r = 0.055;
+      h.shape(`edge-${i}-point`, "data", h.shapes.ellipse, {
+        x: xj - r, y: y - r, w: 2 * r, h: 2 * r,
+        fill: { color: on ? MARK.focus : EDGE }, line: { color: on ? MARK.focus : EDGE, width: 0 },
+      });
+      h.text(`node-label-${i}`, "label", n.label, {
+        x: xCol(depthOf(n)), y: y - qH(n) - 0.05, w: qW(n), h: qH(n),
+        fontSize: TYPE.label, color: C.ink, align: "left", valign: "bottom", lineSpacingMultiple: 0.98,
+      });
       n.branches.forEach((b, j) => {
-        const y2 = cy.get(b.to);
-        if (y2 === undefined) return;
-        const accent = onPath.has(n.id) && onPath.has(b.to);
+        const lh = bH(n, b.label);
         h.text(`branch-label-${i}-${j}`, "label", b.label, {
-          x: xOf(b.to) - gap + 0.02, y: y2 - 0.27, w: gap - 0.04, h: 0.22,
-          fontSize: 11, bold: true, color: accent ? C.accent : C.muted, align: "center", valign: "bottom",
+          x: xj + 0.12, y: yOf(b.to) - lh - 0.04, w: stubOf(n) - 0.18, h: lh,
+          fontSize: TYPE.axis, bold: true, color: hot(n.id, b.to) ? MARK.focus : C.muted, align: "left", valign: "bottom",
         });
       });
     });
 
+    // Outcomes: one aligned column of plain boxes; the example outcome is the single malachite mark.
     d.nodes.forEach((n, i) => {
-      const y = cy.get(n.id);
-      if (y === undefined) return;
-      const boxH = heightOf(n.id);
-      const hot = onPath.has(n.id);
-      const outcome = n.kind === "outcome";
-      const final = hot && outcome;
-      h.shape(`node-box-${i}`, "data", outcome ? h.shapes.rect : h.shapes.roundRect, {
-        x: xOf(n.id), y: y - boxH / 2, w: boxW, h: boxH,
-        ...(outcome ? {} : { rectRadius: 0.08 }),
-        fill: { color: final ? C.accent : outcome ? C.soft : C.plate },
-        line: { color: final ? C.accent : hot ? C.accent : outcome ? C.neutralDark : C.neutral, width: hot ? 2 : 1.25 },
+      if (!isLeaf(n)) return;
+      const y = yOf(n.id);
+      const bh = boxHs[rowOf.get(n.id) ?? 0];
+      const final = n.id === d.highlightOutcomeId;
+      h.shape(`node-box-${i}`, "data", h.shapes.rect, {
+        x: xOut, y: y - bh / 2, w: outW, h: bh,
+        fill: { color: final ? MARK.focus : C.paper },
+        line: { color: final ? MARK.focus : C.borderStrong, width: 0.75 },
       });
       h.text(`node-label-${i}`, "label", n.label, {
-        x: xOf(n.id) + 0.06, y: y - boxH / 2, w: boxW - 0.12, h: boxH,
-        fontSize: 12, bold: outcome, color: final ? C.plate : C.ink, align: "center", valign: "middle",
+        x: xOut + outPad, y: y - bh / 2, w: outW - 2 * outPad, h: bh,
+        fontSize: TYPE.label, bold: true, color: final ? C.plate : C.ink, align: "left", valign: "middle",
       });
     });
   },
@@ -256,19 +362,19 @@ function renderRows(h: RenderHelpers, d: ConditionTreeData): void {
   const A = h.area;
   const leaves = d.nodes.filter((n) => n.kind === "outcome");
   const ordered = [...leaves.filter((n) => n.id === d.highlightOutcomeId), ...leaves.filter((n) => n.id !== d.highlightOutcomeId)];
-  const labelW = 3.3;
+  // Label column from the longest outcome name, within a third of the width.
+  const labelW = Math.min(A.w * 0.36, Math.max(2.4, ...ordered.map((n) => textWidth(n.label, TYPE.value, true) * 1.12 + 0.4)));
   const none = { type: "none" };
-  const rule = { type: "solid", pt: 0.75, color: C.border };
-  const strong = { type: "solid", pt: 2, color: C.accent };
+  const top = { type: "solid", pt: 1, color: C.neutralDark };
   const rows: TableCell[][] = ordered.map((n, i) => {
     const hot = n.id === d.highlightOutcomeId;
-    const border = [i === 0 ? (hot ? strong : rule) : none, none, hot ? strong : rule, none];
-    const base = { valign: "top", margin: [0.1, 0.14, 0.1, 0], border };
+    const border = [i === 0 ? top : none, none, ROW_RULE[2], none];
+    const base = { valign: "top", margin: [0.11, 0.16, 0.11, 0], border, fill: { color: C.paper } };
     return [
-      { text: n.label, options: { ...base, fontSize: 14, bold: true, color: hot ? C.accent : C.ink } },
-      { text: n.note ?? "", options: { ...base, fontSize: 13, color: C.ink } },
+      { text: n.label, options: { ...base, fontSize: TYPE.value, bold: true, color: hot ? MARK.focus : C.ink } },
+      { text: n.note ?? "", options: { ...base, fontSize: TYPE.label, color: C.ink } },
     ];
   });
   const rowH = Math.min(1.05, A.h / ordered.length);
-  h.table("outcome-rows", rows, { x: A.x, y: A.y, w: A.w, colW: [labelW, A.w - labelW], rowH: ordered.map(() => rowH), fontSize: 13 });
+  h.table("outcome-rows", rows, { x: A.x, y: A.y, w: A.w, colW: [labelW, A.w - labelW], rowH: ordered.map(() => rowH), fontSize: TYPE.label });
 }

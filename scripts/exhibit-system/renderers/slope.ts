@@ -3,7 +3,7 @@
 // data-bound. End labels get a simple vertical de-collision.
 import { arr, bool, num, obj, optNum, str } from "../contract";
 import { maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, fmt, scale } from "../primitives";
+import { C, MARK, TYPE, fmt, hairline, scale, textWidth, vline } from "../primitives";
 import type { IntegrityIssue, Renderer } from "../types";
 
 export interface SlopeData {
@@ -67,64 +67,125 @@ export const slope: Renderer<SlopeData> = {
   },
   render(h, d) {
     const a = h.area;
-    const top = a.y + 0.62;
-    const bottom = a.y + a.h - 0.5;
-    const leftX = a.x + 2.7;
-    const rightX = a.x + 6.0;
+    const n = d.items.length;
+    const deltas = d.items.map((it) => it.to - it.from);
+
+    // Columns are sized from the text they hold, so the slopes take all the width the labels leave.
+    const nameW = Math.max(...d.items.map((it) => textWidth(it.label, TYPE.label, it.highlight))) * 1.1;
+    const valW = Math.max(...d.items.flatMap((it) => [it.from, it.to]).map((v) => textWidth(fmt(v, d.dp), TYPE.value, true))) * 1.15 + 0.06;
+    const changeHead = "Change";
+    const changeW = Math.max(textWidth(changeHead, TYPE.axis), ...deltas.map((v) => textWidth(fmt(v, d.dp, { sign: true }), TYPE.value, true))) * 1.15 + 0.06;
+    const pad = 0.14; // dot to value
+    const gapNV = 0.12; // value to name
+    const xChange = a.x + a.w - changeW;
+
+    // The unit sits between the period heads when it fits there, else on its own line above the scale note.
+    const headHalf = Math.max(textWidth(d.fromLabel, TYPE.label, true), textWidth(d.toLabel, TYPE.label, true)) * 0.6 + 0.15;
+    const unitNeed = textWidth(d.unit, TYPE.axis) * 1.15 + 0.1;
+    const headH = 0.4;
+    const fixed = 2 * (gapNV + valW + pad) + changeW + 0.3;
+    // Names on both ends when short names leave the slopes a wide field; long names go to the right end
+    // only, in a wider column that wraps to as many lines as the row pitch allows.
+    const bothCol = Math.min(nameW, a.w * 0.22);
+    const both = nameW <= bothCol * 1.02 && a.w - fixed - 2 * bothCol >= a.w * 0.3;
+    const minSpan = a.w * 0.28;
+    const roomFor = (footH: number) => a.h - headH - footH - 0.4;
+    const maxLines = Math.max(1, Math.floor((roomFor(0.62) / Math.max(n - 1, 1) - 0.06) / 0.2));
+    const nameCol = both
+      ? bothCol
+      : Math.max(Math.min(nameW, Math.max((nameW * 1.2) / maxLines, a.w * 0.2), a.w - fixed + gapNV - minSpan), 0.9);
+    const nameLines = nameW <= nameCol ? 1 : Math.ceil((nameW * 1.2) / nameCol);
+    const leftX = a.x + (both ? nameCol + gapNV : 0) + valW + pad;
+    const rightX = xChange - 0.3 - nameCol - gapNV - valW - pad;
+    const unitInHead = rightX - leftX - 2 * headHalf >= unitNeed;
+    const footH = unitInHead ? 0.36 : 0.62;
+    const labelH = Math.max(0.28, 0.2 * nameLines + 0.06);
+    const top = a.y + headH + 0.2;
+    const bottom = a.y + a.h - footH - 0.2;
     const all = d.items.flatMap((i) => [i.from, i.to]);
     const lo = Math.min(...all);
     const hi = Math.max(...all);
     const sy = scale(lo, hi, bottom, top); // larger value → higher on slide
-    const gap = 0.3;
-    const dot = 0.13;
+    const gap = Math.min(labelH, (bottom - top) / Math.max(n - 1, 1));
+    const dot = 0.12;
 
-    h.text("unit", "axis", d.unit, { x: a.x, y: a.y, w: a.w, h: 0.26, fontSize: 11, color: C.muted });
+    // Period heads stand on one rule; each period is a vertical axis the lines run between.
     h.text("col-from", "axis", d.fromLabel, {
-      x: leftX - 1.0, y: a.y + 0.3, w: 2.0, h: 0.28, fontSize: 12, bold: true, color: C.ink, align: "center",
+      x: both ? leftX - 1.5 : a.x, y: a.y, w: both ? 3.0 : rightX - a.x - 0.2, h: 0.28,
+      fontSize: TYPE.label, bold: true, color: C.ink, align: both ? "center" : "left", valign: "middle",
     });
     h.text("col-to", "axis", d.toLabel, {
-      x: rightX - 1.0, y: a.y + 0.3, w: 2.0, h: 0.28, fontSize: 12, bold: true, color: C.ink, align: "center",
+      x: rightX - 1.5, y: a.y, w: 3.0, h: 0.28, fontSize: TYPE.label, bold: true, color: C.ink, align: "center", valign: "middle",
     });
+    h.text("unit", "axis", d.unit, unitInHead
+      ? { x: leftX + headHalf, y: a.y, w: rightX - leftX - 2 * headHalf, h: 0.28, fontSize: TYPE.axis, color: C.faint, align: "center", valign: "middle" }
+      : { x: a.x, y: a.y + a.h - 0.54, w: a.w, h: 0.26, fontSize: TYPE.axis, color: C.faint, valign: "middle" });
+    h.text("change-head", "axis", changeHead, {
+      x: xChange - 0.4, y: a.y, w: changeW + 0.4, h: 0.28, fontSize: TYPE.axis, color: C.faint, align: "right", valign: "middle",
+    });
+    hairline(h, "head-rule", "axis", a.x, a.y + headH - 0.06, a.w, C.borderStrong);
+    vline(h, "axis-from", "axis", leftX - 0.006, a.y + headH - 0.06, bottom + 0.2 - (a.y + headH - 0.06), C.border);
+    vline(h, "axis-to", "axis", rightX - 0.006, a.y + headH - 0.06, bottom + 0.2 - (a.y + headH - 0.06), C.border);
     h.text("scale-note", "axis", `Vertical positions are linear in value, from ${fmt(lo, d.dp)} (bottom) to ${fmt(hi, d.dp)} (top); no zero baseline`, {
-      x: a.x, y: a.y + a.h - 0.28, w: a.w, h: 0.26, fontSize: 11, italic: true, color: C.muted,
+      x: a.x, y: a.y + a.h - 0.28, w: a.w, h: 0.26, fontSize: TYPE.axis, color: C.faint, valign: "middle",
     });
 
     const leftY = spread(d.items.map((i) => sy(i.from)), gap, top, bottom);
     const rightY = spread(d.items.map((i) => sy(i.to)), gap, top, bottom);
 
-    // Draw neutral lines first so the accent line sits on top.
+    // Context lines first so the focus line sits on top.
     const order = d.items.map((_, i) => i).sort((p, q) => Number(d.items[p].highlight) - Number(d.items[q].highlight));
     for (const i of order) {
       const it = d.items[i];
-      const accent = it.highlight;
+      const focus = it.highlight;
       const y0 = sy(it.from);
       const y1 = sy(it.to);
       h.line(`slope-${i}`, "data", {
         x: leftX, y: Math.min(y0, y1), w: rightX - leftX, h: Math.abs(y1 - y0),
         flipV: y1 < y0,
-        line: { color: accent ? C.accent : C.neutral, width: accent ? 3 : 1.5 },
+        line: { color: focus ? MARK.focus : MARK.context, width: focus ? 2.25 : 1.25 },
       });
       for (const [tag, x, y] of [["from", leftX, y0], ["to", rightX, y1]] as const) {
+        const s = focus ? dot + 0.03 : dot;
         h.shape(`dot-${tag}-${i}`, "data", h.shapes.ellipse, {
-          x: x - dot / 2, y: y - dot / 2, w: dot, h: dot,
-          fill: { color: accent ? C.accent : C.neutralDark }, line: { color: C.paper, width: 0.75 },
+          x: x - s / 2, y: y - s / 2, w: s, h: s,
+          fill: { color: focus ? MARK.focus : MARK.base }, line: { color: C.paper, width: 0.75 },
         });
       }
     }
+
     d.items.forEach((it, i) => {
-      const accent = it.highlight;
-      const colour = accent ? C.accent : C.ink;
+      const focus = it.highlight;
+      const colour = focus ? MARK.focus : C.ink;
+      const yL = leftY[i];
+      const yR = rightY[i];
+      // A label moved off its dot to clear a neighbour is tied back with a hairline leader.
+      for (const [tag, xDot, yDot, yLab, dir] of [["left", leftX, sy(it.from), yL, -1], ["right", rightX, sy(it.to), yR, 1]] as const) {
+        if (Math.abs(yLab - yDot) > 0.035) {
+          const xa = xDot + dir * 0.05;
+          const xb = xDot + dir * (pad - 0.02);
+          h.line(`leader-${tag}-${i}`, "annot", {
+            x: Math.min(xa, xb), y: Math.min(yDot, yLab), w: Math.abs(xb - xa), h: Math.abs(yLab - yDot),
+            flipV: (yLab < yDot) !== (dir < 0),
+            line: { color: C.borderStrong, width: 0.5 },
+          });
+        }
+      }
       h.text(`end-left-${i}`, "label", [
-        { text: `${it.label}  `, options: { bold: accent } },
-        { text: fmt(it.from, d.dp), options: { bold: true } },
+        ...(both ? [{ text: `${it.label}  `, options: { bold: focus, fontSize: TYPE.label } }] : []),
+        { text: fmt(it.from, d.dp), options: { bold: focus, fontSize: TYPE.value } },
       ], {
-        x: a.x, y: leftY[i] - 0.14, w: leftX - a.x - 0.16, h: 0.28, fontSize: 11, color: colour, align: "right", valign: "middle",
+        x: a.x, y: yL - labelH / 2, w: leftX - pad - a.x, h: labelH, color: colour, align: "right", valign: "middle",
       });
       h.text(`end-right-${i}`, "label", [
-        { text: fmt(it.to, d.dp), options: { bold: true } },
-        { text: `  ${it.label}`, options: { bold: accent } },
+        { text: fmt(it.to, d.dp), options: { bold: true, fontSize: TYPE.value } },
+        { text: `  ${it.label}`, options: { bold: focus, fontSize: TYPE.label } },
       ], {
-        x: rightX + 0.16, y: rightY[i] - 0.14, w: a.x + a.w - rightX - 0.16, h: 0.28, fontSize: 11, color: colour, valign: "middle",
+        x: rightX + pad, y: yR - labelH / 2, w: xChange - 0.2 - rightX - pad, h: labelH, color: colour, valign: "middle",
+      });
+      h.text(`change-${i}`, "label", fmt(deltas[i], d.dp, { sign: true }), {
+        x: xChange - 0.2, y: yR - labelH / 2, w: changeW + 0.2, h: labelH,
+        fontSize: TYPE.value, bold: focus, color: focus ? MARK.focus : deltas[i] < 0 ? MARK.negative : C.ink, align: "right", valign: "middle",
       });
     });
   },

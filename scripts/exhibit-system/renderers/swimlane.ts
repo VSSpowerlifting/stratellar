@@ -4,7 +4,7 @@
 // data-bound. Planned (not yet in effect) periods are drawn hollow and dashed.
 import { arr, bool, isoDate, obj, oneOf, str } from "../contract";
 import { dateOrder, maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, vline } from "../primitives";
+import { C, MARK, TYPE, fmt, hairline, legendItem, textWidth, vline } from "../primitives";
 import type { IntegrityIssue, RenderHelpers, Renderer } from "../types";
 
 const ITEM_TYPES = ["period", "point"] as const;
@@ -133,78 +133,86 @@ export const swimlane: Renderer<SwimlaneData> = {
   render(h: RenderHelpers, d) {
     const a = h.area;
     const g = geometry(a.x, a.w, d);
-    const headTop = a.y + 0.32;
-    const lanesTop = headTop + 0.5;
-    const lanesBottom = a.y + a.h - 0.02;
-    const laneH = Math.min((lanesBottom - lanesTop) / d.lanes.length, 0.72);
+    const keyH = 0.26;
+    const headTop = a.y + keyH + 0.08;
+    const headH = 0.5;
+    const lanesTop = headTop + headH;
+    const lanesBottom = a.y + a.h;
+    const laneH = Math.min((lanesBottom - lanesTop) / d.lanes.length, 0.9);
     const gridBottom = lanesTop + laneH * d.lanes.length;
-    const hasHighlight = d.lanes.some((l) => l.items.some((i) => i.highlight));
-    const barH = Math.min(0.27, laneH * 0.4);
+    const barH = Math.min(0.24, Math.max(0.13, laneH * 0.32));
+    const labelH = 0.22;
+    const items = d.lanes.flatMap((l) => l.items);
 
-    // Legend.
-    let lx = a.x;
-    h.shape("legend-period", "legend", h.shapes.rect, { x: lx, y: a.y + 0.06, w: 0.3, h: 0.15, fill: { color: C.neutral }, line: { color: C.neutral, width: 0.75 } });
-    h.text("legend-period-label", "legend", "Period in effect", { x: lx + 0.38, y: a.y, w: 1.4, h: 0.26, fontSize: 11, color: C.ink });
-    lx += 1.85;
-    h.shape("legend-planned", "legend", h.shapes.rect, { x: lx, y: a.y + 0.06, w: 0.3, h: 0.15, fill: { color: C.paper }, line: { color: C.neutralDark, width: 1.25, dashType: "dash" } });
-    h.text("legend-planned-label", "legend", "Planned period", { x: lx + 0.38, y: a.y, w: 1.3, h: 0.26, fontSize: 11, color: C.ink });
-    lx += 1.75;
-    h.shape("legend-point", "legend", h.shapes.diamond, { x: lx + 0.07, y: a.y + 0.04, w: 0.19, h: 0.19, fill: { color: C.neutralDark }, line: { color: C.paper, width: 0.75 } });
-    h.text("legend-point-label", "legend", "Point event", { x: lx + 0.38, y: a.y, w: 1.1, h: 0.26, fontSize: 11, color: C.ink });
-    lx += 1.5;
-    if (hasHighlight) {
-      h.shape("legend-highlight", "legend", h.shapes.rect, { x: lx, y: a.y + 0.06, w: 0.3, h: 0.15, fill: { color: C.accent }, line: { color: C.accent, width: 0.75 } });
-      h.text("legend-highlight-label", "legend", "Longest period", { x: lx + 0.38, y: a.y, w: 1.3, h: 0.26, fontSize: 11, color: C.ink });
+    // Key: only the states present, as small unboxed keys above the calendar.
+    let lx = a.x + GUTTER;
+    if (items.some((i) => i.type === "period" && !i.planned)) lx = legendItem(h, "legend-period", lx, a.y, "Period in effect", { kind: "box", fill: MARK.base, line: MARK.base });
+    if (items.some((i) => i.planned)) lx = legendItem(h, "legend-planned", lx, a.y, "Planned period", { kind: "box", line: MARK.base, dash: "dash" });
+    if (items.some((i) => i.type === "point")) {
+      h.shape("legend-point", "legend", h.shapes.diamond, { x: lx + 0.02, y: a.y + 0.055, w: 0.15, h: 0.15, fill: { color: MARK.base }, line: { color: MARK.base, width: 0 } });
+      h.text("legend-point-label", "legend", "Point event", { x: lx + 0.26, y: a.y, w: 1.2, h: keyH, fontSize: TYPE.dense, color: C.muted, valign: "middle" });
     }
-    h.text("axis-note", "axis", "Positioned on a day-count scale", {
-      x: a.x + a.w - 3.2, y: a.y, w: 3.2, h: 0.26, fontSize: 11, color: C.muted, align: "right",
+    h.text("axis-note", "axis", "Dates to scale, day count", {
+      x: a.x + a.w - 3.2, y: a.y, w: 3.2, h: keyH, fontSize: TYPE.axis, color: C.faint, align: "right", valign: "middle",
     });
 
-    // Quarter gridlines and headers (year row, quarter row).
-    for (let q = g.q0; q <= g.q1; q++) {
+    // Calendar head: years over quarters, one graphite rule beneath; light quarter guides behind the lanes.
+    for (let q = g.q0; q < g.q1; q++) {
       const x = g.sx(qIso(Math.floor(q / 4), q % 4));
+      const xb = g.sx(qIso(Math.floor((q + 1) / 4), (q + 1) % 4));
       const yearEdge = q % 4 === 0;
-      vline(h, `grid-${q}`, "axis", Math.min(x, g.x1 - 0.012), headTop + (yearEdge ? 0 : 0.24), gridBottom - headTop - (yearEdge ? 0 : 0.24), yearEdge ? C.neutralLight : C.soft);
-      if (q < g.q1) {
-        const xb = g.sx(qIso(Math.floor((q + 1) / 4), (q + 1) % 4));
-        h.text(`quarter-label-${q}`, "axis", `Q${(q % 4) + 1}`, {
-          x, y: headTop + 0.25, w: xb - x, h: 0.22, fontSize: 11, color: C.muted, align: "center", valign: "middle",
+      if (q > g.q0) {
+        const gy = yearEdge ? headTop : lanesTop;
+        h.line(`grid-${q}`, "axis", { x, y: gy, w: 0, h: gridBottom - gy, line: { color: yearEdge ? C.borderStrong : C.border, width: 0.5 } });
+      }
+      h.text(`quarter-label-${q}`, "axis", `Q${(q % 4) + 1}`, {
+        x: x + 0.08, y: headTop + 0.24, w: xb - x - 0.08, h: 0.22, fontSize: TYPE.axis, color: C.faint, valign: "middle",
+      });
+      if (yearEdge || q === g.q0) {
+        const xe = Math.min(g.sx(qIso(Math.floor(q / 4) + 1, 0)), g.x1);
+        h.text(`year-label-${Math.floor(q / 4)}`, "axis", String(Math.floor(q / 4)), {
+          x: x + 0.08, y: headTop, w: Math.max(xe - x - 0.08, 0.5), h: 0.24, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "middle",
         });
-        if (yearEdge) {
-          const xe = g.sx(qIso(Math.floor(q / 4) + 1, 0));
-          h.text(`year-label-${Math.floor(q / 4)}`, "axis", String(Math.floor(q / 4)), {
-            x: x + 0.06, y: headTop, w: Math.min(xe, g.x1) - x - 0.06, h: 0.24, fontSize: 11, bold: true, color: C.neutralDark, valign: "middle",
-          });
-        }
       }
     }
-    h.shape("header-rule", "axis", h.shapes.rect, { x: a.x, y: lanesTop - 0.02, w: a.w, h: 0.015, fill: { color: C.neutral }, line: { color: C.neutral, width: 0 } });
+    hairline(h, "header-rule", "axis", a.x, lanesTop - 0.007, a.w, C.neutralDark);
 
     d.lanes.forEach((lane, li) => {
       const top = lanesTop + laneH * li;
-      if (li > 0) h.shape(`lane-rule-${li}`, "axis", h.shapes.rect, { x: a.x, y: top, w: a.w, h: 0.01, fill: { color: C.border }, line: { color: C.border, width: 0 } });
+      if (li > 0) hairline(h, `lane-rule-${li}`, "axis", a.x, top - 0.006, a.w, C.border);
       h.text(`lane-name-${li}`, "label", lane.name, {
-        x: a.x, y: top, w: GUTTER - 0.1, h: laneH, fontSize: 11, bold: true, color: C.neutralDark, valign: "middle",
+        x: a.x, y: top, w: GUTTER - 0.12, h: laneH, fontSize: TYPE.label, bold: true, color: C.ink, valign: "middle",
       });
-      const barY = top + 0.09;
+      const barY = top + Math.max(0.05, (laneH - barH - 0.04 - labelH) / 2);
+      const sorted = [...lane.items].sort((p, q) => (p.start < q.start ? -1 : p.start > q.start ? 1 : 0));
       lane.items.forEach((it, ii) => {
         const x = g.sx(it.start);
-        const color = it.highlight ? C.accent : C.neutral;
+        const color = it.highlight ? MARK.focus : MARK.base;
         if (it.type === "period") {
           const w = Math.max(g.sx(endOf(it)) - x, 0.04);
           h.shape(`period-${li}-${ii}`, "data", h.shapes.rect, it.planned
-            ? { x, y: barY, w, h: barH, fill: { color: C.paper }, line: { color: C.neutralDark, width: 1.25, dashType: "dash" } }
-            : { x, y: barY, w, h: barH, fill: { color }, line: { color, width: 0.75 } });
+            ? { x, y: barY, w, h: barH, fill: { color: C.paper }, line: { color, width: 0.75, dashType: "dash" } }
+            : { x, y: barY, w, h: barH, fill: { color }, line: { color, width: 0 } });
         } else {
           const s = barH * 1.05;
           h.shape(`point-${li}-${ii}`, "data", h.shapes.diamond, {
-            x: x - s / 2, y: barY + (barH - s) / 2, w: s, h: s, fill: { color: it.highlight ? C.accent : C.neutralDark }, line: { color: C.paper, width: 0.75 },
+            x: x - s / 2, y: barY + (barH - s) / 2, w: s, h: s, fill: { color }, line: { color: C.paper, width: 0.5 },
           });
         }
-        const [lx0] = labelSpan(g.sx, it);
-        h.text(`item-label-${li}-${ii}`, "label", it.label, {
-          x: lx0, y: barY + barH + 0.03, w: labelW(it.label), h: 0.22, fontSize: 11, color: C.ink, valign: "top",
-        });
+        // Label under the mark, anchored at its start. A highlighted period also states its length when there is room.
+        const [lx0, lx1] = labelSpan(g.sx, it);
+        const next = sorted[sorted.indexOf(it) + 1];
+        const limit = next ? labelSpan(g.sx, next)[0] - 0.05 : g.x1;
+        const note = it.highlight && it.type === "period" ? `${fmt(dayNum(endOf(it)) - dayNum(it.start))} days` : "";
+        const noteW = note ? textWidth(note, TYPE.dense) * 1.12 + 0.14 : 0;
+        const withNote = note !== "" && lx1 + noteW <= limit;
+        h.text(`item-label-${li}-${ii}`, "label", withNote
+          ? [
+              { text: it.label, options: { bold: true, color: C.ink } },
+              { text: `   ${note}`, options: { color: MARK.focus, bold: true } },
+            ]
+          : [{ text: it.label, options: { bold: it.highlight, color: it.planned ? C.muted : C.ink } }],
+        { x: lx0, y: barY + barH + 0.04, w: lx1 - lx0 + (withNote ? noteW : 0) + 0.12, h: labelH, fontSize: TYPE.dense, valign: "top", wrap: false, fit: "none", fill: { color: C.paper } });
       });
     });
   },

@@ -4,11 +4,14 @@
 // fixture over a fixed inner plot layout).
 import { num, obj, oneOf, optStr, str } from "../contract";
 import { maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, chartDefaults } from "../primitives";
+import { C, MARK, TYPE, chartDefaults, fmt, textWidth, tint } from "../primitives";
 import type { IntegrityIssue, Renderer } from "../types";
 import {
   type AxisSpec,
+  type LabelBox,
   type ScatterPoint,
+  POINT_DIAM,
+  POINT_MARKER,
   axisIssues,
   axisTitles,
   parseAxis,
@@ -18,6 +21,9 @@ import {
   splitSeries,
   xyAxisOptions,
 } from "./scatter";
+
+/** Ground of the region beyond every threshold: a faint malachite tint, well under mark contrast. */
+const BAND = tint(C.accent, 0.9);
 
 export interface Threshold {
   label: string;
@@ -90,55 +96,118 @@ export const thresholdScatter: Renderer<ThresholdScatterData> = {
     return issues;
   },
   render(h, d) {
-    const g = plotGeometry(h.area, d.xAxis, d.yAxis);
-    const flagged = d.points.map((p) => ({ ...p, highlight: isBeyond(p, d.xThreshold, d.yThreshold) }));
+    const { xThreshold: xt, yThreshold: yt } = d;
+    // The y threshold is named in a gutter beside the right end of its rule, so the label can
+    // never sit on a point. Long labels wrap onto two balanced lines rather than widen the gutter.
+    const ytW = yt ? textWidth(yt.label, TYPE.axis, true) * 1.12 : 0;
+    const gutterW = yt ? Math.min(Math.max(ytW > 1.5 ? (ytW / 2) * 1.3 : ytW, 0.7), 1.7) + 0.06 : 0;
+    const right = yt ? gutterW + 0.12 : undefined;
+    // The x threshold is named above the plot at the head of its rule; it takes a second line
+    // only when it would run into the y-axis title.
+    const xtW = xt ? textWidth(xt.label, TYPE.axis, true) * 1.12 + 0.06 : 0;
+    const yTitleW = textWidth(d.yAxis.label, TYPE.axis, true) * 1.12;
+    const probe = plotGeometry(h.area, d.xAxis, d.yAxis, { right });
+    const xtLeft = (g0: typeof probe) => (xt ? Math.min(Math.max(g0.sx(xt.value) - xtW / 2, g0.plot.x), g0.plot.x + g0.plot.w - xtW) : 0);
+    const stacked = xt !== undefined && xtLeft(probe) < h.area.x + yTitleW + 0.25;
+    const g = stacked ? plotGeometry(h.area, d.xAxis, d.yAxis, { right, top: 0.6 }) : probe;
+    const { plot } = g;
+
+    const flagged = d.points.map((p) => ({ ...p, highlight: isBeyond(p, xt, yt) }));
     const { data, colors } = splitSeries(flagged, "Within thresholds", "Beyond threshold");
+
+    // Region beyond every supplied threshold: one soft band under the chart (the chart's own
+    // ground is transparent so the band shows through). One band, not four quadrant fills.
+    const bx0 = xt ? (xt.breach === "above" ? g.sx(xt.value) : plot.x) : plot.x;
+    const bx1 = xt ? (xt.breach === "above" ? plot.x + plot.w : g.sx(xt.value)) : plot.x + plot.w;
+    const by0 = yt ? (yt.breach === "above" ? plot.y : g.sy(yt.value)) : plot.y;
+    const by1 = yt ? (yt.breach === "above" ? g.sy(yt.value) : plot.y + plot.h) : plot.y + plot.h;
+    if (bx1 - bx0 > 0.01 && by1 - by0 > 0.01) {
+      h.shape("beyond-band", "annot", h.shapes.rect, {
+        x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0, fill: { color: BAND }, line: { color: BAND, width: 0 },
+      });
+    }
+    const clear = { fill: { color: C.paper, transparency: 100 } };
     h.chart(
       "threshold-scatter-plot",
       h.charts.scatter,
       data,
       chartDefaults(g.box, {
-        ...xyAxisOptions(d.xAxis, d.yAxis, g),
-        catGridLine: { style: "none" },
-        valGridLine: { style: "none" },
-        lineSize: 0,
-        lineDataSymbol: "circle",
-        lineDataSymbolSize: 9,
-        lineDataSymbolLineSize: 0.75,
-        lineDataSymbolLineColor: C.paper,
+        ...xyAxisOptions(d.xAxis, d.yAxis, g, { grid: false }),
+        ...POINT_MARKER,
+        plotArea: clear,
+        chartArea: { ...clear, roundedCorners: false },
         chartColors: colors,
         altText: `Scatter chart with reference thresholds, ${d.points.length} points`,
       }),
     );
-    axisTitles(h, d.xAxis, d.yAxis, g);
+    axisTitles(h, d.xAxis, d.yAxis, g, { yWidth: stacked || !xt ? undefined : Math.max(xtLeft(g) - 0.15 - h.area.x, 0.5) });
 
-    const { plot } = g;
-    const cap = { fontSize: 11, color: C.muted, italic: true, h: 0.26, w: 2.7 };
-    h.text("quadrant-tl", "annot", d.quadrants.tl, { ...cap, x: plot.x + 0.08, y: plot.y + 0.04, align: "left" });
-    h.text("quadrant-tr", "annot", d.quadrants.tr, { ...cap, x: plot.x + plot.w - cap.w - 0.08, y: plot.y + 0.04, align: "right" });
-    h.text("quadrant-bl", "annot", d.quadrants.bl, { ...cap, x: plot.x + 0.08, y: plot.y + plot.h - 0.3, align: "left" });
-    h.text("quadrant-br", "annot", d.quadrants.br, { ...cap, x: plot.x + plot.w - cap.w - 0.08, y: plot.y + plot.h - 0.3, align: "right" });
-
-    const dash = { color: C.neutralDark, width: 1, dashType: "dash" };
-    if (d.xThreshold) {
-      const x = g.sx(d.xThreshold.value);
-      h.line("threshold-x-line", "annot", { x, y: plot.y, w: 0, h: plot.h, line: dash });
-      h.text("threshold-x-label", "annot", d.xThreshold.label, {
-        x: x + 0.06, y: plot.y + 0.34, w: 1.9, h: 0.24, fontSize: 11, bold: true, color: C.neutralDark, align: "left",
+    // Threshold rules and their names (ochre: a stated reference, not a measured mark).
+    const rule = { color: MARK.caution, width: 1.25, dashType: "dash" };
+    if (xt) {
+      const x = g.sx(xt.value);
+      h.line("threshold-x-line", "annot", { x, y: plot.y - 0.04, w: 0, h: plot.h + 0.04, line: rule });
+      h.text("threshold-x-label", "annot", xt.label, {
+        x: xtLeft(g), y: plot.y - 0.32, w: xtW, h: 0.26, fontSize: TYPE.axis, bold: true, color: MARK.caution,
+        align: "center", valign: "middle",
       });
     }
-    if (d.yThreshold) {
-      const y = g.sy(d.yThreshold.value);
-      h.line("threshold-y-line", "annot", { x: plot.x, y, w: plot.w, h: 0, line: dash });
-      h.text("threshold-y-label", "annot", d.yThreshold.label, {
-        x: plot.x + 0.08, y: y - 0.27, w: 1.9, h: 0.24, fontSize: 11, bold: true, color: C.neutralDark, align: "left",
+    if (yt) {
+      const y = g.sy(yt.value);
+      h.line("threshold-y-line", "annot", { x: plot.x, y, w: plot.w + 0.06, h: 0, line: rule });
+      h.text("threshold-y-label", "annot", yt.label, {
+        x: plot.x + plot.w + 0.12, y: y - 0.3, w: gutterW, h: 0.6, fontSize: TYPE.axis, bold: true, color: MARK.caution,
+        align: "left", valign: "middle",
       });
     }
+
+    // Quadrant captions stand in the plot corners. With both thresholds each carries its count.
+    const total = d.points.length;
+    const isRight = (p: { x: number }) => (xt ? (xt.breach === "above" ? p.x > xt.value : p.x >= xt.value) : false);
+    const isTop = (p: { y: number }) => (yt ? (yt.breach === "above" ? p.y > yt.value : p.y >= yt.value) : false);
+    const beyondRight = xt ? xt.breach === "above" : undefined;
+    const beyondTop = yt ? yt.breach === "above" : undefined;
+    const capW = Math.min(2.9, plot.w / 2 - 0.2);
+    const corners = [
+      { key: "tl", text: d.quadrants.tl, right: false, top: true },
+      { key: "tr", text: d.quadrants.tr, right: true, top: true },
+      { key: "bl", text: d.quadrants.bl, right: false, top: false },
+      { key: "br", text: d.quadrants.br, right: true, top: false },
+    ] as const;
+    const reserved: LabelBox[] = [];
+    for (const q of corners) {
+      const focus = (beyondRight === undefined || beyondRight === q.right) && (beyondTop === undefined || beyondTop === q.top);
+      const x = q.right ? plot.x + plot.w - capW - 0.1 : plot.x + 0.1;
+      const align = q.right ? "right" : "left";
+      const count = xt && yt ? flagged.filter((p) => isRight(p) === q.right && isTop(p) === q.top).length : undefined;
+      const countH = focus ? 0.36 : 0.27;
+      const capY = q.top ? plot.y + (count === undefined ? 0.06 : 0.06 + countH) : plot.y + plot.h - 0.3;
+      h.text(`quadrant-${q.key}`, "annot", q.text, {
+        x, y: capY, w: capW, h: 0.24, fontSize: TYPE.axis, color: focus ? MARK.focus : C.muted, bold: focus, align, valign: "middle",
+      });
+      const tw = Math.min(capW, textWidth(q.text, TYPE.axis, focus) * 1.1);
+      reserved.push({ x: q.right ? x + capW - tw : x, y: capY, w: tw, h: 0.24 });
+      if (count !== undefined) {
+        const cy = q.top ? plot.y + 0.06 : capY - countH;
+        h.text(`quadrant-count-${q.key}`, "annot", focus ? `${fmt(count)} of ${fmt(total)}` : fmt(count), {
+          x, y: cy, w: capW, h: countH, fontSize: focus ? TYPE.figure : TYPE.value, bold: true, color: focus ? MARK.focus : C.ink, align, valign: "middle",
+        });
+        reserved.push({ x: q.right ? x + capW - 1.1 : x, y: cy, w: 1.1, h: countH });
+      }
+    }
+
+    const marks: LabelBox[] = flagged.map((p) => ({
+      x: g.sx(p.x) - POINT_DIAM / 2, y: g.sy(p.y) - POINT_DIAM / 2, w: POINT_DIAM, h: POINT_DIAM,
+    }));
+    const placed: LabelBox[] = [];
     flagged.forEach((p, i) => {
       if (!p.named) return;
-      placeLabel(h, `point-label-${i}`, p.label, g.sx(p.x), g.sy(p.y), 0.11, p.side, {
-        color: p.highlight ? C.accent : C.ink, bold: p.highlight, w: 0.9,
-      });
+      placed.push(
+        placeLabel(h, `point-label-${i}`, p.label, g.sx(p.x), g.sy(p.y), 0.1, p.side, {
+          color: p.highlight ? MARK.focus : C.ink, bold: p.highlight, bounds: plot,
+          avoid: [...marks.filter((_, k) => k !== i), ...reserved, ...placed],
+        }),
+      );
     });
   },
 };

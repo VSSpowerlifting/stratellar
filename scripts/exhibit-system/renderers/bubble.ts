@@ -1,13 +1,13 @@
 // G3 bubble — a third measure encoded as bubble area on a scatter plane.
 // Data-bound: x, y and size (native bubble chart, embedded workbook).
-// Positioned, not bound: bubble labels, axis titles and the size legend, whose
-// reference circles are drawn shapes sized with PowerPoint's default bubble
+// Positioned, not bound: bubble labels, axis titles and the size key, whose
+// reference rings are drawn shapes sized with PowerPoint's default bubble
 // scale (largest bubble diameter = 25% of the shorter plot side, area-proportional).
 import { arr, bool, num, obj, str } from "../contract";
 import { maxItems, minItems, uniqueLabels, within } from "../integrity";
-import { C, chartDefaults, fmt } from "../primitives";
+import { C, MARK, TYPE, chartDefaults, fmt, textWidth } from "../primitives";
 import type { IntegrityIssue, Renderer } from "../types";
-import { type AxisSpec, axisIssues, axisTitles, parseAxis, placeLabel, plotGeometry, xyAxisOptions } from "./scatter";
+import { type AxisSpec, type LabelBox, axisIssues, axisTitles, parseAxis, placeLabel, plotGeometry, xyAxisOptions } from "./scatter";
 
 export interface Bubble {
   label: string;
@@ -26,8 +26,6 @@ export interface BubbleData {
   legendSizes: number[];
   bubbles: Bubble[];
 }
-
-const LEGEND_W = 1.8;
 
 export const bubble: Renderer<BubbleData> = {
   id: "bubble",
@@ -67,8 +65,51 @@ export const bubble: Renderer<BubbleData> = {
     return issues;
   },
   render(h, d) {
-    const chartArea = { ...h.area, w: h.area.w - LEGEND_W };
-    const g = plotGeometry(chartArea, d.xAxis, d.yAxis);
+    const maxSize = Math.max(...d.bubbles.map((b) => b.size));
+    const refs = [...d.legendSizes].sort((a, b) => b - a);
+    const refText = refs.map((s) => `${fmt(s, 0)} ${d.sizeUnit}`);
+    const legendTitle = `Bubble area: ${d.sizeLabel}`;
+
+    // Size key: nested reference rings on a shared base with leaders to their values. It
+    // stands inside the plot in the first corner no bubble occupies; only when every
+    // corner is taken does it move to a gutter and narrow the plot.
+    const layout = (gutter: number) => {
+      const g = plotGeometry(h.area, d.xAxis, d.yAxis, gutter ? { right: gutter } : {});
+      const maxDiam = 0.25 * Math.min(g.plot.w, g.plot.h);
+      return { g, diam: (s: number) => maxDiam * Math.sqrt(s / maxSize) };
+    };
+    let { g, diam } = layout(0);
+    const keyDims = () => {
+      const ringW = diam(refs[0]);
+      const textW = Math.max(...refText.map((t) => textWidth(t, TYPE.axis))) * 1.12 + 0.06;
+      const w = Math.max(ringW + 0.14 + textW, textWidth(legendTitle, TYPE.axis, true) * 1.12);
+      return { ringW, textW, w, h: 0.3 + Math.max(ringW, 0.5) };
+    };
+    const circles = (gg: typeof g, dm: typeof diam): LabelBox[] =>
+      d.bubbles.map((b) => ({ x: gg.sx(b.x) - dm(b.size) / 2, y: gg.sy(b.y) - dm(b.size) / 2, w: dm(b.size), h: dm(b.size) }));
+    let key = keyDims();
+    const inset = 0.14;
+    const corner = (gg: typeof g, k: typeof key) => {
+      const p = gg.plot;
+      const spots = [
+        { x: p.x + p.w - k.w - inset, y: p.y + inset },
+        { x: p.x + inset, y: p.y + inset },
+        { x: p.x + p.w - k.w - inset, y: p.y + p.h - k.h - inset },
+        { x: p.x + inset, y: p.y + p.h - k.h - inset },
+      ];
+      const marks = circles(gg, diam);
+      // A bubble's label normally stands to its right, so keep that strip clear as well.
+      const busy = marks.map((m) => ({ x: m.x - 0.05, y: m.y - 0.05, w: m.w + 1.0, h: m.h + 0.1 }));
+      return spots.find((s) => !busy.some((m) => s.x < m.x + m.w && m.x < s.x + k.w && s.y < m.y + m.h && m.y < s.y + k.h));
+    };
+    let spot = corner(g, key);
+    if (!spot) {
+      ({ g, diam } = layout(key.w + 0.3));
+      key = keyDims();
+      spot = { x: g.plot.x + g.plot.w + 0.3, y: g.plot.y };
+    }
+    const { plot } = g;
+
     const hi = d.bubbles.some((b) => b.highlight);
     const nan = Number.NaN;
     const data = [
@@ -92,44 +133,61 @@ export const bubble: Renderer<BubbleData> = {
       data,
       chartDefaults(g.box, {
         ...xyAxisOptions(d.xAxis, d.yAxis, g),
-        chartColors: hi ? [C.neutral, C.accent] : [C.neutral],
-        chartColorsOpacity: 70,
-        dataBorder: { pt: 0.75, color: C.neutralDark },
+        chartColors: hi ? [MARK.base, MARK.focus] : [MARK.base],
+        chartColorsOpacity: 82,
+        dataBorder: { pt: 0.75, color: C.paper },
         altText: `Bubble chart: ${d.yAxis.label} against ${d.xAxis.label}, bubble area shows ${d.sizeLabel}`,
       }),
     );
     axisTitles(h, d.xAxis, d.yAxis, g);
 
-    const maxSize = Math.max(...d.bubbles.map((b) => b.size));
-    const maxDiam = 0.25 * Math.min(g.plot.w, g.plot.h);
-    const diam = (s: number) => maxDiam * Math.sqrt(s / maxSize);
-    d.bubbles.forEach((b, i) => {
-      placeLabel(h, `bubble-label-${i}`, b.label, g.sx(b.x), g.sy(b.y), diam(b.size) / 2 + 0.05, "r", {
-        color: b.highlight ? C.accent : C.ink, bold: b.highlight, w: 0.9,
+    // Size key.
+    const kx = spot.x;
+    const ky = spot.y;
+    h.text("size-legend-title", "legend", legendTitle, {
+      x: kx, y: ky, w: key.w, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "middle",
+    });
+    const base = ky + 0.3 + Math.max(key.ringW, 0.5);
+    const ringCx = kx + key.ringW / 2;
+    const textX = kx + key.ringW + 0.14;
+    let lastY = -1;
+    refs.forEach((s, i) => {
+      const dm = diam(s);
+      const topY = base - dm;
+      h.shape(`size-legend-circle-${i}`, "legend", h.shapes.ellipse, {
+        x: ringCx - dm / 2, y: topY, w: dm, h: dm,
+        fill: { color: C.paper, transparency: 100 }, line: { color: MARK.base, width: 0.75 },
+      });
+      const ty = lastY < 0 ? Math.max(topY, ky + 0.3 + 0.0) : Math.max(topY, lastY + 0.24);
+      lastY = ty;
+      h.line(`size-legend-leader-${i}`, "legend", {
+        x: ringCx, y: Math.min(topY, ty), w: textX - 0.04 - ringCx, h: Math.abs(ty - topY), flipV: ty < topY,
+        line: { color: C.borderStrong, width: 0.5 },
+      });
+      h.text(`size-legend-value-${i}`, "legend", refText[i], {
+        x: textX, y: ty - 0.13, w: key.textW, h: 0.26, fontSize: TYPE.axis, color: C.muted, valign: "middle",
       });
     });
 
-    // Size legend: two reference circles, right column.
-    const lx = h.area.x + h.area.w - LEGEND_W + 0.1;
-    h.text("size-legend-title", "legend", `Bubble area: ${d.sizeLabel}`, {
-      x: lx, y: g.plot.y, w: LEGEND_W - 0.1, h: 0.5, fontSize: 11, bold: true, color: C.ink, valign: "top",
-    });
-    const refs = [...d.legendSizes].sort((a, b) => a - b);
-    let cy = g.plot.y + 0.7;
-    refs.forEach((s, i) => {
-      const dm = diam(s);
-      cy += i === 0 ? 0 : diam(refs[0]) / 2 + 0.2 + dm / 2;
-      h.shape(`size-legend-circle-${i}`, "legend", h.shapes.ellipse, {
-        x: lx, y: cy - dm / 2, w: dm, h: dm,
-        fill: { color: C.neutral, transparency: 70 }, line: { color: C.neutralDark, width: 0.75 },
+    // Direct labels: every bubble is named; the focus also states its size. Largest first, so
+    // the labels that are hardest to move claim their side before the small ones.
+    const marks = circles(g, diam);
+    const keyBox: LabelBox = { x: kx - 0.05, y: ky - 0.05, w: key.w + 0.1, h: base - ky + 0.1 };
+    const placed: LabelBox[] = [];
+    d.bubbles
+      .map((b, i) => ({ b, i }))
+      .sort((a, c) => Number(c.b.highlight) - Number(a.b.highlight) || c.b.size - a.b.size)
+      .forEach(({ b, i }) => {
+        placed.push(
+          placeLabel(h, `bubble-label-${i}`, b.label, g.sx(b.x), g.sy(b.y), diam(b.size) / 2 + 0.06, "r", {
+            color: b.highlight ? MARK.focus : C.ink,
+            bold: b.highlight,
+            size: b.highlight ? TYPE.value : TYPE.label,
+            sub: b.highlight ? `${fmt(b.size, 0)} ${d.sizeUnit}` : undefined,
+            bounds: plot,
+            avoid: [...marks.filter((_, k) => k !== i), keyBox, ...placed],
+          }),
+        );
       });
-      h.text(`size-legend-value-${i}`, "legend", `${fmt(s, 0)} ${d.sizeUnit}`, {
-        x: lx + dm + 0.08, y: cy - 0.13, w: LEGEND_W - dm - 0.2, h: 0.26, fontSize: 11, color: C.ink, valign: "middle",
-      });
-    });
-    const noteY = cy + diam(refs[refs.length - 1]) / 2 + 0.2;
-    h.text("size-legend-note", "legend", "Legend circles are drawn shapes, approximate to the chart scale.", {
-      x: lx, y: noteY, w: LEGEND_W - 0.1, h: 0.7, fontSize: 11, color: C.muted, valign: "top",
-    });
   },
 };

@@ -4,7 +4,7 @@
 // labels are positioned native shapes, NOT bound to the chart data.
 import { arr, bool, isoDate, num, obj, optNum, str } from "../contract";
 import { datesAscending, maxItems, minItems, uniqueLabels, within } from "../integrity";
-import { C, chartDefaults, fmt, formatCode, scale } from "../primitives";
+import { C, GRID_LINE, MARK, TYPE, chartDefaults, fmt, formatCode, scale, textWidth } from "../primitives";
 import type { IntegrityIssue, Renderer } from "../types";
 
 export interface AnnotatedLineData {
@@ -20,8 +20,6 @@ export interface AnnotatedLineData {
 
 const DAY = 86_400_000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** Short category label: the year in January, otherwise the month, so labels fit one line. */
-const monthLabel = (iso: string): string => (iso.slice(5, 7) === "01" ? iso.slice(0, 4) : MONTHS[Number(iso.slice(5, 7)) - 1]);
 const t = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
 
 export const annotatedLine: Renderer<AnnotatedLineData> = {
@@ -82,42 +80,19 @@ export const annotatedLine: Renderer<AnnotatedLineData> = {
   render(h, d) {
     const a = h.area;
     const n = d.points.length;
-    // Inner plot rectangle as fractions of the chart frame (manual layout, so geometry is known).
-    const fx = 0.055;
-    const fy = 0.2;
-    const fw = 0.925;
-    const fh = 0.64;
-    const px = a.x + fx * a.w;
-    const py = a.y + fy * a.h;
-    const pw = fw * a.w;
-    const ph = fh * a.h;
-    const sy = scale(d.axisMin, d.axisMax, py + ph, py);
-
-    h.chart(
-      "series-line",
-      h.charts.line,
-      [{ name: d.unit, labels: d.points.map((p) => monthLabel(p.date)), values: d.points.map((p) => p.value) }],
-      chartDefaults(a, {
-        layout: { x: fx, y: fy, w: fw, h: fh },
-        chartColors: [C.neutralDark],
-        lineSize: 2.5,
-        lineDataSymbol: "none",
-        valAxisMinVal: d.axisMin,
-        valAxisMaxVal: d.axisMax,
-        valAxisMajorUnit: d.majorUnit,
-        valAxisLabelFormatCode: formatCode(d.dp),
-        valGridLine: { color: C.border, size: 0.5 },
-        catAxisLabelFrequency: d.tickEvery,
-        catAxisLabelFontSize: 11,
-        altText: `Line chart with dated event markers, ${d.unit}`,
-      }),
-    );
-
-    h.text("unit", "axis", d.unit, { x: a.x, y: a.y, w: 4, h: 0.24, fontSize: 11, color: C.muted });
-
-    // Event markers: positioned by date, interpolated between the surrounding observations.
+    const vals = d.points.map((q) => q.value);
     const times = d.points.map((p) => t(p.date));
+
+    // Horizontal budget: value-axis labels on the left, room for the closing value on the right.
+    const axisW = Math.max(textWidth(fmt(d.axisMax, d.dp), TYPE.axis), textWidth(fmt(d.axisMin, d.dp), TYPE.axis)) * 1.15 + 0.16;
+    const lastW = textWidth(fmt(vals[n - 1], d.dp), TYPE.value, true) * 1.15 + 0.2;
+    const pw0 = a.w - axisW;
+    const gutter = Math.max(0.06, lastW - pw0 / n / 2);
+    const px = a.x + axisW;
+    const pw = a.w - axisW - gutter;
     const slot = pw / n;
+    const xOf = (k: number) => px + (k + 0.5) * slot;
+    /** Event x: by date, interpolated between the surrounding observations. */
     const xAt = (iso: string): number => {
       const ti = t(iso);
       let k = 0;
@@ -126,33 +101,118 @@ export const annotatedLine: Renderer<AnnotatedLineData> = {
       const frac = Math.min(Math.max((ti - times[k]) / span, 0), 1);
       return px + (k + frac + 0.5) * slot;
     };
-    d.events.forEach((e, i) => {
+
+    // Event flags: date over label, set beside the rule at its head. Flags that would collide drop a tier.
+    const unitW = textWidth(d.unit, TYPE.axis) * 1.12 + 0.25;
+    const LINE = 0.2;
+    const flags = d.events.map((e) => {
       const x = xAt(e.date);
-      const col = e.highlight ? C.accent : C.neutralDark;
-      h.line(`event-line-${i}`, "annot", { x, y: py - 0.12, w: 0, h: ph + 0.12,
-        line: { color: col, width: 0.5, dashType: "dash" } });
-      const right = x + 0.08 + 2.3 > a.x + a.w;
-      h.text(`event-label-${i}`, "annot", [
-        { text: `${e.date}\n`, options: { bold: true, fontSize: 11, color: col } },
-        { text: e.label, options: { fontSize: 11, color: C.ink } },
-      ], {
-        x: right ? x - 2.38 : x + 0.08, y: a.y + 0.02, w: 2.3, h: 0.62,
-        align: right ? "right" : "left", valign: "top",
+      const natural = Math.max(textWidth(e.label, TYPE.label, e.highlight), textWidth(e.date, TYPE.axis)) * 1.14 + 0.08;
+      const w = Math.min(natural, 2.9);
+      const lines = Math.ceil(natural / w);
+      const left = x + 0.09 + w > a.x + a.w;
+      return { e, x, w, lines, left, x0: left ? x - 0.09 - w : x + 0.09, tier: 0 };
+    });
+    const flagH = 0.24 + LINE * Math.max(...flags.map((f) => f.lines)) + 0.04;
+    flags.forEach((f, i) => {
+      const hits = (tier: number) =>
+        flags.slice(0, i).some((g) => g.tier === tier && f.x0 < g.x0 + g.w + 0.12 && g.x0 < f.x0 + f.w + 0.12);
+      while (f.tier < 2 && hits(f.tier)) f.tier++;
+    });
+    const unitClash = flags.some((f) => f.tier === 0 && f.x0 < a.x + unitW);
+    const flagsTop = a.y + (unitClash ? 0.28 : 0);
+    const tiers = Math.max(...flags.map((f) => f.tier)) + 1;
+
+    const py = flagsTop + tiers * flagH + 0.1;
+    const axisH = 0.5;
+    const ph = a.y + a.h - axisH - py;
+    const sy = scale(d.axisMin, d.axisMax, py + ph, py);
+
+    h.chart(
+      "series-line",
+      h.charts.line,
+      [{ name: d.unit, labels: d.points.map((p) => p.date), values: vals }],
+      chartDefaults(a, {
+        layout: { x: (px - a.x) / a.w, y: (py - a.y) / a.h, w: pw / a.w, h: ph / a.h },
+        chartColors: [C.neutralDark],
+        lineSize: 2.25,
+        lineDataSymbol: "none",
+        valAxisMinVal: d.axisMin,
+        valAxisMaxVal: d.axisMax,
+        valAxisMajorUnit: d.majorUnit,
+        valAxisLabelFormatCode: formatCode(d.dp),
+        valGridLine: GRID_LINE,
+        // Category labels are drawn as positioned text (two tiers: period over year) so the
+        // tick interval holds in every renderer; the native labels are switched off.
+        catAxisLabelPos: "none",
+        altText: `Line chart with dated event markers, ${d.unit}`,
+      }),
+    );
+
+    h.text("unit", "axis", d.unit, { x: a.x, y: a.y, w: unitW, h: 0.24, fontSize: TYPE.axis, color: C.faint, valign: "middle" });
+
+    // Category axis: a label every `tickEvery` observations, with the year stated once beneath.
+    const md = new Set(d.points.map((p) => p.date.slice(5)));
+    const ym = new Set(d.points.map((p) => p.date.slice(0, 7)));
+    const annual = md.size === 1 && n > 1;
+    const subMonthly = ym.size < n;
+    const step = Math.max(1, Math.round(d.tickEvery));
+    let shownYear = "";
+    d.points.forEach((p, k) => {
+      if (k % step !== 0) return;
+      const year = p.date.slice(0, 4);
+      const mon = MONTHS[Number(p.date.slice(5, 7)) - 1];
+      const primary = annual ? year : subMonthly ? `${Number(p.date.slice(8, 10))} ${mon}` : mon;
+      const w = Math.max(slot * step, 0.9);
+      h.text(`tick-${k}`, "axis", primary, {
+        x: xOf(k) - w / 2, y: py + ph + 0.06, w, h: 0.22, fontSize: TYPE.axis, color: C.muted, align: "center", valign: "middle",
       });
+      if (!annual && year !== shownYear) {
+        h.text(`tick-year-${k}`, "axis", year, {
+          x: xOf(k) - w / 2, y: py + ph + 0.27, w, h: 0.22, fontSize: TYPE.axis, bold: true, color: C.muted, align: "center", valign: "middle",
+        });
+        shownYear = year;
+      }
     });
 
-    // First, last and lowest observation labelled; positioned, not bound.
-    const vals = d.points.map((q) => q.value);
+    // Event rules and flags. One event may carry the focus colour; the others stay graphite.
+    flags.forEach((f, i) => {
+      const y0 = flagsTop + f.tier * flagH;
+      const col = f.e.highlight ? MARK.focus : C.neutral;
+      h.line(`event-line-${i}`, "annot", {
+        x: f.x, y: y0 + 0.03, w: 0, h: py + ph - y0 - 0.03, line: { color: col, width: f.e.highlight ? 1.25 : 0.75 },
+      });
+      h.text(`event-label-${i}`, "annot", [
+        { text: `${f.e.date}\n`, options: { fontSize: TYPE.axis, color: f.e.highlight ? MARK.focus : C.muted } },
+        { text: f.e.label, options: { fontSize: TYPE.label, bold: f.e.highlight, color: f.e.highlight ? MARK.focus : C.ink } },
+      ], { x: f.x0, y: y0, w: f.w, h: flagH - 0.04, align: f.left ? "right" : "left", valign: "top" });
+    });
+
+    // First, lowest and last observation: a dot on the line and the value beside it. Positioned, not bound.
     const lowAt = vals.indexOf(Math.min(...vals));
-    const ends: [string, number, number][] = [
-      ["first", 0, -0.3],
-      ["last", n - 1, -0.3],
+    const marks: { tag: string; k: number; key: boolean }[] = [
+      { tag: "first", k: 0, key: false },
+      { tag: "last", k: n - 1, key: true },
     ];
-    if (lowAt > 0 && lowAt < n - 1) ends.push(["low", lowAt, 0.1]);
-    for (const [tag, k, dy] of ends) {
-      const v = d.points[k].value;
-      h.text(`value-${tag}`, "label", fmt(v, d.dp), {
-        x: px + (k + 0.5) * slot - 0.4, y: sy(v) + dy, w: 0.8, h: 0.24, fontSize: 11, bold: true, color: C.ink, align: "center",
+    if (lowAt > 0 && lowAt < n - 1) marks.push({ tag: "low", k: lowAt, key: true });
+    const R = 0.055;
+    for (const m of marks) {
+      const v = vals[m.k];
+      const x = xOf(m.k);
+      const y = sy(v);
+      h.shape(`dot-${m.tag}`, "annot", h.shapes.ellipse, {
+        x: x - R, y: y - R, w: 2 * R, h: 2 * R, fill: { color: C.neutralDark }, line: { color: C.paper, width: 0.75 },
+      });
+      const opts = { fontSize: TYPE.value, bold: m.key, color: C.ink, valign: "middle" } as const;
+      if (m.tag === "last") {
+        h.text("value-last", "label", fmt(v, d.dp), { ...opts, x: x + 0.1, y: y - 0.14, w: lastW, h: 0.28, align: "left" });
+        continue;
+      }
+      // The lowest point is labelled beneath (the line rises away on both sides) unless it sits on the axis floor;
+      // the first point is labelled on the side the line moves away from.
+      const below = m.tag === "low" ? y + 0.36 < py + ph : vals[1] >= v ? y + 0.36 < py + ph : y - 0.36 < py;
+      h.text(`value-${m.tag}`, "label", fmt(v, d.dp), {
+        ...opts, x: x - 0.5, y: below ? y + 0.08 : y - 0.36, w: 1.0, h: 0.28, align: "center",
       });
     }
   },

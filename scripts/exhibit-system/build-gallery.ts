@@ -13,7 +13,7 @@ import fs from "node:fs";
 import JSZipModule from "jszip";
 import PptxGenJS from "pptxgenjs";
 import path from "node:path";
-import { loadDeckSpec, loadFixture, loadRegistry } from "./registry";
+import { isEditorialSlide, loadDeckSpec, loadFixture, loadRegistry, type DeckEditorialSlide } from "./registry";
 import { RENDERERS } from "./renderers";
 import { assertFonts } from "../publication/fonts";
 import { brandThemeXml } from "../publication/tokens";
@@ -48,8 +48,35 @@ interface JSZipCtor { new (): Zip; loadAsync(b: Buffer): Promise<Zip> }
 const FIXED_DATE = new Date("2026-01-01T00:00:00Z");
 const FIXED_ISO = "2026-01-01T00:00:00Z";
 
-export interface DeckEntry { fixture: Fixture; label: string }
-export interface SlideManifest { slide: number; pattern: string; cover_pattern?: string; elements: ElementRecord[] }
+export interface ExhibitEntry { fixture: Fixture; label: string }
+/** A divider or closing statement: words only, drawn by `editorialSlide`. Synthetic decks only. */
+export interface EditorialEntry { editorial: DeckEditorialSlide }
+export type DeckEntry = ExhibitEntry | EditorialEntry;
+const isEditorial = (e: DeckEntry): e is EditorialEntry => "editorial" in e;
+export interface SlideManifest {
+  slide: number;
+  pattern: string;
+  cover_pattern?: string;
+  /** Editorial slides only: the words the verifier must find on the slide. */
+  visual_text?: string[];
+  elements: ElementRecord[];
+}
+
+/** Left edge and width shared by the cover and the editorial slides. */
+const EDITORIAL_X = 0.8;
+const EDITORIAL_W = SLIDE_W - 2 * EDITORIAL_X;
+
+/** Hairline with a short malachite cap at its head: the same mark as the reading column. */
+function cappedRule(h: ReturnType<typeof makeHelpers>, name: string, y: number): void {
+  h.shape(`${name}-rule`, "frame", h.shapes.rect, {
+    x: EDITORIAL_X, y, w: EDITORIAL_W, h: 0.012, fill: { color: C.border }, line: { color: C.border, width: 0 },
+  });
+  h.shape(`${name}-rule-cap`, "frame", h.shapes.rect, {
+    x: EDITORIAL_X, y: y - 0.012, w: 0.9, h: 0.036, fill: { color: C.accent }, line: { color: C.accent, width: 0 },
+  });
+}
+
+const paragraphs = (lines: string[]) => lines.map((t, i) => ({ text: t, options: { breakLine: i < lines.length - 1 } }));
 
 /**
  * cover_hero_split: an opt-in research cover. Title, subtitle and thesis sit in
@@ -107,35 +134,66 @@ function coverSlide(pptx: Pptx, title: string, lines: string[], records: Element
   const slide = pptx.addSlide();
   slide.background = { color: C.paper };
   const h = makeHelpers(slide, { x: 0, y: 0, w: SLIDE_W, h: SLIDE_H }, records, pptx.ShapeType, pptx.ChartType);
-  // Centred title block, as on the site: kicker, Spectral title, hairline rule with a registration tick, then the lines.
-  const x = 0.8;
-  const w = SLIDE_W - 2 * x;
+  // Left-aligned title block: kicker, Spectral title standing on a capped rule, then the lines.
+  const x = EDITORIAL_X;
+  const w = EDITORIAL_W;
   if (!opts.plainFrame) {
     h.text("cover-kicker", "frame", synthetic ? "Stratellar · Exhibit system" : "Stratellar", {
-      x, y: 1.35, w, h: 0.35, fontSize: 13, bold: true, color: C.accent, align: "center",
+      x, y: 0.8, w, h: 0.35, fontSize: 13, bold: true, color: C.accent, valign: "middle",
     });
   }
   h.text("cover-title", "frame", title, {
-    x, y: 1.85, w, h: 1.5, fontSize: 44, fontFace: FONT_SERIF, color: C.ink, align: "center", valign: "middle",
+    x, y: 1.55, w: 10.6, h: 2.5, fontSize: 44, fontFace: FONT_SERIF, color: C.ink, valign: "bottom", lineSpacingMultiple: 0.96,
   });
-  h.shape("cover-rule", "frame", h.shapes.rect, {
-    x, y: 3.62, w, h: 0.015, fill: { color: C.border }, line: { color: C.border, width: 0 },
-  });
-  h.shape("cover-rule-tick", "frame", h.shapes.rect, {
-    x: x + w / 2 - 0.006, y: 3.62 - 0.05, w: 0.012, h: 0.115, fill: { color: C.borderStrong }, line: { color: C.borderStrong, width: 0 },
-  });
-  h.text("cover-lines", "frame", lines.map((t, i) => ({ text: t, options: { breakLine: i < lines.length - 1 } })), {
-    x: 1.6, y: 3.95, w: SLIDE_W - 3.2, h: 1.6, fontSize: 16, color: C.muted, align: "center", valign: "top", paraSpaceAfter: 6,
+  cappedRule(h, "cover", 4.3);
+  h.text("cover-lines", "frame", paragraphs(lines), {
+    x, y: 4.58, w: 9.6, h: 1.6, fontSize: 16, color: C.muted, valign: "top", paraSpaceAfter: 6,
   });
   const notice = synthetic ? SYNTHETIC_NOTICE : DRAFT_BADGE;
   h.text("cover-notice", "frame", notice, {
-    x, y: 6.6, w, h: 0.3, fontSize: 11, bold: true, color: C.muted, align: "center",
+    x, y: 6.62, w, h: 0.3, fontSize: 11, bold: true, color: C.muted, valign: "middle",
   });
   slide.addNotes(
     synthetic
       ? "Cover. Classification: synthetic-demonstration. Contains no Stratellar research finding."
       : `Cover. Classification: research. DRAFT · REVIEW GATES PENDING. Publication authorization is not granted by this tool. ${opts.qcRecord ? `QC record named: ${opts.qcRecord} (its contents are not verified by the exhibit tools).` : "No QC record attached; review gates A–E are pending."}`,
   );
+}
+
+/**
+ * Section divider or closing statement. Words only: no chart, table or figure,
+ * so the slide makes no claim the exhibits do not carry. The title is the one
+ * place outside the cover where Spectral appears.
+ */
+function editorialSlide(pptx: Pptx, e: DeckEditorialSlide, slideNumber: number, records: ElementRecord[]): string[] {
+  const slide = pptx.addSlide();
+  slide.background = { color: C.paper };
+  const h = makeHelpers(slide, { x: 0, y: 0, w: SLIDE_W, h: SLIDE_H }, records, pptx.ShapeType, pptx.ChartType);
+  const x = EDITORIAL_X;
+  const statement = e.kind === "statement";
+  h.text("slide-number", "frame", String(slideNumber), {
+    x: 12.07, y: 0.4, w: 0.6, h: 0.28, fontSize: 11, color: C.muted, align: "right", valign: "middle",
+  });
+  if (e.marker) {
+    h.text("editorial-marker", "frame", e.marker, {
+      x, y: statement ? 1.7 : 2.3, w: 8, h: 0.35, fontSize: 13, bold: true, color: C.accent, valign: "middle",
+    });
+  }
+  h.text(statement ? "statement" : "divider-title", "frame", e.title, {
+    x, y: statement ? 2.12 : 2.7, w: statement ? 11.2 : 10.2, h: statement ? 2.0 : 1.45,
+    fontSize: statement ? 34 : 38, fontFace: FONT_SERIF, color: C.ink, valign: "top", lineSpacingMultiple: 0.98,
+  });
+  cappedRule(h, "editorial", 4.3);
+  h.text("editorial-lines", "frame", paragraphs(e.lines), {
+    x, y: 4.58, w: statement ? 11.4 : 9.8, h: 1.9, fontSize: 16, color: statement ? C.ink : C.muted, valign: "top", paraSpaceAfter: 7,
+  });
+  h.text("editorial-notice", "frame", SYNTHETIC_NOTICE, {
+    x, y: 6.96, w: EDITORIAL_W, h: 0.3, fontSize: TYPE.footnote, color: C.faint, valign: "top",
+  });
+  slide.addNotes(
+    `${statement ? "Closing statement" : "Section divider"}. Classification: synthetic-demonstration. ${SYNTHETIC_NOTICE}. This slide carries no data.`,
+  );
+  return [...(e.marker ? [e.marker] : []), e.title, ...e.lines];
 }
 
 function heroCoverSlide(pptx: Pptx, title: string, cover: HeroCover, records: ElementRecord[], opts: BuildOptions): void {
@@ -198,11 +256,14 @@ export async function buildDeck(
   outFile: string,
   opts: BuildOptions = { classification: "synthetic-demonstration" },
 ): Promise<SlideManifest[]> {
-  const mixed = entries.filter((e) => e.fixture.classification !== opts.classification);
+  const mixed = entries.filter((e): e is ExhibitEntry => !isEditorial(e) && e.fixture.classification !== opts.classification);
   if (mixed.length) {
     throw new Error(
       `exhibit build refused — a ${opts.classification} deck cannot contain ${mixed[0].fixture.classification} slides (${mixed.map((e) => e.fixture.pattern).join(", ")})`,
     );
+  }
+  if (opts.classification !== "synthetic-demonstration" && entries.some(isEditorial)) {
+    throw new Error("exhibit build refused — divider and statement slides are built for synthetic decks only");
   }
   if (opts.plainFrame && opts.classification !== "research") {
     throw new Error("exhibit build refused — plainFrame applies only to research decks");
@@ -233,6 +294,12 @@ export async function buildDeck(
 
   const problems: string[] = [];
   entries.forEach((e, i) => {
+    if (isEditorial(e)) {
+      const records: ElementRecord[] = [];
+      const visual_text = editorialSlide(pptx, e.editorial, i + 2, records);
+      manifest.push({ slide: i + 2, pattern: e.editorial.kind, visual_text, elements: records });
+      return;
+    }
     const renderer = RENDERERS.get(e.fixture.pattern);
     if (!renderer) {
       problems.push(`${e.fixture.pattern}: no renderer`);
@@ -362,7 +429,9 @@ async function main(): Promise<void> {
   );
 
   const spec = loadDeckSpec(DEMO_DECK_SPEC);
-  const demoEntries: DeckEntry[] = spec.slides.map((s) => ({ fixture: loadFixture(s.fixture), label: s.label }));
+  const demoEntries: DeckEntry[] = spec.slides.map((s) =>
+    isEditorialSlide(s) ? { editorial: s } : { fixture: loadFixture(s.fixture), label: s.label },
+  );
   const demoManifest = await buildDeck(demoEntries, { title: spec.title, lines: spec.cover_lines }, DEMO_PPTX);
 
   const rel = (f: string) => path.relative(REPO, f);

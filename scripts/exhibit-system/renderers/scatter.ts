@@ -4,7 +4,7 @@
 // so those positioned labels can be computed from the fixture.
 import { arr, bool, num, obj, oneOf, optStr, str } from "../contract";
 import { maxItems, minItems, uniqueLabels, within } from "../integrity";
-import { C, chartDefaults, scale } from "../primitives";
+import { C, GRID_LINE, MARK, TYPE, chartDefaults, fmt, scale, textWidth } from "../primitives";
 import type { Area, IntegrityIssue, RenderHelpers, Renderer } from "../types";
 
 export interface AxisSpec {
@@ -78,15 +78,32 @@ export interface PlotGeometry {
   sy: (v: number) => number;
 }
 
-/** Fixes the chart's inner plot area so overlays can be positioned from data. */
-export function plotGeometry(area: Area, xAxis: AxisSpec, yAxis: AxisSpec, opts: { top?: number; bottom?: number } = {}): PlotGeometry {
-  const top = opts.top ?? 0.3;
-  const bottom = opts.bottom ?? 0.3;
+/** Tick values from an explicit axis, for sizing the tick-label gutter. */
+function tickLabels(a: AxisSpec): string[] {
+  const out: string[] = [];
+  for (let v = a.min, k = 0; v <= a.max + 1e-9 && k < 60; v += a.step, k++) out.push(fmt(v, a.dp));
+  return out.length ? out : [fmt(a.max, a.dp)];
+}
+
+/**
+ * Fixes the chart's inner plot area so overlays can be positioned from data.
+ * `top` and `bottom` are bands kept free above and below the chart frame (axis titles,
+ * threshold labels); `left` defaults to the width of the longest y tick label, so the
+ * tick labels stand on the area's left edge; `right` is a free gutter beside the plot.
+ */
+export function plotGeometry(
+  area: Area,
+  xAxis: AxisSpec,
+  yAxis: AxisSpec,
+  opts: { top?: number; bottom?: number; left?: number; right?: number } = {},
+): PlotGeometry {
+  const top = opts.top ?? 0.34;
+  const bottom = opts.bottom ?? 0.28;
   const box: Area = { x: area.x, y: area.y + top, w: area.w, h: area.h - top - bottom };
-  const left = 0.55;
-  const right = 0.2;
-  const padTop = 0.1;
-  const padBottom = 0.36;
+  const left = opts.left ?? Math.max(0.36, Math.max(...tickLabels(yAxis).map((t) => textWidth(t, TYPE.axis))) * 1.15 + 0.14);
+  const right = opts.right ?? Math.max(0.14, (textWidth(fmt(xAxis.max, xAxis.dp), TYPE.axis) * 1.15) / 2);
+  const padTop = 0.08;
+  const padBottom = 0.32;
   const plot: Area = { x: box.x + left, y: box.y + padTop, w: box.w - left - right, h: box.h - padTop - padBottom };
   return {
     box,
@@ -97,8 +114,14 @@ export function plotGeometry(area: Area, xAxis: AxisSpec, yAxis: AxisSpec, opts:
   };
 }
 
-/** Native axis options shared by the XY families. */
-export function xyAxisOptions(xAxis: AxisSpec, yAxis: AxisSpec, g: PlotGeometry): Record<string, unknown> {
+/**
+ * Native axis options shared by the XY families: explicit ranges, a baseline rule on the
+ * x axis only, slate tick labels and (by default) light gridlines both ways, because the
+ * points carry no value labels and are read against the scale.
+ */
+export function xyAxisOptions(xAxis: AxisSpec, yAxis: AxisSpec, g: PlotGeometry, opts: { grid?: boolean } = {}): Record<string, unknown> {
+  const grid = opts.grid === false ? { style: "none" } : GRID_LINE;
+  const code = (dp: number) => (dp > 0 ? `#,##0.${"0".repeat(dp)}` : "#,##0");
   return {
     layout: g.layout,
     catAxisMinVal: xAxis.min,
@@ -109,28 +132,47 @@ export function xyAxisOptions(xAxis: AxisSpec, yAxis: AxisSpec, g: PlotGeometry)
     valAxisMajorUnit: yAxis.step,
     valAxisHidden: false,
     catAxisLineShow: true,
-    valAxisLineShow: true,
-    valAxisLineColor: C.border,
-    catAxisLabelFontSize: 11,
+    valAxisLineShow: false,
+    catAxisLabelFontSize: TYPE.axis,
     catAxisLabelColor: C.muted,
-    valAxisLabelFontSize: 11,
-    valAxisLabelFormatCode: yAxis.dp > 0 ? `#,##0.${"0".repeat(yAxis.dp)}` : "#,##0",
-    catGridLine: { color: C.soft, size: 0.5, style: "solid" },
-    valGridLine: { color: C.soft, size: 0.5, style: "solid" },
-    plotArea: { fill: { color: C.paper } },
+    catAxisLabelFormatCode: code(xAxis.dp),
+    valAxisLabelFontSize: TYPE.axis,
+    valAxisLabelColor: C.muted,
+    valAxisLabelFormatCode: code(yAxis.dp),
+    catGridLine: grid,
+    valGridLine: grid,
   };
 }
 
-export function axisTitles(h: RenderHelpers, xAxis: AxisSpec, yAxis: AxisSpec, g: PlotGeometry): void {
-  h.text("axis-title-y", "axis", `${yAxis.label} (vertical)`, {
-    x: h.area.x, y: h.area.y, w: h.area.w, h: 0.26, fontSize: 11, color: C.muted,
+/**
+ * Axis titles as text: the y measure on the top-left edge above its tick labels, the x
+ * measure under the right end of the axis. Position says which is which.
+ */
+export function axisTitles(h: RenderHelpers, xAxis: AxisSpec, yAxis: AxisSpec, g: PlotGeometry, opts: { yWidth?: number } = {}): void {
+  h.text("axis-title-y", "axis", yAxis.label, {
+    x: h.area.x, y: h.area.y, w: opts.yWidth ?? g.plot.x + g.plot.w - h.area.x, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, valign: "middle",
   });
-  h.text("axis-title-x", "axis", `${xAxis.label} (horizontal)`, {
-    x: g.plot.x, y: h.area.y + h.area.h - 0.27, w: g.plot.w, h: 0.26, fontSize: 11, color: C.muted, align: "right",
+  h.text("axis-title-x", "axis", xAxis.label, {
+    x: g.plot.x, y: h.area.y + h.area.h - 0.26, w: g.plot.w, h: 0.26, fontSize: TYPE.axis, bold: true, color: C.muted, align: "right", valign: "middle",
   });
 }
 
-/** Positioned label beside a mark. `gap` is the clearance from the mark centre. */
+export interface LabelBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const overlaps = (a: LabelBox, b: LabelBox): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/**
+ * Positioned label beside a mark. `gap` is the clearance from the mark centre. The box is
+ * sized to the text. With `bounds`, a label that would leave the plot (or, with `avoid`,
+ * cover another mark or label) moves to the next free side instead of being clipped.
+ * `sub` adds a second, quieter line (a value) under the name.
+ * Returns the box it used so later labels can avoid it.
+ */
 export function placeLabel(
   h: RenderHelpers,
   name: string,
@@ -139,21 +181,52 @@ export function placeLabel(
   cy: number,
   gap: number,
   side: Side,
-  opts: { color?: string; bold?: boolean; w?: number } = {},
-): void {
-  const w = opts.w ?? 1.3;
-  const hh = 0.24;
-  const pos =
-    side === "r" ? { x: cx + gap, y: cy - hh / 2, align: "left" }
-    : side === "l" ? { x: cx - gap - w, y: cy - hh / 2, align: "right" }
-    : side === "t" ? { x: cx - w / 2, y: cy - gap - hh, align: "center" }
-    : { x: cx - w / 2, y: cy + gap, align: "center" };
+  opts: { color?: string; bold?: boolean; w?: number; size?: number; bounds?: Area; avoid?: LabelBox[]; sub?: string } = {},
+): LabelBox {
+  const size = opts.size ?? TYPE.label;
+  const fit = (t: string, pt: number, bold: boolean) => textWidth(t, pt, bold) * 1.12 + 0.06;
+  const w = opts.w ?? Math.max(fit(text, size, opts.bold ?? false), opts.sub ? fit(opts.sub, TYPE.axis, false) : 0);
+  const lineH = 0.26;
+  const hh = opts.sub ? lineH + 0.2 : lineH;
+  const boxFor = (s: Side): LabelBox & { align: string } =>
+    s === "r" ? { x: cx + gap, y: cy - hh / 2, w, h: hh, align: "left" }
+    : s === "l" ? { x: cx - gap - w, y: cy - hh / 2, w, h: hh, align: "right" }
+    : s === "t" ? { x: cx - w / 2, y: cy - gap - hh, w, h: hh, align: "center" }
+    : { x: cx - w / 2, y: cy + gap, w, h: hh, align: "center" };
+  const b = opts.bounds;
+  const inside = (r: LabelBox) => !b || (r.x >= b.x - 0.01 && r.x + r.w <= b.x + b.w + 0.01 && r.y >= b.y - 0.01 && r.y + r.h <= b.y + b.h + 0.01);
+  const free = (r: LabelBox) => !(opts.avoid ?? []).some((o) => overlaps(r, o));
+  const order: Side[] = [side, ...(["r", "l", "t", "b"] as const).filter((s) => s !== side)];
+  const pick = order.find((s) => inside(boxFor(s)) && free(boxFor(s))) ?? order.find((s) => inside(boxFor(s))) ?? side;
+  const pos = boxFor(pick);
+  if (b) {
+    pos.x = Math.min(Math.max(pos.x, b.x), Math.max(b.x, b.x + b.w - w));
+    pos.y = Math.min(Math.max(pos.y, b.y), Math.max(b.y, b.y + b.h - hh));
+  }
   h.text(name, "label", text, {
-    x: pos.x, y: pos.y, w, h: hh, fontSize: 11, color: opts.color ?? C.ink, bold: opts.bold ?? false, align: pos.align, valign: "middle",
+    x: pos.x, y: pos.y, w, h: lineH, fontSize: size, color: opts.color ?? C.ink, bold: opts.bold ?? false, align: pos.align, valign: "middle",
   });
+  if (opts.sub) {
+    h.text(`${name}-value`, "label", opts.sub, {
+      x: pos.x, y: pos.y + lineH - 0.04, w, h: 0.24, fontSize: TYPE.axis, color: C.muted, align: pos.align, valign: "middle",
+    });
+  }
+  return { x: pos.x, y: pos.y, w, h: hh };
 }
 
-/** Two-series split (neutral / accent) over one shared X column; blanks are NaN (written as empty cells). */
+/** Marker options shared by the scatter families: 8 pt discs with a plaster keyline so neighbours separate. */
+export const POINT_MARKER = {
+  lineSize: 0,
+  lineDataSymbol: "circle",
+  lineDataSymbolSize: 8,
+  lineDataSymbolLineSize: 0.75,
+  lineDataSymbolLineColor: C.paper,
+} as const;
+
+/** Marker diameter in inches for POINT_MARKER. */
+export const POINT_DIAM = 8 / 72;
+
+/** Two-series split (base / focus) over one shared X column; blanks are NaN (written as empty cells). */
 export function splitSeries(
   points: { x: number; y: number; highlight: boolean }[],
   neutralName: string,
@@ -163,10 +236,10 @@ export function splitSeries(
   const base = { name: neutralName, values: points.map((p) => (p.highlight ? Number.NaN : p.y)) };
   const hi = points.some((p) => p.highlight);
   const data = [{ name: "X", values: xs }, base];
-  const colors: string[] = [C.neutral];
+  const colors: string[] = [MARK.base];
   if (hi) {
     data.push({ name: accentName, values: points.map((p) => (p.highlight ? p.y : Number.NaN)) });
-    colors.push(C.accent);
+    colors.push(MARK.focus);
   }
   return { data, colors };
 }
@@ -191,30 +264,51 @@ export const scatter: Renderer<ScatterData> = {
   },
   render(h, d) {
     const g = plotGeometry(h.area, d.xAxis, d.yAxis);
+    const { plot } = g;
     const { data, colors } = splitSeries(d.points, "Sites", "Highlighted site");
+    const focus = d.points.find((p) => p.highlight);
+
     h.chart(
       "scatter-plot",
       h.charts.scatter,
       data,
       chartDefaults(g.box, {
         ...xyAxisOptions(d.xAxis, d.yAxis, g),
-        lineSize: 0,
-        lineDataSymbol: "circle",
-        lineDataSymbolSize: 9,
-        lineDataSymbolLineSize: 0.75,
-        lineDataSymbolLineColor: C.paper,
+        ...POINT_MARKER,
         chartColors: colors,
         altText: `Scatter chart of ${d.yAxis.label} against ${d.xAxis.label}, ${d.points.length} points`,
       }),
     );
     axisTitles(h, d.xAxis, d.yAxis, g);
-    d.points.forEach((p, i) => {
-      if (!p.named && !p.highlight) return;
-      placeLabel(h, `point-label-${i}`, p.label, g.sx(p.x), g.sy(p.y), 0.11, p.side, {
-        color: p.highlight ? C.accent : C.ink,
-        bold: p.highlight,
-        w: 0.9,
+
+    const marks: LabelBox[] = d.points.map((p) => ({
+      x: g.sx(p.x) - POINT_DIAM / 2, y: g.sy(p.y) - POINT_DIAM / 2, w: POINT_DIAM, h: POINT_DIAM,
+    }));
+    // The focus point gets a ring and two fine guides to the axes, so its position reads against both scales.
+    if (focus) {
+      const fx = g.sx(focus.x);
+      const fy = g.sy(focus.y);
+      const guide = { color: MARK.focus, width: 0.75, dashType: "sysDash" };
+      h.line("focus-guide-x", "annot", { x: fx, y: fy + 0.12, w: 0, h: Math.max(plot.y + plot.h - fy - 0.12, 0), line: guide });
+      h.line("focus-guide-y", "annot", { x: plot.x, y: fy, w: Math.max(fx - 0.12 - plot.x, 0), h: 0, line: guide });
+      h.shape("focus-ring", "annot", h.shapes.ellipse, {
+        x: fx - 0.12, y: fy - 0.12, w: 0.24, h: 0.24, fill: { color: C.paper, transparency: 100 }, line: { color: MARK.focus, width: 1 },
       });
-    });
+    }
+    // Focus label first so the ordinary labels move around it, not the reverse.
+    const order = d.points.map((p, i) => ({ p, i })).filter(({ p }) => p.named || p.highlight).sort((a, b) => Number(b.p.highlight) - Number(a.p.highlight));
+    const placed: LabelBox[] = [];
+    for (const { p, i } of order) {
+      const others = marks.filter((_, k) => k !== i);
+      placed.push(
+        placeLabel(h, `point-label-${i}`, p.label, g.sx(p.x), g.sy(p.y), p.highlight ? 0.17 : 0.1, p.side, {
+          color: p.highlight ? MARK.focus : C.ink,
+          bold: p.highlight,
+          size: p.highlight ? TYPE.value : TYPE.label,
+          bounds: plot,
+          avoid: [...others, ...placed],
+        }),
+      );
+    }
   },
 };

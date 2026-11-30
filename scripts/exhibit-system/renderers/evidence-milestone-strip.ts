@@ -1,11 +1,12 @@
 // I3 evidence-milestone strip — one sequence of dated milestones, each tagged with
-// an evidence state. Marker style encodes the state (hollow dashed = announced or
-// targeted, filled neutral = reported, filled accent = independently verified).
+// an evidence state. Marker style encodes the state (ring = announced or targeted,
+// filled graphite-grey = reported, filled malachite = independently verified), and
+// the key carries the count in each state.
 // Native shapes on a computed date scale (day counts via Date.UTC): positions are
 // derived at build time, NOT data-bound. Labels alternate above and below the spine.
 import { arr, isoDate, obj, str } from "../contract";
 import { datesAscending, EVIDENCE_STATES, inVocabulary, maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, vline } from "../primitives";
+import { C, MARK, TYPE, textWidth, vline } from "../primitives";
 import type { IntegrityIssue, RenderHelpers, Renderer } from "../types";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -93,70 +94,96 @@ export const evidenceMilestoneStrip: Renderer<EvidenceStripData> = {
   render(h: RenderHelpers, d) {
     const a = h.area;
     const g = geometry(a.x, a.w, d);
-    const zoneTop = a.y + 0.38;
-    const yearRowH = 0.3;
-    const zoneBottom = a.y + a.h - yearRowH;
+    const ms = d.milestones;
+    const keyH = 0.26;
+    const zoneTop = a.y + keyH + 0.1;
+    const zoneBottom = a.y + a.h;
     const mid = (zoneTop + zoneBottom) / 2;
-    const mk = 0.28;
-    const boxH = 0.62;
-    const stem = 0.3;
+    const mk = 0.17;
+    const xs = ms.map((m) => g.sx(m.date));
+    const styleOf = (m: Milestone): MarkerStyle => (m.state === "independently-verified" ? "verified" : m.state === "reported" ? "reported" : "hollow");
 
-    // Legend: marker style encodes the evidence state.
+    // Milestone names take the largest size at which same-side neighbours still clear each other.
+    const widths = (pt: number): number[] => ms.map((m) => Math.max(
+      textWidth(m.label, pt, true), textWidth(stateText(m), TYPE.dense, true), textWidth(longDate(m.date), TYPE.dense),
+    ) * 1.08 + 0.14);
+    const fits = (ws: number[]): boolean => xs.every((x, i) => x - ws[i] / 2 >= a.x - 0.01 && x + ws[i] / 2 <= a.x + a.w + 0.01
+      && (i < 2 || x - xs[i - 2] >= (ws[i] + ws[i - 2]) / 2 + 0.08));
+    const namePt = [TYPE.value, TYPE.label].find((pt) => fits(widths(pt))) ?? TYPE.dense;
+    const ws = namePt === TYPE.dense ? ms.map(boxW) : widths(namePt);
+    const boxH = 0.2 + (namePt + 2 * TYPE.dense) * 1.22 / 72;
+    const stem = Math.min(0.5, Math.max(0.36, (zoneBottom - zoneTop) / 2 - mk / 2 - boxH - 0.12));
+
+    // Key with counts: the tally by evidence state is the finding, so the key carries it.
     let lx = a.x;
-    const legend: [string, string, "hollow" | "reported" | "verified", number][] = [
-      ["announced-targeted", "Announced or targeted", "hollow", 2.4],
-      ["reported", "Reported", "reported", 1.55],
-      ["verified", "Independently verified", "verified", 2.2],
+    const key: [string, MarkerStyle, string, number][] = [
+      ["verified", "verified", "independently verified", ms.filter((m) => styleOf(m) === "verified").length],
+      ["reported", "reported", "reported", ms.filter((m) => styleOf(m) === "reported").length],
+      ["announced-targeted", "hollow", "announced or targeted", ms.filter((m) => styleOf(m) === "hollow").length],
     ];
-    legend.forEach(([key, text, style, w]) => {
-      stateMarker(h, `legend-${key}`, "legend", style, lx + 0.12, a.y + 0.13, 0.17);
-      h.text(`legend-${key}-label`, "legend", text, { x: lx + 0.32, y: a.y, w: w - 0.32, h: 0.26, fontSize: 11, color: C.ink });
-      lx += w;
+    key.forEach(([k, style, text, count]) => {
+      stateMarker(h, `legend-${k}`, "legend", style, lx + 0.07, a.y + keyH / 2, 0.13);
+      const w = textWidth(`${count} ${text}`, TYPE.dense) * 1.12 + 0.12;
+      h.text(`legend-${k}-label`, "legend", [
+        { text: String(count), options: { bold: true, color: style === "verified" ? MARK.focus : C.ink } },
+        { text: ` ${text}`, options: { color: C.muted } },
+      ], { x: lx + 0.22, y: a.y, w, h: keyH, fontSize: TYPE.dense, valign: "middle" });
+      lx += 0.22 + w + 0.2;
     });
-    h.text("axis-note", "axis", "Positioned on a day-count scale", {
-      x: a.x + a.w - 3.2, y: a.y, w: 3.2, h: 0.26, fontSize: 11, color: C.muted, align: "right",
+    h.text("axis-note", "axis", "Dates to scale, day count", {
+      x: a.x + a.w - 3.2, y: a.y, w: 3.2, h: keyH, fontSize: TYPE.axis, color: C.faint, align: "right", valign: "middle",
     });
 
-    // Year gridlines and the year row at the foot of the strip.
+    // One axis rule. Each year opens with a tick and its label, set on whichever side of the
+    // rule is clear of a milestone stem (below-right first), so a year never sits under a label.
+    h.shape("spine", "axis", h.shapes.rect, { x: g.x0, y: mid - 0.008, w: g.x1 - g.x0, h: 0.016, fill: { color: MARK.context }, line: { color: MARK.context, width: 0 } });
+    const yearW = 0.46;
+    const tick = 0.1;
     for (let y = g.y0; y <= g.y1; y++) {
-      const x = g.sx(`${y}-01-01`);
-      vline(h, `year-rule-${y}`, "axis", x - 0.006, zoneTop, zoneBottom - zoneTop + 0.12, C.soft);
-    }
-    for (let y = g.y0; y < g.y1; y++) {
       const xa = g.sx(`${y}-01-01`);
-      const xb = g.sx(`${y + 1}-01-01`);
+      const clear = (below: boolean, right: boolean): boolean => {
+        const lo = right ? xa - 0.04 : xa - yearW - 0.04;
+        const hi = right ? xa + yearW + 0.04 : xa + 0.04;
+        return xs.every((x, i) => (i % 2 === 1) !== below || x < lo || x > hi);
+      };
+      const opts: [boolean, boolean][] = [[true, true], [true, false], [false, true], [false, false]];
+      const [below, right] = y === g.y1 ? [true, false] : opts.find(([b, r]) => clear(b, r) && (r || y > g.y0)) ?? [true, true];
+      vline(h, `year-rule-${y}`, "axis", xa - 0.006, below ? mid : mid - tick, tick, MARK.context);
+      if (y === g.y1) continue;
       h.text(`year-label-${y}`, "axis", String(y), {
-        x: xa, y: zoneBottom + 0.06, w: xb - xa, h: yearRowH - 0.06, fontSize: 11, bold: true, color: C.neutralDark, align: "center", valign: "middle",
+        x: right ? xa + 0.07 : xa - yearW - 0.07, y: below ? mid + 0.1 : mid - 0.1 - 0.22, w: yearW, h: 0.22,
+        fontSize: TYPE.axis, bold: true, color: C.muted, align: right ? "left" : "right", valign: "middle",
       });
     }
-    h.shape("spine", "axis", h.shapes.rect, { x: g.x0, y: mid - 0.012, w: g.x1 - g.x0, h: 0.024, fill: { color: C.neutral }, line: { color: C.neutral, width: 0 } });
 
-    d.milestones.forEach((m, i) => {
-      const x = g.sx(m.date);
+    ms.forEach((m, i) => {
+      const x = xs[i];
       const up = i % 2 === 0;
-      const w = boxW(m);
-      const verified = m.state === "independently-verified";
+      const w = ws[i];
+      const verified = styleOf(m) === "verified";
       const stemTop = up ? mid - mk / 2 - stem : mid + mk / 2;
-      vline(h, `stem-${i}`, "data", x - 0.006, stemTop, stem, C.neutral);
-      stateMarker(h, `marker-${i}`, "data", verified ? "verified" : m.state === "reported" ? "reported" : "hollow", x, mid, mk);
-      const boxY = up ? mid - mk / 2 - stem - boxH : mid + mk / 2 + stem;
+      vline(h, `stem-${i}`, "data", x - 0.006, stemTop, stem, verified ? MARK.focus : C.borderStrong);
+      const boxY = up ? stemTop - 0.05 - boxH : stemTop + stem + 0.05;
       h.text(`milestone-label-${i}`, "label", [
-        { text: m.label, options: { bold: true, fontSize: 11, color: C.ink, breakLine: true } },
-        { text: stateText(m), options: { bold: true, fontSize: 11, color: verified ? C.accent : C.muted, charSpacing: 0.5, breakLine: true } },
-        { text: longDate(m.date), options: { fontSize: 11, color: C.muted } },
-      ], { x: x - w / 2, y: boxY, w, h: boxH, align: "center", valign: up ? "bottom" : "top" });
+        { text: m.label, options: { bold: true, fontSize: namePt, color: C.ink, breakLine: true } },
+        { text: stateText(m), options: { bold: verified, fontSize: TYPE.dense, color: verified ? MARK.focus : C.muted, breakLine: true } },
+        { text: longDate(m.date), options: { fontSize: TYPE.dense, color: C.muted } },
+      ], { x: x - w / 2, y: boxY, w, h: boxH, align: "center", valign: up ? "bottom" : "top", wrap: false, fit: "none" });
     });
+    // Markers last, above the spine and stems.
+    ms.forEach((m, i) => stateMarker(h, `marker-${i}`, "data", styleOf(m), xs[i], mid, mk));
   },
 };
 
-/** Hollow dashed = announced or targeted; filled neutral = reported; filled accent = independently verified. */
-function stateMarker(h: RenderHelpers, name: string, role: "data" | "legend", style: "hollow" | "reported" | "verified", cx: number, cy: number, size: number): void {
+type MarkerStyle = "hollow" | "reported" | "verified";
+
+/** Ring = announced or targeted; filled graphite-grey = reported; filled malachite = independently verified. */
+function stateMarker(h: RenderHelpers, name: string, role: "data" | "legend", style: MarkerStyle, cx: number, cy: number, size: number): void {
   const box = { x: cx - size / 2, y: cy - size / 2, w: size, h: size };
   if (style === "hollow") {
-    h.shape(name, role, h.shapes.ellipse, { ...box, fill: { color: C.paper }, line: { color: C.neutralDark, width: 1.5, dashType: "dash" } });
-  } else if (style === "reported") {
-    h.shape(name, role, h.shapes.ellipse, { ...box, fill: { color: C.neutral }, line: { color: C.neutralDark, width: 0.75 } });
+    h.shape(name, role, h.shapes.ellipse, { ...box, fill: { color: C.paper }, line: { color: MARK.base, width: 1.25 } });
   } else {
-    h.shape(name, role, h.shapes.ellipse, { ...box, fill: { color: C.accent }, line: { color: C.accent, width: 0.75 } });
+    const color = style === "reported" ? MARK.base : MARK.focus;
+    h.shape(name, role, h.shapes.ellipse, { ...box, fill: { color }, line: { color: C.paper, width: 0.75 } });
   }
 }
