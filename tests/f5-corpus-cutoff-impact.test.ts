@@ -12,8 +12,14 @@ import {PHASE_III_IDS,PHASE_III_RELEASE_CUTOFF,PRE_PHASE_III_CUTOFF} from "./pha
 const NOVEMBER_12_RELEASE_CUTOFF="2026-11-12";
 const PRE_NOVEMBER_12_CUTOFF=PHASE_III_RELEASE_CUTOFF;
 
-const liveSeeds=():SeedInput=>Object.fromEntries(F5_SEED_NAMES.map(seed=>[
+const currentSeeds=():SeedInput=>Object.fromEntries(F5_SEED_NAMES.map(seed=>[
   seed,JSON.parse(readFileSync(join(process.cwd(),"data","seed",seed+".json"),"utf8")),
+]));
+// Freeze the actual pre-targeted-revision corpus; the historical tests must
+// not absorb November 30 admissions. Full Git history is required (CI fetches it).
+const NOVEMBER_12_CORPUS_COMMIT="b0f52c77568be621dc73d5d01824567c08bf9000";
+const liveSeeds=():SeedInput=>Object.fromEntries(F5_SEED_NAMES.map(seed=>[
+  seed,JSON.parse(execFileSync("git",["show",NOVEMBER_12_CORPUS_COMMIT+":data/seed/"+seed+".json"],{encoding:"utf8",maxBuffer:16*1024*1024})),
 ]));
 // Historical snapshots (17 October to 6 November 2026) predate the 8 November
 // Phase III release; remove exactly its enumerated rows so those audits keep
@@ -373,7 +379,7 @@ test("November 12 source-reviewed release admits only the dated No. 55 cohort an
   assert.equal(JSON.stringify(liveSeeds()),frozen);
 });
 
-test("live cutoff audit CLI is read-only at the newly approved corpus date",()=>{
+test("live cutoff audit exposes precisely the targeted revision without advancing the corpus date",()=>{
   const output=execFileSync(process.execPath,[
     "--import","tsx","scripts/audit-f5-corpus-cutoff-impact.ts",
     "--proposed-cutoff",site.lastUpdated,
@@ -381,15 +387,27 @@ test("live cutoff audit CLI is read-only at the newly approved corpus date",()=>
   const parsed=JSON.parse(output);
   assert.equal(parsed.proposedCutoff,NOVEMBER_12_RELEASE_CUTOFF);
   assert.equal(parsed.currentPublishedCutoff,NOVEMBER_12_RELEASE_CUTOFF);
-  assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+liveSeeds()[seed].length,0));
+  const current=currentSeeds();
+  const frozen=liveSeeds();
+  assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+current[seed].length,0));
+  assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+frozen[seed].length,0)+8);
   assert.equal(parsed.countNewlyIncludedDatedFields,0);
-  assert.equal(parsed.countOtherPostCutoffFields,0);
-  assert.deepEqual(parsed.afterProposedCutoffFields,[]);
-  assert.equal(parsed.countFutureIntervalEndFields,29);
+  const expected=[
+    ...["evt-cn-mofcom-72-2025","evt-cn-mofcom-59-2026","evt-cn-dual-use-list-2024"].map(recordId=>({seed:"events",recordId,field:"lifecycle.verifiedAt",date:"2026-11-30"})),
+    {seed:"events",recordId:"evt-cn-mofcom-59-2026",field:"date",date:"2026-11-24"},
+    {seed:"events",recordId:"evt-cn-mofcom-59-2026",field:"lifecycle.officialPublicationDate",date:"2026-11-24"},
+    ...["src-mofcom-2026-59","src-mofcom-2024-51","src-mofcom-2024-51-annex-1","src-mofcom-2024-51-annex-2"].map(recordId=>({seed:"sources",recordId,field:"dateAccessed",date:"2026-11-27"})),
+    {seed:"sources",recordId:"src-mofcom-2026-59",field:"datePublished",date:"2026-11-24"},
+    ...["ctl-cn-us-2024-gallium-germanium-antimony-denial","ctl-cn-us-2024-graphite-end-use-review"].map(recordId=>({seed:"control-measures",recordId,field:"statusHistory[2].date",date:"2026-11-28"})),
+  ];
+  assert.equal(parsed.countOtherPostCutoffFields,expected.length);
+  const key=(x:{seed:string;recordId:string;field:string;date:string})=>[x.seed,x.recordId,x.field,x.date].join("|");
+  assert.deepEqual(parsed.afterProposedCutoffFields.map(key).sort(),expected.map(key).sort());
+  assert.equal(parsed.countFutureIntervalEndFields,31);
   assert.deepEqual(
     Object.fromEntries([...new Set(parsed.futureIntervalEndFields.map((x:{date:string})=>x.date))].sort()
       .map(date=>[date,parsed.futureIntervalEndFields.filter((x:{date:string})=>x.date===date).length])),
-    {"2026-11-27":2,"2027-01-10":27},
+    {"2026-11-27":2,"2027-01-10":27,"2027-01-27":2},
   );
   assert.equal(parsed.publicationAuthorized,false,
     "the audit remains read-only even after an independently authorized release");

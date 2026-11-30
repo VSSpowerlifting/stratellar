@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Container, PageHeading } from "@/components/ui/container";
+import Link from "next/link";
 import { getDatasetSummary } from "@/lib/data";
+import { INTEGRATION_GUIDE_PATH, MANIFEST_PATH } from "@/lib/dataset-manifest";
 import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import { PUBLIC_CONTROLS_DOWNLOAD_AS_OF, PUBLIC_CONTROLS_DOWNLOAD_CLAUSES } from "@/lib/published-controls-download";
@@ -22,7 +24,7 @@ const downloads = [
     file: "stratellar-financial-commitments.csv",
     href: "/api/export/financial-commitments.csv",
     fmt: "CSV",
-    desc: "One row per financial instrument: value role, capital source, amount in the source's currency with its qualifier and wording, provider, recipient, stages, materials, parent links and current status. Amounts retain their source currency and instrument classification.",
+    desc: "Financial commitments, packages, programme envelopes and their components, with source-currency amounts, qualifiers, parties, parent links and status. Rows are not additive: use partOf, drawnFrom and valueRole to avoid double counting.",
   },
   {
     file: "stratellar-control-measures.csv",
@@ -119,15 +121,26 @@ export default function DataPage() {
         {s.projectDesignations} project designations · {s.projectMilestones} reviewed industrial milestones.
       </p>
 
+      <section className="mt-8 max-w-prose text-sm leading-7" aria-labelledby="manifest-and-guide">
+        <h2 id="manifest-and-guide" className="font-display text-base font-semibold text-foreground">Manifest and integration guide</h2>
+        <p className="mt-3 text-muted">
+          The <a href={MANIFEST_PATH} className="link-quiet">dataset manifest</a> (<code className="font-mono text-sm">{MANIFEST_PATH}</code>) lists
+          the release and legal-status dates, record counts, corpus download and API paths, and the fields that join one
+          collection to another. The <Link href={INTEGRATION_GUIDE_PATH} className="link-quiet">integration guide</Link> walks
+          from an event to a control clause, its status and its source, explains each date field, and shows how to total
+          financing without double counting.
+        </p>
+      </section>
+
       <section id="controls-snapshot" aria-labelledby="controls-snapshot-heading" className="mt-8 grid gap-4 border border-border-strong bg-plate p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <div>
           <h2 id="controls-snapshot-heading" className="font-display text-base font-semibold text-foreground">Export controls snapshot</h2>
           <p className="mt-2 max-w-prose text-sm leading-6 text-muted">
-            Download the issued snapshot of {PUBLIC_CONTROLS_DOWNLOAD_CLAUSES} export-control clauses with linked policy events, dated status histories, and sources.
+            Download the issued historical snapshot of {PUBLIC_CONTROLS_DOWNLOAD_CLAUSES} export-control clauses with linked policy events, dated status histories, and sources.
             The ZIP includes a versioned manifest with checksums, a data dictionary, and a worked import example.
           </p>
           <p className="mt-2 text-sm text-muted">
-            Snapshot status as of <time dateTime={PUBLIC_CONTROLS_DOWNLOAD_AS_OF}>{formatDate(PUBLIC_CONTROLS_DOWNLOAD_AS_OF)}</time> · Selective coverage
+            Snapshot status as of <time dateTime={PUBLIC_CONTROLS_DOWNLOAD_AS_OF}>{formatDate(PUBLIC_CONTROLS_DOWNLOAD_AS_OF)}</time> · Immutable historical release · Selective coverage
           </p>
         </div>
         <a
@@ -138,6 +151,8 @@ export default function DataPage() {
           Download snapshot (ZIP)
         </a>
       </section>
+
+      <p className="mt-4 max-w-prose text-sm text-muted">Live record: targeted revision reviewed {formatDate(site.controlsTargetedRevision.date)} ({site.controlsTargetedRevision.scope}); source check {formatDate(site.controlsTargetedRevision.sourceCheckedOn)}. The global legal-status cutoff remains {formatDate(site.legalStatusAsOf)}. The historical ZIP excludes this revision.</p>
 
       <ul className="mt-8 border-y border-border-strong">
         {downloads.map((d) => (
@@ -176,10 +191,17 @@ export default function DataPage() {
           <code className="font-mono text-sm">materials</code>, <code className="font-mono text-sm">actors</code>,{" "}
           <code className="font-mono text-sm">sources</code>, <code className="font-mono text-sm">financial-commitments</code>,{" "}
           <code className="font-mono text-sm">control-measures</code>, <code className="font-mono text-sm">organizations</code>,{" "}
-          <code className="font-mono text-sm">projects</code>, <code className="font-mono text-sm">programmes</code> and{" "}
-          <code className="font-mono text-sm">project-designations</code> (each with a <code className="font-mono text-sm">/[id]</code>{" "}
-          record that bundles its sources), plus <code className="font-mono text-sm">capital-control/summary</code>, the
-          double-count-safe totals and status counts behind the Capital and Controls pages, and{" "}
+          <code className="font-mono text-sm">projects</code>, <code className="font-mono text-sm">programmes</code>,{" "}
+          <code className="font-mono text-sm">project-designations</code> and{" "}
+          <code className="font-mono text-sm">project-milestones</code>. Events, financial commitments, control measures,
+          organizations, projects, programmes and project designations also have a{" "}
+          <code className="font-mono text-sm">/[id]</code> record that bundles its sources.
+        </p>
+        <p>
+          The <a href={MANIFEST_PATH} className="link-quiet">manifest</a> describes the corpus. Other endpoints include{" "}
+          <code className="font-mono text-sm">coverage</code>, the evidence and coverage report;{" "}
+          <code className="font-mono text-sm">capital-control/summary</code>, the double-count-safe totals and status
+          counts behind the Capital and Controls pages; and{" "}
           <code className="font-mono text-sm">capital-intelligence/summary</code>: portfolios, capital stacks, programme
           ledgers, co-investment, flows and the stage response map. Totals are per currency and per value role, with
           statuses evaluated on the data&apos;s as-of date; API outputs retain separate currencies and value roles.
