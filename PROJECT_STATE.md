@@ -1,3 +1,9 @@
+## 2026-11-27 — Controls change briefs for buyer evaluation
+
+- [Review and buyer evaluation notes](docs/product/controls-change-briefs.md) cover two worked comparisons, the dated text attachment, and the contact copy for founder review.
+- Both cases pin the issued November 12 archive and reuse baseline replay. No. 55 keeps the same standing across the November 2026 extension. No. 61 shows the distinction between operative, scheduled and unresolved starts before suspension.
+- Local production verification covers desktop, mobile, keyboard use, attachment generation and the candidate publication boundary. Buyer evaluation and editorial approval are pending.
+
 ## 2026-11-29 — Exhibit system v2 visual redesign (draft PR, not merged)
 
 - Branch `claude/stratellar-exhibit-visual-redesign-054761`, from `main` at e9d2b06. Internal exhibit tooling only: all 39 native-PowerPoint patterns redesigned under [VISUAL_SYSTEM_V2.md](docs/design/presentations/exhibit-system/VISUAL_SYSTEM_V2.md), with a per-pattern [improvement record](docs/design/presentations/exhibit-system/IMPROVEMENT_RECORD.md), a 28-entry [reference register](docs/design/presentations/exhibit-system/REFERENCE_REGISTER.md), one synthetic stress fixture per pattern (`npm run exhibits:stress`) and the [v2 review](docs/design/presentations/exhibit-system/V2_REVIEW.md). No seed data, website route, research deck, publication token or `check_deck.py` changed; the HTML gallery stays internal and noindex.
