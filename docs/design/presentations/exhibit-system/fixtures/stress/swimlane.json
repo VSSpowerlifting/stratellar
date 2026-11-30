@@ -1,0 +1,160 @@
+{
+  "pattern": "swimlane",
+  "classification": "synthetic-demonstration",
+  "title": "Jurisdiction D's magnet-recycling grant window is the longest open period across six jurisdictions' stockpile and licensing schedules",
+  "subtitle": "Periods and point events by jurisdiction, quarterly, Q3 2029–Q2 2032; dashed periods are planned, not yet in effect",
+  "annotation": "Periods run between stated dates; planned periods are not yet in effect, and overlap in time between lanes does not show coordination.",
+  "source": "Synthetic stress fixture swimlane.json, constructed to test the maximum of six lanes, 24-character item labels, long jurisdiction names and items crowded against the axis ends; no real programme is represented",
+  "layout": "wide",
+  "stress": [
+    "max-items",
+    "long-names",
+    "dense-labels",
+    "long-title",
+    "long-source-note"
+  ],
+  "visual_text": [
+    "Magnet recycling grants",
+    "Jurisdiction F, supranational institutions",
+    "Planned tender round"
+  ],
+  "data": {
+    "lanes": [
+      {
+        "name": "Jurisdiction A, national stockpile agency",
+        "items": [
+          {
+            "type": "point",
+            "label": "Mandate issued",
+            "date": "2029-07-10"
+          },
+          {
+            "type": "period",
+            "label": "Acquisition tranche 1",
+            "start": "2029-12-01",
+            "end": "2030-09-30"
+          },
+          {
+            "type": "period",
+            "label": "Planned tender round",
+            "start": "2031-04-01",
+            "end": "2032-06-30",
+            "planned": true
+          }
+        ]
+      },
+      {
+        "name": "Jurisdiction B, energy and defence logistics agencies",
+        "items": [
+          {
+            "type": "period",
+            "label": "Feasibility studies",
+            "start": "2029-08-15",
+            "end": "2030-02-28"
+          },
+          {
+            "type": "point",
+            "label": "Loan guarantee",
+            "date": "2030-05-04"
+          },
+          {
+            "type": "period",
+            "label": "Offtake contract term",
+            "start": "2030-10-01",
+            "end": "2031-12-31"
+          }
+        ]
+      },
+      {
+        "name": "Jurisdiction C, trade ministry",
+        "items": [
+          {
+            "type": "point",
+            "label": "Licence notice",
+            "date": "2029-07-20"
+          },
+          {
+            "type": "period",
+            "label": "Export licensing window",
+            "start": "2030-01-01",
+            "end": "2030-12-31"
+          },
+          {
+            "type": "point",
+            "label": "Compliance audit",
+            "date": "2031-06-15"
+          }
+        ]
+      },
+      {
+        "name": "Jurisdiction D, resources and industry department",
+        "items": [
+          {
+            "type": "period",
+            "label": "Magnet recycling grants",
+            "start": "2029-07-01",
+            "end": "2031-09-30",
+            "highlight": true
+          },
+          {
+            "type": "point",
+            "label": "Programme review",
+            "date": "2032-02-01"
+          }
+        ]
+      },
+      {
+        "name": "Jurisdiction E, economy and industry ministry",
+        "items": [
+          {
+            "type": "period",
+            "label": "Equity investment",
+            "start": "2029-10-01",
+            "end": "2030-03-31"
+          },
+          {
+            "type": "period",
+            "label": "Joint venture build",
+            "start": "2030-07-01",
+            "end": "2031-06-30"
+          },
+          {
+            "type": "period",
+            "label": "Planned plant output",
+            "start": "2031-10-01",
+            "end": "2032-06-30",
+            "planned": true
+          }
+        ]
+      },
+      {
+        "name": "Jurisdiction F, supranational institutions",
+        "items": [
+          {
+            "type": "point",
+            "label": "Act adopted",
+            "date": "2029-12-18"
+          },
+          {
+            "type": "period",
+            "label": "Strategic project call",
+            "start": "2030-05-01",
+            "end": "2030-08-31"
+          },
+          {
+            "type": "point",
+            "label": "Projects selected",
+            "date": "2031-03-25"
+          },
+          {
+            "type": "period",
+            "label": "Planned second call",
+            "start": "2031-09-01",
+            "end": "2032-03-31",
+            "planned": true
+          }
+        ]
+      }
+    ]
+  }
+}

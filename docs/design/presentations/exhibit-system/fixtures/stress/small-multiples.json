@@ -1,0 +1,149 @@
+{
+  "pattern": "small-multiples",
+  "classification": "synthetic-demonstration",
+  "stress": [
+    "long-names",
+    "negative-values",
+    "mixed-signs",
+    "max-items"
+  ],
+  "title": "Jurisdiction Q moved from a net deficit of 12 kt to a net surplus of 55 kt while P's surplus of 38 kt turned into a deficit of 31",
+  "subtitle": "Quarterly net trade balance by economy and product, kt contained metal; every panel uses the same −40 to 60 axis",
+  "annotation": "Values below the darker zero rule are net imports. Panels share one scale, so slope and level are comparable; product scope differs by panel and is named in each title.",
+  "source": "Synthetic stress fixture small-multiples.json, constructed to test six panels with long titles and balances that cross zero",
+  "layout": "wide",
+  "visual_text": [
+    "Federated Territories of Jurisdiction P (intermediate hydroxide, net)",
+    "Jurisdiction Q (mixed precipitate, net)",
+    "−31",
+    "55",
+    "−12",
+    "−39"
+  ],
+  "data": {
+    "unit": "Net trade balance, kt contained metal",
+    "dp": 0,
+    "axisMin": -40,
+    "axisMax": 60,
+    "majorUnit": 20,
+    "periods": [
+      "Q1 28",
+      "Q2 28",
+      "Q3 28",
+      "Q4 28",
+      "Q1 29",
+      "Q2 29",
+      "Q3 29",
+      "Q4 29",
+      "Q1 30",
+      "Q2 30",
+      "Q3 30",
+      "Q4 30"
+    ],
+    "panels": [
+      {
+        "title": "Federated Territories of Jurisdiction P (intermediate hydroxide, net)",
+        "values": [
+          38,
+          41,
+          36,
+          30,
+          22,
+          18,
+          9,
+          4,
+          -6,
+          -14,
+          -22,
+          -31
+        ]
+      },
+      {
+        "title": "Jurisdiction Q (mixed precipitate, net)",
+        "values": [
+          -12,
+          -8,
+          -2,
+          5,
+          11,
+          19,
+          26,
+          31,
+          37,
+          42,
+          48,
+          55
+        ],
+        "highlight": true
+      },
+      {
+        "title": "Jurisdiction R (mineral concentrate, net)",
+        "values": [
+          52,
+          49,
+          47,
+          40,
+          33,
+          35,
+          30,
+          28,
+          31,
+          29,
+          27,
+          30
+        ]
+      },
+      {
+        "title": "Jurisdiction S (precursor cathode active material)",
+        "values": [
+          -25,
+          -27,
+          -30,
+          -28,
+          -26,
+          -31,
+          -33,
+          -35,
+          -36,
+          -38,
+          -37,
+          -39
+        ]
+      },
+      {
+        "title": "Jurisdiction T (refined metal, all grades)",
+        "values": [
+          -3,
+          -2,
+          0,
+          1,
+          -1,
+          -2,
+          -4,
+          -3,
+          -5,
+          -4,
+          -6,
+          -5
+        ]
+      },
+      {
+        "title": "Jurisdiction U (carbonate, technical and battery grade)",
+        "values": [
+          44,
+          46,
+          45,
+          47,
+          48,
+          46,
+          44,
+          45,
+          43,
+          41,
+          40,
+          38
+        ]
+      }
+    ]
+  }
+}

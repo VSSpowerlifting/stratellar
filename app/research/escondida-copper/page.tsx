@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description: fi002.description,
   alternates: { canonical: fi002.path },
   authors: [{ name: "Benjamin Yang", url: `${site.url}/about` }],
+  other: { "DC.contributor": [...fi002.contributors] },
   openGraph: {
     type: "article",
     title: fi002.title,
@@ -30,10 +31,10 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: `${fi002.assets}/social.png`,
+        url: "/research/escondida-copper/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "SMPT research cover: Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision",
+        alt: "Stratellar Strategy & Finance: Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision",
       },
     ],
   },
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: fi002.title,
     description: fi002.description,
-    images: [`${fi002.assets}/social.png`],
+    images: ["/research/escondida-copper/opengraph-image"],
   },
 };
 const sections = [
@@ -81,6 +82,8 @@ export default function EscondidaCopper() {
               <p className="fi-byline">
                 By <Link href="/about">Benjamin Yang</Link>
                 {" · "}Research cutoff <time dateTime={fi002.cutoff}>5 November 2026</time>
+                <br />
+                Research contribution by {fi002.contributors.join(", ")}
               </p>
               <div className="fi-actions">
                 <a
@@ -239,7 +242,7 @@ export default function EscondidaCopper() {
                     <a href={sources.bank}>World Bank, October 2026, Table 1</a>
                     ;{" "}
                     <a href={sources.bhp}>BHP FY2026 presentation, slide 48</a>.
-                    SMPT calculations. The Goldman annual average comes from public reporting;
+                    Stratellar calculations. The Goldman annual average comes from public reporting;
                     the original research note remains unavailable.
                     Goldman’s separate $15,600/t end-2027 view has a different
                     horizon.
@@ -345,7 +348,7 @@ export default function EscondidaCopper() {
               <div className="fi-aside-note">
                 <p className="fi-eyebrow">Research independence</p>
                 <p>
-                  This is independent SMPT research. Goldman Sachs and BHP did not commission it or review the analytical judgments.
+                  This is independent Stratellar research. Goldman Sachs and BHP did not commission it or review the analytical judgments.
                 </p>
               </div>
             </aside>
@@ -439,7 +442,7 @@ export default function EscondidaCopper() {
                 Inside Tungsten West’s £71 Million Restart Financing →
               </strong>
             </Link>
-            <Link href="/research">Explore all SMPT research →</Link>
+            <Link href="/research">Explore all Stratellar research →</Link>
           </nav>
         </Container>
       </div>

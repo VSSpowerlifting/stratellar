@@ -1,8 +1,10 @@
-# Strategic Materials Policy Tracker
+# Stratellar
 
-**A source-linked comparative research platform for economic security and strategic materials** — examining how governments use industrial policy, trade and legal controls, investment, public finance and industrial intervention, and what the available evidence establishes about implementation. Measures, financial instruments and reported physical activity remain distinct, with field-level references back to original sources.
+**Strategic Materials Intelligence.** Research and source-linked data on the policy, financing and industrial projects that shape strategic-material supply chains. Stratellar examines how governments use industrial policy, trade and legal controls, investment, public finance and industrial intervention, and what the available evidence establishes about implementation. Measures, financial instruments and reported physical activity remain distinct, with field-level references back to original sources.
 
-**Live site → https://strategic-materials-policy-tracker.vercel.app**
+**Live site → https://stratellar.com**
+
+Stratellar is published by Stratellar LLC. The [cutover record](docs/brand/STRATELLAR_CUTOVER.md) describes support for existing links and saved events. Research released before the change keeps its original imprint in its downloadable files. The identity is documented in the [brand system](docs/brand/STRATELLAR_BRAND_SYSTEM.md).
 
 This is an economic-security **policy** product, not a price forecaster, a mining-economics model, or a generic dashboard. Every record resolves to at least one source in the register — primary official text wherever it is available, with anything less marked as such; every framing label is anchored to a quoted passage in the original language; nothing is scored on an invented 0–100 scale.
 
@@ -26,7 +28,7 @@ These commitments govern public descriptions of the project; they do not imply e
 
 ## Applied Strategy research outputs
 
-SMPT's source-linked tracker is the **evidence infrastructure**, not a forecast engine or an investment-advice service. Its separate **Applied Strategy** research products use that evidence to evaluate corporate and institutional decisions with explicit assumptions, options, financial/operational scenarios and—when appropriate—editable Excel models and decision-ready presentations. Analytical projections and model outputs are never silently promoted into the factual tracker.
+Stratellar's source-linked tracker is the **evidence infrastructure**, not a forecast engine or an investment-advice service. Its separate **Applied Strategy** research products use that evidence to evaluate corporate and institutional decisions with explicit assumptions, options, financial/operational scenarios and—when appropriate—editable Excel models and decision-ready presentations. Analytical projections and model outputs are never silently promoted into the factual tracker.
 
 The permanent [Four-Layer Analytical Framework & Applied Strategy Standard](docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md) connects **government policy → capital allocation → industrial execution → commercial implications** and defines the evidence, PowerPoint, Excel-model and publication-review expectations. Broader source coverage is useful insofar as it enables better research and better decisions, not as a record-count goal.
 
@@ -36,18 +38,18 @@ The permanent [Four-Layer Analytical Framework & Applied Strategy Standard](docs
 
 A short guided tour of the live site:
 
-- **[Home](https://strategic-materials-policy-tracker.vercel.app)** — the project framing and entry points.
-- **[Framing](https://strategic-materials-policy-tracker.vercel.app/framing)** — the comparative framing matrix, the analytical centerpiece (see below).
-- **[Events](https://strategic-materials-policy-tracker.vercel.app/events)** — the policy-measure index, filterable by actor, mechanism, material and status.
-- **[Capital](https://strategic-materials-policy-tracker.vercel.app/capital)** — every financial instrument (equity, loans, grants, tax offsets, price floors, offtake, stockpile money, envelopes), in its original currency, with public commitments totalled per currency and no package counted twice.
-- **[Controls](https://strategic-materials-policy-tracker.vercel.app/controls)** — export, re-export, import, investment, customs and domestic-production controls, one row per clause, with a legal-status timeline and the clocks on time-limited suspensions.
-- **[Capital × Control](https://strategic-materials-policy-tracker.vercel.app/interplay)** — money and restrictions on one clock, one material-by-actor grid and one material-by-stage response map of capital, designations and control clauses.
-- **[Portfolios](https://strategic-materials-policy-tracker.vercel.app/portfolios)** — each government's capital side by side: committed public money per currency and per instrument, binding apart from not yet binding, with record counts by value role, stage, material and geography; where the money flows; projects with more than one backer; and recognition without money.
-- **[Projects](https://strategic-materials-policy-tracker.vercel.app/projects)**, **[Organizations](https://strategic-materials-policy-tracker.vercel.app/organizations)** and **[Programmes](https://strategic-materials-policy-tracker.vercel.app/programmes)** — capital stacks, provider and recipient profiles, and programme ledgers that list ceilings beside the awards recorded under them.
-- **[Materials](https://strategic-materials-policy-tracker.vercel.app/materials)** — source-linked policy, financing and industrial evidence by material, with stated coverage limitations.
-- **[Coverage](https://strategic-materials-policy-tracker.vercel.app/coverage)** — the coded footprint: source composition, framing-anchor coverage, per-actor counts and the research boundaries, derived from the data rather than hand-written.
-- **[Methodology](https://strategic-materials-policy-tracker.vercel.app/methodology)** — scope, source hierarchy, translation policy, and every label definition.
-- **[Data](https://strategic-materials-policy-tracker.vercel.app/data)** — download the full dataset as JSON or CSV, with the same provenance shown on the site.
+- **[Home](https://stratellar.com)** — the project framing and entry points.
+- **[Framing](https://stratellar.com/framing)** — the comparative framing matrix, the analytical centerpiece (see below).
+- **[Events](https://stratellar.com/events)** — the policy-measure index, filterable by actor, mechanism, material and status.
+- **[Capital](https://stratellar.com/capital)** — every financial instrument (equity, loans, grants, tax offsets, price floors, offtake, stockpile money, envelopes), in its original currency, with public commitments totalled per currency and no package counted twice.
+- **[Controls](https://stratellar.com/controls)** — export, re-export, import, investment, customs and domestic-production controls, one row per clause, with a legal-status timeline and the clocks on time-limited suspensions.
+- **[Capital × Control](https://stratellar.com/interplay)** — money and restrictions on one clock, one material-by-actor grid and one material-by-stage response map of capital, designations and control clauses.
+- **[Portfolios](https://stratellar.com/portfolios)** — each government's capital side by side: committed public money per currency and per instrument, binding apart from not yet binding, with record counts by value role, stage, material and geography; where the money flows; projects with more than one backer; and recognition without money.
+- **[Projects](https://stratellar.com/projects)**, **[Organizations](https://stratellar.com/organizations)** and **[Programmes](https://stratellar.com/programmes)** — capital stacks, provider and recipient profiles, and programme ledgers that list ceilings beside the awards recorded under them.
+- **[Materials](https://stratellar.com/materials)** — source-linked policy, financing and industrial evidence by material, with stated coverage limitations.
+- **[Coverage](https://stratellar.com/coverage)** — the coded footprint: source composition, framing-anchor coverage, per-actor counts and the research boundaries, derived from the data rather than hand-written.
+- **[Methodology](https://stratellar.com/methodology)** — scope, source hierarchy, translation policy, and every label definition.
+- **[Data](https://stratellar.com/data)** — download the full dataset as JSON or CSV, with the same provenance shown on the site.
 
 ---
 
@@ -55,13 +57,13 @@ A short guided tour of the live site:
 
 It tracks **policy instruments, financial commitments, official framing and reported industrial activity**: the export controls, licensing regimes, critical-mineral designations, investment rules, supply-chain-security laws, funding, stockpiling and offtake measures governments use around rare earths and adjacent strategic materials — structured, attributed and citable.
 
-It does **not** model the global minerals market. The policy record holds no market prices, and the project does not forecast prices, estimate reserves or tonnages, publish supply-risk numbers, or make projections its sources do not state. Where market-share figures appear (for example, that China processes roughly 90% of rare earths), they are cited context drawn from bodies such as the IEA and USGS — not original estimates. The one kind of figure it does record is a term of a policy instrument that a government states or a binding filing sets out — a price floor in an agreement, a tax-offset rate, a capacity covenant — and only when it is precisely sourced. That boundary is the credibility shield, and it is stated plainly on the [methodology page](https://strategic-materials-policy-tracker.vercel.app/methodology).
+It does **not** model the global minerals market. The policy record holds no market prices, and the project does not forecast prices, estimate reserves or tonnages, publish supply-risk numbers, or make projections its sources do not state. Where market-share figures appear (for example, that China processes roughly 90% of rare earths), they are cited context drawn from bodies such as the IEA and USGS — not original estimates. The one kind of figure it does record is a term of a policy instrument that a government states or a binding filing sets out — a price floor in an agreement, a tax-offset rate, a capacity covenant — and only when it is precisely sourced. That boundary is the credibility shield, and it is stated plainly on the [methodology page](https://stratellar.com/methodology).
 
 The distinctive capability is connecting government measures and their stated rationales to financial instruments, projects and source-reviewed industrial observations. Announcements, binding commitments, payments and reported physical developments are different kinds of evidence; a shared date, material or project does not establish causation. Coverage is selective and uneven across jurisdictions, not a comprehensive measure of government activity.
 
 ## Market data layer
 
-[`/markets`](https://strategic-materials-policy-tracker.vercel.app/markets) is a separately maintained research-data layer. It republishes price series exactly as three public releases state them:
+[`/markets`](https://stratellar.com/markets) is a separately maintained research-data layer. It republishes price series exactly as three public releases state them:
 
 | Release | Coverage | Terms |
 | --- | --- | --- |
@@ -69,7 +71,7 @@ The distinctive capability is connecting government measures and their stated ra
 | IMF Primary Commodity Prices | Monthly averages for cobalt, palladium and rare-earth carbonate | IMF copyright and usage terms for statistical data: attribution and a statement of changes |
 | USGS Mineral Commodity Summaries 2026 data release | Annual prices and import unit values, 2021–2025, for rare-earth oxides, lithium, gallium, germanium, tungsten, graphite and others | CC0 1.0, with provenance kept |
 
-Several series are averages or republications of commercial price data: the World Bank lists Bloomberg, Platts Metals Week and Thomson Reuters Datastream among its sources, the IMF's rare-earth carbonate series is based on a Shanghai Metal Market assessment, and the USGS cites price-reporting agencies for many of its annual prices. SMPT carries only the figures these publishers release, under the publishers' terms. It has no licence to the underlying vendor data, and each series records the source its publisher names. The IMF asks anyone considering commercial reuse of its data to request permission, and notes that some of its statistical products carry separate third-party terms; the PCPS dataset metadata cites only the IMF's own copyright terms. The CSV export repeats each source's attribution, terms, statement of changes and reuse note on every row.
+Several series are averages or republications of commercial price data: the World Bank lists Bloomberg, Platts Metals Week and Thomson Reuters Datastream among its sources, the IMF's rare-earth carbonate series is based on a Shanghai Metal Market assessment, and the USGS cites price-reporting agencies for many of its annual prices. Stratellar carries only the figures these publishers release, under the publishers' terms. It has no licence to the underlying vendor data, and each series records the source its publisher names. The IMF asks anyone considering commercial reuse of its data to request permission, and notes that some of its statistical products carry separate third-party terms; the PCPS dataset metadata cites only the IMF's own copyright terms. The CSV export repeats each source's attribution, terms, statement of changes and reuse note on every row.
 
 The layer stays apart from the policy, financing and project records:
 
@@ -81,7 +83,7 @@ The layer stays apart from the policy, financing and project records:
 
 ## The comparative framing matrix
 
-The signature page is **[Framing](https://strategic-materials-policy-tracker.vercel.app/framing)** — a comparison of *how each government justifies its stance* on the same contested materials, side by side. Rather than asserting that a control is "retaliation" or "de-risking," the matrix shows the actor's own words: each cell is backed by a quoted passage in the original language, its translation, the translation provenance, and a source that resolves to the document the quote came from. It turns rhetoric into evidence you can check, and it makes the contrast between actors legible at a glance.
+The signature page is **[Framing](https://stratellar.com/framing)** — a comparison of *how each government justifies its stance* on the same contested materials, side by side. Rather than asserting that a control is "retaliation" or "de-risking," the matrix shows the actor's own words: each cell is backed by a quoted passage in the original language, its translation, the translation provenance, and a source that resolves to the document the quote came from. It turns rhetoric into evidence you can check, and it makes the contrast between actors legible at a glance.
 
 ## Methodology principles
 
@@ -100,7 +102,7 @@ These are the project's standing commitments, enforced in code by `scripts/valid
 - **Materials:** a rare-earth-centred set of strategic materials and their downstream sectors.
 - **Time:** 2018–2026. Coverage is deepest from 2023 onward; the earlier records are the foundational instruments — designation lists, export-control statutes and enabling acts — that the later measures are issued under.
 
-Research depth varies by actor and material; consult the [coverage report](https://strategic-materials-policy-tracker.vercel.app/coverage) rather than inferring equivalent observation across jurisdictions. See the [methodology version history](https://strategic-materials-policy-tracker.vercel.app/methodology#versions) for the per-release changelog.
+Research depth varies by actor and material; consult the [coverage report](https://stratellar.com/coverage) rather than inferring equivalent observation across jurisdictions. See the [methodology version history](https://stratellar.com/methodology#versions) for the per-release changelog.
 
 ## Data model
 
@@ -116,7 +118,7 @@ The categorical label sets are the single source of truth: the union types are d
 
 ### Capital & Control (v0.5)
 
-Two child entities let one event hold the separate instruments inside it. Both are typed in `lib/types.ts`, loaded by `lib/data.ts`, validated at runtime and published on `/capital`, `/controls` and `/interplay`, in the event, material and actor pages, in search, in the `/api/v1` endpoints and in the exports. Every derived figure comes from one module, `lib/capital-control.ts`, under the [counting rules](https://strategic-materials-policy-tracker.vercel.app/methodology#capital-counting): totals only per currency and only for rows whose value role is "commitment"; a part never added to the package it belongs to (and a total withheld if two counted rows share a descendant); envelopes, appropriations and lending authorities listed, never summed; private capital, recipient funds, expected co-investment and project cost kept apart from public support; “up to”, “about” and “at least” figures added only to their own kind and kept apart from exact figures (an “up to” sum adds stated upper bounds; envelopes and unexercised options are listed, never summed); control statuses evaluated on the data's as-of date; exact decimal arithmetic.
+Two child entities let one event hold the separate instruments inside it. Both are typed in `lib/types.ts`, loaded by `lib/data.ts`, validated at runtime and published on `/capital`, `/controls` and `/interplay`, in the event, material and actor pages, in search, in the `/api/v1` endpoints and in the exports. Every derived figure comes from one module, `lib/capital-control.ts`, under the [counting rules](https://stratellar.com/methodology#capital-counting): totals only per currency and only for rows whose value role is "commitment"; a part never added to the package it belongs to (and a total withheld if two counted rows share a descendant); envelopes, appropriations and lending authorities listed, never summed; private capital, recipient funds, expected co-investment and project cost kept apart from public support; “up to”, “about” and “at least” figures added only to their own kind and kept apart from exact figures (an “up to” sum adds stated upper bounds; envelopes and unexercised options are listed, never summed); control statuses evaluated on the data's as-of date; exact decimal arithmetic.
 
 - **FinancialCommitment** (`fin-*`, `data/seed/financial-commitments.json`) — one financial instrument: value role, capital source, amount, provider, recipient, project, facility, location, supply-chain stages, materials, terms and outcomes, with separate source-linked status histories for the money (announced to disbursed) and the project (feasibility to operational). Typed links say what a commitment is part of or drawn from, in the same event or another; one commitment can be both.
 - **ControlMeasure** (`ctl-*`, `data/seed/control-measures.json`) — one operative clause of an export, import, investment or domestic control: type, direction, targets (including the end users and end uses it names, in its own words), materials, product scope and codes, legal basis, the measures it modifies, and a source-linked status history.
@@ -125,7 +127,7 @@ Two child entities let one event hold the separate instruments inside it. Both a
 
 Registries of the parties and undertakings the instruments connect, each record evidenced field by field: **Organization** (`org-*`, `data/seed/organizations.json`) — providers, recipients, sponsors and holders, with kind, country, the government they belong to and their parent bodies; **Project** (`prj-*`, `data/seed/projects.json`) — one physical undertaking with its sponsors, location, stages and materials; **Programme** (`prg-*`, `data/seed/programmes.json`) — a named scheme that awards, lends, credits, reserves or designates; and a third child row of an event, **ProjectDesignation** (`dsg-*`, `data/seed/project-designations.json`) — a project recognized under a designation scheme such as the EU Critical Raw Materials Act. Registry records hold no money: capital stacks, portfolios, co-investment and flows are derived in `lib/capital-intelligence.ts` through the same counting rules. Control clauses also record the kind of item and the supply-chain stage they cover.
 
-`fin-` and `ctl-` are reserved id prefixes, as are `org-`, `prj-`, `prg-` and `dsg-`; `fc-` stays with framing claims and `cand-` with private candidates. Amounts are decimal strings in the source's own currency, never converted or totalled across currencies or instruments; every field names the source that supports it; and private capital or total project cost is never counted as public support. The full rules are on the [methodology page](https://strategic-materials-policy-tracker.vercel.app/methodology#capital-control).
+`fin-` and `ctl-` are reserved id prefixes, as are `org-`, `prj-`, `prg-` and `dsg-`; `fc-` stays with framing claims and `cand-` with private candidates. Amounts are decimal strings in the source's own currency, never converted or totalled across currencies or instruments; every field names the source that supports it; and private capital or total project cost is never counted as public support. The full rules are on the [methodology page](https://stratellar.com/methodology#capital-control).
 
 `npm run validate` checks all six seed files at runtime (`scripts/validate-capital-control.ts`). Ids carry their prefix and are unique and sorted; every reference resolves, and a row's materials come from its event's; figures are canonical decimal strings; currency and country codes have the ISO format (the format only, not registry membership); dates are real, and a history's dated entries run oldest first; relationships and modifications never loop back; and every populated field group names its source in `evidence`, as does each term, outcome, relationship and status entry.
 
@@ -194,9 +196,9 @@ npm run build      # production build + prerender
 
 **Current release: `v0.6-capital-intelligence`.** Registries of organizations, projects and programmes, project designations, capital stacks, portfolios, programme ledgers, co-investment, flows and the material-by-stage response map, over new primary-source coverage: China's 9 October 2025 announcements (Nos. 56, 57, 58, 62), the EU's CRMA Strategic Projects (the March and June 2025 lists and, from Commission Decision C(2026) 8051 of 9 October 2026, the 26 of its 46 recognised projects that name a tracked material) and RESourceEU, Japan's certified supply-assurance plans and JOGMEC grants, Canada's G7 Production Alliance round and PDAC 2026 awards, Commerce's CHIPS agreements with USA Rare Earth, and the DoD–MP package's later history from MP's filings. Currency totals are now split by instrument, as the methodology always said they would be.
 
-**Previous release: `v0.5-capital-control`.** Capital & Control: source-verified financial commitments and clause-level control measures, with the Capital, Controls and Capital × Control pages, their APIs and CSV exports. Before it: a multi-actor dataset across the tracked actors, with the comparative framing matrix, source register and a dedicated coverage & evidence dashboard in place, a passing data validator, and full JSON/CSV export. The site also has full-corpus search (with actor/mechanism filters and shareable URLs), a personal saved-events view, a read-only public API (`/api/v1/*`), citation endpoints (BibTeX/RIS/CSL-JSON), and a sitemap/robots.txt for discoverability. New candidate measures go through a private, git-ignored review workflow (`data/candidates/`) with its own schema validation before any human-approved promotion into the public seed. Coverage is deepest on the Chinese measures, read directly from Mandarin primaries. The full per-release changelog lives in the [methodology version history](https://strategic-materials-policy-tracker.vercel.app/methodology#versions).
+**Previous release: `v0.5-capital-control`.** Capital & Control: source-verified financial commitments and clause-level control measures, with the Capital, Controls and Capital × Control pages, their APIs and CSV exports. Before it: a multi-actor dataset across the tracked actors, with the comparative framing matrix, source register and a dedicated coverage & evidence dashboard in place, a passing data validator, and full JSON/CSV export. The site also has full-corpus search (with actor/mechanism filters and shareable URLs), a personal saved-events view, a read-only public API (`/api/v1/*`), citation endpoints (BibTeX/RIS/CSL-JSON), and a sitemap/robots.txt for discoverability. New candidate measures go through a private, git-ignored review workflow (`data/candidates/`) with its own schema validation before any human-approved promotion into the public seed. Coverage is deepest on the Chinese measures, read directly from Mandarin primaries. The full per-release changelog lives in the [methodology version history](https://stratellar.com/methodology#versions).
 
-Live counts are on the [coverage dashboard](https://strategic-materials-policy-tracker.vercel.app/coverage) rather than repeated here — a hand-written count in this README is a claim that goes stale the next time a record lands.
+Live counts are on the [coverage dashboard](https://stratellar.com/coverage) rather than repeated here — a hand-written count in this README is a claim that goes stale the next time a record lands.
 
 ## Roadmap & known gaps
 
@@ -208,7 +210,9 @@ Live counts are on the [coverage dashboard](https://strategic-materials-policy-t
 
 ## Usage & citation
 
-The data is provided as-is for research and journalism. Categorical labels are interpretive judgements anchored to the cited sources, not legal determinations. Quotations are reproduced from the linked originals under fair use for commentary — please cite the original publisher as well as this database.
+The public data is free to use under CC BY 4.0 with attribution, provided as-is; a written commercial licence is a separate agreement. Categorical labels are interpretive judgements anchored to the cited sources, not legal determinations. Quotations are reproduced from the linked originals under fair use for commentary — please cite the original publisher as well as this database.
+
+Cite the database and new research as Stratellar. The site's record pages and the BibTeX, RIS and CSL-JSON endpoints generate citations in that form. A study released before the name change is cited with the imprint printed in its files, Strategic Materials Policy Tracker; its research page prints that citation. Record identifiers, citation keys, API paths and dataset versions are unchanged, so references made under the earlier name still resolve.
 
 ## Disclaimer
 
@@ -216,4 +220,4 @@ Not legal or compliance advice. Categorical labels are interpretive judgements a
 
 ## Author / maintainer
 
-Built and maintained by Benjamin Yang, SMPT combines international affairs research, economic-security analysis and close examination of primary-source evidence. Its approach is comparative rather than country-centered. For questions about a classification, start from the source linked on each record, then see the [source register](https://strategic-materials-policy-tracker.vercel.app/sources).
+Built and maintained by Benjamin Yang, Stratellar combines international affairs research, economic-security analysis and close examination of primary-source evidence. Its approach is comparative rather than country-centered. For questions about a classification, start from the source linked on each record, then see the [source register](https://stratellar.com/sources).

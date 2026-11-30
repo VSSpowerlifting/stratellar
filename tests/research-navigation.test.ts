@@ -11,10 +11,16 @@ test("Research is promoted on the homepage without crowding desktop navigation",
   assert.equal(headerNav.length, 5);
   assert.ok(headerNav.every((item) => item.href !== "/research"));
   assert.ok(journeys.every((item) => !item.href.startsWith("/research")));
-  assert.ok(homepage().includes('<Link href="/research" className="research-button">Read research</Link>'));
-  assert.ok(homepage().includes('<Link href="/explore" className="research-button-secondary">Explore the data</Link>'));
-  assert.ok(homepage().includes('href="/research" className="font-display text-sm text-accent underline underline-offset-4"'));
-  assert.ok(homepage().includes("<FeaturedCase />"));
+  const source = homepage();
+  const capabilities = source.indexOf('id="capabilities"');
+  const research = source.indexOf('id="latest-heading"');
+  const explore = source.indexOf('id="tools"');
+  const photo = source.indexOf('photo="escondida-tailings"');
+  const featured = source.indexOf("<FeaturedCase />");
+  assert.ok(photo >= 0 && photo < capabilities && capabilities < featured);
+  assert.ok(featured < research && research < explore);
+  assert.match(source.slice(research, explore), /href="\/research"[^>]*>\s*Explore research/);
+  assert.match(source.slice(explore), /href="\/explore"[^>]*>Explore the data/);
   assert.ok(readFileSync("lib/fi002.ts", "utf8").includes('"/research/escondida-copper"'));
 });
 
@@ -50,11 +56,32 @@ test("Escondida report downloads open separately without changing approved copy"
   assert.match(source, /target="_blank"\s+rel="noopener noreferrer"/);
 });
 
-test("Social preview is code-rendered in the architectural studio style", () => {
-  const source = readFileSync("app/opengraph-image.tsx", "utf8");
-  assert.match(source, /new ImageResponse\(/);
-  assert.match(source, /width: 1200, height: 630/);
-  assert.match(source, /const PLASTER = "#f6f5f1"/);
-  assert.match(source, /const MALACHITE = "#1f5c4d"/);
-  assert.match(source, /function landscapeSvg\(\)/);
+test("Social previews serve the generated brand cards at their routes", () => {
+  // The cards are drawn by `npm run brand:build` and committed; the routes return those files unchanged. The
+  // root `/opengraph-image` stays the default card. All five published studies name their own card.
+  const root = readFileSync("app/opengraph-image.tsx", "utf8");
+  assert.match(root, /socialCard\("og-default\.png"\)/);
+  assert.match(root, /width: 1200, height: 630/);
+  assert.match(root, /contentType = "image\/png"/);
+  const studies = [
+    "escondida-copper",
+    "china-export-control-suspension-extension",
+    "hemerdon-financing",
+    "antimony-supply-resilience",
+    "tungsten-supply-security",
+  ];
+  for (const slug of studies) {
+    const route = readFileSync(`app/research/${slug}/opengraph-image.tsx`, "utf8");
+    assert.ok(route.includes(`socialCard("research/${slug}.png")`), `${slug}: route serves its card`);
+    assert.match(route, /width: 1200, height: 630/);
+    const page = readFileSync(`app/research/${slug}/page.tsx`, "utf8");
+    const named = page.split(`/research/${slug}/opengraph-image`).length - 1 +
+      page.split("/research/${SLUG}/opengraph-image").length - 1;
+    assert.equal(named, 2, `${slug}: Open Graph and Twitter metadata both name the card`);
+  }
+  for (const file of ["og-default.png", ...studies.map(slug => `research/${slug}.png`)]) {
+    const png = readFileSync(`public/brand/social/${file}`);
+    assert.equal(png.readUInt32BE(16), 1200, `${file}: width`);
+    assert.equal(png.readUInt32BE(20), 630, `${file}: height`);
+  }
 });

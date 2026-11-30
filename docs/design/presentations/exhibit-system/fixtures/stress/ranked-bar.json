@@ -1,0 +1,28 @@
+{
+  "pattern": "ranked-bar",
+  "classification": "synthetic-demonstration",
+  "title": "One separation-and-recycling programme holds more committed support than the other eleven demonstration programmes combined",
+  "subtitle": "Committed public support by programme, CU million at the demonstration cut-off; excludes announced and drawn amounts",
+  "annotation": "The leading programme's commitment is 3.7 times the next largest. Five programmes hold less than CU 50 million each, one of them with no commitment recorded at the cut-off.",
+  "source": "Synthetic stress fixture ranked-bar.json, constructed to test the maximum of twelve bars, names up to 70 characters, a range from zero to 4,850.0 with one decimal, and a long source note that runs onto a second footer line; no real programme, agency or amount is represented",
+  "stress": ["max-items", "long-names", "extreme-range", "long-source-note", "long-title"],
+  "visual_text": ["Northern Basin Rare-Earth Separation and Magnet Recycling Programme", "4,850.0", "0.0", "CU million, committed public support (grants, loans and guarantees)"],
+  "data": {
+    "unit": "CU million, committed public support (grants, loans and guarantees)",
+    "dp": 1,
+    "items": [
+      { "label": "Northern Basin Rare-Earth Separation and Magnet Recycling Programme", "value": 4850, "highlight": true },
+      { "label": "Critical Minerals Processing Loan Window (second tranche)", "value": 1320 },
+      { "label": "Heavy Rare Earth Feedstock Offtake Guarantee", "value": 612.4 },
+      { "label": "Regional Mine-to-Oxide Infrastructure Fund", "value": 410 },
+      { "label": "Permanent Magnet Pilot Line Grants", "value": 275.5 },
+      { "label": "Strategic Stockpile Pre-purchase Facility", "value": 140 },
+      { "label": "Skills and Metallurgy Training Grants", "value": 96 },
+      { "label": "Exploration Data Programme", "value": 42 },
+      { "label": "Tailings Reprocessing Feasibility Studies", "value": 18.2 },
+      { "label": "Indigenous Equity Participation Pilot", "value": 7.5 },
+      { "label": "Standards and Traceability Pilot", "value": 2.4 },
+      { "label": "Recycling Collection Network Trial", "value": 0 }
+    ]
+  }
+}

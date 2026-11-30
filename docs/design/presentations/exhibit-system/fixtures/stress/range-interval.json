@@ -1,0 +1,24 @@
+{
+  "pattern": "range-interval",
+  "classification": "synthetic-demonstration",
+  "title": "The stated cost of the integrated refinery spans 1,180 CU million, more than the other seven ranges put together",
+  "subtitle": "Stated completion cost range and point estimate per project, CU million; zero-based axis",
+  "annotation": "Two sources state a point estimate equal to a bound, and one states a low figure of zero for an unfunded option. Ranges are as stated and carry no probability.",
+  "source": "Synthetic stress fixture range-interval.json, constructed to test the maximum of eight ranges, names up to 58 characters, point estimates on a bound, a zero low figure and a range from 0 to 1,420; no real project is represented",
+  "stress": ["max-items", "long-names", "extreme-range", "close-values"],
+  "visual_text": ["Integrated mine, concentrator and oxide refinery (stage 2)", "1,420", "240", "Stated range", "Point estimate"],
+  "data": {
+    "unit": "CU million, stated completion cost",
+    "dp": 0,
+    "items": [
+      { "label": "Integrated mine, concentrator and oxide refinery (stage 2)", "low": 240, "point": 610, "high": 1420, "highlight": true },
+      { "label": "Heavy rare-earth separation train", "low": 310, "point": 310, "high": 455 },
+      { "label": "Magnet alloy strip-casting plant", "low": 120, "point": 165, "high": 165 },
+      { "label": "Port storage and bagging upgrade", "low": 88, "point": 96, "high": 104 },
+      { "label": "Tailings reprocessing option (unfunded)", "low": 0, "point": 35, "high": 140 },
+      { "label": "Recycling hub, phase 1", "low": 41, "point": 44, "high": 47 },
+      { "label": "Assay laboratory", "low": 9, "point": 12, "high": 18 },
+      { "label": "Access road realignment", "low": 4, "point": 5, "high": 7 }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pattern": "stage-ladder",
+  "classification": "synthetic-demonstration",
+  "title": "The critical-minerals licensing regulation has reached five of six stages; two of them fell on the same day",
+  "subtitle": "Process stages in order with the date each was reached; dashed = not yet reached; observed 31 Dec 2032",
+  "annotation": "Journal publication and entry into force fell on the same day; the 1,016 days from the start of parliamentary scrutiny to trilogue agreement dominate the elapsed time. Application has no date and is not assumed to follow on a schedule.",
+  "source": "Synthetic stress fixture stage-ladder.json, constructed to test the maximum of six stages, 24-character stage names, a same-day step and a long interval; no real regulation is represented",
+  "stress": [
+    "max-items",
+    "long-names",
+    "close-values",
+    "extreme-range"
+  ],
+  "visual_text": [
+    "Commission proposal",
+    "Parliamentary scrutiny",
+    "same day",
+    "not yet reached"
+  ],
+  "data": {
+    "asOf": "2032-12-31",
+    "stages": [
+      {
+        "label": "Commission proposal",
+        "date": "2029-02-14"
+      },
+      {
+        "label": "Parliamentary scrutiny",
+        "date": "2029-03-01"
+      },
+      {
+        "label": "Trilogue agreement",
+        "date": "2031-12-12"
+      },
+      {
+        "label": "Journal publication",
+        "date": "2032-05-20"
+      },
+      {
+        "label": "Entry into force",
+        "date": "2032-05-20"
+      },
+      {
+        "label": "Application",
+        "date": null
+      }
+    ]
+  }
+}

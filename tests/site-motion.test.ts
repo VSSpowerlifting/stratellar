@@ -26,14 +26,20 @@ test("scroll reveal keeps server-rendered content visible until JS opts into mot
   assert.match(script, /prefers-reduced-motion: reduce/);
 });
 
-test("homepage cards, featured exhibit and market chart have separate in-view entrances", () => {
+test("the homepage keeps the market chart reveal and presents the feature as a static entry", () => {
   const html = renderToStaticMarkup(createElement(Home));
-  assert.equal((html.match(/data-motion-kind="chart"/g) ?? []).length, 2);
-  assert.equal((html.match(/data-motion-kind="cards"/g) ?? []).length, 2);
-  assert.equal((html.match(/data-motion-kind="chain"/g) ?? []).length, 0);
-  assert.equal((html.match(/data-motion-item/g) ?? []).length, 7);
-  assert.equal((html.match(/class="exhibit-bar /g) ?? []).length, 4);
-  assert.ok(html.indexOf('id="featured-analysis"') < html.indexOf('id="home-market-heading"'));
+  const start = html.indexOf('id="featured-analysis"');
+  const end = html.indexOf('id="latest-heading"');
+  assert.ok(start >= 0 && end > start);
+  assert.match(html.slice(0, start), /data-motion-kind="columns"/);
+  assert.equal((html.slice(0, start).match(/class="work-column /g) ?? []).length, 3);
+  assert.doesNotMatch(html.slice(start, end), /data-motion-kind="chart"|exhibit-bar/);
+  assert.match(html, /data-motion-kind="chart"[\s\S]*?id="home-market-heading"/);
+  const remaining = html.slice(end);
+  assert.equal((remaining.match(/data-motion-kind="cards"/g) ?? []).length, 2);
+  assert.equal((remaining.match(/data-motion-item/g) ?? []).length, 7);
+  assert.equal((remaining.match(/data-motion-kind="chart"/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /data-motion-kind="chain"/);
 });
 
 test("the supply-chain strip keeps its in-view entrance on the materials page", () => {

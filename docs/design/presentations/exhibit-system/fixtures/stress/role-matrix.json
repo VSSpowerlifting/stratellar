@@ -1,0 +1,139 @@
+{
+  "pattern": "role-matrix",
+  "classification": "synthetic-demonstration",
+  "title": "Northern Basin Rare Earth Refining Corporation holds four of five roles; one agency is recorded only as permitting body",
+  "subtitle": "Roles recorded per organisation, eight organisations by five roles; a mark shows a role, not an amount",
+  "annotation": "Organisation names are long because real ones are. The matrix records who holds which role and how the source qualifies it; it says nothing about how much any organisation provides.",
+  "source": "Synthetic stress fixture role-matrix.json, constructed to test eight organisations with long names, five roles and qualifiers at the 16-character limit",
+  "stress": [
+    "long-names",
+    "max-items",
+    "dense-labels"
+  ],
+  "visual_text": [
+    "Northern Basin Rare Earth Refining Corporation",
+    "Regional Development Bank for the Southern Provinces",
+    "Permitting body",
+    "Organisations in role",
+    "pending appeal"
+  ],
+  "data": {
+    "roles": [
+      "Lender",
+      "Equity investor",
+      "Offtake buyer",
+      "Operator",
+      "Permitting body"
+    ],
+    "orgs": [
+      {
+        "label": "Northern Basin Rare Earth Refining Corporation",
+        "cells": [
+          {
+            "qualifier": "via subsidiary"
+          },
+          {
+            "qualifier": "majority stake"
+          },
+          {
+            "qualifier": "first right"
+          },
+          {
+            "qualifier": "Phase II only"
+          },
+          null
+        ]
+      },
+      {
+        "label": "Ministry of Industry and Resource Security",
+        "cells": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "qualifier": "pending appeal"
+          }
+        ]
+      },
+      {
+        "label": "Kestrel Oxide Holdings",
+        "cells": [
+          null,
+          {
+            "qualifier": "minority stake"
+          },
+          {
+            "qualifier": "from 2031"
+          },
+          null,
+          null
+        ]
+      },
+      {
+        "label": "Coastal Magnet Works Joint Venture (Phase II)",
+        "cells": [
+          null,
+          {},
+          {
+            "qualifier": "conditional"
+          },
+          {
+            "qualifier": "Stage 2 only"
+          },
+          null
+        ]
+      },
+      {
+        "label": "Regional Development Bank for the Southern Provinces",
+        "cells": [
+          {
+            "qualifier": "senior tranche"
+          },
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "label": "HMT Metals (USA) LLC",
+        "cells": [
+          null,
+          null,
+          {},
+          null,
+          null
+        ]
+      },
+      {
+        "label": "State Strategic Reserve Agency",
+        "cells": [
+          {
+            "qualifier": "lead arranger"
+          },
+          null,
+          {
+            "qualifier": "stockpile only"
+          },
+          null,
+          {
+            "qualifier": "export licences"
+          }
+        ]
+      },
+      {
+        "label": "Lakeside Separation Partners",
+        "cells": [
+          null,
+          {
+            "qualifier": "founding member"
+          },
+          null,
+          {},
+          null
+        ]
+      }
+    ]
+  }
+}
