@@ -102,7 +102,7 @@ type Study = {
 const studies: readonly Study[] = [
   {
     href: "/research/second-source-traction-magnets",
-    title: "Qualifying a second source for traction magnets: Narva and Sumter",
+    title: "Preparing a second source of EV magnets: Narva and Sumter",
     figure: "2",
     line: "magnet plants, Narva in Estonia and Sumter in South Carolina, assessed as second sources for a hypothetical Tier 1 electric-drive supplier.",
     demonstrates: engagements[3],

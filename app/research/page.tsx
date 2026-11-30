@@ -29,8 +29,8 @@ export default function ResearchIndex() {
             <ResearchCover data-cover="second-source-traction-magnets" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
             <div className="lg:order-1 lg:col-span-5">
               <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>30 November 2026</p><p>Benjamin Yang</p></div>
-              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/second-source-traction-magnets" className={titleLink}>Qualifying a second source for traction magnets: Narva and Sumter</Link></h2>
-              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">Open diligence with Narva and Sumter. Keep the 2027 launch with the incumbent and decide on qualification by 31 March 2027.</p>
+              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/second-source-traction-magnets" className={titleLink}>Preparing a second source of EV magnets: Narva and Sumter</Link></h2>
+              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">New plants in Estonia and South Carolina could become second sources of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should keep its 2027 launch with the incumbent and decide by 31 March 2027 whether to fund qualification.</p>
             </div>
           </article>
 

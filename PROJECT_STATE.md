@@ -1,3 +1,11 @@
+## 2026-11-30 — AS001 web edition refinement (PR open, not merged)
+
+- Branch `claude/as001-editorial-refinement`, from `main` at 6fe29d1. Presentation and web copy only: the PDF (SHA-256 `f12c355e…850a`), canonical URLs, AS001, formal title and citation, dates, authorship, independence framing, hypothetical scenario, conclusions and the nine source links are unchanged.
+- The landing page now leads with a display headline ("Preparing a second source of EV magnets: Narva and Sumter") and standfirst, then five findings and four labelled exhibits (lead-time arithmetic, plant readiness, capacity ladder with status tags, decision calendar). JSON-LD keeps the formal title as `name` and adds the display `headline`. The index card, Advisory entry, OG alt text and OG card use the display headline.
+- Cover: Oak Ridge National Laboratory rotor with recovered magnets (Flickr 49773573881 via Wikimedia Commons, CC BY 2.0, cropped), registered in `lib/photography.ts`; captioned as a research rotor, not a traction magnet or either plant.
+- Checks (30 November 2026): tests 1,432/1,432, `validate`, `typecheck`, `build` pass; `lint` 0 errors. Renders at 1440 and 375 px in `docs/editorial/screenshots/as001-web-edition/`.
+- Blocker: house style rule 5 requires a named human reader to verify the two editorial review records (article and index). They are drafted with all checks false; the founder's mandate predates the revised text and is not a read of it. Next action: founder reads the PR preview at desktop and mobile and attests, then merge and verify production.
+
 ## 2026-11-30 — AS001 published: Qualifying a second source for traction magnets: Narva and Sumter
 
 - Stratellar research AS001 (Strategy & Finance), published 30 November 2026, evidence cutoff 29 November 2026. Landing page `/research/second-source-traction-magnets` (JSON-LD `Report`, OG card, sitemap entry), PDF `/research/as001/second-source-traction-magnets.pdf` (15 pages, Author "Stratellar LLC"). Lead entry on `/research`; first study on `/advisory`, presented as independent research applying an illustrative scenario for a hypothetical buyer.

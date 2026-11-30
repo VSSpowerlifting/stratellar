@@ -552,7 +552,7 @@ export const SERVED_RESEARCH_CARDS = [
 
 export const RESEARCH_CARDS = [
   { slug: "second-source-traction-magnets", category: "Strategy & Finance", date: "30 November 2026", author: "Benjamin Yang",
-    title: "Qualifying a second source for traction magnets: Narva and Sumter" },
+    title: "Preparing a second source of EV magnets: Narva and Sumter" },
   { slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Benjamin Yang",
     title: "China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027" },
   { slug: "escondida-copper", category: "Strategy & Finance", date: "5 November 2026 cutoff", author: "Benjamin Yang",

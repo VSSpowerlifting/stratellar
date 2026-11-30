@@ -147,6 +147,8 @@ export function researchReportJsonLd(report: {
   identifier: string;
   datePublished: string;
   pdf?: string;
+  /** Display headline when it differs from the formal bibliographic title, which stays in `name`. */
+  headline?: string;
 }) {
   const url = `${site.url}/research/${report.slug}`;
   return {
@@ -154,7 +156,7 @@ export function researchReportJsonLd(report: {
     "@type": "Report",
     "@id": `${url}#report`,
     name: report.title,
-    headline: report.title,
+    headline: report.headline ?? report.title,
     description: report.description,
     identifier: report.identifier,
     datePublished: report.datePublished,
