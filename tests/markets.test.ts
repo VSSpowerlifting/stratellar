@@ -434,3 +434,32 @@ test("material pages link each covering series to the explorer at its own freque
     assert.ok(ids.has(s.materialId) && slugs.has(s.materialId), s.id);
   }
 });
+
+test("market values load through JSON.parse, never a bundler JSON import (hard rule 8)", async () => {
+  // Turbopack's JSON-module transform rounded 11 IMF values to the neighbouring
+  // double (imf-palladium 2017-09: published 934.9047619047619, served
+  // 934.904761904762). tsx parses JSON exactly, so this test cannot observe the
+  // bundler; it guards the loading path instead. The served build is checked by
+  // `node scripts/check-markets-csv-parity.mjs <url>`.
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const importsMarketJson = /(?:import\s*\(?|from|require\()\s*["'][^"']*data\/markets\/[^"']*\.json["']/;
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(dir, e.name)) : /\.(?:ts|tsx|js|mjs)$/.test(e.name) ? [join(dir, e.name)] : [],
+    );
+  const offenders = ["app", "components", "lib"]
+    .flatMap((d) => walk(join(process.cwd(), d)))
+    .filter((f) => importsMarketJson.test(readFileSync(f, "utf8")));
+  assert.deepEqual(offenders, [], "import data/markets JSON through lib/market-data.ts (readFileSync + JSON.parse)");
+
+  // The loader returns exactly what JSON.parse reads from each pinned file.
+  for (const d of getMarketDatasets()) {
+    const file = JSON.parse(
+      readFileSync(join(process.cwd(), "data/markets", d.manifest.datasetId, "observations.json"), "utf8"),
+    );
+    assert.deepEqual(d.observations, file, d.manifest.datasetId);
+  }
+  const palladium = getObservations("imf-palladium").find((o) => o.period === "2017-09");
+  assert.equal(String(palladium?.value), "934.9047619047619");
+});
