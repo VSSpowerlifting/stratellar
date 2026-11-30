@@ -1,24 +1,24 @@
 {
   "article": "app/research/second-source-traction-magnets/page.tsx",
-  "contentSha256": "d95f227fb0bab6c12937730eba999fa94ede990e632969076de513f1b5207e08",
+  "contentSha256": "f7a329e5fd5eaec3cf684552cac2c5e5161ea6c95e560ce2085c47b07e2c42df",
   "reviewer": "Benjamin Yang",
   "reviewDate": "2026-11-30",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Benjamin Yang attested on 30 November 2026 that he read all copy. The page reproduces the approved 15-page PDF's wording with corrections A to D; web-only text is limited to metadata, link labels, a screen-reader caption and section headings."
+      "notes": "Benjamin Yang attested in the session on 30 November 2026, on the PR #306 Vercel preview, to reading the whole revised article: headline, standfirst and summary, the five findings, the four exhibits, the scope, independence and citation text, and the sources. Claude's preliminary audit had checked each factual sentence against the published AS001 memo."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested the desktop check. The PR #305 preview served the page with HTTP 200 (fetched with vercel curl). A 1440 px render of the same page content on the local dev server showed no horizontal overflow, no broken images and no console errors."
+      "notes": "Benjamin Yang attested to checking the article at desktop width on the PR #306 preview. Claude's 1440 px render of the same content showed no horizontal overflow, no broken images, the ORNL cover with its full credit and limits caption, and all four exhibits legible."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested the mobile check. A 375 px render on the local dev server, same page content, showed no horizontal overflow; the comparison table scrolls inside its own bordered container."
+      "notes": "Benjamin Yang attested to checking the article at phone width on the PR #306 preview. Claude's 375 px render showed no horizontal overflow; Exhibits 02 and 03 switch to stacked cards and the cover crop keeps the whole rotor."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "Benjamin Yang attested the source and fact check and accepted publication with the open checks disclosed in the memo (FX11, P09/PX03, No. 61 Annex 1, US origin rules, Mexico and Canada tariffs, N19/N20, P16, CINEA primary, FX08/S25, SX07, NX12/N11, 2027 EU measures, F02/S22, timing assumption). They remain on the human recheck list."
+      "notes": "Benjamin Yang attested that the figures, dates and claims match the AS001 memo, the source links open the intended documents, and the PDF link opens the published memo. The nine source links and the PDF (SHA-256 f12c355e...850a) are unchanged; the open checks disclosed in the memo remain on the human recheck list."
     }
   },
   "exceptions": []

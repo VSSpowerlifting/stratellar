@@ -146,6 +146,28 @@ export const photographs = {
     },
     focus: "50% 46%",
   },
+  "ornl-magnet-rotor": {
+    src: "/photography/ornl-rotor-recovered-magnets-49773573881.jpg",
+    width: 1800,
+    height: 1012,
+    alt: "A round motor rotor plate holding four curved silver magnet segments around a central bearing, with opened computer hard drives behind it.",
+    site: "Oak Ridge National Laboratory research motor rotor",
+    place: "Oak Ridge National Laboratory, United States",
+    shows: "An electric-motor rotor fitted with magnets recovered from used computer hard drives, in Oak Ridge National Laboratory's electrical and electronics systems research",
+    limits: "A research rotor photographed in 2018. It is not an automotive traction magnet and does not show the Narva or Sumter plants, their products, or any supplier in the study.",
+    acquired: "2018-08-09",
+    photoId: "Flickr 49773573881",
+    credit: "Oak Ridge National Laboratory, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Magnets_recovered_from_used_computer_hard_drives_find_new_life_in_an_electric_motor._(49773573881).jpg",
+    rights: {
+      statement: "Creative Commons Attribution 2.0 Generic (CC BY 2.0), as published on Oak Ridge National Laboratory's Flickr account and confirmed by Wikimedia Commons licence review on 26 May 2020",
+      url: "https://creativecommons.org/licenses/by/2.0/",
+    },
+    license: "CC BY 2.0",
+    byline: "Oak Ridge National Laboratory",
+    shortSite: "ORNL",
+    focus: "28% 50%",
+  },
 } as const satisfies Record<string, Photograph>;
 
 export type PhotographId = keyof typeof photographs;
@@ -243,6 +265,7 @@ export const researchCovers: Record<string, ResearchCover> = {
   "hemerdon-financing": { kind: "photo", photo: "drakelands-aster" },
   "antimony-supply-resilience": { kind: "photo", photo: "antimony-ingot" },
   "tungsten-supply-security": { kind: "photo", photo: "tungsten-usgs" },
+  "second-source-traction-magnets": { kind: "photo", photo: "ornl-magnet-rotor" },
 };
 
 // A small approved pool makes automatic assignment predictable and source-traceable.
