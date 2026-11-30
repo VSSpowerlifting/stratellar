@@ -1,0 +1,27 @@
+{
+  "pattern": "waterfall",
+  "classification": "synthetic-demonstration",
+  "title": "A 530 withdrawal and a 212 partial withdrawal outweigh three awards, so the portfolio closes 159 lower",
+  "subtitle": "Committed balance bridge between the 30 June and 31 December cut-offs, CU million, one decimal",
+  "annotation": "Eight sourced status changes, one of them under one CU million. The bridge reconciles to the decimal: 1,240.5 opening, 1,081.6 closing.",
+  "source": "Synthetic stress fixture waterfall.json, constructed to test eight movements with long project names, mixed signs and a movement under 0.1% of the opening balance; not a record of any real portfolio",
+  "layout": "wide",
+  "stress": ["max-items", "long-names", "mixed-signs", "extreme-range", "long-source-note"],
+  "visual_text": ["Opening balance, 30 June", "Closing balance, 31 December", "Currency restatement", "−530.0", "+2.1", "−0.8"],
+  "data": {
+    "unit": "CU million, committed, nominal",
+    "dp": 1,
+    "start": { "label": "Opening balance, 30 June", "value": 1240.5 },
+    "steps": [
+      { "label": "Award, Kestrel Ridge Heavy Rare Earth Separation Facility (Stage 2)", "delta": 412.0 },
+      { "label": "Award, Port Tallis sintered NdFeB magnet line", "delta": 86.5 },
+      { "label": "Currency restatement", "delta": 2.1 },
+      { "label": "Withdrawal, Ambergate Mineral Sands Concentrate Upgrade", "delta": -530.0 },
+      { "label": "Lapse, Ostrava–Brno recycling pilot (conditional grant not drawn)", "delta": -61.4 },
+      { "label": "Reclassification, loan guarantee to direct loan", "delta": -0.8 },
+      { "label": "Award, Carrow Bay by-product recovery retrofit", "delta": 145.0 },
+      { "label": "Partial withdrawal, Sundale oxide refinery", "delta": -212.3 }
+    ],
+    "end": { "label": "Closing balance, 31 December", "value": 1081.6 }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pattern": "ranked-dot",
+  "classification": "synthetic-demonstration",
+  "title": "Twelve demonstration jurisdictions sit within about 1.9 index points of each other, so the ranking is fragile",
+  "subtitle": "Processing yield index, points, shared axis from 48 to 52 (not zero-based)",
+  "annotation": "Seven of the twelve values fall within 0.5 points. The highlighted jurisdiction ranks fourth; a revision of 0.1 points would change its rank.",
+  "source": "Synthetic stress fixture ranked-dot.json, constructed to test the maximum of twelve dots, names up to 51 characters, two decimals and values as close as 0.02 points; no real jurisdiction is represented",
+  "stress": ["max-items", "close-values", "dense-labels", "long-names"],
+  "visual_text": ["Federated Northern Territories Processing Authority", "50.42", "48.61", "48"],
+  "data": {
+    "unit": "Yield index, points",
+    "dp": 2,
+    "axisMin": 48,
+    "axisMax": 52,
+    "tickStep": 0.5,
+    "items": [
+      { "label": "Jurisdiction Alpha", "value": 50.52 },
+      { "label": "Federated Northern Territories Processing Authority", "value": 50.42, "highlight": true },
+      { "label": "Jurisdiction Gamma", "value": 50.48 },
+      { "label": "Jurisdiction Delta (provisional, revised)", "value": 50.46 },
+      { "label": "Jurisdiction Epsilon", "value": 50.31 },
+      { "label": "Jurisdiction Zeta", "value": 50.29 },
+      { "label": "Jurisdiction Eta", "value": 50.10 },
+      { "label": "Jurisdiction Theta", "value": 49.85 },
+      { "label": "Jurisdiction Iota", "value": 49.60 },
+      { "label": "Jurisdiction Kappa", "value": 49.12 },
+      { "label": "Jurisdiction Lambda", "value": 48.98 },
+      { "label": "Jurisdiction Mu", "value": 48.61 }
+    ]
+  }
+}

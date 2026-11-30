@@ -1,0 +1,26 @@
+{
+  "pattern": "slope",
+  "classification": "synthetic-demonstration",
+  "title": "Jurisdiction B moved from a net import position to the largest net export position; three others crossed zero the other way",
+  "subtitle": "Net trade balance in separated oxide at two cut-offs, kt per year; positive is net export; linear scale",
+  "annotation": "Values cluster between −2 and +3 at the first cut-off, so several end labels are moved off their points and tied back with leaders.",
+  "source": "Synthetic stress fixture slope.json, constructed to test the maximum of eight lines, negative and mixed-sign values, values as close as 0.1, names up to 44 characters and a long source note; no real jurisdiction or trade flow is represented",
+  "stress": ["max-items", "negative-values", "mixed-signs", "close-values", "long-names", "long-source-note"],
+  "visual_text": ["Jurisdiction B", "2030-12-31", "2032-12-31", "−4.5", "18.2", "Federated Northern Territories (provisional)"],
+  "data": {
+    "unit": "kt per year, net trade balance (exports minus imports)",
+    "dp": 1,
+    "fromLabel": "2030-12-31",
+    "toLabel": "2032-12-31",
+    "items": [
+      { "label": "Jurisdiction A", "from": 2.4, "to": 6.1 },
+      { "label": "Jurisdiction B", "from": -4.5, "to": 18.2, "highlight": true },
+      { "label": "Jurisdiction C", "from": 2.5, "to": -1.8 },
+      { "label": "Federated Northern Territories (provisional)", "from": 1.9, "to": -6.4 },
+      { "label": "Jurisdiction E", "from": 0.4, "to": 0.3 },
+      { "label": "Jurisdiction F, coastal free-trade zone", "from": -0.2, "to": 2.2 },
+      { "label": "Jurisdiction G", "from": 3.1, "to": -0.6 },
+      { "label": "Jurisdiction H", "from": -12.8, "to": -11.9 }
+    ]
+  }
+}

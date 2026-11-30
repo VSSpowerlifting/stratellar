@@ -1,24 +1,24 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
-  "contentSha256": "698dab97c5557d8bfbf32378d927305d8597f475dc41f2cebfb4d638a5a52943",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "contentSha256": "49a5ec03e865176c5f660aa1365de7930b70ac47208e330ed8bc718e98fca985",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Approved the committed Sources standfirst, which attributes the sensitivity calculations to Stratellar and says Tungsten West issued no such forecasts. The packet also shows the updated title suffix and study card."
+      "verified": false,
+      "notes": "Human inspection pending. The page diff changes only the memorandum URL."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "The packet’s 1440 px captures show the approved Sources standfirst and the closing note."
+      "verified": false,
+      "notes": "Human inspection pending. Engineering checked the rendered study and both memo links at 1440 px."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "The packet’s 390 px captures show the approved Sources standfirst and the closing note at phone width."
+      "verified": false,
+      "notes": "Human inspection pending. Engineering checked the rendered study and both memo links at 390 px."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The packet cites the memo and model guide for the analyst-combined sensitivity and the evidence appendix for the approximately £3 million company-reported delay input. The SHA-pinned downloads and SMPT_FI001 file names are preserved. The Strategy & Finance card identifies the study, Benjamin Yang and 5 November 2026."
+      "verified": false,
+      "notes": "Human inspection pending. Engineering compared the first-party PDF byte for byte with the previously published, commit-pinned memo. SHA-256 a90416a2142b364f2d5c51b3aa4bf2cc785bef0b4a7831988b8f104fa94714f8."
     }
   },
   "exceptions": []

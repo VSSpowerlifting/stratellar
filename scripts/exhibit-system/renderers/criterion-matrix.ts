@@ -4,7 +4,7 @@
 // Never a numeric score, weight or total.
 import { arr, obj, oneOf, optStr, str } from "../contract";
 import { maxItems, minItems, uniqueLabels } from "../integrity";
-import { C, HEAD_CELL } from "../primitives";
+import { C, HEAD_CELL, MARK, ROW_RULE, TYPE } from "../primitives";
 import type { IntegrityIssue, Renderer, RenderHelpers, TableCell } from "../types";
 
 export const MARKS = ["Meets", "Partly", "Does not", "Not stated"] as const;
@@ -22,27 +22,84 @@ const FORBIDDEN = /weight|score|total|rank|points|index/i;
 const findForbidden = (o: Record<string, unknown>, path: string): string[] =>
   Object.keys(o).filter((k) => FORBIDDEN.test(k)).map((k) => `${path}.${k}`);
 
-export const GLYPH_D = 0.17;
+export const GLYPH_D = 0.18;
 
-/** Draws a mark glyph (filled / half / hollow / dashed hollow) centred at (cx, cy). */
-export function markGlyph(h: RenderHelpers, name: string, mark: Mark, cx: number, cy: number): void {
+/** Draws a mark glyph (filled / half / hollow / dashed hollow) centred at (cx, cy) in `color` (the focus column passes malachite). */
+export function markGlyph(h: RenderHelpers, name: string, mark: Mark, cx: number, cy: number, color: string = MARK.base): void {
   const x = cx - GLYPH_D / 2;
   const y = cy - GLYPH_D / 2;
   const base = { x, y, w: GLYPH_D, h: GLYPH_D };
   if (mark === "Meets") {
-    h.shape(name, "data", h.shapes.ellipse, { ...base, fill: { color: C.neutralDark }, line: { color: C.neutralDark, width: 1.25 } });
+    h.shape(name, "data", h.shapes.ellipse, { ...base, fill: { color }, line: { color, width: 1.25 } });
     return;
   }
   h.shape(name, "data", h.shapes.ellipse, {
     ...base,
     fill: { color: C.paper },
-    line: { color: mark === "Not stated" ? C.neutral : C.neutralDark, width: 1.25, dashType: mark === "Not stated" ? "sysDash" : "solid" },
+    line: { color: mark === "Not stated" ? C.neutral : color, width: 1.25, dashType: mark === "Not stated" ? "sysDash" : "solid" },
   });
   if (mark === "Partly") {
     h.shape(`${name}-half`, "data", h.shapes.pie, {
-      ...base, angleRange: [90, 270], fill: { color: C.neutralDark }, line: { color: C.neutralDark, width: 0.5 },
+      ...base, angleRange: [90, 270], fill: { color }, line: { color, width: 0.5 },
     });
   }
+}
+
+/** Approximate Archivo advance widths in em, by glyph class (calibrated against LibreOffice renders, within about 4%). */
+function glyphEm(ch: string): number {
+  if (ch === " " || "iljI.,:;'|!".includes(ch)) return 0.26;
+  if ("frt()-".includes(ch)) return 0.36;
+  if ("mwMW".includes(ch)) return 0.84;
+  if (/[A-Z]/.test(ch)) return 0.66;
+  if (/[0-9]/.test(ch)) return 0.58;
+  if ("sczvxyk".includes(ch)) return 0.5;
+  return 0.56;
+}
+/**
+ * Width in inches of `text` set in Archivo at `pt`, with 5% slack; bold runs about 6% wider. Used
+ * instead of the flat per-character textWidth, which runs 16% narrow on capitals and acronyms.
+ */
+function archivoWidth(text: string, pt: number, bold = false): number {
+  return ([...text].reduce((a, ch) => a + glyphEm(ch), 0) * pt * (bold ? 1.06 : 1) * 1.05) / 72;
+}
+/** Lines `text` takes in a column `w` inches wide, wrapping word by word as the renderer does. */
+function wrapLines(text: string, pt: number, w: number, bold = false): number {
+  const sp = archivoWidth(" ", pt, bold);
+  let n = 1;
+  let cur = -1;
+  for (const word of text.split(/\s+/)) {
+    const ww = archivoWidth(word, pt, bold);
+    if (cur < 0) cur = ww;
+    else if (cur + sp + ww <= w + 1e-6) cur += sp + ww;
+    else { n += 1; cur = ww; }
+  }
+  return n;
+}
+
+/** Lines a string occupies in a column of `w` inches. */
+function lines(text: string, pt: number, w: number, bold = false): number {
+  return wrapLines(text, pt, Math.max(0.2, w), bold);
+}
+const lineH = (pt: number) => (pt * 1.22) / 72;
+
+/**
+ * Row heights that fill `avail`: every row keeps its need and the spare raises the shortest rows
+ * first (a water level), never above `cap`. Rows taller than `avail` allows are returned as needed.
+ */
+function fitHeights(need: number[], avail: number, cap: number): number[] {
+  const total = (lv: number) => need.reduce((a, v) => a + Math.max(v, lv), 0);
+  let level = cap;
+  if (total(level) > avail) {
+    let lo = 0;
+    let hi = cap;
+    for (let k = 0; k < 40; k++) {
+      const mid = (lo + hi) / 2;
+      if (total(mid) > avail) hi = mid;
+      else lo = mid;
+    }
+    level = lo;
+  }
+  return need.map((v) => Math.max(v, level));
 }
 
 export const criterionMatrix: Renderer<CriterionMatrixData> = {
@@ -89,47 +146,62 @@ export const criterionMatrix: Renderer<CriterionMatrixData> = {
   },
   render(h, d) {
     const { x, y } = h.area;
-    const labelW = 2.75;
-    const optW = Math.min(1.6, (h.area.w - labelW) / d.options.length);
-    const headH = 0.55;
-    const rowH = 0.5;
-    const hdr = (text: string, accent: boolean, align: "left" | "center"): TableCell => ({
-      text,
-      options: accent ? { bold: true, fontSize: 11, color: C.plate, fill: { color: C.accent }, align, valign: "middle" } : { ...HEAD_CELL, align },
-    });
-    const rule = { type: "solid", pt: 0.75, color: C.border };
+    const n = d.options.length;
+    const focus = d.accent === undefined ? -1 : d.options.indexOf(d.accent);
+    // Label column sized to the longest criterion (capped, so long labels wrap to two lines).
+    const labelW = Math.min(3.1, Math.max(1.9, ...d.criteria.map((c) => archivoWidth(c.label, TYPE.label) + 0.24)));
+    const optW = Math.min(1.75, (h.area.w - labelW) / n);
+    const tableW = labelW + optW * n;
+    // Glyph sits 0.16 in from the column's left edge; the head and the mark word align to it.
+    const glyphInset = 0.16;
+    const wordInset = glyphInset + GLYPH_D + 0.1;
+    const headPt = (j: number) => (j === focus ? TYPE.label : HEAD_CELL.fontSize);
+    const headLines = Math.max(...d.options.map((o, j) => lines(o, headPt(j), optW - glyphInset - 0.06, true)));
+    const headH = Math.max(0.5, headLines * lineH(TYPE.label) + 0.18);
+    // Rows share what is left of the area: wrapped criteria keep their two lines, the rest level up.
+    const avail = h.area.h - headH;
+    const needAt = (pad: number) => d.criteria.map((c) => lines(c.label, TYPE.label, labelW - 0.14) * lineH(TYPE.label) + pad);
+    let need = needAt(0.16);
+    if (need.reduce((a, b) => a + b, 0) > avail) need = needAt(0.1);
+    const rowHs = fitHeights(need, avail, 0.7);
     const none = { type: "none" };
+    const headRule = (j: number) => (j === focus
+      ? [none, none, { type: "solid", pt: 2.25, color: MARK.focus }, none]
+      : HEAD_CELL.border);
     const rows: TableCell[][] = [
-      [hdr("Criterion", false, "left"), ...d.options.map((o) => hdr(o, o === d.accent, "center"))],
-      ...d.criteria.map((c, i): TableCell[] => [
-        { text: c.label, options: { fontSize: 11, bold: true, color: C.ink, valign: "middle", fill: { color: i % 2 ? C.soft : C.paper }, border: [none, none, rule, none] } },
+      [
+        { text: "Criterion", options: { ...HEAD_CELL, align: "left", margin: [0.04, 0.08, 0.08, 0] } },
+        ...d.options.map((o, j): TableCell => ({
+          text: o,
+          options: {
+            ...HEAD_CELL,
+            align: "left",
+            margin: [0.04, 0.06, 0.08, glyphInset],
+            border: headRule(j),
+            ...(j === focus ? { color: C.ink, fontSize: TYPE.label } : {}),
+          },
+        })),
+      ],
+      ...d.criteria.map((c): TableCell[] => [
+        { text: c.label, options: { fontSize: TYPE.label, color: C.ink, valign: "middle", fill: { color: C.paper }, margin: [0.04, 0.14, 0.04, 0], border: ROW_RULE } },
         ...c.marks.map((m): TableCell => ({
           text: m,
           options: {
-            fontSize: 11, color: m === "Not stated" ? C.muted : C.ink, valign: "middle", align: "left",
-            margin: [0.04, 0.05, 0.04, 0.52], fill: { color: i % 2 ? C.soft : C.paper }, border: [none, none, rule, none],
+            fontSize: TYPE.label, color: m === "Not stated" ? C.muted : C.ink, valign: "middle", align: "left",
+            margin: [0.04, 0.04, 0.04, wordInset], fill: { color: C.paper }, border: ROW_RULE,
           },
         })),
       ]),
     ];
     h.table("criterion-table", rows, {
-      x, y, w: labelW + optW * d.options.length, colW: [labelW, ...d.options.map(() => optW)],
-      rowH: [headH, ...d.criteria.map(() => rowH)], fontSize: 11,
+      x, y, w: tableW, colW: [labelW, ...d.options.map(() => optW)], rowH: [headH, ...rowHs], fontSize: TYPE.label,
     });
+    let cy = y + headH;
     d.criteria.forEach((c, i) => {
       c.marks.forEach((m, j) => {
-        const cx = x + labelW + optW * j + 0.3;
-        const cy = y + headH + rowH * i + rowH / 2;
-        markGlyph(h, `mark-${i + 1}-${j + 1}`, m, cx, cy);
+        markGlyph(h, `mark-${i + 1}-${j + 1}`, m, x + labelW + optW * j + glyphInset + GLYPH_D / 2, cy + rowHs[i] / 2, j === focus ? MARK.focus : MARK.base);
       });
-    });
-    // Key for the four marks, below the table.
-    const ky = y + headH + rowH * d.criteria.length + 0.2;
-    h.text("mark-key-title", "legend", "Marks", { x, y: ky, w: 0.6, h: 0.26, fontSize: 11, bold: true, color: C.muted, valign: "middle" });
-    MARKS.forEach((m, k) => {
-      const kx = x + 0.7 + k * 1.55;
-      markGlyph(h, `key-${k + 1}`, m, kx + GLYPH_D / 2, ky + 0.13);
-      h.text(`key-label-${k + 1}`, "legend", m, { x: kx + 0.27, y: ky, w: 1.2, h: 0.26, fontSize: 11, color: C.ink, valign: "middle" });
+      cy += rowHs[i];
     });
   },
 };

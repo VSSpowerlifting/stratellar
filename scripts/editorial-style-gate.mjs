@@ -246,6 +246,24 @@ export function isDefaultFi002SocialPreview(file, before, after) {
   return expected === after;
 }
 
+/* Founder-requested FI002 dedicated artwork migration. Only these exact
+ * metadata substitutions are presentation-only; every other byte must match. */
+export function isDedicatedFi002SocialPreview(file, before, after) {
+  if (file !== "app/research/escondida-copper/page.tsx" || typeof before !== "string") return false;
+  const replacements = [
+    ['url: "/opengraph-image",', 'url: "/research/escondida-copper/opengraph-image",'],
+    ['alt: "Stratellar: Strategic Materials Intelligence. Materials. Policy. Capital.",',
+      'alt: "Stratellar Strategy & Finance: Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision",'],
+    ['images: ["/opengraph-image"],', 'images: ["/research/escondida-copper/opengraph-image"],'],
+  ];
+  let expected = before;
+  for (const [oldValue, newValue] of replacements) {
+    if (expected.split(oldValue).length !== 2) return false;
+    expected = expected.replace(oldValue, newValue);
+  }
+  return expected === after;
+}
+
 export function parseChangedLineRanges(diff) {
   const ranges = [];
   const re = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm;
@@ -382,6 +400,10 @@ function main(args) {
       }
       if (isDefaultFi002SocialPreview(file, baseSource, source)) {
         console.log("Editorial gate " + file + ": exact default social-preview migration; research source otherwise unchanged.");
+        continue;
+      }
+      if (isDedicatedFi002SocialPreview(file, baseSource, source)) {
+        console.log("Editorial gate " + file + ": exact dedicated social-preview migration; research source otherwise unchanged.");
         continue;
       }
       console.error("::error file=" + file + "::Publication content changed without a fresh " + reviewFile);

@@ -1,0 +1,101 @@
+{
+  "pattern": "state-diagram",
+  "classification": "synthetic-demonstration",
+  "title": "Jurisdiction C's magnet-alloy export licence regime can be suspended and restored, or fast-tracked past adoption",
+  "subtitle": "Legal states of the magnet-alloy export licensing regime and permitted transitions; current as of 2032-06-30",
+  "annotation": "Only the suspended state has a route back to an earlier state after commencement. Expiry under the sunset clause and withdrawal before adoption have no outgoing transition in this synthetic regime.",
+  "source": "Synthetic stress fixture state-diagram.json, constructed to test the maximum of six states, state names over 40 characters, nine transitions including two reciprocal pairs and a same-row transition that skips a state; no real instrument is represented",
+  "stress": [
+    "max-items",
+    "long-names",
+    "dense-labels",
+    "long-title",
+    "long-source-note"
+  ],
+  "visual_text": [
+    "Draft published for public consultation",
+    "In force with transitional licensing exemptions",
+    "suspension lifted by ministerial notice",
+    "Current state, as of 2032-06-30"
+  ],
+  "data": {
+    "asOf": "2032-06-30",
+    "currentId": "in-force",
+    "states": [
+      {
+        "id": "draft",
+        "label": "Draft published for public consultation",
+        "note": "2029-02-14"
+      },
+      {
+        "id": "adopted",
+        "label": "Adopted by the State Council, not yet in force",
+        "note": "2029-09-01"
+      },
+      {
+        "id": "in-force",
+        "label": "In force with transitional licensing exemptions",
+        "note": "from 2030-01-01; exemptions end 2033-12-31"
+      },
+      {
+        "id": "expired",
+        "label": "Expired under the sunset clause"
+      },
+      {
+        "id": "suspended",
+        "label": "Suspended pending WTO panel ruling"
+      },
+      {
+        "id": "withdrawn",
+        "label": "Withdrawn before adoption"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "draft",
+        "to": "adopted",
+        "label": "adopted at plenary session"
+      },
+      {
+        "from": "adopted",
+        "to": "draft",
+        "label": "returned for redrafting"
+      },
+      {
+        "from": "adopted",
+        "to": "in-force",
+        "label": "commencement date reached"
+      },
+      {
+        "from": "draft",
+        "to": "in-force",
+        "label": "emergency commencement by decree"
+      },
+      {
+        "from": "draft",
+        "to": "withdrawn",
+        "label": "withdrawn after consultation responses"
+      },
+      {
+        "from": "in-force",
+        "to": "suspended",
+        "label": "suspension order by the ministry"
+      },
+      {
+        "from": "suspended",
+        "to": "in-force",
+        "label": "suspension lifted by ministerial notice"
+      },
+      {
+        "from": "in-force",
+        "to": "expired",
+        "label": "sunset date"
+      },
+      {
+        "from": "suspended",
+        "to": "expired",
+        "label": "sunset date reached during suspension"
+      }
+    ]
+  }
+}

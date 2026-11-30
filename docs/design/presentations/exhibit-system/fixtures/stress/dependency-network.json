@@ -1,0 +1,167 @@
+{
+  "pattern": "dependency-network",
+  "classification": "synthetic-demonstration",
+  "title": "The Plant 3 magnet line draws on three suppliers, and the reserve loan facility reaches it through Port Ellery",
+  "subtitle": "Declared supply and funding dependencies among twelve entities; arrows run from supplier or funder to dependent",
+  "annotation": "The highlighted path runs from the loan facility to the magnet line. Meridian Separation Technologies receives from two projects and supplies both downstream projects; a declared link is not evidence of its size.",
+  "layout": "wide",
+  "source": "Synthetic stress fixture dependency-network.json, constructed to test the maximum of twelve nodes, eighteen of the twenty permitted edges, entity names over 45 characters and a node with three inbound links; no real company, project or programme is represented",
+  "stress": [
+    "max-items",
+    "long-names",
+    "dense-labels",
+    "long-title",
+    "long-source-note"
+  ],
+  "visual_text": [
+    "Strategic Resilience Reserve Loan Facility",
+    "Sintered NdFeB magnet line, Plant 3",
+    "Orrin Advanced Magnetics GmbH & Co. KG",
+    "Highlighted path"
+  ],
+  "data": {
+    "edgeMeaning": "Arrow: the source supplies feedstock to, or funds, the target under a declared agreement",
+    "nodes": [
+      {
+        "id": "prg-a",
+        "label": "Critical Minerals Production Tax Credit Programme",
+        "type": "Programme"
+      },
+      {
+        "id": "prg-b",
+        "label": "Strategic Resilience Reserve Loan Facility",
+        "type": "Programme"
+      },
+      {
+        "id": "org-x",
+        "label": "Kestrel Mineral Sands Holdings Pty Ltd",
+        "type": "Organisation"
+      },
+      {
+        "id": "prj-1",
+        "label": "Mount Harrow heavy rare-earth concentrate mine",
+        "type": "Project"
+      },
+      {
+        "id": "prj-2",
+        "label": "Port Ellery mixed rare-earth carbonate refinery",
+        "type": "Project"
+      },
+      {
+        "id": "prj-3",
+        "label": "Caldwell Basin ionic clay pilot",
+        "type": "Project"
+      },
+      {
+        "id": "prj-4",
+        "label": "Tamsin Bay monazite tailings recovery",
+        "type": "Project"
+      },
+      {
+        "id": "org-m",
+        "label": "Meridian Separation Technologies Corporation",
+        "type": "Organisation"
+      },
+      {
+        "id": "org-n",
+        "label": "Nordhavn Metals and Alloys AB",
+        "type": "Organisation"
+      },
+      {
+        "id": "org-o",
+        "label": "Orrin Advanced Magnetics GmbH & Co. KG",
+        "type": "Organisation"
+      },
+      {
+        "id": "prj-5",
+        "label": "Sintered NdFeB magnet line, Plant 3",
+        "type": "Project"
+      },
+      {
+        "id": "prj-6",
+        "label": "Traction motor rotor assembly expansion",
+        "type": "Project"
+      }
+    ],
+    "edges": [
+      {
+        "from": "prg-a",
+        "to": "prj-1"
+      },
+      {
+        "from": "prg-a",
+        "to": "prj-2"
+      },
+      {
+        "from": "prg-b",
+        "to": "prj-2"
+      },
+      {
+        "from": "prg-b",
+        "to": "prj-3"
+      },
+      {
+        "from": "prg-b",
+        "to": "prj-4"
+      },
+      {
+        "from": "org-x",
+        "to": "prj-1"
+      },
+      {
+        "from": "org-x",
+        "to": "prj-4"
+      },
+      {
+        "from": "prj-1",
+        "to": "org-m"
+      },
+      {
+        "from": "prj-2",
+        "to": "org-m"
+      },
+      {
+        "from": "prj-2",
+        "to": "org-n"
+      },
+      {
+        "from": "prj-3",
+        "to": "org-n"
+      },
+      {
+        "from": "prj-3",
+        "to": "org-o"
+      },
+      {
+        "from": "prj-4",
+        "to": "org-o"
+      },
+      {
+        "from": "org-m",
+        "to": "prj-5"
+      },
+      {
+        "from": "org-n",
+        "to": "prj-5"
+      },
+      {
+        "from": "org-o",
+        "to": "prj-5"
+      },
+      {
+        "from": "org-m",
+        "to": "prj-6"
+      },
+      {
+        "from": "org-o",
+        "to": "prj-6"
+      }
+    ],
+    "highlightPath": [
+      "prg-b",
+      "prj-2",
+      "org-m",
+      "prj-5"
+    ]
+  }
+}
