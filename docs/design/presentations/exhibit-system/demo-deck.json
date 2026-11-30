@@ -1,26 +1,68 @@
 {
-  "title": "SMPT exhibit system — demonstration deck",
+  "title": "A synthetic financing review in thirteen exhibits",
   "cover_lines": [
-    "A short argument built from registered exhibit patterns, one family question per slide",
+    "Thirteen registered exhibit patterns arranged as one argument in four parts",
     "Every name, number and date is synthetic demonstration data"
   ],
   "slides": [
-    { "fixture": "ranked-bar", "label": "DEMONSTRATION · COMPARISON" },
-    { "fixture": "dumbbell", "label": "DEMONSTRATION · CHANGE" },
-    { "fixture": "two-lane-timeline", "label": "DEMONSTRATION · SEQUENCE" },
-    { "fixture": "stage-ladder", "label": "DEMONSTRATION · STATUS" },
-    { "fixture": "status-separated-capital", "label": "DEMONSTRATION · CAPITAL STATUS" },
-    { "fixture": "waterfall", "label": "DEMONSTRATION · RECONCILIATION" },
-    { "fixture": "sources-and-uses", "label": "DEMONSTRATION · FINANCING" },
-    { "fixture": "range-interval", "label": "DEMONSTRATION · UNCERTAINTY" },
-    { "fixture": "threshold-scatter", "label": "DEMONSTRATION · RELATIONSHIP" },
-    { "fixture": "tornado", "label": "DEMONSTRATION · SENSITIVITY" },
-    { "fixture": "evidence-milestone-strip", "label": "DEMONSTRATION · EVIDENCE" },
-    { "fixture": "dependency-network", "label": "DEMONSTRATION · STRUCTURE" },
+    {
+      "kind": "divider",
+      "marker": "Part 1 of 4",
+      "title": "What has been committed, licensed and enacted",
+      "lines": [
+        "Committed balances, licensed capacity and dated measures, each read on its own basis"
+      ]
+    },
+    { "fixture": "ranked-bar", "label": "Part 1 · Comparison" },
+    { "fixture": "dumbbell", "label": "Part 1 · Change" },
+    { "fixture": "two-lane-timeline", "label": "Part 1 · Sequence" },
+    { "fixture": "stage-ladder", "label": "Part 1 · Status" },
+    {
+      "kind": "divider",
+      "marker": "Part 2 of 4",
+      "title": "What the capital is, and where it goes",
+      "lines": [
+        "Announced, binding and drawn amounts, the portfolio bridge and one project's financing plan"
+      ]
+    },
+    { "fixture": "status-separated-capital", "label": "Part 2 · Capital status" },
+    { "fixture": "waterfall", "label": "Part 2 · Reconciliation" },
+    { "fixture": "sources-and-uses", "label": "Part 2 · Financing" },
+    {
+      "kind": "divider",
+      "marker": "Part 3 of 4",
+      "title": "How far the figures can move",
+      "lines": [
+        "Stated ranges, reference thresholds, model drivers and milestones by evidence state"
+      ]
+    },
+    { "fixture": "range-interval", "label": "Part 3 · Uncertainty" },
+    { "fixture": "threshold-scatter", "label": "Part 3 · Relationship" },
+    { "fixture": "tornado", "label": "Part 3 · Sensitivity" },
+    { "fixture": "evidence-milestone-strip", "label": "Part 3 · Evidence" },
+    {
+      "kind": "divider",
+      "marker": "Part 4 of 4",
+      "title": "What the decision rests on",
+      "lines": [
+        "The organisations upstream of Project 4 and the options checked against five criteria"
+      ]
+    },
+    { "fixture": "dependency-network", "label": "Part 4 · Structure" },
     {
       "fixture": "criterion-matrix",
-      "label": "DEMONSTRATION · DECISION",
+      "label": "Part 4 · Decision",
       "table_reason": "The reader must check each option against each criterion; a marked matrix keeps every pass and fail visible where a chart would reduce them to a score."
+    },
+    {
+      "kind": "statement",
+      "title": "Committed capital runs ahead of drawn capital, and one of seven milestones is independently verified",
+      "lines": [
+        "Position: Programme Gamma holds the largest committed balance of seven programmes.",
+        "Capital: two new awards outweigh one withdrawal, lifting the portfolio from 500 to 620.",
+        "Risk: offtake price moves the illustrative model by 180 CU million, more than any other driver.",
+        "Decision: Option 2 meets four of five criteria, and no option meets all five."
+      ]
     }
   ]
 }

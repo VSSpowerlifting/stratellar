@@ -1,0 +1,55 @@
+{
+  "pattern": "parallel-basis-panels",
+  "classification": "synthetic-demonstration",
+  "title": "Port Tallis is third on funding, sixth on licensed capacity and tied first on measures in force",
+  "subtitle": "Six demonstration projects on three bases, each on its own axis and unit; values are not added or indexed",
+  "annotation": "Two projects sit within 2% of each other on funding, one has no committed funding yet, and capacity spans two orders of magnitude.",
+  "source": "Synthetic stress fixture parallel-basis-panels.json, constructed to test six items per panel, long project names, a zero value, near-ties and a two-decimal basis",
+  "layout": "wide",
+  "stress": ["max-items", "long-names", "close-values", "extreme-range"],
+  "visual_text": ["Committed public funding", "Licensed processing capacity", "Measures in force", "0.05", "1,850"],
+  "data": {
+    "accent": "Port Tallis sintered magnet line",
+    "panels": [
+      {
+        "basis": "Committed public funding",
+        "unit": "CU million, nominal, as announced",
+        "dp": 0,
+        "items": [
+          { "label": "Kestrel Ridge Heavy Rare Earth Separation Facility (Stage 2 expansion)", "value": 1850 },
+          { "label": "Northern Territory magnet precinct", "value": 1820 },
+          { "label": "Port Tallis sintered magnet line", "value": 640 },
+          { "label": "Ambergate mineral sands upgrade", "value": 95 },
+          { "label": "Carrow Bay by-product recovery", "value": 12 },
+          { "label": "Ostrava–Brno recycling pilot", "value": 0 }
+        ]
+      },
+      {
+        "basis": "Licensed processing capacity",
+        "unit": "kt rare earth oxide equivalent per year",
+        "dp": 2,
+        "items": [
+          { "label": "Ambergate mineral sands upgrade", "value": 18.0 },
+          { "label": "Kestrel Ridge Heavy Rare Earth Separation Facility (Stage 2 expansion)", "value": 12.5 },
+          { "label": "Northern Territory magnet precinct", "value": 3.2 },
+          { "label": "Carrow Bay by-product recovery", "value": 0.8 },
+          { "label": "Ostrava–Brno recycling pilot", "value": 0.4 },
+          { "label": "Port Tallis sintered magnet line", "value": 0.05 }
+        ]
+      },
+      {
+        "basis": "Measures in force",
+        "unit": "count of measures",
+        "dp": 0,
+        "items": [
+          { "label": "Port Tallis sintered magnet line", "value": 7 },
+          { "label": "Kestrel Ridge Heavy Rare Earth Separation Facility (Stage 2 expansion)", "value": 7 },
+          { "label": "Northern Territory magnet precinct", "value": 6 },
+          { "label": "Ambergate mineral sands upgrade", "value": 3 },
+          { "label": "Carrow Bay by-product recovery", "value": 1 },
+          { "label": "Ostrava–Brno recycling pilot", "value": 1 }
+        ]
+      }
+    ]
+  }
+}

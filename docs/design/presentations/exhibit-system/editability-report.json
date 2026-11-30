@@ -8,14 +8,14 @@
   "decks": [
     {
       "file": "docs/design/presentations/exhibit-system/exhibit-gallery.pptx",
-      "sha256": "a5a029d0db30eb5e040d9b78ce65e9ea061f308e5d286d2f74e771f0394ddc7b",
+      "sha256": "1b788f79b3d124b9419ed3775d598ea602206f7fe29a6c67a207502cbd0f600e",
       "slides": 40,
       "element_tiers": {
         "native-chart": 21,
         "native-chart-with-helper-series": 1,
-        "native-shapes": 657,
+        "native-shapes": 764,
         "table": 6,
-        "text": 785
+        "text": 942
       },
       "structural": {
         "status": "pass",
@@ -38,11 +38,11 @@
           {
             "slide": 2,
             "pattern": "ranked-bar",
-            "elements": 13,
+            "elements": 21,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 4,
-              "text": 8
+              "native-shapes": 10,
+              "text": 10
             },
             "charts": [
               {
@@ -60,10 +60,10 @@
           {
             "slide": 3,
             "pattern": "ranked-dot",
-            "elements": 52,
+            "elements": 56,
             "tiers": {
-              "native-shapes": 23,
-              "text": 29
+              "native-shapes": 26,
+              "text": 30
             },
             "charts": [],
             "raster_elements": 0,
@@ -74,10 +74,10 @@
           {
             "slide": 4,
             "pattern": "grouped-bar",
-            "elements": 20,
+            "elements": 21,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 7,
+              "native-shapes": 8,
               "text": 12
             },
             "charts": [
@@ -96,10 +96,10 @@
           {
             "slide": 5,
             "pattern": "range-interval",
-            "elements": 59,
+            "elements": 82,
             "tiers": {
-              "native-shapes": 22,
-              "text": 37
+              "native-shapes": 38,
+              "text": 44
             },
             "charts": [],
             "raster_elements": 0,
@@ -110,10 +110,10 @@
           {
             "slide": 6,
             "pattern": "dumbbell",
-            "elements": 56,
+            "elements": 65,
             "tiers": {
-              "native-shapes": 30,
-              "text": 26
+              "native-shapes": 28,
+              "text": 37
             },
             "charts": [],
             "raster_elements": 0,
@@ -124,10 +124,10 @@
           {
             "slide": 7,
             "pattern": "slope",
-            "elements": 46,
+            "elements": 74,
             "tiers": {
-              "native-shapes": 22,
-              "text": 24
+              "native-shapes": 31,
+              "text": 43
             },
             "charts": [],
             "raster_elements": 0,
@@ -138,11 +138,11 @@
           {
             "slide": 8,
             "pattern": "annotated-line",
-            "elements": 22,
+            "elements": 33,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 7,
-              "text": 14
+              "native-shapes": 10,
+              "text": 22
             },
             "charts": [
               {
@@ -160,11 +160,11 @@
           {
             "slide": 9,
             "pattern": "small-multiples",
-            "elements": 29,
+            "elements": 60,
             "tiers": {
               "native-chart": 6,
-              "native-shapes": 4,
-              "text": 19
+              "native-shapes": 22,
+              "text": 32
             },
             "charts": [
               {
@@ -212,11 +212,11 @@
           {
             "slide": 10,
             "pattern": "indexed-lines",
-            "elements": 19,
+            "elements": 33,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 5,
-              "text": 13
+              "native-shapes": 10,
+              "text": 22
             },
             "charts": [
               {
@@ -234,11 +234,11 @@
           {
             "slide": 11,
             "pattern": "stacked-bar",
-            "elements": 28,
+            "elements": 31,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 8,
-              "text": 19
+              "native-shapes": 6,
+              "text": 24
             },
             "charts": [
               {
@@ -256,11 +256,11 @@
           {
             "slide": 12,
             "pattern": "percent-stacked",
-            "elements": 27,
+            "elements": 36,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 7,
-              "text": 19
+              "native-shapes": 11,
+              "text": 24
             },
             "charts": [
               {
@@ -278,10 +278,10 @@
           {
             "slide": 13,
             "pattern": "status-separated-capital",
-            "elements": 64,
+            "elements": 66,
             "tiers": {
-              "native-shapes": 25,
-              "text": 39
+              "native-shapes": 30,
+              "text": 36
             },
             "charts": [],
             "raster_elements": 0,
@@ -292,16 +292,16 @@
           {
             "slide": 14,
             "pattern": "waterfall",
-            "elements": 25,
+            "elements": 31,
             "tiers": {
               "native-chart-with-helper-series": 1,
-              "native-shapes": 7,
-              "text": 17
+              "native-shapes": 9,
+              "text": 21
             },
             "charts": [
               {
                 "name": "data:bridge",
-                "series": 4,
+                "series": 5,
                 "helper_series": 1,
                 "embedded_workbook": true
               }
@@ -314,11 +314,11 @@
           {
             "slide": 15,
             "pattern": "sources-and-uses",
-            "elements": 20,
+            "elements": 31,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 4,
-              "text": 15
+              "native-shapes": 7,
+              "text": 23
             },
             "charts": [
               {
@@ -336,11 +336,11 @@
           {
             "slide": 16,
             "pattern": "parallel-basis-panels",
-            "elements": 22,
+            "elements": 47,
             "tiers": {
               "native-chart": 3,
-              "native-shapes": 6,
-              "text": 13
+              "native-shapes": 7,
+              "text": 37
             },
             "charts": [
               {
@@ -370,16 +370,16 @@
           {
             "slide": 17,
             "pattern": "tornado",
-            "elements": 32,
+            "elements": 51,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 7,
-              "text": 24
+              "native-shapes": 12,
+              "text": 38
             },
             "charts": [
               {
                 "name": "data:tornado-bars",
-                "series": 2,
+                "series": 4,
                 "helper_series": 0,
                 "embedded_workbook": true
               }
@@ -392,11 +392,11 @@
           {
             "slide": 18,
             "pattern": "sensitivity-grid",
-            "elements": 28,
+            "elements": 26,
             "tiers": {
-              "native-shapes": 14,
+              "native-shapes": 11,
               "table": 1,
-              "text": 13
+              "text": 14
             },
             "charts": [],
             "raster_elements": 0,
@@ -407,10 +407,10 @@
           {
             "slide": 19,
             "pattern": "scatter",
-            "elements": 19,
+            "elements": 23,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 4,
+              "native-shapes": 8,
               "text": 14
             },
             "charts": [
@@ -429,11 +429,11 @@
           {
             "slide": 20,
             "pattern": "threshold-scatter",
-            "elements": 26,
+            "elements": 36,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 6,
-              "text": 19
+              "native-shapes": 11,
+              "text": 24
             },
             "charts": [
               {
@@ -451,10 +451,10 @@
           {
             "slide": 21,
             "pattern": "bubble",
-            "elements": 30,
+            "elements": 33,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 6,
+              "native-shapes": 9,
               "text": 23
             },
             "charts": [
@@ -473,10 +473,10 @@
           {
             "slide": 22,
             "pattern": "strip-plot",
-            "elements": 92,
+            "elements": 114,
             "tiers": {
-              "native-shapes": 67,
-              "text": 25
+              "native-shapes": 77,
+              "text": 37
             },
             "charts": [],
             "raster_elements": 0,
@@ -487,10 +487,10 @@
           {
             "slide": 23,
             "pattern": "box-interval",
-            "elements": 73,
+            "elements": 86,
             "tiers": {
-              "native-shapes": 43,
-              "text": 30
+              "native-shapes": 46,
+              "text": 40
             },
             "charts": [],
             "raster_elements": 0,
@@ -501,11 +501,11 @@
           {
             "slide": 24,
             "pattern": "histogram",
-            "elements": 26,
+            "elements": 28,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 5,
-              "text": 20
+              "native-shapes": 6,
+              "text": 21
             },
             "charts": [
               {
@@ -523,9 +523,9 @@
           {
             "slide": 25,
             "pattern": "two-lane-timeline",
-            "elements": 65,
+            "elements": 70,
             "tiers": {
-              "native-shapes": 37,
+              "native-shapes": 42,
               "text": 28
             },
             "charts": [],
@@ -537,10 +537,10 @@
           {
             "slide": 26,
             "pattern": "swimlane",
-            "elements": 71,
+            "elements": 68,
             "tiers": {
-              "native-shapes": 33,
-              "text": 38
+              "native-shapes": 31,
+              "text": 37
             },
             "charts": [],
             "raster_elements": 0,
@@ -565,9 +565,9 @@
           {
             "slide": 28,
             "pattern": "stage-ladder",
-            "elements": 30,
+            "elements": 35,
             "tiers": {
-              "native-shapes": 13,
+              "native-shapes": 18,
               "text": 17
             },
             "charts": [],
@@ -579,10 +579,10 @@
           {
             "slide": 29,
             "pattern": "duration-bars",
-            "elements": 41,
+            "elements": 39,
             "tiers": {
-              "native-shapes": 17,
-              "text": 24
+              "native-shapes": 18,
+              "text": 21
             },
             "charts": [],
             "raster_elements": 0,
@@ -593,10 +593,10 @@
           {
             "slide": 30,
             "pattern": "state-diagram",
-            "elements": 47,
+            "elements": 46,
             "tiers": {
-              "native-shapes": 23,
-              "text": 24
+              "native-shapes": 24,
+              "text": 22
             },
             "charts": [],
             "raster_elements": 0,
@@ -607,9 +607,9 @@
           {
             "slide": 31,
             "pattern": "condition-tree",
-            "elements": 64,
+            "elements": 56,
             "tiers": {
-              "native-shapes": 38,
+              "native-shapes": 30,
               "text": 26
             },
             "charts": [],
@@ -621,10 +621,10 @@
           {
             "slide": 32,
             "pattern": "value-chain-measured",
-            "elements": 35,
+            "elements": 41,
             "tiers": {
               "native-shapes": 15,
-              "text": 20
+              "text": 26
             },
             "charts": [],
             "raster_elements": 0,
@@ -635,9 +635,9 @@
           {
             "slide": 33,
             "pattern": "conversion-flow",
-            "elements": 43,
+            "elements": 44,
             "tiers": {
-              "native-shapes": 17,
+              "native-shapes": 18,
               "text": 26
             },
             "charts": [],
@@ -649,9 +649,9 @@
           {
             "slide": 34,
             "pattern": "dependency-network",
-            "elements": 41,
+            "elements": 47,
             "tiers": {
-              "native-shapes": 23,
+              "native-shapes": 29,
               "text": 18
             },
             "charts": [],
@@ -663,10 +663,10 @@
           {
             "slide": 35,
             "pattern": "counterparty-map",
-            "elements": 32,
+            "elements": 38,
             "tiers": {
               "native-shapes": 17,
-              "text": 15
+              "text": 21
             },
             "charts": [],
             "raster_elements": 0,
@@ -677,11 +677,11 @@
           {
             "slide": 36,
             "pattern": "criterion-matrix",
-            "elements": 48,
+            "elements": 39,
             "tiers": {
-              "native-shapes": 34,
+              "native-shapes": 30,
               "table": 1,
-              "text": 13
+              "text": 8
             },
             "charts": [],
             "raster_elements": 0,
@@ -692,9 +692,9 @@
           {
             "slide": 37,
             "pattern": "role-matrix",
-            "elements": 26,
+            "elements": 27,
             "tiers": {
-              "native-shapes": 16,
+              "native-shapes": 17,
               "table": 1,
               "text": 9
             },
@@ -737,9 +737,9 @@
           {
             "slide": 40,
             "pattern": "location-table",
-            "elements": 13,
+            "elements": 14,
             "tiers": {
-              "native-shapes": 4,
+              "native-shapes": 5,
               "table": 1,
               "text": 8
             },
@@ -765,14 +765,14 @@
     },
     {
       "file": "docs/design/presentations/exhibit-system/demo-deck.pptx",
-      "sha256": "c8e890c6bc3abb627cf637de5e6e85f91dcf9927e0a2f3ed9c894e4a00ba0539",
-      "slides": 14,
+      "sha256": "eb439f9c075d55b4c52eea253f962566c807580cf69c90aaf710aaa080e2b141",
+      "slides": 19,
       "element_tiers": {
         "native-chart": 4,
         "native-chart-with-helper-series": 1,
-        "native-shapes": 240,
+        "native-shapes": 302,
         "table": 1,
-        "text": 286
+        "text": 353
       },
       "structural": {
         "status": "pass",
@@ -794,12 +794,26 @@
           },
           {
             "slide": 2,
+            "pattern": "divider",
+            "elements": 7,
+            "tiers": {
+              "native-shapes": 2,
+              "text": 5
+            },
+            "charts": [],
+            "raster_elements": 0,
+            "visual_text_checked": 3,
+            "status": "pass",
+            "issues": []
+          },
+          {
+            "slide": 3,
             "pattern": "ranked-bar",
-            "elements": 13,
+            "elements": 21,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 4,
-              "text": 8
+              "native-shapes": 10,
+              "text": 10
             },
             "charts": [
               {
@@ -815,12 +829,12 @@
             "issues": []
           },
           {
-            "slide": 3,
+            "slide": 4,
             "pattern": "dumbbell",
-            "elements": 56,
+            "elements": 65,
             "tiers": {
-              "native-shapes": 30,
-              "text": 26
+              "native-shapes": 28,
+              "text": 37
             },
             "charts": [],
             "raster_elements": 0,
@@ -829,11 +843,11 @@
             "issues": []
           },
           {
-            "slide": 4,
+            "slide": 5,
             "pattern": "two-lane-timeline",
-            "elements": 65,
+            "elements": 70,
             "tiers": {
-              "native-shapes": 37,
+              "native-shapes": 42,
               "text": 28
             },
             "charts": [],
@@ -843,11 +857,11 @@
             "issues": []
           },
           {
-            "slide": 5,
+            "slide": 6,
             "pattern": "stage-ladder",
-            "elements": 30,
+            "elements": 35,
             "tiers": {
-              "native-shapes": 13,
+              "native-shapes": 18,
               "text": 17
             },
             "charts": [],
@@ -857,12 +871,26 @@
             "issues": []
           },
           {
-            "slide": 6,
-            "pattern": "status-separated-capital",
-            "elements": 64,
+            "slide": 7,
+            "pattern": "divider",
+            "elements": 7,
             "tiers": {
-              "native-shapes": 25,
-              "text": 39
+              "native-shapes": 2,
+              "text": 5
+            },
+            "charts": [],
+            "raster_elements": 0,
+            "visual_text_checked": 3,
+            "status": "pass",
+            "issues": []
+          },
+          {
+            "slide": 8,
+            "pattern": "status-separated-capital",
+            "elements": 66,
+            "tiers": {
+              "native-shapes": 30,
+              "text": 36
             },
             "charts": [],
             "raster_elements": 0,
@@ -871,18 +899,18 @@
             "issues": []
           },
           {
-            "slide": 7,
+            "slide": 9,
             "pattern": "waterfall",
-            "elements": 25,
+            "elements": 31,
             "tiers": {
               "native-chart-with-helper-series": 1,
-              "native-shapes": 7,
-              "text": 17
+              "native-shapes": 9,
+              "text": 21
             },
             "charts": [
               {
                 "name": "data:bridge",
-                "series": 4,
+                "series": 5,
                 "helper_series": 1,
                 "embedded_workbook": true
               }
@@ -893,13 +921,13 @@
             "issues": []
           },
           {
-            "slide": 8,
+            "slide": 10,
             "pattern": "sources-and-uses",
-            "elements": 20,
+            "elements": 31,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 4,
-              "text": 15
+              "native-shapes": 7,
+              "text": 23
             },
             "charts": [
               {
@@ -915,12 +943,26 @@
             "issues": []
           },
           {
-            "slide": 9,
-            "pattern": "range-interval",
-            "elements": 59,
+            "slide": 11,
+            "pattern": "divider",
+            "elements": 7,
             "tiers": {
-              "native-shapes": 22,
-              "text": 37
+              "native-shapes": 2,
+              "text": 5
+            },
+            "charts": [],
+            "raster_elements": 0,
+            "visual_text_checked": 3,
+            "status": "pass",
+            "issues": []
+          },
+          {
+            "slide": 12,
+            "pattern": "range-interval",
+            "elements": 82,
+            "tiers": {
+              "native-shapes": 38,
+              "text": 44
             },
             "charts": [],
             "raster_elements": 0,
@@ -929,13 +971,13 @@
             "issues": []
           },
           {
-            "slide": 10,
+            "slide": 13,
             "pattern": "threshold-scatter",
-            "elements": 26,
+            "elements": 36,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 6,
-              "text": 19
+              "native-shapes": 11,
+              "text": 24
             },
             "charts": [
               {
@@ -951,18 +993,18 @@
             "issues": []
           },
           {
-            "slide": 11,
+            "slide": 14,
             "pattern": "tornado",
-            "elements": 32,
+            "elements": 51,
             "tiers": {
               "native-chart": 1,
-              "native-shapes": 7,
-              "text": 24
+              "native-shapes": 12,
+              "text": 38
             },
             "charts": [
               {
                 "name": "data:tornado-bars",
-                "series": 2,
+                "series": 4,
                 "helper_series": 0,
                 "embedded_workbook": true
               }
@@ -973,7 +1015,7 @@
             "issues": []
           },
           {
-            "slide": 12,
+            "slide": 15,
             "pattern": "evidence-milestone-strip",
             "elements": 47,
             "tiers": {
@@ -987,11 +1029,25 @@
             "issues": []
           },
           {
-            "slide": 13,
-            "pattern": "dependency-network",
-            "elements": 41,
+            "slide": 16,
+            "pattern": "divider",
+            "elements": 7,
             "tiers": {
-              "native-shapes": 23,
+              "native-shapes": 2,
+              "text": 5
+            },
+            "charts": [],
+            "raster_elements": 0,
+            "visual_text_checked": 3,
+            "status": "pass",
+            "issues": []
+          },
+          {
+            "slide": 17,
+            "pattern": "dependency-network",
+            "elements": 47,
+            "tiers": {
+              "native-shapes": 29,
               "text": 18
             },
             "charts": [],
@@ -1001,13 +1057,27 @@
             "issues": []
           },
           {
-            "slide": 14,
+            "slide": 18,
             "pattern": "criterion-matrix",
-            "elements": 48,
+            "elements": 39,
             "tiers": {
-              "native-shapes": 34,
+              "native-shapes": 30,
               "table": 1,
-              "text": 13
+              "text": 8
+            },
+            "charts": [],
+            "raster_elements": 0,
+            "visual_text_checked": 5,
+            "status": "pass",
+            "issues": []
+          },
+          {
+            "slide": 19,
+            "pattern": "statement",
+            "elements": 6,
+            "tiers": {
+              "native-shapes": 2,
+              "text": 4
             },
             "charts": [],
             "raster_elements": 0,
@@ -1019,7 +1089,7 @@
       },
       "libreoffice": {
         "status": "pass",
-        "pdf_pages": 14,
+        "pdf_pages": 19,
         "resaved_chart_parts": 5,
         "resaved_raster_elements": 0,
         "issues": []

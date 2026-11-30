@@ -1,0 +1,66 @@
+{
+  "pattern": "evidence-milestone-strip",
+  "classification": "synthetic-demonstration",
+  "title": "Of eight milestones for the separation-plant programme, only completion of the stage 1 works has been independently verified",
+  "subtitle": "Milestones in date order, tagged by evidence state, 2029–2033; targeted milestones are shown at their stated target date",
+  "annotation": "Announced and targeted dates are intentions; reported milestones rest on the operator's own disclosure, and only the filled accent marker has an independent check.",
+  "source": "Synthetic stress fixture evidence-milestone-strip.json, constructed to test the maximum of eight milestones, labels of up to 28 characters, a dense middle year and a long source line that runs to a second line in the footer of the slide; no real project, operator or disclosure is represented",
+  "layout": "wide",
+  "stress": [
+    "max-items",
+    "long-names",
+    "dense-labels",
+    "long-source-note"
+  ],
+  "visual_text": [
+    "Stage 1 works completed",
+    "Independently verified",
+    "Reported",
+    "Targeted",
+    "Announced"
+  ],
+  "data": {
+    "milestones": [
+      {
+        "label": "Separation plant announced",
+        "date": "2029-03-15",
+        "state": "announced"
+      },
+      {
+        "label": "Environmental approval filed",
+        "date": "2029-11-10",
+        "state": "reported"
+      },
+      {
+        "label": "Offtake agreement signed",
+        "date": "2030-07-05",
+        "state": "reported"
+      },
+      {
+        "label": "Stage 1 works completed",
+        "date": "2031-03-01",
+        "state": "independently-verified"
+      },
+      {
+        "label": "First mixed carbonate",
+        "date": "2031-10-30",
+        "state": "targeted"
+      },
+      {
+        "label": "Separated oxide qualified",
+        "date": "2032-06-30",
+        "state": "targeted"
+      },
+      {
+        "label": "Nameplate capacity reached",
+        "date": "2033-02-28",
+        "state": "targeted"
+      },
+      {
+        "label": "Stage 2 expansion announced",
+        "date": "2033-10-15",
+        "state": "announced"
+      }
+    ]
+  }
+}

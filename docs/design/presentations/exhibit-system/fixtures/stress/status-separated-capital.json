@@ -1,0 +1,87 @@
+{
+  "pattern": "status-separated-capital",
+  "classification": "synthetic-demonstration",
+  "stress": [
+    "missing-observations",
+    "long-names",
+    "max-items",
+    "extreme-range"
+  ],
+  "title": "Of five financing packages, only the export-credit facility reports spending; two state no amount beyond authorization",
+  "subtitle": "Amounts at each status, CU million, one cut-off; every panel is a separate count and none is added to another",
+  "annotation": "The largest announced amount is 2,400 and the smallest stated figure is 0.8, on one scale. Dashes mark statuses where the source states no amount; they are not zero.",
+  "source": "Synthetic stress fixture status-separated-capital.json, constructed to test five status panels, five long-named rows, sparse amounts and a wide range",
+  "layout": "wide",
+  "visual_text": [
+    "Announcement",
+    "Expenditure",
+    "Not yet binding",
+    "2,400.0",
+    "0.8",
+    "—",
+    "National development bank co-financing window for downstream magnet plants"
+  ],
+  "data": {
+    "unit": "CU million",
+    "dp": 1,
+    "statuses": [
+      "announcement",
+      "authorization",
+      "binding",
+      "drawdown",
+      "expenditure"
+    ],
+    "rows": [
+      {
+        "label": "National development bank co-financing window for downstream magnet plants",
+        "amounts": [
+          2400,
+          1850,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "label": "Export-credit facility, separation plant (phase one)",
+        "amounts": [
+          620,
+          620,
+          410.5,
+          96.2,
+          0.8
+        ]
+      },
+      {
+        "label": "Sovereign fund equity commitment",
+        "amounts": [
+          300,
+          null,
+          250,
+          null,
+          null
+        ]
+      },
+      {
+        "label": "Regional grant scheme",
+        "amounts": [
+          45,
+          12.5,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "label": "Strategic-reserve purchase agreement (offtake, five years)",
+        "amounts": [
+          null,
+          180,
+          180,
+          null,
+          null
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "pattern": "box-interval",
+  "classification": "synthetic-demonstration",
+  "stress": ["max-items", "long-names", "negative-values", "mixed-signs", "long-title"],
+  "title": "Synthetic cost overruns centre near zero for most agencies; the Strategic Minerals Facility spans 75 points",
+  "subtitle": "Cost outturn against approved budget, per cent; minimum, quartiles, median and maximum per agency",
+  "annotation": "Negative values are savings against the approved budget and positive values are overruns. Agencies with fewer than ten projects have unstable quartiles.",
+  "source": "Synthetic stress fixture box-interval.json, constructed to test eight long agency names, wholly negative and mixed-sign distributions and a long title",
+  "visual_text": ["Strategic Minerals Investment and Guarantee Facility", "Agency H", "−4 · n = 6"],
+  "data": {
+    "unit": "Cost outturn against budget, %",
+    "dp": 0,
+    "axis": { "min": -40, "max": 60, "step": 20 },
+    "groups": [
+      { "label": "Strategic Minerals Investment and Guarantee Facility", "n": 31, "min": -28, "q1": -6, "median": 4, "q3": 18, "max": 47 },
+      { "label": "National Critical Raw Materials Stockpiling Agency (procurement division)", "n": 14, "min": -12, "q1": -5, "median": -1, "q3": 3, "max": 9 },
+      { "label": "Agency C", "n": 9, "min": -35, "q1": -30, "median": -24, "q3": -18, "max": -10 },
+      { "label": "Agency D", "n": 22, "min": 0, "q1": 6, "median": 11, "q3": 19, "max": 52 },
+      { "label": "Agency E", "n": 18, "min": -8, "q1": -2, "median": 2, "q3": 5, "max": 14 },
+      { "label": "Export Credit and Overseas Resource Development Corporation", "n": 40, "min": -15, "q1": 1, "median": 8, "q3": 24, "max": 58 },
+      { "label": "Agency G", "n": 11, "min": -5, "q1": -5, "median": -5, "q3": -5, "max": -5 },
+      { "label": "Agency H", "n": 6, "min": -20, "q1": -11, "median": -4, "q3": 2, "max": 12 }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type MotionKind = "chart" | "cards" | "chain";
+type MotionKind = "chart" | "cards" | "chain" | "columns";
 
 /**
  * Progressive enhancement: server HTML and no-JS users see all content.

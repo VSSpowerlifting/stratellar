@@ -1,0 +1,25 @@
+{
+  "article": "app/research/escondida-copper/page.tsx",
+  "contentSha256": "2c95486ae3a5c5b9a3db932c5b47bcbd7f84a9c92bbc886df5404db5490d4ef9",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-24",
+  "checks": {
+    "readAllCopy": {
+      "verified": true,
+      "notes": "Approved the Stratellar wording for the calculations, independence statement, footer link and reverse-appraisal source, along with the revised default card alt text. The suggested citation retains the original SMPT imprint."
+    },
+    "desktopPreview": {
+      "verified": true,
+      "notes": "The packet’s 1440 px captures show the calculations, exhibit source, suggested citation, research footer link and independence statement."
+    },
+    "mobilePreview": {
+      "verified": true,
+      "notes": "The packet’s 390 px captures show the calculations, exhibit source, suggested citation and research footer link. The existing side column containing the independence statement is hidden below 1024 px."
+    },
+    "sourceLinksAndFacts": {
+      "verified": true,
+      "notes": "The packet shows that Open Graph and Twitter use /opengraph-image, restoring the default preview set by PR #290. The diff preserves the suggested citation, citation.bib and author and contributor credits."
+    }
+  },
+  "exceptions": []
+}
