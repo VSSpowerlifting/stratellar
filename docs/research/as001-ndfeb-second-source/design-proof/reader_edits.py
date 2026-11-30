@@ -1,0 +1,82 @@
+"""Reader-copy edits to the approved AS001 memo text (commit 7a9335e).
+Each entry is (old, new, reason). The build asserts every `old` matches exactly once.
+Applied to the supporting material only; the executive pages are assembled in build_proof.py."""
+
+
+EDITS = [
+    # Internal file paths and record IDs -> descriptive names
+    (" / Stratellar record `mil-ee-neo-narva-commercial-production-reported-2026` (human-reviewed 17 October 2026)",
+     " / Stratellar tracker record on Narva's reported commercial production (human-reviewed 17 October 2026)",
+     "Internal record ID replaced with a description."),
+    ("and Stratellar's F4-B3 review leaves open whether",
+     "and a Stratellar reconciliation of Neo's reported JTF grant amounts leaves open whether",
+     "Internal review code replaced with a description."),
+    (" / F4-B3 review (`docs/research/f4-b3-neo-estonia-grant-reconciliation-2026-10-09.md`)",
+     " / Stratellar reconciliation of Neo's reported JTF grant amounts (9 October 2026)",
+     "Internal file path replaced with a description."),
+    ("according to Stratellar's F4-B4 review of Estonian government records",
+     "according to a Stratellar review of Estonian government records",
+     "Internal review code removed."),
+    ("Evidence: F4-B4 review (`docs/research/f4-b4-neo-narva-grantee-identity-2026-10-09.md`) and Stratellar record `fin-eu-jtf-2025-neo-magnet-project` / ",
+     "Evidence: Stratellar review of Estonian government records (9 October 2026) and Stratellar tracker record on the JTF grant / ",
+     "Internal file path and record ID replaced with descriptions."),
+    # Mandate scaffolding -> stand-alone wording
+    ("### Mandate tests, options, and hypotheses\nThe mandate's four tests map onto the sections above: test A is qualified product and deliveries, test B the capacity a new buyer could obtain, test C heavy rare earths and Chinese export controls, and test D financing and schedule. Of the mandate's four options, qualification money for Narva corresponds to option 1 and for Sumter to option 2. If both plants clear the conditions, the team can qualify both and award on results (option 3), at the cost of running two qualifications in parallel. If neither clears them by 31 March 2027, the team stays with the incumbent and monitors the triggers (option 4).",
+     "### Options and the hypotheses tested\nQualification money can go to Narva, to Sumter, or to both. If both plants clear the conditions, the team can qualify both and award on results, at the cost of running two qualifications in parallel. If neither clears them by 31 March 2027, the team stays with the incumbent and monitors the triggers.",
+     "Internal mandate test letters and option numbers removed; the options are stated directly."),
+    ("| Branch | Hypothesis | Finding | Basis |", "| Test | Hypothesis | Finding | Basis |",
+     "Column label made reader-facing."),
+    ("| Mechanism | Public support", "| Funding and access | Public support", "Mandate branch label made descriptive."),
+    ("| A | Narva has delivered", "| Qualified product | Narva has delivered", "Mandate letter replaced with the test's name."),
+    ("| B | Both plants'", "| Capacity | Both plants'", "Mandate letter replaced with the test's name."),
+    ("| C | Sumter's supply", "| Heavy rare earths and controls | Sumter's supply", "Mandate letter replaced with the test's name."),
+    ("| D | Narva's Phase 1B", "| Financing and schedule | Narva's Phase 1B", "Mandate letter replaced with the test's name."),
+    ("| E | Stillwater's", "| Stillwater | Stillwater's", "Mandate letter replaced with the test's name."),
+    ("Anchor commitment is consistent at both plants (test B).", "Anchor commitment is consistent at both plants (see the capacity row).",
+     "Mandate letter replaced."),
+    # Notation and limits section
+    ("### Notation, holds, and verification", "### Notation, open questions, and limits", "Heading made reader-facing."),
+    ("the full quote, locator, and verification status for each ID are in `AS001_Claim_Register.csv`.",
+     "the full quote, locator, and verification status for each ID are kept in Stratellar's claim register.",
+     "Internal file name removed."),
+    ("which is held ([S11]", "which is held out of the analysis ([S11]", "Internal status word explained."),
+    ("- **Trade readings for a person to check.** MOFCOM No. 61 Annex 1",
+     "- **Trade readings not yet confirmed by a person.** MOFCOM No. 61 Annex 1",
+     "Reviewer instruction turned into a statement of the uncertainty."),
+    ("was read by one automated pass from a converted .wps file. A person should confirm that",
+     "was read once, by automated means, from a converted copy of the file. A person should confirm that",
+     "File-format detail simplified; the single automated reading and the open person check are kept."),
+    ("was read from a page image by two automated passes and has not been checked by a person.",
+     "was read from a page image by automated means and has not been checked by a person.",
+     "Pass count removed."),
+    ("are Stratellar's own translations (`self` provenance) and have not been reviewed by a person.",
+     "are Stratellar's own translations and have not been reviewed by a person.",
+     "Internal provenance code removed."),
+    ("the memo names the JTF beneficiary from the F4-B4 review and takes",
+     "the memo names the JTF beneficiary from a Stratellar review of Estonian government records and takes",
+     "Internal review code replaced."),
+    ("F4-B3 leaves open whether the difference", "Stratellar's reconciliation of the reported amounts leaves open whether the difference",
+     "Internal review code replaced."),
+    ("- **Single-reading decision-critical evidence.** ", "- **Decision-critical claims resting on one reading.** ", "Label made reader-facing; the decision-critical scope is kept."),
+    ("rest on one agent's reading. A person should recheck the White Mesa",
+     "rest on a single automated reading. The White Mesa",
+     "Reviewer instruction turned into a statement of the uncertainty."),
+    (") against Energy Fuels' Q3 2026 10-Q MD&A, and the DOE environmental assessment wording (",
+     ") and the DOE environmental assessment wording (",
+     "Sentence restructured (see next edit)."),
+    (") at its p. 19.", ") have not been rechecked against Energy Fuels' Q3 2026 10-Q MD&A or the assessment's p. 19. "
+     "Of the 124 claims cited in this memo, 55 rest on a single reading; this list covers those the recommendation depends on.",
+     "Reviewer instruction turned into a statement of the uncertainty; the count of single-reading claims is carried over from the removed Verification bullet."),
+    ("Claim IDs link to the cited source;", "Source names and in-text claim IDs link to the cited source;",
+     "Notation matched to the reader layout, where Sources lines link the source name."),
+    ("are outside the product. The 2028 need date and the 18-month lead time are illustrative planning inputs, not findings. The product has no workbook; the derived",
+     "are outside this memo. The 2028 need date and the 18-month lead time are illustrative planning inputs, not findings. The derived",
+     "Internal product wording removed."),
+]
+
+# Whole bullets removed from the reader copy (matched by their opening words; each must match one line).
+DROP_BULLETS = [
+    ("- **Removed wording.** ", "Internal record of wording removed during review."),
+    ("- **Four-layer map.** ", "Internal analytical scaffolding."),
+    ("- **Verification.** ", "Verification counts and round narration; the claim register remains the audit copy."),
+]

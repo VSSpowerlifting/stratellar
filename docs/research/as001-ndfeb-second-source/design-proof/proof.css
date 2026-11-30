@@ -1,0 +1,149 @@
+/* AS001 reader design proof. Stratellar publication tokens; Archivo for text, Spectral Regular for titles.
+   plaster #f6f5f1 · chalk #fbfaf7 · graphite #1b1e21 · slate #555b61 · border #dbd8cf · borderStrong #b5b1a5
+   malachite #1f5c4d · seam #0d211d · seamBed #143029 · malachiteLight #7fb8a5 · mist #c4d7cf */
+
+@page {
+  size: letter; background: #f6f5f1;
+  margin: 0.6in 0.75in 0.56in 0.75in;
+  @top-left {
+    content: "Stratellar";
+    font: 500 7.5pt/1 'Archivo'; color: #1b1e21;
+    vertical-align: bottom; padding-bottom: 0.17in;
+  }
+  @top-right {
+    content: "Qualifying a second source for traction magnets";
+    font: 400 7.5pt/1 'Archivo'; color: #555b61;
+    vertical-align: bottom; padding-bottom: 0.17in;
+  }
+  @bottom-left {
+    content: "Evidence cutoff 29 November 2026";
+    font: 400 7.5pt/1 'Archivo'; color: #61666c;
+    vertical-align: top; padding-top: 0.17in;
+  }
+  @bottom-right {
+    content: counter(page);
+    font: 500 7.5pt/1 'Archivo'; color: #1b1e21; font-variant-numeric: tabular-nums;
+    vertical-align: top; padding-top: 0.17in;
+  }
+}
+@page :first {
+  margin: 0;
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+
+html { background: #f6f5f1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; color: #1b1e21;
+  font-family: 'Archivo', 'Hiragino Sans GB', sans-serif; font-size: 9.4pt; line-height: 13.6pt;
+  font-synthesis: none; font-kerning: normal; text-rendering: geometricPrecision; hyphens: manual;
+}
+a { color: #1f5c4d; font-weight: 500; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 1.4pt; }
+strong { font-weight: 600; }
+p { margin: 0; orphans: 3; widows: 3; }
+
+/* ---------------- Page 1 ---------------- */
+section.p1 { height: 11in; box-sizing: border-box; break-after: page; display: flex; flex-direction: column; overflow-x: clip; }
+.band {
+  position: relative; background: #0d211d; color: #f6f5f1;
+  padding: 0.3in 0.75in 0.42in; /* bottom room holds the strata edge */
+}
+svg.lockup { display: block; height: 0.547in; width: auto; margin-bottom: 0.17in; }
+.kicker { font: 500 8.5pt/1.3 'Archivo'; color: #7fb8a5; margin-bottom: 5pt; }
+.band h1 { font: 400 30pt/33pt 'Spectral', serif; letter-spacing: -0.2pt; margin: 0; color: #f6f5f1; max-width: 6.4in; }
+.subtitle { font: 400 16pt/21pt 'Spectral', serif; color: #c4d7cf; margin-top: 4pt; }
+svg.strata { position: absolute; left: 0; bottom: 0; width: 8.5in; height: 0.30in; display: block; }
+
+.p1body { padding: 0.16in 0.75in 0.24in; flex: 1; display: flex; flex-direction: column; }
+.headline { font: 400 14.5pt/18.5pt 'Spectral', serif; color: #1b1e21; max-width: 6.6in; margin-bottom: 5pt; }
+.rec { font-size: 9.4pt; line-height: 13.4pt; }
+.buyer { font-size: 8.2pt; line-height: 11.4pt; color: #555b61; margin-top: 4pt; padding-bottom: 7pt; border-bottom: 0.75pt solid #b5b1a5; }
+
+.plants { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); column-gap: 0.26in; margin-top: 6pt; }
+article.plant { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+article.plant { font-size: 8pt; line-height: 10.6pt; }
+
+article.plant h2 { font: 600 13pt/16pt 'Archivo'; margin: 0; color: #1b1e21; }
+.plantsub { font: 500 7.8pt/10.5pt 'Archivo'; color: #555b61; margin: 1pt 0 5pt; padding-bottom: 5pt; border-bottom: 0.75pt solid #1b1e21; }
+article.plant h3 { font: 500 8pt/10.4pt 'Archivo'; color: #143f35; margin: 5pt 0 1pt; }
+article.plant p.req { color: #1b1e21; font-weight: 500; }
+article.plant p.req .why { font-weight: 400; color: #1b1e21; }
+
+.p1foot {
+  margin-top: auto; padding-top: 5pt; border-top: 0.5pt solid #dbd8cf;
+  display: grid; grid-template-columns: 2.2in 1fr; column-gap: 0.26in;
+  font-size: 7pt; line-height: 9.4pt; color: #555b61;
+}
+.p1foot > span:first-child { font-weight: 500; color: #1b1e21; }
+.p1foot .chk { font-weight: 400; color: #61666c; }
+
+/* ---------------- Sources lines ---------------- */
+p.src, span.src { font-size: 7.2pt; line-height: 10pt; color: #61666c; margin-top: 2.5pt; }
+span.src.li { display: block; }
+.src .lbl { font-weight: 500; color: #61666c; margin-right: 2pt; }
+.src .ids { color: #61666c; font-weight: 400; white-space: nowrap; }
+.src a { white-space: nowrap; }
+.src .sep { color: #b5b1a5; }
+.nw { white-space: nowrap; }
+.zh { white-space: nowrap; font-feature-settings: 'halt'; }
+:lang(zh) { font-family: 'Archivo', 'Hiragino Sans GB'; }
+p.src .sep { color: #b5b1a5; }
+
+/* ---------------- Sheet rule with registration tick ---------------- */
+.sheetrule { position: relative; height: 0; border-top: 0.72pt solid #b5b1a5; margin: 5pt 0 10pt; }
+.sheetrule::before { content: ""; position: absolute; left: 0; top: -3.4pt; width: 0.72pt; height: 7.2pt; background: #b5b1a5; }
+h2.pagehead { font: 400 28pt/30pt 'Spectral', serif; margin: 0 0 4pt; color: #1b1e21; break-after: avoid; }
+
+/* ---------------- Page 2 ---------------- */
+section.p2 { break-after: page; }
+.stop {
+  display: grid; grid-template-columns: 2.6in 1fr; column-gap: 0.26in;
+  border-top: 0.75pt solid #1b1e21; border-bottom: 0.5pt solid #dbd8cf; padding: 6pt 0 5pt; margin-bottom: 0;
+}
+.stopdate .lbl { display: block; font: 500 8pt/10.6pt 'Archivo'; color: #143f35; }
+.stopdate .date { display: block; font: 500 30pt/34pt 'Archivo'; font-variant-numeric: tabular-nums; color: #1b1e21; margin-top: 5pt; white-space: nowrap; }
+.stopdate .deriv { font-size: 7.8pt; line-height: 10.7pt; color: #555b61; margin-top: 6pt; }
+section.p2 .stopwhy h3 { margin-top: 0; }
+.seq { grid-column: 1 / -1; margin-top: 4pt; }
+.seqcap { font-size: 6.8pt; line-height: 8.5pt; color: #61666c; margin-bottom: 2pt; }
+ol.tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 0.12in; }
+ol.tl li { font-size: 7.3pt; line-height: 9.6pt; color: #555b61; padding-top: 4pt; border-top: 0.75pt solid #b5b1a5; }
+ol.tl li b { display: block; font-weight: 500; color: #1b1e21; font-variant-numeric: tabular-nums; white-space: nowrap; }
+ol.tl li.key { color: #1b1e21; border-top: 2pt solid #1f5c4d; padding-top: 2.75pt; }
+ol.tl li.key b { color: #143f35; }
+
+section.p2 h3, section.supp h3 { font: 600 9.6pt/12.4pt 'Archivo'; color: #1b1e21; margin: 5pt 0 1.5pt; break-after: avoid; }
+section.p2 p { font-size: 8.3pt; line-height: 11pt; }
+section.p2 p.src { font-size: 7.2pt; line-height: 10pt; }
+
+/* ---------------- Tables ---------------- */
+table.grid { width: 100%; border-collapse: collapse; font-size: 7.5pt; line-height: 9.8pt; font-variant-numeric: tabular-nums; margin: 3pt 0 4pt; }
+table.grid th, table.grid td { text-align: left; vertical-align: top; padding: 1.9pt 8pt 1.9pt 0; }
+table.grid thead th { font-weight: 500; color: #1b1e21; border-bottom: 0.75pt solid #1b1e21; padding-bottom: 3pt; }
+table.grid tbody td, table.grid tbody th[scope=row] { border-bottom: 0.5pt solid #dbd8cf; }
+table.grid tbody th[scope=row] { font-weight: 600; }
+table.grid tr { break-inside: avoid; }
+table.grid thead { display: table-header-group; }
+table.grid td.basis { font-size: 7pt; line-height: 9.6pt; }
+table.cmp th:first-child { width: 1.0in; }
+table.hyp th:first-child, table.hyp td:first-child { width: 0.95in; }
+table.hyp th:nth-child(2) { width: 1.9in; }
+table.hyp th:last-child, table.hyp td:last-child { width: 0.7in; }
+table.lead th:first-child { width: 1.6in; }
+table.june th:first-child { width: 1.8in; }
+
+/* ---------------- Supporting analysis ---------------- */
+section.supp { break-before: page; }
+section.supp h3.sec { font: 600 12.5pt/16pt 'Archivo'; margin: 18pt 0 6pt; padding-top: 8pt; border-top: 0.75pt solid #b5b1a5; }
+section.supp h4 { font: 600 9.4pt/12.5pt 'Archivo'; margin: 10pt 0 3pt; break-after: avoid; }
+section.supp p { margin-bottom: 6pt; }
+section.supp p.src { margin-top: -3pt; margin-bottom: 8pt; break-before: avoid; break-inside: avoid; }
+section.supp ul, section.supp ol.q { margin: 3pt 0 8pt; padding-left: 14pt; }
+section.supp li { margin-bottom: 4pt; }
+
+h3#sources { break-before: page; }
+.srcnote { font-size: 8pt; color: #555b61; }
+ol.srclist { list-style: none; padding: 0; margin: 6pt 0 0; font-size: 7.6pt; line-height: 10.2pt; }
+ol.srclist li { display: grid; grid-template-columns: 2.55in 1fr 1.05in; column-gap: 0.14in; padding: 3pt 0; border-bottom: 0.5pt solid #dbd8cf; break-inside: avoid; }
+ol.srclist .is { color: #555b61; }
+ol.srclist .cl { color: #555b61; font-variant-numeric: tabular-nums; }
