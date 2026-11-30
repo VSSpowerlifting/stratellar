@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Integration guide",
   description:
-    "How SMPT records join, which date answers which question, how to read control status at the cutoff, and how to total financing without double counting.",
+    "How Stratellar records join, which date answers which question, how to read control status at the cutoff, and how to total financing without double counting.",
 };
 
 const code = "font-mono text-[0.8125rem] text-foreground break-words";
