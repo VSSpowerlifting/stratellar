@@ -136,6 +136,40 @@ export function eventJsonLd(event: PolicyEvent, sources: Source[]) {
   };
 }
 
+/**
+ * A published research study. The founder is the author and the company the publisher; the PDF, where there
+ * is one, is the encoded edition of the same report.
+ */
+export function researchReportJsonLd(report: {
+  slug: string;
+  title: string;
+  description: string;
+  identifier: string;
+  datePublished: string;
+  pdf?: string;
+}) {
+  const url = `${site.url}/research/${report.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Report",
+    "@id": `${url}#report`,
+    name: report.title,
+    headline: report.title,
+    description: report.description,
+    identifier: report.identifier,
+    datePublished: report.datePublished,
+    author: { "@type": "Person", name: site.founder, url: `${site.url}/about` },
+    publisher: publisherJsonLd(),
+    url,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    isPartOf: { "@id": WEBSITE_ID },
+    encoding: report.pdf
+      ? { "@type": "MediaObject", contentUrl: `${site.url}${report.pdf}`, encodingFormat: "application/pdf" }
+      : undefined,
+  };
+}
+
 /** Serialised for a <script type="application/ld+json"> tag. */
 export function jsonLdScript(data: unknown): string {
   // `<` is escaped so the payload cannot terminate the script element.

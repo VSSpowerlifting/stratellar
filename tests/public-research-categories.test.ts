@@ -7,6 +7,7 @@ const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const index = read("app/research/page.tsx");
 
 const publications = [
+  { slug: "second-source-traction-magnets", category: "Strategy & Finance" },
   { slug: "china-export-control-suspension-extension", category: "Policy Research" },
   { slug: "tungsten-supply-security", category: "Policy Research" },
   { slug: "escondida-copper", category: "Strategy & Finance" },
@@ -14,7 +15,7 @@ const publications = [
   { slug: "antimony-supply-resilience", category: "Strategy & Finance" },
 ] as const;
 
-test("research index and all five article headers use the same two public categories", () => {
+test("research index and all six article headers use the same two public categories", () => {
   for (const { slug, category } of publications) {
     const article = read(`app/research/${slug}/page.tsx`);
     const label = category.replace("&", "&amp;");

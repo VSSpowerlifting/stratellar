@@ -26,15 +26,24 @@ export default function ResearchIndex() {
         </header>
         <div className="mt-12 sm:mt-16">
           <article className="grid gap-8 border-b border-border pb-14 lg:grid-cols-12 lg:items-center lg:gap-14 sm:pb-16">
-            <ResearchCover data-cover="china-export-control-suspension-extension" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
+            <ResearchCover data-cover="second-source-traction-magnets" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
             <div className="lg:order-1 lg:col-span-5">
-              <div className={meta}><p className={category}>Policy Research</p><p>November 9, 2026</p><p>Benjamin Yang</p></div>
-              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/china-export-control-suspension-extension" className={titleLink}>China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027</Link></h2>
-              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">On November 9, China continued the suspension of six October 2025 export-control announcements through January 10, 2027. The April rare-earth controls and a separate U.S.-directed measure follow different schedules.</p>
+              <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>30 November 2026</p><p>Benjamin Yang</p></div>
+              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/second-source-traction-magnets" className={titleLink}>Qualifying a second source for traction magnets: Narva and Sumter</Link></h2>
+              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">Open diligence with Narva and Sumter. Keep the 2027 launch with the incumbent and decide on qualification by 31 March 2027.</p>
             </div>
           </article>
 
           <div className="grid gap-x-12 gap-y-16 pt-14 sm:pt-16 md:grid-cols-2 lg:gap-x-16">
+            <article className={card}>
+              <ResearchCover data-cover="china-export-control-suspension-extension" />
+              <div>
+                <div className={meta}><p className={category}>Policy Research</p><p>November 9, 2026</p><p>Benjamin Yang</p></div>
+                <h2 className={cardTitle}><Link href="/research/china-export-control-suspension-extension" className={titleLink}>China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027</Link></h2>
+                <p className={cardStandfirst}>On November 9, China continued the suspension of six October 2025 export-control announcements through January 10, 2027. The April rare-earth controls and a separate U.S.-directed measure follow different schedules.</p>
+              </div>
+            </article>
+
             <article className={card}>
               <ResearchCover data-cover="escondida-copper" />
               <div>

@@ -1,3 +1,12 @@
+## 2026-11-30 — AS001 published: Qualifying a second source for traction magnets: Narva and Sumter
+
+- Stratellar research AS001 (Strategy & Finance), published 30 November 2026, evidence cutoff 29 November 2026. Landing page `/research/second-source-traction-magnets` (JSON-LD `Report`, OG card, sitemap entry), PDF `/research/as001/second-source-traction-magnets.pdf` (15 pages, Author "Stratellar LLC"). Lead entry on `/research`; first study on `/advisory`, presented as independent research applying an illustrative scenario for a hypothetical buyer.
+- Founder authorisation (Benjamin Yang, 30 November 2026) approved the 15-page proof subject to four corrections, all applied: (A) Sumter continuity needs an arbitration outcome that fixes capacity and leaves the plant adequately funded, or closing with repayment, or credible alternative financing; (B) Sumter is asked for samples starting by 1 April 2027, as Narva is; (C) recognised revenue is not evidence of deliveries; (D) publication metadata. Recorded in `docs/research/as001-ndfeb-second-source/AS001_Review_Record.md`.
+- Recommendation unchanged: open diligence with both plants, keep the incumbent for the 2027 launch, decide on qualification money by 31 March 2027 (illustrative 1 October 2028 need date, assumed 18-month lead time).
+- Second readings of SX13–SX16, FX12 and PX13 confirmed before release. The human recheck list (No. 61 Annex 1 reading, US origin, U190 proof, JTF figures, CINEA primary and others) stays open and is stated as open in the published memo.
+- Private files stay off the site: registers, review record, mandate, internal PDF; `design-proof/` and `AS001_Revision_Proposal_0.5.2.md` are not committed.
+- Next action: the human source rechecks in the review record; correct the published memo if any changes a finding.
+
 ## 2026-11-30 — Targeted Controls public-release candidate (PR #296)
 
 - Named-human source review and public promotion authorized November 30. The private review record is retained outside the published artifacts. The candidate admits the single No. 72 event, the No. 59 continuation and limited graphite legal-basis crosswalk. No new global legal-status or corpus cutoff; November 12 issued download remains immutable. The source check was November 27.

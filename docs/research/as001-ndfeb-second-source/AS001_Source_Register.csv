@@ -1,0 +1,71 @@
+source_id,issuer,document_date,url,evidence_class,claim_ids
+AS001-S001,Adamas Intelligence,2026-07-28,https://www.adamasintel.com/pentagon-splits-sole-source-ndfeb-orders-between-e-vac-and-noveon-as-army-opens-480000-unit-drone-motor-line/,secondary,S15
+AS001-S002,"Ara VAC IE Aggregator, LP (audited by PwC, filed as Exhibit 99.1 to the Energy Fuels 8-K)",2026-10-13,https://www.sec.gov/Archives/edgar/data/1385849/000106299326005306/exhibit99-1.htm,binding-filing,F04 S02 S09 S16 S17 S18 SX08 SX11
+AS001-S003,"Ara VAC IE Aggregator, LP (interim statements filed as Exhibit 99.2 to the Energy Fuels 8-K)",2026-10-13,https://www.sec.gov/Archives/edgar/data/1385849/000106299326005306/exhibit99-2.htm,binding-filing,FX02 FX03 FX04 S20 SX05 SX06 SX10
+AS001-S004,Automotive Industry Action Group (AIAG),2026-11-29,https://www.aiag.org/quality/automotive-core-tools/ppap,issuer-disclosure,B21
+AS001-S005,Energy Fuels Inc.,2026-10-13,https://www.sec.gov/Archives/edgar/data/1385849/000106299326005306/form8k.htm,binding-filing,F01 F02 F03 F05 F06 F10 FX01 FX05 S01 S05 S06 S08 S12 S13 S21 S22 SX03 SX04 SX12
+AS001-S006,Energy Fuels Inc.,2026-11-04,https://www.sec.gov/Archives/edgar/data/1385849/000138584926000037/efr-20260930.htm,binding-filing,F11 F12 FX08 FX09 S25 SX09
+AS001-S007,Energy Fuels Inc. ('Energy Fuels Management Projections'),2026-11-16,https://www.sec.gov/Archives/edgar/data/1385849/000106299326006018/exhibit99-1xu009.jpg,issuer-disclosure,SX02
+AS001-S008,"Energy Fuels Inc. (Form 10-Q, quarter ended 30 June 2026)",2026-08-05,https://www.sec.gov/Archives/edgar/data/1385849/000138584926000029/efr-20260630.htm,binding-filing,SX13
+AS001-S009,"Energy Fuels Inc. (Form 8-K, Item 1.01, and Exhibit 2.1 Agreement and Plan of Merger)",2026-06-26,https://www.sec.gov/Archives/edgar/data/1385849/000106299326003385/form8k.htm,binding-filing,SX14 SX15
+AS001-S010,Energy Fuels Inc. (investor presentation),2026-06-23,https://filecache.investorroom.com/mr5ircnw_energyfuels/1467/Investor_Presentation_Jun-2026.pdf,issuer-disclosure,SX16
+AS001-S011,"Energy Fuels Inc. (investor presentation, Ex. 99.1 to 8-K)",2026-07-14,https://www.sec.gov/Archives/edgar/data/1385849/000106299326003630/exhibit99-1.htm,issuer-disclosure,S04
+AS001-S012,Energy Fuels Inc. (investor presentation; source of slide data 'VAC Management'),2026-11-16,https://www.sec.gov/Archives/edgar/data/1385849/000106299326006018/exhibit99-1xu024.jpg,issuer-disclosure,SX01
+AS001-S013,"Ettevõtluse ja Innovatsiooni Sihtasutus (EIS), Estonia",2026-11-29,https://eis.ee/toetatud-projektid/?grant_size_from=0&grant_size_to=30000000&recipient=NPM&s%5Bprogram%5D=ida-viru-ettev-tluse-investeeringute-toetus&s%5Byear%5D=all&sort=project_recipient%3Aasc,government-primary,N19
+AS001-S014,European Commission,2026-10-09,https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2113,government-primary,P15 PX10
+AS001-S015,European Commission,2026-11-19,https://publications.europa.eu/resource/celex/32026R2288,government-primary,PX06
+AS001-S016,European Commission (Commission Decision C(2026) 8051),2026-10-09,https://single-market-economy.ec.europa.eu/document/download/efabd887-9c12-4a3d-910e-8433c0f63a81_en?filename=C_2026_8051_F1_ANNEX_EN_V3_P1_5091583.PDF,government-primary,P14
+AS001-S017,"European Commission (DG TAXUD, TARIC)",2026-11-27,https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&Taric=8505111000&SimDate=20261129,government-primary,PX07 PX08
+AS001-S018,European Commission (press release IP/25/864); Stratellar repository designation records,2025-03-25,https://ec.europa.eu/commission/presscorner/detail/en/ip_25_864,repository-record,P16
+AS001-S019,"European Commission, DG TAXUD (TARIC)",2026-11-27,https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261129&Area=CN&Taric=8505110000,government-primary,P21 P22 P23
+AS001-S020,"European Commission, DG TAXUD (TARIC)",2026-11-27,https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=en&SimDate=20261129&Area=US&Taric=8505110000,government-primary,PX12
+AS001-S021,European Parliament and Council (Regulation (EU) 2024/1252),2024-05-03,https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401252,government-primary,P17 P18 P19 P20
+AS001-S022,European Parliament and Council of the European Union (Official Journal of the EU),2026-06-30,https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601455,government-primary,PX13
+AS001-S023,GM Authority (citing Reuters),2026-10-23,https://gmauthority.com/blog/2026/10/gm-cancels-deal-with-ev-magnet-supplier-vac/,secondary,F08 S11
+AS001-S024,General Motors Company,2026-10-20,https://www.sec.gov/Archives/edgar/data/1467858/000146785826000059/gm-20260930.htm,binding-filing,F07 S10
+AS001-S025,Internal Revenue Service,2026-07-13,https://www.irs.gov/credits-deductions/credits-for-new-clean-vehicles-purchased-in-2023-or-after,government-primary,P24
+AS001-S026,International Automotive Task Force (IATF),2026-11-29,https://www.iatfglobaloversight.org/iatf-169492016/about/,issuer-disclosure,B22
+AS001-S027,MP Materials Corp.,2026-08-06,https://www.sec.gov/Archives/edgar/data/1801368/000180136826000047/mpmcq22026er.htm,issuer-disclosure,B19
+AS001-S028,MP Materials Corp.,2026-11-05,https://www.sec.gov/Archives/edgar/data/1801368/000180136826000056/mpmcq32026er.htm,issuer-disclosure,B20 BX09
+AS001-S029,Ministry of Commerce of the PRC,2025-10-09,https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_7fc9bff0fb4546ecb02f66ee77d0e5f6.html,government-primary,FX11
+AS001-S030,Ministry of Commerce of the PRC (商务部) and General Administration of Customs (海关总署),2025-04-04,https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_9c2108ccaf754f22a34abab2fedaa944.html,government-primary,F19 FX10
+AS001-S031,Ministry of Commerce of the PRC and GACC (as recorded in repository),2026-11-09,https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_91466027f465467985942a639a9485f4.html,government-primary,F20
+AS001-S032,Ministry of Commerce of the PRC and General Administration of Customs,2025-11-07,https://www.mofcom.gov.cn/zcfb/blgg/art/2025/art_2ec8b9f2c6404a56b311abc82d87f486.html,government-primary,FX12
+AS001-S033,Neo Performance Materials Inc.,2024-08-06,https://www.neomaterials.com/neo-award-european-manufacturer/,issuer-disclosure,N07 N28
+AS001-S034,Neo Performance Materials Inc.,2025-04-28,https://www.neomaterials.com/neo-ships-magnet-samples-motor-customer/,issuer-disclosure,B14 BX08
+AS001-S035,Neo Performance Materials Inc.,2025-05-22,https://www.neomaterials.com/neo-concludes-strategic-review-and-accelerates-current-strategic-path/,issuer-disclosure,N29
+AS001-S036,Neo Performance Materials Inc.,2025-07-09,https://www.neomaterials.com/neo-wins-traction-motor-award-europe/,issuer-disclosure,N08 NX07
+AS001-S037,Neo Performance Materials Inc.,2025-09-19,https://www.neomaterials.com/neo-extends-strategic-partnership-for-high-performance-magnets-with-bosch/,issuer-disclosure,N09
+AS001-S038,Neo Performance Materials Inc.,2026-03-19,https://www.neomaterials.com/wp-content/uploads/2026/03/NPM-AIF-2026.pdf,binding-filing,B17 B18 N18 N22 N27 NX10
+AS001-S039,Neo Performance Materials Inc.,2026-04-10,https://www.neomaterials.com/neo-successfully-commissions-heavy-rare-earth-separation-small-scale-production-line-in-europe/,issuer-disclosure,F16
+AS001-S040,Neo Performance Materials Inc.,2026-08-31,https://www.neomaterials.com/neo-partners-with-carester/,issuer-disclosure,F14 FX07 N26
+AS001-S041,Neo Performance Materials Inc.,2026-09-14,https://www.neomaterials.com/neo-advances-commercial-production-magnet-facility/,issuer-disclosure,B15 B16 BX06 BX07 N01 N02 N04 N05 N13 N14
+AS001-S042,Neo Performance Materials Inc.,2026-09-24,https://www.neomaterials.com/neo-performance-materials-signs-mou-with-rainbow-rare-earths-for-magnet-rare-earth-offtake-from-the-phalaborwa-project/,issuer-disclosure,FX06
+AS001-S043,Neo Performance Materials Inc.,2026-10-19,https://www.neomaterials.com/neos-european-integrated-magnet-project-selected-for-e126-million-grant-under-eu-innovation-fund/,issuer-disclosure,N15 NX03
+AS001-S044,Neo Performance Materials Inc.,2026-11-09,https://www.neomaterials.com/neo-performance-materials-reports-third-quarter-2026-results/,issuer-disclosure,F15 F17 F18
+AS001-S045,Neo Performance Materials Inc.,2026-11-09,https://www.neomaterials.com/wp-content/uploads/2026/11/Q326-MDA-11-09-vF.pdf,binding-filing,N06 N17 N23 N25 NX11
+AS001-S046,Neo Performance Materials Inc.,2026-11-09,https://www.neomaterials.com/wp-content/uploads/2026/11/Q326-FS-11-09-vF.pdf,binding-filing,N21 N24 NX04 NX05
+AS001-S047,"Neo Performance Materials Inc. (CEO Rahim Suleman, Q2 2026 earnings call)",2026-08-11,https://www.neomaterials.com/wp-content/uploads/2026/08/NPM-Q2-2026-Earnings-Transcript.pdf,issuer-disclosure,NX02 NX08 NX12
+AS001-S048,"Neo Performance Materials Inc. (CEO Rahim Suleman, earnings call)",2026-11-10,https://www.neomaterials.com/wp-content/uploads/2026/11/NPM-Q3-2026-Earnings-Transcript.pdf,issuer-disclosure,N03 N10 N16 NX06 NX09
+AS001-S049,"Neo Performance Materials Inc. (CEO, Q1 2026 earnings call)",2026-05-12,https://www.neomaterials.com/wp-content/uploads/2026/06/NPM-Q1-2026-Earnings-Transcript.pdf,issuer-disclosure,N11 N12 NX01
+AS001-S050,Office of the United States Trade Representative,2024-09-18,https://www.govinfo.gov/content/pkg/FR-2024-09-18/pdf/2024-21217.pdf,government-primary,P05 P06
+AS001-S051,Office of the United States Trade Representative,2026-02-26,https://www.federalregister.gov/d/2026-03868,government-primary,P04 PX01
+AS001-S052,Office of the United States Trade Representative,2026-07-28,https://www.federalregister.gov/d/2026-15181,government-primary,P08 P10 PX03 PX05
+AS001-S053,Office of the United States Trade Representative,2026-07-28,https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf,government-primary,P09
+AS001-S054,Office of the United States Trade Representative,2026-10-07,https://www.federalregister.gov/d/2026-20510,government-primary,P07 PX11
+AS001-S055,"Rahandusministeerium (Estonian Ministry of Finance), audit JTF-2/2025",2025-11-21,https://www.fin.ee/sites/default/files/documents/2025-11/A1-1_Auditi_l6pparuanne.pdf,government-primary,N20
+AS001-S056,South Carolina Department of Commerce,2023-12-13,https://www.sccommerce.com/newsroom/e-vac-magnetics-build-first-us-facility-sumter-county,government-primary,S19
+AS001-S057,The President of the United States,2026-01-14,https://www.federalregister.gov/d/2026-01045,government-primary,PX02
+AS001-S058,"The President of the United States (Proclamation 11001), published by the Office of the Federal Register",2026-01-20,https://www.federalregister.gov/documents/2026/01/20/2026-01045/adjusting-imports-of-processed-critical-minerals-and-their-derivative-products-into-the-united,government-primary,P01 P02 P03
+AS001-S059,The President of the United States (Proclamation 11012),2026-02-25,https://www.federalregister.gov/d/2026-03824,government-primary,P11
+AS001-S060,"U.S. Department of Energy, Loan Programs Office (DOE/EA-2255 Final EA and FONSI)",2024-06-01,https://www.energy.gov/sites/default/files/2024-06/ea-fonsi-ea-2255-evac-project-eagle-2024-06.pdf,government-primary,S24 SX07
+AS001-S061,U.S. International Trade Commission,2026-11-29,https://hts.usitc.gov/reststop/search?keyword=8505.11.00,government-primary,PX04
+AS001-S062,"US Department of Defense (DFARS), via the eCFR",2024-05-30,https://www.ecfr.gov/current/title-48/chapter-2/subchapter-H/part-252/subpart-252.2/section-252.225-7052,government-primary,P12 P13 PX09
+AS001-S063,"USA Rare Earth, Inc.",2026-02-03,https://www.sec.gov/Archives/edgar/data/1970622/000121390026011595/ea0269018-02.htm,binding-filing,B05 B13
+AS001-S064,"USA Rare Earth, Inc.",2026-11-09,https://www.sec.gov/Archives/edgar/data/1970622/000197062226000066/exhibit991-earningsrelease.htm,issuer-disclosure,B01 B02 B03 B04 BX05
+AS001-S065,"USA Rare Earth, Inc.",2026-11-12,https://www.sec.gov/Archives/edgar/data/1970622/000197062226000072/usar-20260930.htm,binding-filing,B06 B07 B08 B09 B10 B11 B12 B23 BX01 BX02 BX03 BX04
+AS001-S066,"USA Rare Earth, Inc. (via repository record mil-us-usar-stillwater-phase1a-commissioning-started)",2026-03-26,data/seed/project-milestones.json#mil-us-usar-stillwater-phase1a-commissioning-started,repository-record,B24
+AS001-S067,Ucore Rare Metals Inc. (via Newsfile syndication),2025-11-03,https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/newsfile-2025-11-3-ucore-announces-strategic-alliance-with-vacuumschmelze-and-evac-magnetics-llc-for-the-supply-of-rare-earth-oxides,issuer-disclosure,F13
+AS001-S068,VACUUMSCHMELZE (VAC) / eVAC Magnetics,2026-07-16,https://www.vacuumschmelze.com/Newsroom/evac-magnetics-holds-opening-ceremony-for-sumter-south-carolina-rare-earth-magnet-manufacturing-facility-n2902,issuer-disclosure,S03 S14 S23
+AS001-S069,VACUUMSCHMELZE GmbH & Co. KG,2023-01-30,https://www.sttinfo.fi/tiedote/69963959/vacuumschmelze-vac-announces-binding-supply-agreement-with-general-motors-gm-to-support-ev-growth?publisherId=69819110,issuer-disclosure,S07
+AS001-S070,VACUUMSCHMELZE GmbH & Co. KG (newsroom),2024-04-09,https://vacuumschmelze.com/Newsroom/e-vac-magnetics-receives-historic-1119-million-qualifying-advanced-energy-project-tax-credit-for-construction-of-first-us-manufacturing-facility-in-south-carolina-n2641,issuer-disclosure,F09

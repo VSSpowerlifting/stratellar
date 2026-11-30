@@ -101,6 +101,13 @@ type Study = {
 
 const studies: readonly Study[] = [
   {
+    href: "/research/second-source-traction-magnets",
+    title: "Qualifying a second source for traction magnets: Narva and Sumter",
+    figure: "2",
+    line: "magnet plants, Narva in Estonia and Sumter in South Carolina, assessed as second sources for a hypothetical Tier 1 electric-drive supplier.",
+    demonstrates: engagements[3],
+  },
+  {
     href: "/research/china-export-control-suspension-extension",
     title: "China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027",
     figure: "6",
@@ -250,7 +257,7 @@ export default function AdvisoryPage() {
       <section id="studies" aria-labelledby="studies-heading" className="on-seam scroll-mt-24">
         <Container width="wide" className="py-14 sm:py-20">
           <p className="kicker">Published research</p>
-          <h2 id="studies-heading" className="display-2 mt-3">Five published studies show the standard</h2>
+          <h2 id="studies-heading" className="display-2 mt-3">Six published studies show the standard</h2>
           <p className="standfirst mt-4 max-w-2xl">
             Stratellar’s published studies are independent research, written from public sources and free to read.
             Each shows the standard of sourcing an engagement of that kind would carry.
