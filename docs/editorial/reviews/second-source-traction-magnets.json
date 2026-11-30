@@ -1,0 +1,25 @@
+{
+  "article": "app/research/second-source-traction-magnets/page.tsx",
+  "contentSha256": "d95f227fb0bab6c12937730eba999fa94ede990e632969076de513f1b5207e08",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-11-30",
+  "checks": {
+    "readAllCopy": {
+      "verified": true,
+      "notes": "Benjamin Yang attested on 30 November 2026 that he read all copy. The page reproduces the approved 15-page PDF's wording with corrections A to D; web-only text is limited to metadata, link labels, a screen-reader caption and section headings."
+    },
+    "desktopPreview": {
+      "verified": true,
+      "notes": "Benjamin Yang attested the desktop check. The PR #305 preview served the page with HTTP 200, and a 1440 px render showed no horizontal overflow, no broken images and no console errors."
+    },
+    "mobilePreview": {
+      "verified": true,
+      "notes": "Benjamin Yang attested the mobile check. At 375 px the page has no horizontal overflow; the comparison table scrolls inside its own bordered container."
+    },
+    "sourceLinksAndFacts": {
+      "verified": true,
+      "notes": "Benjamin Yang attested the source and fact check and accepted publication with the open checks disclosed in the memo (FX11, P09/PX03, No. 61 Annex 1, US origin rules, Mexico and Canada tariffs, N19/N20, P16, CINEA primary, FX08/S25, SX07, NX12/N11, 2027 EU measures, F02/S22, timing assumption). They remain on the human recheck list."
+    }
+  },
+  "exceptions": []
+}

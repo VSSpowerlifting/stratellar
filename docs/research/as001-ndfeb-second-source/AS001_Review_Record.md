@@ -355,6 +355,8 @@ Benjamin Yang, Founder & CEO, reviewed the 15-page design proof and approved its
 - **Verifier follow-ups.** An adversarial check of corrections A–C tightened the wording listed above in the reader, this memo and the claim register (B08, S03, SX03).
 - **Second readings before release.** SX13, SX14, SX15, SX16, FX12 and PX13, previously read once by the lead agent, were re-read against their sources and confirmed; their links returned HTTP 200.
 - **Open checks published as open.** FX11 (No. 61 annex text), P09 / PX03 (page-image reading), the No. 61 Annex 1 reading, US origin rules, Mexico and Canada tariffs, N19 / N20 (JTF figures), P16, the CINEA primary, FX08 / S25, SX07, NX12 / N11, the 2027 EU measures, F02 / S22 and the timing assumption. The published memo states each as unchecked or conditional.
+- **Editorial attestation, 30 November 2026.** Benjamin Yang attested that he read all copy, checked desktop and mobile layouts, and checked source links and facts for the landing page and the updated `/research` index (`docs/editorial/reviews/second-source-traction-magnets.json`, `research-index.json`). He accepted publication with the open checks above stated as unchecked or conditional; they stay on the human recheck list.
+- **Identifier note.** The approved antimony study cites "Applied Strategy 001 (November 2026)", a different study from AS001. Benjamin Yang decided on 30 November 2026 to keep both as they are; the antimony page is unchanged.
 
 ## Human recheck list
 
