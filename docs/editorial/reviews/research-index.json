@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
   "contentSha256": "9cddf4e4f5ef60e570f4a9c13d511bb7d4420d81f81f92b6acbd61dffc188cfd",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "Outstanding: a human reviewer has not yet read the revised /research index: the new FI003 featured card (display headline and two-sentence standfirst) and the AS001 card, which moves from the feature slot to the first grid card with unchanged copy. The other cards are unchanged."
+      "verified": true,
+      "notes": "Founder read the revised /research index at b4fd296d: the FI003 featured card and the AS001 card moved into the grid, and approved it on 1 December 2026."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "Outstanding: no human has checked /research at desktop width on a preview deployment with FI003 featured and AS001 in the grid."
+      "verified": true,
+      "notes": "Founder inspected the full-page desktop render (1440 px) of /research from the local build of b4fd296d, with the FI003 feature card and its europium cover."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "Outstanding: no human has checked /research at phone width on a preview deployment with FI003 featured and AS001 in the grid."
+      "verified": true,
+      "notes": "Founder inspected the full-page phone render (390 px, 2x) of /research from the local build of b4fd296d."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "Outstanding: a human must confirm that the FI003 card's claims match the FI003 report, and that the card links to /research/mp-materials-10x-financing with category Strategy & Finance, dated 1 December 2026, byline Stratellar. The founder approval recorded in PR #312 covered the index before the FI003 card was merged in; it does not cover this content."
+      "verified": true,
+      "notes": "Founder confirmed the FI003 card matches the approved report; the card links to /research/mp-materials-10x-financing, category Strategy & Finance, dated 1 December 2026, byline Stratellar."
     }
   },
   "exceptions": []

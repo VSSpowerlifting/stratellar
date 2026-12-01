@@ -36,7 +36,8 @@
     "E_publication_release": {
       "agentNotes": "Release candidate rebuilt from the v5 review render; render manifest remains pending-human-review / not-granted.",
       "humanApproval": "founder-authorized 2026-12-01, conditional",
-      "founderAuthorization": "On 1 December 2026 the founder authorized PR #313 for release once human editorial approval is recorded in docs/editorial/reviews/mp-materials-10x-financing.json and research-index.json. The authorization takes effect on that record and the maintainer's merge. It records no legal clearance and does not approve gates A to D, which stay pending until a person records them; no automated agent granted it."
+      "founderAuthorization": "On 1 December 2026 the founder authorized PR #313 for release once human editorial approval is recorded in docs/editorial/reviews/mp-materials-10x-financing.json and research-index.json. The authorization takes effect on that record and the maintainer's merge. It records no legal clearance and does not approve gates A to D, which stay pending until a person records them; no automated agent granted it.",
+      "status": "The condition was met on 1 December 2026: the founder completed the four web editorial checks and they are recorded in both review files. Gate A stays pending; no legal clearance is recorded."
     }
   },
   "publicationAuthorization": "founder-authorized 2026-12-01; effective on recorded human editorial approval and the maintainer's merge"
