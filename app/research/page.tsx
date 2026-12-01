@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const meta = "flex flex-wrap gap-x-5 gap-y-1 font-display text-[0.8125rem] leading-5 text-muted";
 const category = "font-medium text-accent";
 const card = "grid row-span-2 grid-rows-subgrid content-start items-start gap-y-6";
-const cardTitle = "display-3 mt-3 text-foreground";
+const cardTitle = "research-card-title mt-3 text-foreground";
 const cardStandfirst = "mt-3 max-w-[34rem] text-pretty text-[0.9375rem] leading-7 text-muted";
 const titleLink = "decoration-border-strong underline-offset-[0.18em] hover:text-accent hover:underline";
 

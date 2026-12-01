@@ -1,4 +1,10 @@
-## 2026-11-30 — Homepage redesign: type opening and capability triptych (draft PR, not merged)
+## 2026-12-01 — Institutional typography migration (draft)
+
+- Based on `origin/main` at `7778bc3e` (PR #309). Shared web roles extend Boska and Switzer to institutional pages, intelligence interfaces and research. The homepage cycle starts 1200 ms after fonts are ready.
+- The active commercial and social masters and future LinkedIn carousel standard use institutional type. Report covers and formal analytical outputs retain their separate Spectral and Archivo type policy and the official lockup keeps its approved face.
+- [Verification and responsive screenshots](docs/design/reviews/institutional-typography/README.md). The formal cover reproduced byte-for-byte against the base, and Chromium verified the two pinned Fontshare files and their use in rendered text.
+
+## 2026-11-30 — Homepage redesign: type opening and capability triptych (PR #309, merged)
 
 - Branch `claude/stratellar-homepage-redesign-2a363d`, from `main` at 310b100. Homepage, header navigation, scoped typography and visual assets only: no seed data, research text, route or record changed.
 - The homepage opens on a Boska headline with no photograph, followed by three full-panel photographic links (Intelligence, Research, Advisory), the existing evidence cards, selected research, entry to the record, the policy-to-commercial-outcomes method band and a Malachite closing. Boska is scoped to `.home`; Switzer to the homepage, the header navigation on every page and the sans text of the homepage's footer.

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Stratellar publication cover and social-image generator (Architectural Research Studio, v3).
 
-Two outputs from one spec, both typographic (no stock imagery, no gradients, no shadows):
+Two output formats from one spec:
   * report cover: US Letter PDF, vector text with Spectral and Archivo embedded, selectable;
   * social image: 1200 x 630 PNG (Open Graph / social edition), flattened, so it carries an
     explicit alt text in the spec for the page that uses it.
 
-Composition mirrors the site's title block: kicker, centred Spectral title, standfirst, a hairline
-`sheet-rule` with a registration tick, then a definition grid of facts. Colours and faces come from
-docs/design/publication-tokens.json; a missing Spectral or Archivo stops the build.
+The report uses the formal type policy in docs/design/publication-tokens.json. The social image
+uses Boska and Switzer from the verified Fontshare webfont cache. Both keep the existing title block
+and registration tick.
 
 Usage:
-    uv run --with reportlab python scripts/publication/cover.py spec.json out_dir
-    -> out_dir/<slug>-cover.pdf and out_dir/<slug>-social.png
+    uv run --with reportlab --with pillow python scripts/publication/cover.py spec.json out_dir
+    Use --format report or --format social to generate only that output.
 
 Spec (JSON):
 {
@@ -24,14 +24,15 @@ Spec (JSON):
 """
 from __future__ import annotations
 
+import argparse
 import json
-import os
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from memo import _c, _find, register_fonts  # noqa: E402
-from tokens import FONT_EDITORIAL, FONT_TEXT, contrast, hex_, rgb  # noqa: E402
+from memo import _c, register_fonts  # noqa: E402
+from tokens import contrast, hex_, rgb  # noqa: E402
 
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 from reportlab.lib.pagesizes import letter  # noqa: E402
@@ -41,6 +42,8 @@ from reportlab.pdfgen import canvas as rl_canvas  # noqa: E402
 
 W, H = letter
 MARGIN = 0.9 * inch
+ROOT = Path(__file__).resolve().parents[2]
+BRAND_FONTS = ROOT / "app/fonts/fontshare"
 
 
 def _wrap_pdf(text: str, font: str, size: float, width: float) -> list[str]:
@@ -130,13 +133,13 @@ def report_cover(spec: dict, out: Path) -> None:
     c.save()
 
 
-def _pil_font(family: str, style: str, px: int) -> ImageFont.FreeTypeFont:
-    path = _find(family, style)
-    if path is None:
-        if os.environ.get("SMPT_ALLOW_MISSING_FONTS") == "1":
-            return ImageFont.load_default()
-        raise SystemExit(f"Required publication font not installed as TrueType: {family} {style}")
-    return ImageFont.truetype(path, px)
+def _social_font(family: str, weight: int, px: int) -> ImageFont.FreeTypeFont:
+    try:
+        font = ImageFont.truetype(str(BRAND_FONTS / f"{family}-Variable.woff2"), px)
+        font.set_variation_by_axes([weight])
+    except (OSError, ValueError, NotImplementedError) as error:
+        raise SystemExit(f"Cannot render {family} {weight}. Use Pillow with WOFF2 and variable font support: {error}") from error
+    return font
 
 
 def _wrap_px(draw: ImageDraw.ImageDraw, text: str, font, width: int) -> list[str]:
@@ -160,19 +163,19 @@ def social_image(spec: dict, out: Path) -> None:
     border, strong, ink = rgb("border"), rgb("borderStrong"), rgb("graphite")
     d.rectangle([40, 40, w - 41, h - 41], outline=border, width=1)
 
-    mast = _pil_font(FONT_TEXT, "Medium", 22)
+    mast = _social_font("Switzer", 500, 22)
     d.text((72, 66), "Stratellar", font=mast, fill=ink)
     d.line([(72, 104), (w - 72, 104)], fill=strong, width=1)
 
-    kicker = _pil_font(FONT_TEXT, "Medium", 24)
+    kicker = _social_font("Switzer", 500, 24)
     kw = d.textlength(spec.get("kicker", "Research"), font=kicker)
     d.text(((w - kw) / 2, 150), spec.get("kicker", "Research"), font=kicker, fill=rgb("malachite"))
 
-    # largest Spectral size that fits the title in at most three lines
+    # largest Boska size that fits the title in at most three lines
     maxw, title = w - 240, spec["title"]
     for max_lines in (2, 3):  # prefer two lines; accept three at a smaller size
         for px in (64, 58, 54, 50, 46):
-            tf = _pil_font(FONT_EDITORIAL, "Regular", px)
+            tf = _social_font("Boska", 600, px)
             lines = _wrap_px(d, title, tf, maxw)
             if len(lines) <= max_lines:
                 break
@@ -189,25 +192,36 @@ def social_image(spec: dict, out: Path) -> None:
     d.line([(72, rule_y), (w - 72, rule_y)], fill=strong, width=1)
     d.line([(w // 2, rule_y - 9), (w // 2, rule_y)], fill=ink, width=1)
 
-    foot = _pil_font(FONT_TEXT, "Regular", 20)
+    foot = _social_font("Switzer", 400, 20)
     d.text((72, rule_y + 26), spec.get("notice", ""), font=foot, fill=rgb("slate"))
     d.rectangle([40, 40, w - 41, h - 41], outline=border, width=1)
     img.save(out, optimize=True, dpi=(144, 144))
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 3:
-        print(__doc__)
-        return 2
-    spec = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description="Render a Stratellar report cover or social image.")
+    parser.add_argument("spec", type=Path)
+    parser.add_argument("outdir", type=Path)
+    parser.add_argument("--format", choices=("report", "social", "both"), default="both")
+    args = parser.parse_args(argv[1:])
+    spec = json.loads(args.spec.read_text(encoding="utf-8"))
     for name in ("graphite", "slate", "faint", "malachite"):
         assert contrast(hex_(name), hex_("plaster")) >= 4.5, f"{name} fails AA on plaster"
-    outdir = Path(argv[2])
-    outdir.mkdir(parents=True, exist_ok=True)
+    if args.format in ("social", "both"):
+        fetch = subprocess.run(["node", str(ROOT / "scripts/fetch-brand-fonts.mjs")])
+        if fetch.returncode:
+            return fetch.returncode
+
+    args.outdir.mkdir(parents=True, exist_ok=True)
     slug = spec.get("slug", "publication")
-    report_cover(spec, outdir / f"{slug}-cover.pdf")
-    social_image(spec, outdir / f"{slug}-social.png")
-    print(f"wrote {outdir}/{slug}-cover.pdf and {slug}-social.png")
+    if args.format in ("report", "both"):
+        path = args.outdir / f"{slug}-cover.pdf"
+        report_cover(spec, path)
+        print(f"wrote {path}")
+    if args.format in ("social", "both"):
+        path = args.outdir / f"{slug}-social.png"
+        social_image(spec, path)
+        print(f"wrote {path}")
     return 0
 
 

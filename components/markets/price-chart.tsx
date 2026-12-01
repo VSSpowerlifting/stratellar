@@ -449,7 +449,7 @@ export function PriceChart({
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={label}
-        className="block h-auto max-w-full select-none"
+        className="block h-auto max-w-full select-none font-medium"
         style={{ touchAction: "pan-y", cursor: "crosshair" }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}

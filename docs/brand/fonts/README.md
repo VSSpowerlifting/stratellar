@@ -1,13 +1,13 @@
 # Boska and Switzer
 
-The homepage and the site header are set in two typefaces from Indian Type Foundry, published on Fontshare:
+Indian Type Foundry publishes these institutional faces through Fontshare.
 
-| Face | Role | Source |
+| Face | Role | Foundry |
 | --- | --- | --- |
-| **Boska** (variable, 200–900, upright) | Homepage display type and headings | <https://www.fontshare.com/fonts/boska> |
-| **Switzer** (variable, 100–900, upright) | Header navigation on every page; homepage body, labels and supporting type | <https://www.fontshare.com/fonts/switzer> |
+| **Boska** (upright variable, 200–900) | Display at 500, editorial titles and major headings at 600 | <https://www.fontshare.com/fonts/boska> |
+| **Switzer** (upright variable, 100–900) | Reading and interface at 400–500, analytical type at 500–600 | <https://www.fontshare.com/fonts/switzer> |
 
-Every other page keeps Spectral, Archivo and JetBrains Mono as the [brand system](../STRATELLAR_BRAND_SYSTEM.md) sets out.
+See the [brand system](../STRATELLAR_BRAND_SYSTEM.md#4-typography) for role and format boundaries.
 
 ## Licence
 
@@ -18,11 +18,13 @@ Both faces are released under the **ITF Free Font License v2.0**. The text retri
 - The font software may not be modified, subset or converted to another format. The build uses the foundry's own variable WOFF2 files byte for byte.
 - The font software may not be redistributed through a repository or a publicly accessible server as a download. This repository is public, so **the font files are not committed**.
 
-This summary is a working note, not legal advice. The licence text governs.
+- Get official desktop files directly from Fontshare for local authoring. External collaborators get their own copies from Fontshare. Use outlined lettering or flattened artwork for shared masters and social exports. The licence permits embedded documents only where the font software cannot be extracted or reused independently.
+
+The licence text governs.
 
 ## How the files reach the build
 
-`scripts/fetch-brand-fonts.mjs` downloads the two files from Fontshare's CDN into `app/fonts/fontshare/`, which `.gitignore` excludes. It runs before `npm run dev` and `npm run build` (`predev`, `prebuild`) and on demand:
+`scripts/fetch-brand-fonts.mjs` downloads the two files from Fontshare's CDN into `app/fonts/fontshare/`, which `.gitignore` excludes. It runs before `npm run dev`, `npm run build`, `npm run brand:templates` and `npm run brand:build`, and when the cover tool renders a social image. To run it directly:
 
 ```bash
 npm run fonts
@@ -35,9 +37,7 @@ A file already present with the pinned hash is left alone, so the network is use
 | `Boska-Variable.woff2` | `a196ec634df15b51b3e27a918c3fb8436533a93a53f4b505b5ec78d679a3937d` | 47276 |
 | `Switzer-Variable.woff2` | `d1bf801ffb1a6096def70a7c532255722ad87d948b13a8a586e342f7091f8ee4` | 43220 |
 
-Only the upright variable files are fetched. Nothing on the homepage, in the header or in the footer is set in italic, so the italic files are not loaded; add one here, in the script and in `app/layout.tsx` together if a design ever needs it.
-
-`tests/brand-fonts.test.ts` checks the pins, the ignore rule, that no Boska or Switzer binary is tracked, that the layout names only pinned files, that Boska is used only inside the homepage, and that Switzer is used only inside the homepage, the header and the homepage's footer.
+The layout preloads both upright variable faces. Body italics may use browser synthesis for emphasis. Boska headings use upright cuts. `tests/brand-fonts.test.ts` checks the pins, ignore rule, local font declarations and global web roles.
 
 ## Manual download
 
@@ -49,14 +49,8 @@ If the CDN address changes or the build machine has no network:
 
 If the foundry has published a new release, the hashes will differ. Review the new files and the current licence text, then update the pins in `scripts/fetch-brand-fonts.mjs` and in the table above in the same change.
 
-## Where the faces apply
+## Where the files are used
 
-`app/layout.tsx` exposes the families as `--font-boska` and `--font-switzer`. `app/globals.css` uses them through `--home-serif` (Boska) and `--home-sans` (Switzer) in three scopes only:
-
-- `.home`, the homepage's root element: Boska and Switzer;
-- `.site-header`, for the navigation and the mobile menu: Switzer only (the wordmark stays in Spectral, as the logo specifies);
-- the footer that follows the homepage: Switzer only, for its sans text (the footer lockup and the tagline stay in Spectral).
-
-`next/font` preloads a face declared in the root layout on every route, so both files are requested site-wide even though Boska is used on one page. Moving the declaration into the homepage's own module would stop that, but the test runner cannot import a module that calls `next/font/local`, and the homepage is imported by the test suite.
-
-The existing font tokens (`--font-display`, `--font-editorial`, `--font-sans`, `--font-mono`) are not redefined.
+- The root layout exposes `--font-boska` and `--font-switzer`. The global CSS maps these to `--type-editorial` and `--type-text` and their Tailwind utilities. The bundled webfonts load from the site’s own origin.
+- `npm run brand:templates` uses the same cache to outline text in social and commercial masters. The social PNG from `scripts/publication/cover.py` reads those files directly with Pillow and uses the requested variable-font weights. Neither path copies font files into exported artwork.
+- Formal report covers, research PDFs and analytical decks use the independent [formal publication type policy](../../design/PUBLICATION_DESIGN_SYSTEM.md#type). The logo assets keep their own font sources.

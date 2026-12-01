@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * Builds every Stratellar brand asset from two inputs: the mark geometry in `lib/brand-mark.ts` and the bundled
- * font files in `assets/fonts/`. Text is converted to outlines, so each SVG is a self-contained, editable vector
+ * files in `assets/fonts/` and the pinned Fontshare files for institutional templates. Text is converted to outlines, so each SVG is a self-contained, editable vector
  * with no font dependency, and each PNG is rendered from that SVG at its real platform size.
  *
  *   npm run brand:build
+ *   npm run brand:templates  (only current social and commercial masters)
  *
  * Outputs: `brand/` (masters, exports, social and document templates) and the copies the site serves
  * (`public/brand/`, `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`). Nothing here reads the clock or the
@@ -15,6 +16,7 @@ import sharp from "sharp";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { BRAND_FONT_DIR } from "../fetch-brand-fonts.mjs";
 import { MARK, MARK_SMALL, markerBed } from "../../lib/brand-mark.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -62,12 +64,30 @@ const FONT_FILES = {
   "mono-500": "jetbrains-mono-latin-500-normal.woff",
 };
 
+const INSTITUTIONAL_FONTS = {
+  "boska-600": ["Boska-Variable.woff2", 600],
+  "switzer-400": ["Switzer-Variable.woff2", 400],
+  "switzer-500": ["Switzer-Variable.woff2", 500],
+  "switzer-600": ["Switzer-Variable.woff2", 600],
+};
+
+const institutionalCardType = { title: "boska-600", label: "switzer-600", body: "switzer-400", credit: "switzer-500" };
+const issuedCardType = { title: "spectral-400", label: "archivo-600", body: "archivo-400", credit: "archivo-500" };
+
 /* ── Small helpers ───────────────────────────────────────────────────────────────────────────────────────────── */
 
 const r = (n) => Math.round(n * 100) / 100;
 const fonts = new Map();
 function font(key) {
-  if (!fonts.has(key)) fonts.set(key, fontkit.openSync(join(ROOT, "assets", "fonts", FONT_FILES[key])));
+  if (!fonts.has(key)) {
+    const institutional = INSTITUTIONAL_FONTS[key];
+    if (institutional) {
+      const [file, weight] = institutional;
+      fonts.set(key, fontkit.openSync(join(ROOT, BRAND_FONT_DIR, file)).getVariation({ wght: weight }));
+    } else {
+      fonts.set(key, fontkit.openSync(join(ROOT, "assets", "fonts", FONT_FILES[key])));
+    }
+  }
   return fonts.get(key);
 }
 
@@ -322,17 +342,17 @@ function ogHome() {
 }
 
 /** 1200 × 630 card for one publication. */
-function researchCard({ category, date, title, author }) {
+function researchCard({ category, date, title, author }, type = institutionalCardType) {
   const W = 1200, H = 630;
   let body = strataEdge({ x: 912, y: -70, height: 770, bed: COLOR.elevated, marker: COLOR.mist });
   body += place(lockupHorizontal("colour"), { x: 72, y: 64, height: 40 }).el;
-  body += text("archivo-600", category, 22, { x: 72, y: 214, fill: COLOR.malachite });
-  if (date) body += text("archivo-400", date, 22, { x: 72 + widthOf("archivo-600", category, 22) + 22, y: 214, fill: COLOR.slate });
-  const t = fit("spectral-400", title, [68, 60, 54, 48, 44, 40], 790, 4, { maxHeight: 258, leading: 1.14 });
-  body += block("spectral-400", t.lines, t.size, { x: 70, y: 214 + 30 + t.size * 0.86, leading: 1.14, fill: COLOR.ink });
+  body += text(type.label, category, 22, { x: 72, y: 214, fill: COLOR.malachite });
+  if (date) body += text(type.body, date, 22, { x: 72 + widthOf(type.label, category, 22) + 22, y: 214, fill: COLOR.slate });
+  const t = fit(type.title, title, [68, 60, 54, 48, 44, 40], 790, 4, { maxHeight: 258, leading: 1.14 });
+  body += block(type.title, t.lines, t.size, { x: 70, y: 214 + 30 + t.size * 0.86, leading: 1.14, fill: COLOR.ink });
   body += `<rect x="72" y="528" width="800" height="1" fill="${COLOR.ruleStrong}"/>`;
-  body += text("archivo-500", author, 22, { x: 72, y: 572, fill: COLOR.slate });
-  body += text("archivo-500", BRAND.descriptor, 22, { x: 872, y: 572, fill: COLOR.faint, anchor: "end" });
+  body += text(type.credit, author, 22, { x: 72, y: 572, fill: COLOR.slate });
+  body += text(type.credit, BRAND.descriptor, 22, { x: 872, y: 572, fill: COLOR.faint, anchor: "end" });
   return svg(W, H, body, { bg: COLOR.paper });
 }
 
@@ -341,11 +361,11 @@ function announcement({ label, category, title, author }) {
   const W = 1200, H = 1200;
   let body = strataBand({ x: 0, y: 880, width: 1200, height: 250, bed: COLOR.seamBed, marker: COLOR.malachite });
   body += place(lockupHorizontal("reversed"), { x: 84, y: 84, height: 54 }).el;
-  body += text("archivo-600", label, 28, { x: 84, y: 300, fill: COLOR.malachiteLight });
-  body += text("archivo-400", category, 28, { x: 84 + widthOf("archivo-600", label, 28) + 26, y: 300, fill: COLOR.mist });
-  const t = fit("spectral-400", title, [96, 88, 80, 72, 64], 1030, 5);
-  body += block("spectral-400", t.lines, t.size, { x: 82, y: 300 + 50 + t.size * 0.86, leading: 1.12, fill: COLOR.paper });
-  body += text("archivo-500", author, 26, { x: 84, y: 838, fill: COLOR.mist });
+  body += text("switzer-600", label, 28, { x: 84, y: 300, fill: COLOR.malachiteLight });
+  body += text("switzer-400", category, 28, { x: 84 + widthOf("switzer-600", label, 28) + 26, y: 300, fill: COLOR.mist });
+  const t = fit("boska-600", title, [96, 88, 80, 72, 64], 1030, 5);
+  body += block("boska-600", t.lines, t.size, { x: 82, y: 300 + 50 + t.size * 0.86, leading: 1.12, fill: COLOR.paper });
+  body += text("switzer-500", author, 26, { x: 84, y: 838, fill: COLOR.mist });
   return svg(W, H, body, { bg: COLOR.seam });
 }
 
@@ -399,13 +419,13 @@ function publicationCover({ series, title, standfirst, author, date }) {
 function letterhead() {
   const { w, h, margin } = PAGE;
   let body = place(lockupHorizontal("colour", { descriptor: true }), { x: margin, y: 92, height: 78 }).el;
-  body += text("archivo-500", BRAND.domain, 21, { x: w - margin, y: 160, fill: COLOR.slate, anchor: "end" });
+  body += text("switzer-500", BRAND.domain, 21, { x: w - margin, y: 160, fill: COLOR.slate, anchor: "end" });
   body += sheetRule(226, { colour: COLOR.rule });
   body += sheetRule(1528, { colour: COLOR.rule });
   body += mark(MARK, { x: margin, y: 1556, height: 26 });
-  body += text("archivo-500", BRAND.name, 19, { x: margin + 40, y: 1576, fill: COLOR.ink });
-  body += text("archivo-400", BRAND.descriptor, 19, { x: margin + 40 + widthOf("archivo-500", BRAND.name, 19) + 14, y: 1576, fill: COLOR.faint });
-  body += text("archivo-400", "Page 1", 19, { x: w - margin, y: 1576, fill: COLOR.faint, anchor: "end" });
+  body += text(WORD_FONT, BRAND.name, 19, { x: margin + 40, y: 1576, fill: COLOR.ink });
+  body += text("switzer-400", BRAND.descriptor, 19, { x: margin + 40 + widthOf(WORD_FONT, BRAND.name, 19) + 14, y: 1576, fill: COLOR.faint });
+  body += text("switzer-400", "Page 1", 19, { x: w - margin, y: 1576, fill: COLOR.faint, anchor: "end" });
   return svg(w, h, body, { bg: COLOR.plate });
 }
 
@@ -413,11 +433,11 @@ function documentCover({ kind, title, preparedFor, date }) {
   const { w, h, margin } = PAGE;
   let body = strataBand({ x: 0, y: 1120, width: w, height: 300, bed: COLOR.seamBed, marker: COLOR.malachite });
   body += place(lockupHorizontal("reversed", { descriptor: true }), { x: margin, y: 100, height: 82 }).el;
-  body += text("archivo-600", kind, 27, { x: margin, y: 470, fill: COLOR.malachiteLight });
-  const t = fit("spectral-400", title, [104, 94, 84, 74], w - 2 * margin, 4);
-  body += block("spectral-400", t.lines, t.size, { x: margin - 3, y: 470 + 52 + t.size * 0.86, leading: 1.1, fill: COLOR.paper });
-  body += text("archivo-500", preparedFor, 25, { x: margin, y: 1538, fill: COLOR.paper });
-  body += text("archivo-400", date, 25, { x: w - margin, y: 1538, fill: COLOR.mist, anchor: "end" });
+  body += text("switzer-600", kind, 27, { x: margin, y: 470, fill: COLOR.malachiteLight });
+  const t = fit("boska-600", title, [104, 94, 84, 74], w - 2 * margin, 4);
+  body += block("boska-600", t.lines, t.size, { x: margin - 3, y: 470 + 52 + t.size * 0.86, leading: 1.1, fill: COLOR.paper });
+  body += text("switzer-500", preparedFor, 25, { x: margin, y: 1538, fill: COLOR.paper });
+  body += text("switzer-400", date, 25, { x: w - margin, y: 1538, fill: COLOR.mist, anchor: "end" });
   return svg(w, h, body, { bg: COLOR.seam });
 }
 
@@ -551,21 +571,36 @@ export const SERVED_RESEARCH_CARDS = [
 ];
 
 export const RESEARCH_CARDS = [
-  { slug: "second-source-traction-magnets", category: "Strategy & Finance", date: "30 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "second-source-traction-magnets", category: "Strategy & Finance", date: "30 November 2026", author: "Benjamin Yang",
     title: "Preparing a second source of EV magnets: Narva and Sumter" },
-  { slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Benjamin Yang",
     title: "China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027" },
-  { slug: "escondida-copper", category: "Strategy & Finance", date: "5 November 2026 cutoff", author: "Benjamin Yang",
+  { issuedType: true, slug: "escondida-copper", category: "Strategy & Finance", date: "5 November 2026 cutoff", author: "Benjamin Yang",
     title: "Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision" },
-  { slug: "hemerdon-financing", category: "Strategy & Finance", date: "5 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "hemerdon-financing", category: "Strategy & Finance", date: "5 November 2026", author: "Benjamin Yang",
     title: "Inside Tungsten West’s £71 Million Restart Financing" },
-  { slug: "antimony-supply-resilience", category: "Strategy & Finance", date: "4 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "antimony-supply-resilience", category: "Strategy & Finance", date: "4 November 2026", author: "Benjamin Yang",
     title: "U.S. Antimony Supply Resilience, 2027–2031" },
-  { slug: "tungsten-supply-security", category: "Policy Research", date: "3 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "tungsten-supply-security", category: "Policy Research", date: "3 November 2026", author: "Benjamin Yang",
     title: "Tungsten Supply Security" },
 ];
 
 /* ── Build ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+async function institutionalTemplates() {
+  /* Templates. Placeholder copy shows where each field goes and how long it may run. */
+  const announcementTemplate = announcement({ label: "New research", category: "Series and number", title: "Publication title, set in Boska on up to five lines", author: "Author name" });
+  write("brand/templates/research-announcement-1200x1200.svg", announcementTemplate);
+  await png(announcementTemplate, "brand/templates/research-announcement-1200x1200.png");
+  const cardTemplate = researchCard({ category: "Series and number", date: "Publication date", title: "Publication title, set in Boska on up to four lines", author: "Author name" });
+  write("brand/templates/research-card-1200x630.svg", cardTemplate);
+  await png(cardTemplate, "brand/templates/research-card-1200x630.png");
+  write("brand/templates/letterhead-letter.svg", letterhead());
+  await png(letterhead(), "brand/templates/letterhead-letter.png");
+  const docCover = documentCover({ kind: "Document type", title: "Document title on up to four lines", preparedFor: "Prepared for: recipient", date: "Date" });
+  write("brand/templates/document-cover-letter.svg", docCover);
+  await png(docCover, "brand/templates/document-cover-letter.png");
+}
 
 async function main() {
   /* Logo masters. */
@@ -614,11 +649,12 @@ async function main() {
   write("brand/social/og-home.svg", ogHome());
   await png(ogHome(), "brand/social/og-home.png");
   for (const card of RESEARCH_CARDS) {
-    write(`brand/social/research/${card.slug}.svg`, researchCard(card));
-    await png(researchCard(card), `brand/social/research/${card.slug}.png`);
+    const artwork = card.issuedType ? researchCard(card, issuedCardType) : researchCard(card);
+    write(`brand/social/research/${card.slug}.svg`, artwork);
+    await png(artwork, `brand/social/research/${card.slug}.png`);
     // Only cards a route serves are published.
     if (SERVED_RESEARCH_CARDS.includes(card.slug)) {
-      await png(researchCard(card), `public/brand/social/research/${card.slug}.png`);
+      await png(artwork, `public/brand/social/research/${card.slug}.png`);
     }
   }
   write("brand/social/linkedin-profile.svg", icon(800, { ratio: 0.46 }));
@@ -630,22 +666,10 @@ async function main() {
   write("brand/social/linkedin-personal-banner.svg", linkedinPersonalBanner());
   await png(linkedinPersonalBanner(), "brand/social/linkedin-personal-banner-1584x396.png");
 
-  /* Templates. Placeholder copy shows where each field goes and how long it may run. */
-  const announcementTemplate = announcement({ label: "New research", category: "Series and number", title: "Publication title, set in Spectral on up to five lines", author: "Author name" });
-  write("brand/templates/research-announcement-1200x1200.svg", announcementTemplate);
-  await png(announcementTemplate, "brand/templates/research-announcement-1200x1200.png");
-  const cardTemplate = researchCard({ category: "Series and number", date: "Publication date", title: "Publication title, set in Spectral on up to four lines", author: "Author name" });
-  write("brand/templates/research-card-1200x630.svg", cardTemplate);
-  await png(cardTemplate, "brand/templates/research-card-1200x630.png");
+  await institutionalTemplates();
   const coverTemplate = publicationCover({ series: "Series and number", title: "Publication title, set in Spectral on up to five lines", standfirst: "One-sentence standfirst that states the finding, the instrument and the period it covers.", author: "Author name", date: "Publication date" });
   write("brand/templates/publication-cover-letter.svg", coverTemplate);
   await png(coverTemplate, "brand/templates/publication-cover-letter.png");
-  write("brand/templates/letterhead-letter.svg", letterhead());
-  await png(letterhead(), "brand/templates/letterhead-letter.png");
-  const docCover = documentCover({ kind: "Document type", title: "Document title on up to four lines", preparedFor: "Prepared for: recipient", date: "Date" });
-  write("brand/templates/document-cover-letter.svg", docCover);
-  await png(docCover, "brand/templates/document-cover-letter.png");
-
 
   /* Review sheets. */
   write("brand/concepts/logo-concepts.svg", conceptSheet());
@@ -657,7 +681,11 @@ async function main() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().catch((error) => {
+  const templatesOnly = process.argv.includes("--templates");
+  const build = templatesOnly
+    ? institutionalTemplates().then(() => console.log(`Wrote ${written.length} social and commercial template files.`))
+    : main();
+  build.catch((error) => {
     console.error(error);
     process.exit(1);
   });

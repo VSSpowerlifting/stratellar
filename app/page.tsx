@@ -133,10 +133,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
       />
 
-      {/* The opening is type alone: the tagline, the headline and one sentence. The photographs follow at once. */}
+      {/* The opening is type alone: the descriptor, the headline and one sentence. The photographs follow at once. */}
       <section aria-labelledby="home-heading">
         <Container width="wide" className="home-hero settle">
-          <p className="home-tagline">{site.tagline}</p>
+          <p className="home-tagline">{site.descriptor}.</p>
           <h1 id="home-heading" className="home-display" aria-label="Intelligence for a changing industrial world.">
             <RotatingHeroWord />{" "}for a changing <br className="hidden lg:inline" />
             industrial world.
@@ -144,7 +144,7 @@ export default function Home() {
           <p className="home-lede" style={{ color: "var(--muted)" }}>
             Independent <strong className="font-semibold text-accent">intelligence</strong>,{" "}
             <strong className="font-semibold text-accent">research</strong>, and{" "}
-            <strong className="font-semibold text-accent">advisory</strong> at the intersection of strategic materials, policy, and capital.
+            <strong className="font-semibold text-accent">advisory</strong> across critical minerals and strategic materials supply chains.
           </p>
         </Container>
       </section>

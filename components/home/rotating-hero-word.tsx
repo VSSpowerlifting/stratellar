@@ -116,7 +116,7 @@ export function RotatingHeroWord() {
     void document.fonts.ready.then(() => {
       if (disposed) return;
       fontsReady = true;
-      if (eligible()) timer = window.setTimeout(start, 3500);
+      if (eligible()) timer = window.setTimeout(start, 1200);
     });
 
     wrapper.addEventListener("pointerenter", onPointerEnter);

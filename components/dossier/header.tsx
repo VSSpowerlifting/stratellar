@@ -31,7 +31,7 @@ export function DossierHeader({ payload }: { payload: DossierPayload }) {
       </nav>
 
       <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{payload.nameEn}</h1>
+        <h1 className="font-editorial text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{payload.nameEn}</h1>
         {payload.nameZh ? (
           <span lang="zh" className="font-display text-2xl text-muted">
             {payload.nameZh}

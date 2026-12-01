@@ -18,7 +18,7 @@ Screenshots: `screenshots/before-*.png`.
 
 **Five research journeys, each a question the corpus can answer.** The header holds those five questions, not twenty pages. A journey's own views appear in a second row only while the reader is inside it (progressive disclosure, no mega-menu). Every existing URL is preserved.
 
-The visual identity is unchanged: warm charcoal ground, cream paper bands and gold accent, set in Newsreader, Archivo and JetBrains Mono. No dependency was added, and every route stays statically generated.
+The site follows the [Architectural Research Studio system](../design/ARCHITECTURAL_RESEARCH_STUDIO.md), with warm paper, malachite, Boska and Switzer. JetBrains Mono sets technical identifiers.
 
 ## Journeys map (`lib/site.ts` → `journeys`)
 

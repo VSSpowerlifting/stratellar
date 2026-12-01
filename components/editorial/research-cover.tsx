@@ -47,7 +47,7 @@ export function ResearchCover({
     >
       {general ? <Mark className="mb-5 h-10 sm:h-12" /> : null}
       <span className="font-display text-xs text-faint">{cover.line}</span>
-      <span className={cn("mt-2 font-editorial font-light leading-none text-foreground", long ? "text-[clamp(2rem,5vw,3.5rem)]" : "text-[clamp(4.5rem,11vw,8rem)]")}>
+      <span className={cn("mt-2 leading-none text-foreground", general ? "font-lockup font-medium" : "font-editorial font-semibold", long ? "text-[clamp(2rem,5vw,3.5rem)]" : "text-[clamp(4.5rem,11vw,8rem)]")}>
         {cover.mark}
       </span>
     </div>

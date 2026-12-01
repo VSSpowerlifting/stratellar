@@ -89,7 +89,7 @@ export function ControlStatusChart({
       <div className="overflow-x-auto border bg-plate">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="block h-auto min-w-[760px] w-full"
+          className="block h-auto min-w-[760px] w-full font-medium"
           role="group"
           aria-labelledby="ctl-chart-title"
           aria-describedby="ctl-chart-desc"
@@ -223,7 +223,7 @@ export function InterplayChronology({
         aria-label="Chronology chart, scrolls horizontally"
         tabIndex={0}
       >
-        <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto min-w-[760px] w-full" role="img" aria-labelledby="ip-title" aria-describedby="ip-desc">
+        <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto min-w-[760px] w-full font-medium" role="img" aria-labelledby="ip-title" aria-describedby="ip-desc">
           <title id="ip-title">Capital and control status changes by actor over time</title>
           <desc id="ip-desc">
             {`${capitalCount} dated financial status changes and ${controlCount} dated control status changes across ${lanes.length} actors, ${formatDate(from)} to ${formatDate(to)}. Circles are financial changes and squares are control changes, one lane per actor. This chart is a visual summary only; its marks are not links. The chronology list directly below it gives every one of these changes as text, grouped by actor and record, with a link to each record.`}

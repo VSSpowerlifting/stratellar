@@ -62,7 +62,7 @@ Reserve one distinct insight per analytical slide. If two independent findings e
 
 ## 4. Design identity
 
-Decks use the **Architectural Research Studio** identity that the website uses ([ARCHITECTURAL_RESEARCH_STUDIO.md](../ARCHITECTURAL_RESEARCH_STUDIO.md)). Every value below is read from one file, [`docs/design/publication-tokens.json`](../publication-tokens.json); `tests/publication-tokens.test.ts` fails when it drifts from `app/globals.css`. Generators load the tokens (`scripts/publication/tokens.ts`, `scripts/publication/tokens.py`) and do not hard-code hex values. [PUBLICATION_DESIGN_SYSTEM.md](../PUBLICATION_DESIGN_SYSTEM.md) explains how the same tokens apply to memos, covers and social images.
+Decks use the **Architectural Research Studio** identity that the website uses ([ARCHITECTURAL_RESEARCH_STUDIO.md](../ARCHITECTURAL_RESEARCH_STUDIO.md)). Every value below is read from one file, [`docs/design/publication-tokens.json`](../publication-tokens.json); `tests/publication-tokens.test.ts` checks the shared palette and series against the website. Generators load the tokens (`scripts/publication/tokens.ts`, `scripts/publication/tokens.py`) and do not hard-code hex values. [PUBLICATION_DESIGN_SYSTEM.md](../PUBLICATION_DESIGN_SYSTEM.md) explains how the same tokens apply to memos, covers and social images.
 
 | Role | Colour | Use on slides |
 |---|---|---|
@@ -85,7 +85,7 @@ Colour carries meaning or nothing. Slides are light: graphite is a text, rule an
 
 ### Typography
 
-**Two families, each with a job.** Spectral is the editorial display face and Archivo is the working face. Both are declared in the token file; JetBrains Mono is reserved for record identifiers.
+Spectral is the editorial display face and Archivo is the working face for formal analytical decks, including financial intelligence, advisory and consulting presentations. The formal token file declares both, with JetBrains Mono reserved for record identifiers. Use the [institutional brand system](../../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) for separate web, marketing and LinkedIn editions.
 
 | Element | Family and weight | Size |
 |---|---|---|

@@ -2,16 +2,14 @@
 
 **Adopted on 4 November 2026; typography updated on 6 November 2026; aligned with the Architectural Research Studio identity on 11 November 2026.** Applies to the website, social research editions, executive memos, long-form research dossiers, and reader-facing research pages. Existing publication binaries remain frozen until a separately reviewed and verified replacement is authorized. v3 governs new and re-issued publications only; it does not restyle any frozen binary.
 
-The single token source is `docs/design/publication-tokens.json` (palette, chart series, type policy, geometry); `docs/design/PUBLICATION_DESIGN_SYSTEM.md` explains how decks, memos, covers and exhibits apply it. `tests/publication-tokens.test.ts` fails when the tokens drift from the website.
+The formal publication tokens in `docs/design/publication-tokens.json` specify palette, chart series, type and geometry. The web and formal formats share palette and series colours. `docs/design/PUBLICATION_DESIGN_SYSTEM.md` explains how decks, memos, covers and exhibits apply it. `tests/publication-tokens.test.ts` fails when the tokens drift from the website.
 
 ## Publication identity
 
 - Use the Studio palette: plaster (#F6F5F1) as page and slide ground, chalk (#FBFAF7) for quiet panels, graphite (#1B1E21) for text, rules and primary marks, slate (#555B61) and faint (#61666C) for secondary text and captions, hairlines (#DBD8CF, #B5B1A5), and malachite (#1F5C4D) as the single emphasised mark and for links. Hematite (#9A3324) means declines, controls or ended status; ochre (#9A6A12) marks designations and cautions and is never used for small text. Colour carries meaning or nothing: no gradients, tinted cards or drop shadows. Data series may add the accessible categorical set in the token file, with dash patterns distinguishing series.
-- **Spectral is the editorial display face and Archivo is the working face.** Spectral (weights 300, 400, 500) sets publication and presentation covers, section dividers, large editorial statements (one governing sentence) and memo and report titles. Archivo sets analytical slide titles, reading text, tables, chart labels, source footers, labels and dense financial content. Never set paragraphs, tables, chart labels, source footers or analytical slide titles in Spectral.
-- No silent font substitution. A missing Spectral or Archivo fails the build loudly. PowerPoint cannot embed fonts, so the PDF export is the canonical, font-embedded form of every deck; PPTX is the editable companion. Embed both families in every new PDF and verify with `pdffonts`. Arial, Liberation Sans, Georgia and Times are not accepted fallbacks.
-- JetBrains Mono is reserved for actual source identifiers, machine-readable codes, literal URLs and programming notation. Use Archivo with tabular numerals for dates, numerical KPIs, financial tables, navigation labels, and provenance captions.
-- Dense tables and two-column analytical prose are welcome when the information warrants them. Use full-width figures for comparisons requiring greater space. Preserve readable type at page and mobile-view size.
-- Apply restrained running headers, page numbers, section numbering, hairline rules, exhibit numbers, and documentary captions. Labels are sentence case and medium weight, never tracked all-caps. Avoid marketing decks, dramatic isolated fragments, decorative oversized whitespace, and arbitrary visual clutter.
+- **Web research and new social editions** use Boska 500 for large display, Boska 600 for editorial titles and substantial headings, and Switzer 400–600 for reading text, standfirsts, small headings, exhibits, captions and supporting copy. Apply the [brand system’s roles and licensing](../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) and check the smallest intended reading size.
+- **Formal research PDFs, executive memos and analytical presentations** use Spectral for covers, dividers and large editorial statements, and Archivo for reading text, analytical titles, tables, chart labels and sources. The formal build requires both faces. Its font-embedded PDF is canonical alongside the editable PPTX. Verify the PDF with `pdffonts`.
+- Use JetBrains Mono for source identifiers, codes, literal URLs and programming notation. Use tabular numerals for dates and aligned figures, in Switzer on the web and in Archivo where supported in formal output.
 
 ## Public research categories
 
@@ -76,7 +74,7 @@ This is an editorial grouping, not a change in method. Legal-status research, fo
 
 ## Formats
 
-**LinkedIn research edition:** Eight pages, portrait 4:5, with a cover, jurisdictional mechanisms, finance, chronology, project comparison, industrial support, evidence matrix, and research-access page. Favor digestible tables and compact two-column analysis; retain sufficient phone-size legibility.
+**LinkedIn research edition:** Eight pages, portrait 4:5, with a cover, jurisdictional mechanisms, finance, chronology, project comparison, industrial support, evidence matrix, and research-access page. Use the [LinkedIn carousel template](../institution/templates.md#linkedin-research-carousel) and check labels, figures and source notes at phone size.
 
 **Executive memo:** Two letter-size pages, strong central findings, evidence table, and full report link. Spectral title, a hairline rule, Archivo body at 0.9 in margins; generated by `scripts/publication/memo.py`.
 

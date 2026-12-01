@@ -22,7 +22,7 @@ function HeadlineStat({ n, label, sub }: { n: string; label: string; sub: string
     <div className="border-t border-border-strong pt-3">
       <dt className="font-display text-xs text-faint">{label}</dt>
       <dd className="mt-1">
-        <span className="tnum block font-editorial text-3xl leading-none">{n}</span>
+        <span className="tnum block font-display font-medium text-3xl leading-none">{n}</span>
         <span className="mt-1.5 block font-display text-xs leading-5 text-muted">{sub}</span>
       </dd>
     </div>

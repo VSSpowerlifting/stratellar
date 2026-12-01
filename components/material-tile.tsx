@@ -95,7 +95,7 @@ export function MaterialTileHeader({ material }: { material: Material }) {
       <MaterialSymbol id={material.id} size="lg" />
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
+          <h1 className="font-editorial text-3xl font-semibold tracking-tight text-foreground">
             {material.nameEn}
           </h1>
           {material.nameZh ? (

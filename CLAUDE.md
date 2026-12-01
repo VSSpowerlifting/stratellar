@@ -19,6 +19,10 @@ For **any public-facing writing or editorial revision**, including ordinary rese
 
 For **separate Applied Strategy and Financial Intelligence research deliverables** (not tracker seed data), use [the Four-Layer Analytical Framework & Applied Strategy Standard](docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md). It governs research questions, consulting-style decks, spreadsheet modeling and decision recommendations while preserving all tracker data and methodology boundaries stated here.
 
+## Institutional typography
+
+Follow the typography rules in [AGENTS.md](AGENTS.md#institutional-typography), including the separate formal publication type policy and the licensing rules for new social and marketing work.
+
 ## Headroom compression boundary (critical)
 
 Headroom/Ruflo may compress or summarize terminal output, build/lint logs, repetitive

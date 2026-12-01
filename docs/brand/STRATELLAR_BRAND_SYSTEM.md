@@ -81,7 +81,7 @@ The lockups and the mark exist in four tones, as SVG and as PNG (`brand/logo/png
 - Rotate, skew, outline, shadow or animate the mark.
 - Set the name in another typeface, in capitals, or with letterspacing.
 - Place the colour lockup on a mid-tone or busy ground; use a reversed or paper tone on a Seam or Malachite field.
-- Attach the tagline to the lockup as a third line. The tagline is set apart from the logo, in Spectral, with its three full stops.
+- Attach the tagline to the lockup as a third line. Set the tagline apart from the logo and retain its three full stops. Follow the typography for its placement in §4.
 - Pair the mark with a sparkle, a pickaxe, a globe or a hexagon grid.
 
 ## 3. Colour
@@ -137,29 +137,23 @@ Measured contrast (WCAG 2.x):
 
 ## 4. Typography
 
-| Face | Role | Weights |
-| --- | --- | --- |
-| **Spectral** | The name; editorial titles; standfirsts; pull figures on covers | 400, 400 italic, 500 |
-| **Archivo** | Interface, body copy, tables, labels, the descriptor, documents and decks | 400, 500, 600, 700 |
-| **JetBrains Mono** | Identifiers, dates in data rails, literal URLs, document references | 500 |
+Boska and Switzer are Stratellar’s primary institutional typefaces for the public website, intelligence and data interfaces, web research, marketing, commercial documents and new social editions.
 
-- Hierarchy on the site follows the existing scale: Spectral for the page title and standfirst, Archivo for everything else. `tests/typography.test.ts` enforces the split.
-- Labels are sentence case. Small capitals and wide tracking are not used for labels; the descriptor under the logo is the single tracked line, and it is tracked only to match the width of the name.
-- Numbers in tables and exhibits use tabular figures.
-- The font files used to outline the logo assets are bundled in `assets/fonts/` under the SIL Open Font License; their licence files sit beside them.
+| Face and weight | Role |
+| --- | --- |
+| **Boska Medium (500)** | Large display headlines, including the homepage opening |
+| **Boska Semibold (600)** | Editorial and research titles, substantial section headings and social covers |
+| **Switzer Regular (400) or Medium (500)** | Reading text, navigation, captions, labels, tables and interface controls |
+| **Switzer Medium (500) or Semibold (600)** | Analytical statements, exhibit headlines, compact headings, figures, chart labels and emphasis |
+| **JetBrains Mono (400 or 500)** | Record IDs, technical symbols, literal URLs and code |
 
-### 4.1 Homepage and header faces (added November 2026)
+Use Switzer below about 24 CSS px on the web and wherever dense or reduced-size reading calls for it. Use medium or semibold Boska, with tight tracking reserved for larger display sizes. Keep labels in sentence case and align numeric columns using tabular figures. Check wrapped headings, chart labels and dense tables at phone and desktop sizes.
 
-| Face | Role | Scope |
-| --- | --- | --- |
-| **Boska** | Display type and headings | Homepage only |
-| **Switzer** | Navigation, body, labels and supporting type | Site header on every page; homepage body; the sans text of the footer under the homepage |
+The official mark and lockup retain Spectral Medium for the name and Archivo Medium for the descriptor. The existing footer signature uses Spectral Regular for the tagline, and the homepage opening uses Switzer Medium for its small tagline label. The logo sources in `assets/fonts/` are distributed with their SIL Open Font License notices.
 
-- The homepage is the one page set in Boska and Switzer. The header navigation and the mobile menu are set in Switzer on every page so the chrome does not change face between routes. Boska appears nowhere else. The wordmark and the footer lockup stay in Spectral, as section 2.3 specifies.
-- The tagline keeps Spectral wherever it is a display line, including the footer under the homepage (section 2.5). The homepage opening is the one exception: there the tagline is a small Switzer label above the Boska headline, because two serif display lines would compete.
-- The faces are scoped in `app/globals.css` through `--home-serif` and `--home-sans`: Boska to `.home` only, Switzer to `.home`, `.site-header` and the footer that follows the homepage. The site's font tokens are not redefined, and intelligence workspaces, record pages and research publications are unchanged.
-- Boska is set at Medium (500) for the homepage headline and Semibold (600) for every other heading, with tight tracking at display sizes; it is not set at 400, which reads thin below headline size. Boska is not used under about 1.5rem: exhibit headlines, explanatory statements, route labels and figures at that size are set in Switzer, Semibold (600) for a headline or label and Medium (500) for a statement or figure. Figures set in Boska use lining tabular numerals. Only the upright variable files are loaded; neither face is set in italic.
-- Both faces are published by Indian Type Foundry under the ITF Free Font License v2.0, which permits self-hosting and prohibits modification and redistribution through a repository. The files are therefore fetched at build time, pinned by SHA-256, and never committed. See [`fonts/README.md`](fonts/README.md).
+Formal research PDFs and memos, financial intelligence decks, advisory and consulting presentations, and formal analytical templates follow their [publication design standards](../design/PUBLICATION_DESIGN_SYSTEM.md), using Spectral and Archivo. Apply the institutional faces to new web, marketing and standalone social outputs from the same study. Published research files and historical social editions stay as issued.
+
+[Boska and Switzer acquisition and licensing](fonts/README.md) covers the pinned and git-ignored Fontshare downloads. Obtain desktop copies directly from Fontshare and use official files as supplied. The web build uses the foundry’s upright variable WOFF2 files. Published social and commercial artworks can use flattened images or outlined text with an accessible text equivalent in the accompanying publication.
 
 ## 5. Layout and graphic language
 
@@ -202,7 +196,13 @@ Every SVG is an editable vector with outlined text. Every PNG is rendered from i
 
 A card states a study's title, category, date and byline exactly as the research index does (`tests/brand-system.test.ts` compares them). Four published research pages serve their own card from `app/research/<slug>/opengraph-image.tsx`, which returns the file in `public/brand/social/research/` unchanged: the China suspension study, FI001 (Hemerdon), the antimony study and the tungsten study. Pointing a page at its card changes that page's metadata, so the change is held by the editorial gate until the page's review record is signed by a human reviewer. FI002 (Escondida) previews with the default card, as PR #290 set it on 23 November 2026; its drawn card stays under `brand/social/research/` and is not served.
 
-### 7.2 Documents and decks
+New card entries use the institutional faces. The generator records the type recipe for issued research cards to preserve their appearance. Use the template-only command for a template revision.
+
+### 7.2 Social, commercial and formal editions
+
+- Build the active research-card, announcement, commercial cover and letterhead masters with `npm run brand:templates`. The layouts use the same mark, palette and grid as their previous editions.
+- Use the [social research template](../institution/templates.md#linkedin-research-carousel) for future LinkedIn carousels. Use Boska for the cover title and Switzer for analytical slides, labels and source notes. Keep registered photography, original exhibits and the source trail in each format.
+- The social-only mode of `scripts/publication/cover.py` creates a new 1200 × 630 PNG. Use report-only mode for the formal cover.
 
 - New memos and report covers come from `scripts/publication/` (`cover.py`, `memo.py`), which now set the Stratellar masthead and document metadata.
 - New decks come from the exhibit system (`scripts/exhibit-system/`) and the master template (`docs/design/presentations/templates/create_master.py`). Both name the theme "Stratellar Studio".
@@ -222,7 +222,8 @@ The earlier lattice mark is archived at `brand/legacy/smpt-lattice-mark.png` and
 ## 9. Rebuilding and changing the system
 
 ```bash
-npm run brand:build   # regenerates brand/, public/brand/ and the app icons from lib/brand-mark.ts and assets/fonts/
+npm run brand:templates  # rebuilds current social and commercial masters only
+npm run brand:build      # rebuilds the full brand asset library, including the issued-asset recipes
 npm test              # tests/brand-system.test.ts checks names, colours, sizes and card facts
 ```
 

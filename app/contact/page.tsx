@@ -55,7 +55,7 @@ export default function ContactPage() {
           {pathways.map((p, i) => (
             <li key={p.kind} className="grid gap-5 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-12">
               <div className="min-w-0">
-                <p aria-hidden className="tnum font-editorial text-2xl leading-none text-accent">
+                <p aria-hidden className="tnum font-display font-medium text-2xl leading-none text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <h2 className="display-2 mt-3 text-foreground">{p.title}</h2>

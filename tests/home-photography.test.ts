@@ -65,10 +65,10 @@ test("the triptych is three full-panel links, each named by its text and credite
   assert.match(triptych, /none shows a site, shipment or facility in the record/);
 });
 
-test("the hero is type only: one headline, the tagline, and no photograph before the triptych", () => {
+test("the hero is type only: one headline, the descriptor, and no photograph before the triptych", () => {
   const html = renderToStaticMarkup(createElement(Home));
   const hero = html.slice(0, html.indexOf('aria-label="Capabilities"'));
   assert.match(hero, /<h1[^>]*id="home-heading"/);
-  assert.match(hero, /Materials\. Policy\. Capital\./);
+  assert.match(hero, /<p class="home-tagline">Strategic Materials Intelligence\.<\/p>/);
   assert.doesNotMatch(hero, /<img|<figure/);
 });

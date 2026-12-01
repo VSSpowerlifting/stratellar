@@ -294,27 +294,27 @@ export function SiteHeader() {
           <Container width="wide" className="pb-8 pt-2">
             <ul className="divide-y divide-border">
               <li>
-                <Link href="/" onClick={closeMenu} aria-current={pathname === "/" ? "page" : undefined} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/" onClick={closeMenu} aria-current={pathname === "/" ? "page" : undefined} className="block py-3.5 font-display text-xl text-foreground">
                   Overview
                 </Link>
               </li>
               <li>
-                <Link href="/intelligence" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/intelligence", section === "/intelligence")} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/intelligence" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/intelligence", section === "/intelligence")} className="block py-3.5 font-display text-xl text-foreground">
                   Intelligence
                 </Link>
               </li>
               <li>
-                <Link href="/research" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/research", section === "/research")} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/research" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/research", section === "/research")} className="block py-3.5 font-display text-xl text-foreground">
                   Research
                 </Link>
               </li>
               <li>
-                <Link href="/advisory" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/advisory", section === "/advisory")} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/advisory" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/advisory", section === "/advisory")} className="block py-3.5 font-display text-xl text-foreground">
                   Advisory
                 </Link>
               </li>
               <li>
-                <Link href="/about" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/about", section === "/about")} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/about" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/about", section === "/about")} className="block py-3.5 font-display text-xl text-foreground">
                   About
                 </Link>
                 <ul className="grid grid-cols-2 gap-x-4 pb-2">
@@ -328,7 +328,7 @@ export function SiteHeader() {
                 </ul>
               </li>
               <li>
-                <Link href="/contact" onClick={closeMenu} aria-current={pathname === "/contact" ? "page" : undefined} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/contact" onClick={closeMenu} aria-current={pathname === "/contact" ? "page" : undefined} className="block py-3.5 font-display text-xl text-foreground">
                   Contact
                 </Link>
               </li>
@@ -336,7 +336,7 @@ export function SiteHeader() {
             <p id={`${menuId}-tools`} className="mt-6 border-t border-border-strong pt-4 font-display text-xs text-muted">Tools</p>
             <ul aria-labelledby={`${menuId}-tools`} className="divide-y divide-border">
               <li>
-                <Link href="/explore" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/explore", section === "/explore")} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/explore" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/explore", section === "/explore")} className="block py-3.5 font-display text-xl text-foreground">
                   Explore
                 </Link>
                 <ul className="grid grid-cols-2 gap-x-4 pb-2">
@@ -353,7 +353,7 @@ export function SiteHeader() {
                 </ul>
               </li>
               <li>
-                <Link href="/markets" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/markets", section === "/markets")} className="block py-3.5 font-editorial text-xl text-foreground">
+                <Link href="/markets" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/markets", section === "/markets")} className="block py-3.5 font-display text-xl text-foreground">
                   Markets
                 </Link>
               </li>

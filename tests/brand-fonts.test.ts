@@ -18,7 +18,7 @@ test("Boska and Switzer are fetched from the foundry's CDN, unmodified and pinne
     assert.ok(font.bytes > 0, font.file);
   }
   const pkg = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
-  for (const hook of ["fonts", "predev", "prebuild"]) {
+  for (const hook of ["fonts", "predev", "prebuild", "prebrand:build", "prebrand:templates"]) {
     assert.equal(pkg.scripts[hook], "node scripts/fetch-brand-fonts.mjs", hook);
   }
 });
@@ -46,25 +46,15 @@ test("the layout loads the pinned files and nothing else under those names", () 
   assert.match(layout, /variable: "--font-switzer"/);
 });
 
-test("Boska is scoped to the homepage, and Switzer to the homepage, the header and the homepage's footer", () => {
+test("the root brand fonts feed institutional roles on every route", () => {
+  const layout = read("app/layout.tsx");
   const css = read("app/globals.css");
-  // The two faces enter the stylesheet only through the homepage's own variables.
-  assert.equal((css.match(/var\(--font-boska\)/g) ?? []).length, 1);
-  assert.equal((css.match(/var\(--font-switzer\)/g) ?? []).length, 1);
-  assert.match(css, /--home-serif: var\(--font-boska\)/);
-  assert.match(css, /--home-sans: var\(--font-switzer\)/);
-  // Every rule that uses them is scoped to .home, .site-header or the footer that follows the homepage.
-  const uses = css.split("\n").filter((line) => /var\(--home-(serif|sans)\)/.test(line));
-  assert.ok(uses.length > 0);
-  for (const line of uses) {
-    assert.match(line, /^\s*(\.home[\s.:,-]|\.site-header |main:has\(\.home\) \+ footer )/, line.trim().slice(0, 80));
-    // Boska never leaves the homepage: the header and the footer take the sans only.
-    if (line.includes("var(--home-serif)")) assert.match(line, /^\s*\.home[\s.:,-]/, line.trim().slice(0, 80));
-  }
-  assert.match(read("components/site-header.tsx"), /<header className="site-header /);
-  assert.match(read("app/page.tsx"), /<div data-flush-footer className="home">/);
-  // No other route opts in.
-  for (const path of ["app/research/page.tsx", "app/intelligence/page.tsx", "app/advisory/page.tsx", "app/about/page.tsx"]) {
-    assert.doesNotMatch(read(path), /className="home"|home-display|home-serif/, path);
-  }
+  assert.match(layout, /className=\{`[^`]*\$\{boska.variable\} \$\{switzer.variable\}/);
+  assert.match(css, /--type-editorial: var\(--font-boska\)/);
+  assert.match(css, /--type-text: var\(--font-switzer\)/);
+  assert.match(css, /--font-display: var\(--type-text\)/);
+  assert.match(css, /--font-sans: var\(--type-text\)/);
+  assert.match(css, /--font-editorial: var\(--type-editorial\)/);
+  assert.match(css, /body \{[^}]*font-family: var\(--type-text\)/);
+  assert.doesNotMatch(css, /--home-(sans|serif)/);
 });
