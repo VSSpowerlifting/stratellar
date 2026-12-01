@@ -143,8 +143,8 @@ export default function Home() {
           </h1>
           <p className="home-lede" style={{ color: "var(--muted)" }}>
             Independent <strong className="font-semibold text-accent">intelligence</strong>,{" "}
-            <strong className="font-semibold text-foreground">research</strong>, and{" "}
-            <strong className="font-semibold text-ink-soft">advisory</strong> at the intersection of strategic materials, policy, and capital.
+            <strong className="font-semibold text-accent">research</strong>, and{" "}
+            <strong className="font-semibold text-accent">advisory</strong> at the intersection of strategic materials, policy, and capital.
           </p>
         </Container>
       </section>
