@@ -571,17 +571,17 @@ export const SERVED_RESEARCH_CARDS = [
 ];
 
 export const RESEARCH_CARDS = [
-  { issuedType: true, slug: "second-source-traction-magnets", category: "Strategy & Finance", date: "30 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "second-source-traction-magnets", category: "Strategy & Finance", date: "30 November 2026", author: "Stratellar",
     title: "Preparing a second source of EV magnets: Narva and Sumter" },
-  { issuedType: true, slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Stratellar",
     title: "China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027" },
-  { issuedType: true, slug: "escondida-copper", category: "Strategy & Finance", date: "5 November 2026 cutoff", author: "Benjamin Yang",
+  { issuedType: true, slug: "escondida-copper", category: "Strategy & Finance", date: "5 November 2026 cutoff", author: "Stratellar",
     title: "Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision" },
-  { issuedType: true, slug: "hemerdon-financing", category: "Strategy & Finance", date: "5 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "hemerdon-financing", category: "Strategy & Finance", date: "5 November 2026", author: "Stratellar",
     title: "Inside Tungsten West’s £71 Million Restart Financing" },
-  { issuedType: true, slug: "antimony-supply-resilience", category: "Strategy & Finance", date: "4 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "antimony-supply-resilience", category: "Strategy & Finance", date: "4 November 2026", author: "Stratellar",
     title: "U.S. Antimony Supply Resilience, 2027–2031" },
-  { issuedType: true, slug: "tungsten-supply-security", category: "Policy Research", date: "3 November 2026", author: "Benjamin Yang",
+  { issuedType: true, slug: "tungsten-supply-security", category: "Policy Research", date: "3 November 2026", author: "Stratellar",
     title: "Tungsten Supply Security" },
 ];
 
