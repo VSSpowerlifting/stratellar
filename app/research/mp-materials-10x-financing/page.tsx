@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Container } from "@/components/ui/container";
+import { Container, PageContents } from "@/components/ui/container";
 import { ResearchCover } from "@/components/editorial/research-cover";
 import { site } from "@/lib/site";
 import { jsonLdScript, researchReportJsonLd } from "@/lib/structured-data";
+import styles from "./publication.module.css";
 
 /*
  * Stratellar research FI003. This page is the web edition of the published report (the PDF), which governs.
@@ -51,67 +52,64 @@ export const metadata: Metadata = {
 };
 
 const findings = [
-  { id: "decision", title: "Equity gave MP greater financing flexibility during construction", line: "The offering raised $724.2 million net against the Defense agreement’s $350 million financing requirement, with no repayment date and no lender draw conditions." },
-  { id: "commitment", title: "MP held a construction financing commitment and let it expire undrawn", line: "The joint JPMorgan and Goldman Sachs commitment, originally of at least $1 billion, was reduced dollar for dollar and expired on 26 August 2025, after $7.4 million of fees." },
-  { id: "revolver", title: "The revolver supplies liquidity subject to its draw conditions", line: "At 30 September 2026 it had no loans outstanding, $203 million of remaining capacity, and about $72 million of letters of credit (implied)." },
-  { id: "debt", title: "Construction debt could have been preferable on terms the public record does not show", line: "Above all, a principal repayment schedule that waited for the plant’s first reliable offtake receipts." },
-  { id: "tests", title: "The adequacy of MP’s construction funding depends on remaining expenditure, available cash, and covenant compliance", line: "A $500 million quarter-end cash floor applies until a trigger that, on ordinary filing timing, falls by mid-August 2027. On that timing, the first leverage test falls at 30 September 2027." },
+  { id: "decision", label: "Common equity", title: "Equity gave MP greater financing flexibility during construction", line: "The offering raised $724.2 million net against the Defense agreement’s $350 million financing requirement, with no repayment date and no lender draw conditions." },
+  { id: "commitment", label: "Construction commitment", title: "MP held a construction financing commitment and let it expire undrawn", line: "The joint JPMorgan and Goldman Sachs commitment, originally of at least $1 billion, was reduced dollar for dollar and expired on 26 August 2025, after $7.4 million of fees." },
+  { id: "revolver", label: "Revolving credit", title: "The revolver supplies liquidity subject to its draw conditions", line: "At 30 September 2026 it had no loans outstanding, $203 million of remaining capacity, and about $72 million of letters of credit (implied)." },
+  { id: "debt", label: "Financing alternatives", title: "Construction debt could have been preferable on terms the public record does not show", line: "Above all, a principal repayment schedule that waited for the plant’s first reliable offtake receipts." },
+  { id: "tests", label: "Funding adequacy", title: "The adequacy of MP’s construction funding depends on remaining expenditure, available cash, and covenant compliance", line: "A $500 million quarter-end cash floor applies until a trigger that, on ordinary filing timing, falls by mid-August 2027. On that timing, the first leverage test falls at 30 September 2027." },
 ] as const;
 
-type Status =
-  | "Received cash"
-  | "Held balance"
-  | "Committed capacity (expired)"
-  | "Committed capacity"
-  | "Undrawn capacity"
-  | "Letters of credit"
-  | "Conditional or future";
-
-const quietStatuses: readonly string[] = ["Committed capacity (expired)", "Conditional or future", "Stratellar reading", "Stratellar screen"];
-
-const keyFigures: readonly { status: Status; item: string; amount: string; date: string }[] = [
-  { status: "Received cash", item: "Net common equity proceeds of the July offering", amount: "$724.2 million", date: "July 2025" },
-  { status: "Received cash", item: "Defense Series A preferred stock, cash consideration", amount: "$400 million", date: "10 July 2025, as dated in the 2025 10-K" },
-  { status: "Received cash", item: "Defense samarium loan, repayable, for the separate samarium project", amount: "$150 million", date: "August 2025" },
-  { status: "Received cash", item: "Price-protection receipts from Defense, for income recognized in the fourth quarter of 2025 and the first half of 2026", amount: "$110.9 million", date: "Nine months to 30 September 2026" },
-  { status: "Held balance", item: "Consolidated cash and short-term investments", amount: "$1.338 billion", date: "At 30 September 2026" },
-  { status: "Committed capacity (expired)", item: "Joint JPMorgan and Goldman Sachs construction commitment", amount: "At least $1 billion", date: "Required 9 July 2025; expired undrawn 26 August 2025" },
-  { status: "Committed capacity", item: "Revolving credit commitment", amount: "$275 million", date: "Signed 25 August 2025" },
-  { status: "Undrawn capacity", item: "Remaining revolver borrowing capacity, with no loans outstanding", amount: "$203 million", date: "At 30 September 2026" },
-  { status: "Letters of credit", item: "Letters of credit outstanding under the revolver, implied", amount: "About $72 million", date: "At 30 September 2026" },
-  { status: "Letters of credit", item: "Unused capacity within the $200 million letter-of-credit sublimit", amount: "$128 million", date: "At 30 September 2026" },
-  { status: "Conditional or future", item: "Texas Semiconductor Innovation Fund grant ceiling, of which $10.075 million recognized as a non-cash receivable", amount: "Up to $53.5 million", date: "Agreement May 2026; recognition at 30 September 2026" },
-  { status: "Conditional or future", item: "Defense reimbursable 10X cost receivable, uncollected", amount: "$2.506 million", date: "At 30 September 2026" },
-  { status: "Conditional or future", item: "10X offtake facilitation payments; the first falls due in the quarter after commercial operation", amount: "Not quantified", date: "Commissioning expected in 2028" },
-];
+const keyFigureGroups = [
+  { title: "Cash received", rows: [
+    { status: "Received cash", item: "Net common equity proceeds of the July offering", amount: "$724.2 million", date: "July 2025" },
+    { status: "Received cash", item: "Defense Series A preferred stock, cash consideration", amount: "$400 million", date: "10 July 2025, as dated in the 2025 10-K" },
+    { status: "Received cash", item: "Defense samarium loan, repayable, for the separate samarium project", amount: "$150 million", date: "August 2025" },
+    { status: "Received cash", item: "Price-protection receipts from Defense, for income recognized in the fourth quarter of 2025 and the first half of 2026", amount: "$110.9 million", date: "Nine months to 30 September 2026" },
+  ] },
+  { title: "Consolidated balance", rows: [
+    { status: "Held balance", item: "Consolidated cash and short-term investments", amount: "$1.338 billion", date: "At 30 September 2026" },
+  ] },
+  { title: "Credit commitments and capacity", rows: [
+    { status: "Committed capacity (expired)", item: "Joint JPMorgan and Goldman Sachs construction commitment", amount: "At least $1 billion", date: "Required 9 July 2025; expired undrawn 26 August 2025" },
+    { status: "Committed capacity", item: "Revolving credit commitment", amount: "$275 million", date: "Signed 25 August 2025" },
+    { status: "Undrawn capacity", item: "Remaining revolver borrowing capacity, with no loans outstanding", amount: "$203 million", date: "At 30 September 2026" },
+    { status: "Letters of credit", item: "Letters of credit outstanding under the revolver, implied", amount: "About $72 million", date: "At 30 September 2026" },
+    { status: "Letters of credit", item: "Unused capacity within the $200 million letter-of-credit sublimit", amount: "$128 million", date: "At 30 September 2026" },
+  ] },
+  { title: "Conditional or future funding", rows: [
+    { status: "Conditional or future", item: "Texas Semiconductor Innovation Fund grant ceiling, of which $10.075 million recognized as a non-cash receivable", amount: "Up to $53.5 million", date: "Agreement May 2026; recognition at 30 September 2026" },
+    { status: "Conditional or future", item: "Defense reimbursable 10X cost receivable, uncollected", amount: "$2.506 million", date: "At 30 September 2026" },
+    { status: "Conditional or future", item: "10X offtake facilitation payments; the first falls due in the quarter after commercial operation", amount: "Not quantified", date: "Commissioning expected in 2028" },
+  ] },
+] as const;
 
 type CalendarKind = "Filing" | "Contract term" | "Stratellar reading" | "Stratellar screen" | "Issuer expectation";
 
-const calendar: readonly { date: string; event: string; kind: CalendarKind }[] = [
+const calendar: readonly { date: string; event: string; kind: CalendarKind; milestone?: string }[] = [
   { date: "Q4 2026", event: "Holders of the 2030 convertible notes may convert in the three months ending 31 December 2026. MP may settle in cash, shares, or both; cash settlement would reduce the cash counted toward the floor.", kind: "Filing" },
   { date: "Each quarter-end", event: "Until the covenant trigger, at least $500 million of unrestricted cash and Cash Equivalents. A shortfall is an immediate Event of Default.", kind: "Contract term" },
   { date: "30 June 2027", event: "Financial statements for this quarter trigger the move to leverage and coverage tests, unless a compliance certificate showing at least $400 million of Consolidated EBITDA comes first.", kind: "Contract term" },
-  { date: "By mid-August 2027", event: "The covenant trigger on ordinary filing timing: 14 August 2027 or, because that is a Saturday, the next Business Day (§1.07). A late-filing notice would add five days.", kind: "Stratellar reading" },
-  { date: "30 September 2027", event: "First leverage test, at 4.00 times, and first coverage test, at 3.00 times. Illustrative break-even screens: covenant EBITDA of about $232 million under the 50% cash-netting provision, about $209 million under the 100% provision, and about $108–109 million for coverage.", kind: "Stratellar screen" },
+  { date: "By mid-August 2027", milestone: "Covenant transition", event: "The covenant trigger on ordinary filing timing: 14 August 2027 or, because that is a Saturday, the next Business Day (§1.07). A late-filing notice would add five days.", kind: "Stratellar reading" },
+  { date: "30 September 2027", milestone: "First testing period", event: "First leverage test, at 4.00 times, and first coverage test, at 3.00 times. Illustrative break-even screens: covenant EBITDA of about $232 million under the 50% cash-netting provision, about $209 million under the 100% provision, and about $108–109 million for coverage.", kind: "Stratellar screen" },
   { date: "2028", event: "Commissioning of 10X expected to begin.", kind: "Issuer expectation" },
   { date: "After commercial operation", event: "First quarterly Magnet Facilitation Payment under the offtake, on the first day of the following quarter, with a partial-quarter adjustment.", kind: "Contract term" },
   { date: "30 November 2029", event: "Revolver maturity springs forward from August 2030 if the 2030 notes remain outstanding above a threshold and neither exception applies. On the $862.793 million of notes outstanding at 30 September 2026, the 125% test was $1,078.5 million (Stratellar derivation).", kind: "Stratellar reading" },
 ];
 
-const sourceLinks = [
-  { label: "MP Materials, Form 8-K on the Department of Defense transaction (July 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796d8k.htm" },
-  { label: "Transaction agreement, effective 9 July 2025 (Exhibit 10.1)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex101.htm" },
-  { label: "10X magnet offtake agreement (Exhibit 10.5)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex105.htm" },
-  { label: "Equity prospectus supplement dated 16 July 2025", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525160635/d923027d424b5.htm" },
-  { label: "Underwriting agreement of 16 July 2025", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525161255/d923222dex11.htm" },
-  { label: "MP Materials, Form 8-K on the revolving credit facility (25 August 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525187776/d15553d8k.htm" },
-  { label: "Credit agreement of 25 August 2025 (Exhibit 10.1)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525187776/d15553dex101.htm" },
-  { label: "MP Materials, 2025 Form 10-K", href: "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm" },
-  { label: "MP Materials, Form 10-Q for the quarter ended 30 September 2026", href: "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm" },
-  { label: "MP Materials, Form 8-K on the Apple agreement (15 July 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525159093/d904727d8k.htm" },
-  { label: "J.P. Morgan, transaction article on MP Materials", href: "https://www.jpmorgan.com/insights/banking/investment-banking/mp-materials" },
-  { label: "Office of the Texas Governor, Northlake grant announcement", href: "https://gov.texas.gov/news/post/governor-abbott-announces-mp-materials-rare-earth-magnet-manufacturing-expansion-in-northlake" },
-] as const;
+const sourceLinks = {
+  defense8k: { label: "MP Materials, Form 8-K on the Department of Defense transaction (July 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796d8k.htm" },
+  transaction: { label: "Transaction agreement, effective 9 July 2025 (Exhibit 10.1)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex101.htm" },
+  offtake: { label: "10X magnet offtake agreement (Exhibit 10.5)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex105.htm" },
+  prospectus: { label: "Equity prospectus supplement dated 16 July 2025", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525160635/d923027d424b5.htm" },
+  underwriting: { label: "Underwriting agreement of 16 July 2025", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525161255/d923222dex11.htm" },
+  revolver8k: { label: "MP Materials, Form 8-K on the revolving credit facility (25 August 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525187776/d15553d8k.htm" },
+  creditAgreement: { label: "Credit agreement of 25 August 2025 (Exhibit 10.1)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525187776/d15553dex101.htm" },
+  annualFiling: { label: "MP Materials, 2025 Form 10-K", href: "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm" },
+  quarterlyFiling: { label: "MP Materials, Form 10-Q for the quarter ended 30 September 2026", href: "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm" },
+  apple8k: { label: "MP Materials, Form 8-K on the Apple agreement (15 July 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525159093/d904727d8k.htm" },
+  jpmorgan: { label: "J.P. Morgan, transaction article on MP Materials", href: "https://www.jpmorgan.com/insights/banking/investment-banking/mp-materials" },
+  texas: { label: "Office of the Texas Governor, Northlake grant announcement", href: "https://gov.texas.gov/news/post/governor-abbott-announces-mp-materials-rare-earth-magnet-manufacturing-expansion-in-northlake" },
+} as const;
 
 const downloads = [
   { name: "Research report (PDF)", detail: "Full report, with section-level source citations", url: pdf },
@@ -123,80 +121,200 @@ const downloads = [
 
 const body = "mt-4 font-display text-base leading-8";
 
+const headlineFigures = [
+  { value: "$724.2m", label: "Net common equity proceeds", basis: "July 2025 offering" },
+  { value: "7.68%", label: "Isolated ownership dilution", basis: "Basic shares, offering only" },
+  { value: "$275m", label: "Revolving credit commitment", basis: "August 2025" },
+];
+
+const financingChronology = [
+  { month: "July", events: [
+    { date: "2025-07-09", day: "9 July", event: "Defense transaction agreement took effect" },
+    { date: "2025-07-15", day: "15 July", event: "Apple supply agreement announced" },
+    { date: "2025-07-16", day: "16 July", event: "Common stock offering priced" },
+  ] },
+  { month: "August", events: [
+    { date: "2025-08-25", day: "25 August", event: "Revolving credit facility signed" },
+    { date: "2025-08-26", day: "26 August", event: "Construction financing commitment expired undrawn" },
+  ] },
+] as const;
+
+const financingRoutes = ["Common equity", "Construction debt", "Equity and construction debt"] as const;
+
+const financingComparison = [
+  { criterion: "Ownership dilution", terms: ["7.68% isolated", "None under a debt-only route", "Could be lower with a smaller offering"] },
+  { criterion: "Debt service during construction", terms: ["None on the equity proceeds", "Would depend on undisclosed terms", "Would depend on terms for the debt portion"] },
+  { criterion: "Availability of capital", terms: ["Cash at the offering close", "Would depend on draw conditions", "Equity at closing, debt subject to draw conditions"] },
+  { criterion: "Exposure to commissioning delays", terms: ["A delay extends the funding period", "A delay could affect draws and repayment", "A delay could affect the debt portion"] },
+  { criterion: "Recourse to corporate assets", terms: ["None from the equity offering", "Terms undisclosed. Project-level recourse was permitted.", "Terms for the debt portion undisclosed"] },
+  { criterion: "Funding flexibility", terms: ["No lender draw conditions", "Would depend on lender draw conditions", "Debt portion subject to lender conditions"] },
+] as const;
+
+function sourceLink(source: keyof typeof sourceLinks, text: string) {
+  return <a href={sourceLinks[source].href} target="_blank" rel="noopener noreferrer">{text}</a>;
+}
+
 function Exhibit({ n, kicker, title, units, note, children }: {
-  n: string;
-  kicker: string;
+  n?: string;
+  kicker?: string;
   title: string;
   units: string;
   note: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <figure className="my-10 border-t-2 border-paper-foreground pt-4">
+    <figure className={styles.exhibit}>
       <figcaption>
-        <span className="block font-display text-[0.8125rem] font-medium text-paper-muted">Exhibit {n} / {kicker}</span>
-        <h3 className="mt-2 font-display text-lg font-semibold leading-7 sm:text-xl">{title}</h3>
-        <p className="mt-1 font-display text-sm text-paper-muted">{units}</p>
+        {n && <span className={styles.exhibitNumber}>Exhibit {n} / {kicker}</span>}
+        <h3>{title}</h3>
+        <p>{units}</p>
       </figcaption>
-      <div className="mt-5">{children}</div>
-      <p className="mt-4 border-t border-paper-border pt-3 font-display text-xs leading-5 text-paper-muted">{note}</p>
+      <div className={styles.exhibitBody}>{children}</div>
+      <p className={styles.sourceNote}>{note}</p>
     </figure>
   );
 }
 
-function StatusTag({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
+const exhibitAmount = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+
+function ComparisonBars({ rows }: {
+  rows: readonly { label: string; amount: number; emphasized?: boolean }[];
+}) {
+  const scale = Math.max(...rows.map(({ amount }) => amount));
   return (
-    <span
-      className={`inline-block whitespace-nowrap rounded-sm border px-1.5 py-px font-display text-[0.6875rem] font-semibold leading-5 ${
-        muted ? "border-dashed border-paper-muted text-paper-muted" : "border-paper-foreground text-paper-foreground"
-      }`}
-    >
-      {children}
-    </span>
+    <dl className={styles.comparisonBars}>
+      {rows.map(({ label, amount, emphasized }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd className="tnum">${exhibitAmount.format(amount)}m</dd>
+          <dd className={styles.barTrack} aria-hidden="true">
+            <span data-emphasized={emphasized ? "" : undefined} style={{ width: `${amount / scale * 100}%` }} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function RevolverComposition() {
+  const commitment = 275;
+  const capacity = 203;
+  const lettersOfCredit = commitment - capacity;
+  return (
+    <div>
+      <p className={styles.revolverTotal}><strong className="tnum">${commitment}m</strong> total commitment</p>
+      <div className={styles.compositionBar} aria-hidden="true">
+        <span style={{ flexBasis: `${lettersOfCredit / commitment * 100}%` }} />
+        <span style={{ flexBasis: `${capacity / commitment * 100}%` }} />
+      </div>
+      <dl className={styles.compositionLegend}>
+        <div>
+          <dt>Implied letters of credit</dt>
+          <dd className="tnum">About ${lettersOfCredit}m</dd>
+        </div>
+        <div>
+          <dt>Remaining borrowing capacity</dt>
+          <dd className="tnum">${capacity}m</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+function FinancingChronology() {
+  return (
+    <div className={styles.chronology}>
+      {financingChronology.map(({ month, events }) => (
+        <div key={month}>
+          <h4>{month}</h4>
+          <ol role="list">
+            {events.map(({ date, day, event }) => (
+              <li key={date}>
+                <time className="tnum" dateTime={date}>{day}</time>
+                <span>{event}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function FinancingMatrix() {
+  return (
+    <table className={styles.matrix} role="table">
+      <caption className="sr-only">Comparison by financing criterion and route</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Criterion</th>
+          {financingRoutes.map((route, index) => (
+            <th key={route} id={`route-${index}`} scope="col" role="columnheader">{route}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {financingComparison.map(({ criterion, terms }, rowIndex) => (
+          <tr key={criterion} role="row">
+            <th id={`criterion-${rowIndex}`} scope="row" role="rowheader">{criterion}</th>
+            {terms.map((term, columnIndex) => (
+              <td key={financingRoutes[columnIndex]} headers={`criterion-${rowIndex} route-${columnIndex}`} role="cell">
+                <span aria-hidden="true" className={styles.matrixMobileLabel}>{financingRoutes[columnIndex]}</span>
+                {term}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
 function KeyFiguresTable() {
   return (
     <>
-      <div className="hidden border-y border-paper-border md:block">
-        <table className="w-full table-fixed border-collapse font-display text-sm leading-6">
-          <caption className="sr-only">Key figures for MP Materials&rsquo; 10X financing, by status, each at the date shown</caption>
-          <thead>
-            <tr>
-              <th scope="col" className="w-[22%] p-3 text-left font-semibold">Status</th>
-              <th scope="col" className="w-[38%] p-3 text-left font-semibold">Item</th>
-              <th scope="col" className="w-[16%] p-3 text-left font-semibold">Amount</th>
-              <th scope="col" className="w-[24%] p-3 text-left font-semibold">Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            {keyFigures.map((r) => (
-              <tr key={r.item}>
-                <td className="border-t border-paper-border p-3 align-top">
-                  <StatusTag muted={quietStatuses.includes(r.status)}>{r.status}</StatusTag>
-                </td>
-                <th scope="row" className="border-t border-paper-border p-3 text-left align-top font-normal">{r.item}</th>
-                <td className="tnum border-t border-paper-border p-3 align-top font-semibold">{r.amount}</td>
-                <td className="border-t border-paper-border p-3 align-top">{r.date}</td>
+      <table className={styles.keyTable}>
+        <caption className="sr-only">Key figures for MP Materials&rsquo; 10X financing, by status, each at the date shown</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item and status</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+        {keyFigureGroups.map(({ title, rows }) => (
+          <tbody key={title} aria-label={title}>
+            <tr><th colSpan={3} scope="rowgroup" className={styles.groupLabel}>{title}</th></tr>
+            {rows.map(({ status, item, amount, date }) => (
+              <tr key={item}>
+                <th scope="row">{item}<span className={styles.evidenceType}>{status}</span></th>
+                <td className="tnum font-semibold">{amount}</td>
+                <td>{date}</td>
               </tr>
             ))}
           </tbody>
-        </table>
-      </div>
-      <ul className="space-y-5 md:hidden">
-        {keyFigures.map((r) => (
-          <li key={r.item} className="border-t border-paper-border pt-3 font-display text-sm leading-6">
-            <StatusTag muted={quietStatuses.includes(r.status)}>{r.status}</StatusTag>
-            <span className="tnum mt-2 block text-base font-semibold">{r.amount}</span>
-            <span className="mt-1 block">{r.item}</span>
-            <span className="mt-1 block text-xs leading-5 text-paper-muted">{r.date}</span>
-          </li>
         ))}
-      </ul>
+      </table>
+      <div className={styles.keyList}>
+        {keyFigureGroups.map(({ title, rows }) => (
+          <div key={title}>
+            <h4 className={styles.groupLabel}>{title}</h4>
+            <dl>
+              {rows.map(({ status, item, amount, date }) => (
+                <div key={item}>
+                  <dt>{item}</dt>
+                  <dd className="tnum font-semibold">{amount}</dd>
+                  <dd className={styles.evidenceType}>{status} · {date}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
     </>
   );
 }
+
 
 export default function MpMaterials10xFinancing() {
   const jsonLd = researchReportJsonLd({
@@ -242,36 +360,49 @@ export default function MpMaterials10xFinancing() {
         </Container>
       </section>
 
-      <section className="bg-paper text-paper-foreground">
-        <Container width="wide" className="py-12 sm:py-16">
-          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+      <section className={`bg-paper text-paper-foreground ${styles.edition}`}>
+        <Container width="wide" className="border-b border-paper-border">
+          <dl className={styles.metrics} aria-label="Financing figures">
+            {headlineFigures.map(({ label, value, basis }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd className="tnum">{value}</dd>
+                <dd className={styles.metricBasis}>{basis}</dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+        <Container width="wide" className="py-10 sm:py-16">
+          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 xl:gap-24">
             <article className="min-w-0 max-w-4xl">
               <section className="border-b border-paper-border pb-10" aria-labelledby="summary-heading">
-                <h2 id="summary-heading" className="article-h2 mt-3">Executive summary</h2>
+                <h2 id="summary-heading" className="article-h2">Executive summary</h2>
                 <p className="mt-5 font-display text-lg leading-8">
                   In July 2025, MP Materials agreed with the U.S. Department of Defense to build 10X, a second domestic rare-earth magnet plant, at an estimated $1.25 billion through start-up, and sold common stock in a public offering. A joint JPMorgan and Goldman Sachs construction commitment, originally of at least $1 billion, expired undrawn on 26 August 2025. MP had signed a separate $275 million revolving credit facility the day before.
                 </p>
                 <p className={body}>
                   The question for a chief financial officer or credit committee in MP&rsquo;s position is when equity-first financing serves a construction program better than committed construction debt. Stratellar&rsquo;s assessment rests on the absence of fixed charges before 10X earns operating receipts, not on equity being the cheaper source of capital. Stratellar does not rank the two routes&rsquo; cost of capital, because the terms of the alternative were never disclosed. Filings through 6 November 2026 show how the choice has performed so far.
                 </p>
-                <h3 className="mt-8 font-display text-[0.8125rem] font-medium text-paper-muted">Five findings</h3>
-                <ol className="mt-3 divide-y divide-paper-border border-y border-paper-border font-display">
-                  {findings.map((f, i) => (
-                    <li key={f.id} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2 py-3">
-                      <span className="text-sm font-semibold leading-6 text-paper-muted">{i + 1}</span>
-                      <span>
-                        <a href={`#${f.id}`} className="text-base font-semibold leading-6 text-paper-foreground underline decoration-paper-border decoration-2 underline-offset-4 hover:decoration-paper-accent">
-                          {f.title}
-                        </a>
-                        <span className="mt-1 block text-sm leading-6 text-paper-muted">{f.line}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
+                <nav className={styles.summaryContents} aria-labelledby="findings-heading">
+                  <h3 id="findings-heading" className="font-display text-sm font-semibold">Five findings</h3>
+                  <ol role="list" className="mt-3 divide-y divide-paper-border border-t border-paper-border font-display">
+                    {findings.map((f, i) => (
+                      <li key={f.id} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2 py-3">
+                        <span aria-hidden="true" className="tnum text-sm font-semibold leading-6 text-paper-accent">{i + 1}</span>
+                        <span>
+                          <a href={`#${f.id}`} className="text-base font-semibold leading-6 text-paper-foreground underline decoration-border-strong underline-offset-4 hover:text-paper-accent">
+                            {f.title}
+                          </a>
+                          <span className="mt-1 block text-sm leading-6 text-paper-muted">{f.line}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
               </section>
 
-              <section id="decision" className="scroll-mt-28 border-b border-paper-border py-10">
-                <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 1</p>
+              <section id="decision" className={styles.finding}>
+                <p className={styles.findingNumber}>Finding 1</p>
                 <h2 className="article-h2 mt-2">Equity gave MP greater financing flexibility during construction</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   The Defense transaction agreement put development of 10X through start-up at an estimated $1.25 billion. It required MP to hold a binding commitment for cash, lines of credit, or other debt financing of at least $1 billion, with at least $650 million allocated to 10X construction, at or before the closing, which the agreement scheduled for 11 July 2025. The executed commitment letter was required on the effective date, 9 July 2025. The agreement also committed up to $600 million of MP&rsquo;s existing cash to specified uses, and it required MP to seek at least $350 million of incremental net financing within 45 days of the closing, with a Defense preferred-stock backstop for any shortfall.
@@ -279,24 +410,41 @@ export default function MpMaterials10xFinancing() {
                 <p className={body}>
                   The offering priced on 16 July 2025 at $55 a share, and the underwriters paid $53.35. MP issued 13,590,908 shares, including the underwriters&rsquo; option, for gross proceeds of approximately $747.5 million (Stratellar derivation from the share count and price) and $724.2 million of net proceeds after an underwriting discount of $22.4 million and other expenses. That capital carries no repayment date and no scheduled debt service, and no lender condition governs its use, although the Defense agreement directs part of it to specified uses unless Defense consents (§6.01(g)). Its cost is ownership: existing holders&rsquo; share fell by 7.68% on an isolated basis, because the offering raised the share count by 8.31% (Stratellar calculation, holding all other share movements fixed).
                 </p>
+                <Exhibit
+                  title="The offering exceeded the $350 million financing threshold"
+                  units="US dollars in millions, on a common scale from zero"
+                  note={<>The $350 million was the minimum incremental net financing MP was required to seek. The allocation of offering proceeds to 10X remains undisclosed. See the {sourceLink("transaction", "transaction agreement §6.01(a)–(b)")} and {sourceLink("annualFiling", "2025 Form 10-K, Note 18")}.</>}
+                >
+                  <ComparisonBars rows={[
+                    { label: "Minimum incremental net financing sought", amount: 350 },
+                    { label: "Net common equity proceeds", amount: 724.2, emphasized: true },
+                  ]} />
+                </Exhibit>
                 <p className={body}>
                   When MP priced, it knew the cost estimate, the Defense support, and the raise requirement, and it knew that operating payments under the offtake begin only after commercial operation. On 15 July 2025, the day before pricing, it announced a supply agreement with Apple for magnets from its Fort Worth plant and recycling at Mountain Pass, a project separate from 10X. The record does not establish how much of the offering&rsquo;s demand or price reflected Apple, Defense, or other factors. Without the debt terms, Stratellar&rsquo;s assessment is that the larger equity raise was a reasonable decision on the July 2025 record for a company that could sell shares at an acceptable price.
                 </p>
               </section>
 
-              <section id="commitment" className="scroll-mt-28 border-b border-paper-border py-10">
-                <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 2</p>
+              <section id="commitment" className={styles.finding}>
+                <p className={styles.findingNumber}>Finding 2</p>
                 <h2 className="article-h2 mt-2">MP held a construction financing commitment and let it expire undrawn</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   The joint commitment of at least $1 billion was a conditional promise to lend, and it never funded. It supported the closing. The offering and the revolver then reduced it dollar for dollar, and MP disclosed that it expired undrawn on its own terms on 26 August 2025. The transaction agreement provided for reductions of that kind. MP incurred and expensed $7.4 million of nonrefundable commitment and structuring fees, the price of a closing-date option on construction finance that it did not exercise.
                 </p>
+                <Exhibit
+                  title="Equity pricing and revolver signing preceded the undrawn expiry"
+                  units="July–August 2025"
+                  note={<>Dates are from the {sourceLink("transaction", "Defense transaction agreement")}, the {sourceLink("apple8k", "Apple Form 8-K")}, the {sourceLink("prospectus", "prospectus supplement")}, the {sourceLink("revolver8k", "revolver Form 8-K")} and {sourceLink("annualFiling", "2025 Form 10-K, Note 3")}.</>}
+                >
+                  <FinancingChronology />
+                </Exhibit>
                 <p className={body}>
                   The record supports the ordinary sequence for a sponsor with access to the equity market: a committed facility secured the closing, and the offering and then the revolver reduced it until it expired. MP&rsquo;s own disclosure attributes the expiry to those reductions, so the explanation that the banks declined to fund is poorly supported. JPMorgan and Goldman Sachs were joint providers of the commitment and joint lead bookrunners of the offering, with Morgan Stanley as bookrunner, and JPMorgan is administrative agent of the revolver. The filings do not split the fees among the banks. J.P. Morgan&rsquo;s own account describes it as MP&rsquo;s sole financial adviser on the Defense transaction; MP&rsquo;s filings do not confirm that description.
                 </p>
                 <Exhibit
                   n="01"
                   kicker="Key figures by status"
-                  title="The package holds four separate instruments, none of them a construction loan sized to the plant"
+                  title="Cash, credit capacity and conditional funding"
                   units="US dollars as reported or derived; each row is a separate instrument, balance, or legal position at the date shown"
                   note={<>No row should be added to another. The $203 million of borrowing capacity and the $128 million of unused letter-of-credit capacity sat inside the same $275 million facility, and the $110.9 million of receipts was already reflected in the consolidated balance at 30 September 2026, which served the whole company. Letters of credit outstanding are implied by the commitment less remaining capacity. The 10-K dates the preferred-stock purchase to 10 July 2025, as part of the closing, which the agreement scheduled for 11 July 2025. Sources: transaction agreement §§2.05, 2.07(a)(iv); offtake agreement §§1.2, 6.2; credit agreement §1.01; MP Materials 2025 Form 10-K, Notes 3 and 18; Form 10-Q for the quarter ended 30 September 2026, balance sheet, MD&amp;A, and Notes 8, 13, 15, and 21; Texas Governor&rsquo;s announcement.</>}
                 >
@@ -307,26 +455,43 @@ export default function MpMaterials10xFinancing() {
                 </p>
               </section>
 
-              <section id="revolver" className="scroll-mt-28 border-b border-paper-border py-10">
-                <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 3</p>
+              <section id="revolver" className={styles.finding}>
+                <p className={styles.findingNumber}>Finding 3</p>
                 <h2 className="article-h2 mt-2">The revolver supplies liquidity subject to its draw conditions</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   MP signed the $275 million general corporate facility, with a $200 million letter-of-credit sublimit, on 25 August 2025. Its terms do not dedicate it to construction, and it matures on the fifth anniversary of its effective date, which MP reported as 25 August 2030. Its use moved toward letters of credit through 2026. At 31 December 2025, MP had $235 million available, implying about $40 million of letters of credit. At 30 September 2026, it had no loans outstanding and $203 million of remaining borrowing capacity, implying about $72 million of letters of credit, and it reported compliance with the applicable financial covenant.
                 </p>
+                <Exhibit
+                  title="Letters of credit accounted for all outstanding revolver use"
+                  units="US dollars in millions, at 30 September 2026"
+                  note={<>There were no loans outstanding. Letters of credit are implied by the $275 million commitment less remaining borrowing capacity and outstanding loans. The $200 million letter-of-credit sublimit sits within the facility. New credit is subject to the agreement’s draw conditions. See the {sourceLink("quarterlyFiling", "September 2026 Form 10-Q, Note 8")} and {sourceLink("creditAgreement", "credit agreement §§1.01 and 4.02")}.</>}
+                >
+                  <RevolverComposition />
+                </Exhibit>
                 <p className={body}>
                   Every new loan, and every new, renewed, or increased letter of credit, requires that no Default exist and that MP&rsquo;s representations remain true, including the representation that no material adverse effect has occurred (§4.02). On Stratellar&rsquo;s reading, an actual suspension or release of a Defense payment obligation would be a Default under the credit agreement&rsquo;s Defense cross-default (§8.01(m)). Events that increase MP&rsquo;s need to borrow could therefore also restrict its access to new loans. A commissioning overrun could also reach the facility through the material-adverse-effect representation or, if it became an uncured material breach of MP&rsquo;s material construction obligations to Defense, through the same cross-default.
                 </p>
                 <p className={body}>
-                  A Default and an Event of Default are different states. While a Default exists, the conditions to new credit are not met; lender remedies come only with an Event of Default. Under clause (i) of the Defense cross-default, that follows if the suspension or release continues for 60 days, or for 90 days if MP certifies unrestricted cash and Cash Equivalents of at least 125% of the commitments, which at $275 million is $343.75 million; clauses (ii) and (iii), which cover a default that permits termination once the Defense agreement&rsquo;s own grace or cure period has run, and a Defense agreement ceasing to be in full force and effect or being disaffirmed in writing, add no further grace period. The Administrative Agent may then act, and at the request of the Required Lenders it must (§8.02). These readings are Stratellar&rsquo;s interpretation of the filed text and are subject to legal review. Whether an unexercised right to suspend, or a late payment, is itself a Default that would leave those conditions unmet is a question for counsel. Outside a Default, the facility remains useful for letters of credit and ordinary liquidity, and §6.11 also permits capital expenditures, but at its size the construction would be funded mainly from cash MP already holds or from new capital.
+                  A Default and an Event of Default are different states. While a Default exists, the conditions to new credit are not met; lender remedies come only with an Event of Default. Under clause (i) of the Defense cross-default, that follows if the suspension or release continues for 60 days, or for 90 days if MP certifies unrestricted cash and Cash Equivalents of at least 125% of the commitments, which at $275 million is $343.75 million; clauses (ii) and (iii), which cover a default that permits termination once the Defense agreement&rsquo;s own grace or cure period has run, and a Defense agreement ceasing to be in full force and effect or being disaffirmed in writing, add no further grace period. The Administrative Agent may then act, and at the request of the Required Lenders it must (§8.02).
+                </p>
+                <p className={body}>
+                  These readings are Stratellar&rsquo;s interpretation of the filed text and are subject to legal review. Whether an unexercised right to suspend, or a late payment, is itself a Default that would leave those conditions unmet is a question for counsel. Outside a Default, the facility remains useful for letters of credit and ordinary liquidity, and §6.11 also permits capital expenditures, but at its size the construction would be funded mainly from cash MP already holds or from new capital.
                 </p>
               </section>
 
-              <section id="debt" className="scroll-mt-28 border-b border-paper-border py-10">
-                <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 4</p>
+              <section id="debt" className={styles.finding}>
+                <p className={styles.findingNumber}>Finding 4</p>
                 <h2 className="article-h2 mt-2">Construction debt could have been preferable on terms the public record does not show</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   Debt would have preserved existing holders&rsquo; ownership and provided a dedicated source of construction funding. Its strongest form would lend against a credible cost schedule, let MP draw as bills fell due, defer principal until the plant produced and collected enough cash to pay it, and limit recourse to the project company, as the transaction agreement permitted. Equity would also have lost its advantage had the offering required materially more dilution for the same cash. The commitment&rsquo;s rate, fees, maturity, repayment schedule, draw and completion conditions, security, and guarantees were never filed.
                 </p>
+                <Exhibit
+                  title="Financing alternatives on the July 2025 record"
+                  units="Qualitative comparison of equity and construction debt"
+                  note={<>Stratellar assessment. The commitment’s pricing, repayment schedule, recourse and draw conditions remained undisclosed. The availability of a combined route on acceptable terms is also unknown. The general corporate revolver is assessed separately. See the {sourceLink("transaction", "transaction agreement §2.05")}, the {sourceLink("prospectus", "prospectus supplement")}, the {sourceLink("underwriting", "underwriting agreement, Schedules A and B")} and {sourceLink("annualFiling", "2025 Form 10-K, Notes 3 and 18")}.</>}
+                >
+                  <FinancingMatrix />
+                </Exhibit>
                 <p className={body}>
                   The decisive term is the first principal payment. Under the offtake, the first facilitation payment falls in the quarter after commercial operation. A facility whose amortization began a year before commercial operation would have turned a construction delay into a refinancing problem. A facility whose amortization waited for the first full year of offtake receipts, with draw conditions that tolerated a slipped commissioning date, would have let MP fund construction without issuing new shares. The record does not show which of these MP was offered, or whether keeping part of the commitment alongside a smaller offering was available on acceptable terms.
                 </p>
@@ -335,12 +500,22 @@ export default function MpMaterials10xFinancing() {
                 </p>
               </section>
 
-              <section id="tests" className="scroll-mt-28 border-b border-paper-border py-10">
-                <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 5</p>
+              <section id="tests" className={styles.finding}>
+                <p className={styles.findingNumber}>Finding 5</p>
                 <h2 className="article-h2 mt-2">The adequacy of MP&rsquo;s construction funding depends on remaining expenditure, available cash, and compliance with its financial covenants</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   The build period ran through the balance sheet. Consolidated cash and short-term investments fell from $1,830.3 million at 31 December 2025 to $1.338 billion at 30 September 2026, a decline of $492.4 million (Stratellar calculation). Over those nine months, MP spent $420.3 million on property, plant, and equipment across all its operations and received $110.9 million of price-protection payments from Defense. These are company-wide figures. They cannot be read as 10X spending, and they do not establish a 10X funding gap. In its 6 November 2026 filing, MP said it expected to invest more than $1.25 billion in 10X and to begin commissioning in 2028, and it guided to 2026 capital expenditure of $500 million to $600 million, net of awards.
                 </p>
+                <Exhibit
+                  title="Consolidated liquid assets fell by $492.4 million"
+                  units="Cash, cash equivalents and short-term investments, US dollars in millions, on a common scale from zero"
+                  note={<>Both balances cover the entire company. Stratellar calculated the decline from the {sourceLink("quarterlyFiling", "consolidated balance sheets in the September 2026 Form 10-Q")}.</>}
+                >
+                  <ComparisonBars rows={[
+                    { label: "31 December 2025", amount: 1830.3 },
+                    { label: "30 September 2026", amount: 1337.9, emphasized: true },
+                  ]} />
+                </Exhibit>
                 <p className={body}>
                   Until the covenant trigger, MP must hold at least $500 million of unrestricted cash and Cash Equivalents at each quarter-end, and a shortfall is an immediate Event of Default with no grace period or equity cure in the filed text. The trigger falls at the earlier of a compliance certificate showing at least $400 million of Consolidated EBITDA and delivery of the financial statements for the quarter ending 30 June 2027, which on ordinary filing timing places it by 14 August 2027 or, because that date is a Saturday, the next Business Day (§1.07). The first leverage test, at 4.00 times, then applies at the 30 September 2027 quarter-end, with a coverage test at 3.00 times.
                 </p>
@@ -354,15 +529,15 @@ export default function MpMaterials10xFinancing() {
                   units="Dates as stated in each source; each entry is labeled by the kind of evidence behind it"
                   note={<>&ldquo;Stratellar reading&rdquo; entries are Stratellar&rsquo;s plain reading of the filed text, subject to legal review, and are not legal advice. &ldquo;Stratellar screen&rdquo; entries are break-even arithmetic on reported figures; they measure neither headroom nor compliance and forecast no results. &ldquo;Issuer expectation&rdquo; entries are MP&rsquo;s plans and may move. Sources: credit agreement §§1.01, 6.01(b), 7.11; offtake agreement §6.2; Form 10-Q for the quarter ended 30 September 2026, MD&amp;A and Note 8.</>}
                 >
-                  <ol className="border-l border-paper-border font-display">
+                  <ol role="list" className={styles.calendar}>
                     {calendar.map((c) => (
-                      <li key={c.date + c.event} className="relative grid gap-x-4 gap-y-1 py-2.5 pl-5 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
-                        <span aria-hidden="true" className={`absolute -left-[5px] top-[1.05rem] h-2.5 w-2.5 rounded-full border border-paper-foreground ${c.date === "By mid-August 2027" ? "bg-paper-accent" : "bg-paper"}`} />
-                        <span className={`text-sm leading-6 ${c.date === "By mid-August 2027" ? "font-semibold text-paper-accent" : "font-semibold"}`}>{c.date}</span>
-                        <span className="text-sm leading-6">
-                          {c.event}{" "}
-                          <StatusTag muted={quietStatuses.includes(c.kind)}>{c.kind}</StatusTag>
-                        </span>
+                      <li key={c.date} data-milestone={c.milestone ? "" : undefined}>
+                        <span className={styles.calendarDate}>{c.date}</span>
+                        <div>
+                          {c.milestone && <strong className={styles.milestone}>{c.milestone}</strong>}
+                          <p>{c.event}</p>
+                          <span className={styles.evidenceType}>{c.kind}</span>
+                        </div>
                       </li>
                     ))}
                   </ol>
@@ -388,7 +563,7 @@ export default function MpMaterials10xFinancing() {
                 </p>
                 <h3 className="mt-8 font-display text-base font-semibold">Selected original sources</h3>
                 <ul className="mt-3 space-y-2 font-display text-sm leading-7">
-                  {sourceLinks.map((src) => (
+                  {Object.values(sourceLinks).map((src) => (
                     <li key={src.href}>
                       <a href={src.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-paper-accent underline decoration-2 underline-offset-4 hover:text-paper-foreground">
                         {src.label}
@@ -402,9 +577,13 @@ export default function MpMaterials10xFinancing() {
               </section>
             </article>
 
-            <aside className="lg:sticky lg:top-32">
-              <h2 className="font-display text-[0.8125rem] font-medium text-paper-muted">Downloads</h2>
-              <ul className="mt-4 space-y-5 border-l border-paper-border pl-4 font-display">
+            <aside className={styles.rail} aria-label="Article navigation and downloads">
+              <PageContents
+                items={findings.map(({ id, label }) => ({ href: `#${id}`, label }))}
+                className={styles.railContents}
+              />
+              <h2 className="font-display text-sm font-semibold">Downloads</h2>
+              <ul className="mt-3 space-y-3 font-display text-sm">
                 {downloads.map((file) => (
                   <li key={file.url}>
                     <a href={file.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-paper-accent underline decoration-2 underline-offset-4 hover:text-paper-foreground">{file.name}</a>
