@@ -1,0 +1,267 @@
+{
+  "cutoff": "6 November 2026",
+  "filings_reviewed_through": "30 November 2026",
+  "observation": "30 September 2026",
+  "slides": {
+    "2": {
+      "kind": "executive",
+      "figures": [
+        {
+          "value": "$724.2m",
+          "label": "Net common equity proceeds",
+          "basis": "July 2025 offering"
+        },
+        {
+          "value": "7.68%",
+          "label": "Isolated ownership dilution",
+          "basis": "Basic shares, offering only"
+        },
+        {
+          "value": "$275m",
+          "label": "Revolving credit commitment",
+          "basis": "Signed 25 August 2025"
+        }
+      ],
+      "copy": "By raising permanent capital in July 2025, MP avoided scheduled debt service on the equity proceeds during construction. The revolving facility provides additional liquidity, subject to its contractual draw conditions.",
+      "closing": "Construction debt could have preserved shareholder ownership if its repayment schedule, recourse, pricing, and draw conditions were compatible with the project."
+    },
+    "4": {
+      "kind": "role-patch",
+      "accentOrg": "JPMorgan",
+      "note": "J.P. Morgan describes itself as sole financial adviser on the Defense transaction (J.P. Morgan article, S15)."
+    },
+    "5": {
+      "kind": "instrument-panels",
+      "copy": "The revolver serves general corporate purposes. Public filings provide no allocation of the company's available cash to 10X.",
+      "panels": [
+        {
+          "title": "Cash received",
+          "date": "July 2025",
+          "items": [
+            {
+              "value": "$724.2m",
+              "label": "Net common equity"
+            },
+            {
+              "value": "$400m",
+              "label": "Defense preferred equity"
+            }
+          ]
+        },
+        {
+          "title": "Credit facility",
+          "date": "At 30 September 2026",
+          "items": [
+            {
+              "value": "$275m",
+              "label": "Revolving credit commitment"
+            },
+            {
+              "value": "$203m",
+              "label": "Remaining borrowing capacity"
+            },
+            {
+              "value": "~$72m",
+              "label": "Implied letters of credit"
+            }
+          ]
+        }
+      ]
+    },
+    "7": {
+      "kind": "alternatives-matrix",
+      "copy": "Equity reduced exposure to scheduled debt service and lender draw conditions. Construction debt could have preserved ownership, subject to its financing terms and the project's ability to service the debt.",
+      "columns": [
+        "Common equity",
+        "Committed construction debt",
+        "Equity and construction debt"
+      ],
+      "rows": [
+        [
+          "Ownership dilution",
+          "7.68% isolated",
+          "None",
+          "Lower than equity alone"
+        ],
+        [
+          "Construction-period debt service",
+          "None",
+          "Depends on financing terms; undisclosed",
+          "On the debt portion; terms undisclosed"
+        ],
+        [
+          "Availability of committed capital",
+          "Cash at closing",
+          "Subject to draw conditions",
+          "Equity at closing; debt subject to draw conditions"
+        ],
+        [
+          "Exposure to commissioning delays",
+          "Extends the funding period",
+          "Can affect draws and repayment; terms undisclosed",
+          "Affects the debt portion"
+        ],
+        [
+          "Recourse to corporate assets",
+          "None",
+          "Undisclosed; project-level recourse was permitted",
+          "Undisclosed for the debt portion"
+        ],
+        [
+          "Funding flexibility",
+          "No lender draw conditions",
+          "Lender conditions on draws; undisclosed",
+          "Partly subject to lender conditions"
+        ]
+      ],
+      "footnote": "Undisclosed: the original commitment's pricing, repayment schedule, recourse and draw conditions were not filed."
+    },
+    "9": {
+      "kind": "stage-sequence",
+      "copy": "Under the Defense offtake agreement, facilitation payments begin in the quarter following commercial operation. A delayed start therefore extends the construction funding period.",
+      "stages": [
+        {
+          "stage": "Construction",
+          "when": "Spring 2026",
+          "status": "Construction began",
+          "state": "reported"
+        },
+        {
+          "stage": "Commissioning",
+          "when": "2028",
+          "status": "Expected start of commissioning",
+          "state": "expected"
+        },
+        {
+          "stage": "Commercial operation",
+          "when": "Not disclosed",
+          "status": "Commercial Operation Date",
+          "state": "undisclosed"
+        },
+        {
+          "stage": "First contractual facilitation payment",
+          "when": "Following quarter",
+          "status": "First scheduled facilitation payment",
+          "state": "contractual"
+        }
+      ],
+      "legend": "Reported by MP (S19 Note 1) · expected by management (S19 MD&A) · contractual term (S03 §6.2)"
+    },
+    "13": {
+      "kind": "covenant-timeline",
+      "copy": "The earlier delivery of a qualifying EBITDA certificate may accelerate the covenant transition. The convertible notes may also bring forward revolver maturity, subject to the agreement's exceptions.",
+      "milestones": [
+        {
+          "when": "Before trigger",
+          "label": "$500m minimum unrestricted cash and Cash Equivalents at quarter-end",
+          "kind": "floor"
+        },
+        {
+          "when": "August 2027",
+          "label": "Expected covenant transition under ordinary reporting timing, absent an earlier trigger",
+          "kind": "expected"
+        },
+        {
+          "when": "September 2027",
+          "label": "Expected first leverage and interest-coverage testing period",
+          "kind": "expected"
+        },
+        {
+          "when": "November 2029",
+          "label": "Potential accelerated maturity",
+          "kind": "conditional"
+        },
+        {
+          "when": "March 2030",
+          "label": "Convertible notes mature",
+          "kind": "contractual"
+        },
+        {
+          "when": "August 2030",
+          "label": "Scheduled revolver maturity",
+          "kind": "contractual"
+        }
+      ],
+      "phases": [
+        {
+          "label": "Cash floor",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "label": "Leverage ≤ 4.00× and interest coverage ≥ 3.00×",
+          "from": 1,
+          "to": 5
+        }
+      ]
+    },
+    "14": {
+      "kind": "two-figures",
+      "copy": "The credit agreement caps the cash deducted from indebtedness at 50% or 100% of covenant EBITDA. The resulting calculations illustrate the sensitivity of the leverage requirement to which cap applies.",
+      "figures": [
+        {
+          "value": "$232m",
+          "label": "Cash deduction capped at 50% of covenant EBITDA",
+          "formula": "Debt ÷ 4.5"
+        },
+        {
+          "value": "$209m",
+          "label": "Cash deduction capped at 100% of covenant EBITDA",
+          "formula": "Debt ÷ 5.0"
+        }
+      ],
+      "assumptions": [
+        "~$1.043bn debt principal plus equipment notes, at 30 September 2026",
+        "4.00× maximum total leverage ratio",
+        "Eligible cash reaches the cap; trigger-date EBITDA no higher than in the test period"
+      ],
+      "qualification": "Actual covenant EBITDA, eligible cash, and compliance certificates are undisclosed. The applicable cash-netting provision remains subject to legal review."
+    },
+    "15": {
+      "kind": "input-grid",
+      "copy": "Management needs a quarterly funding schedule through commissioning and the initial production ramp. A projected liquidity shortfall or covenant breach would warrant additional financing or amendments before it materializes.",
+      "inputs": [
+        "Remaining construction and commissioning expenditure",
+        "Cash available for permitted project uses",
+        "Timing of government and customer receipts",
+        "Covenant compliance and access to committed credit"
+      ],
+      "note": "Before the covenant transition, the revolving facility requires at least $500 million of unrestricted cash and Cash Equivalents at each quarter-end."
+    },
+    "16": {
+      "kind": "principles",
+      "principles": [
+        [
+          "Fund the construction period",
+          "Arrange sufficient capital against a realistic expenditure schedule, including commissioning and ramp-up contingencies."
+        ],
+        [
+          "Align repayment with receipts",
+          "Structure debt service around contracted revenues and the project's capacity to generate cash."
+        ],
+        [
+          "Preserve access to liquidity",
+          "Test financing conditions against construction delays and potential government-contract disputes."
+        ]
+      ],
+      "closing": "MP's access to public equity, government support, and an existing operating business makes its financing structure difficult for earlier-stage sponsors to replicate."
+    },
+    "17": {
+      "kind": "methodology",
+      "paragraphs": [
+        "Stratellar reviewed 20 source documents, principally SEC filings and transaction agreements.",
+        "Financial calculations use reported balances and disclosed contractual terms. The analysis distinguishes the original July 2025 financing decision from subsequent operating and financing developments.",
+        "The claim register holds 79 entries (C01–C79): 77 active, one withdrawn, and one superseded. Each entry records its source, locator, and evidence class.",
+        "SEC filings were reviewed through 30 November 2026. Conference remarks on 3, 9 and 11 November 2026 and the third-quarter presentation and call were not reviewed.",
+        "Contract readings are Stratellar's interpretation of the filed text, subject to legal review, and are not legal advice."
+      ],
+      "outstanding": [
+        "Operative construction commitment terms",
+        "Dated 10X cost-to-complete schedule",
+        "Covenant EBITDA and compliance certificates",
+        "Eligible cash, permitted uses, and expected operating receipts"
+      ],
+      "independence": "Independent research by Stratellar LLC. Not commissioned or reviewed by MP Materials, the Department of Defense, or any bank named in this study. Stratellar is not a registered investment adviser, and this publication is not investment, legal, or financial advice."
+    }
+  }
+}

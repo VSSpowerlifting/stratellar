@@ -10,6 +10,7 @@ const slugs = [
   "antimony-supply-resilience",
   "tungsten-supply-security",
   "second-source-traction-magnets",
+  "mp-materials-10x-financing",
 ] as const;
 
 test("every published research page has a sourced photographic cover", () => {

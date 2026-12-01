@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
-  "contentSha256": "586ea808afaed1c37b91f36f4af06d66d9d650026d087155952500f5eb415086",
+  "contentSha256": "9cddf4e4f5ef60e570f4a9c13d511bb7d4420d81f81f92b6acbd61dffc188cfd",
   "reviewer": "Benjamin Yang",
   "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Founder approved the requested editorial review of the research index institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
+      "notes": "Founder read the revised /research index at b4fd296d: the FI003 featured card and the AS001 card moved into the grid, and approved it on 1 December 2026."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "Founder approval covers the desktop preview review of research index requested in the same checklist; local 1440 px captures were reported clean in PR #312."
+      "notes": "Founder inspected the full-page desktop render (1440 px) of /research from the local build of b4fd296d, with the FI003 feature card and its europium cover."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "Founder approval covers the mobile preview review of research index requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
+      "notes": "Founder inspected the full-page phone render (390 px, 2x) of /research from the local build of b4fd296d."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "Founder approval covers the requested facts and source-link review of research index; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
+      "notes": "Founder confirmed the FI003 card matches the approved report; the card links to /research/mp-materials-10x-financing, category Strategy & Finance, dated 1 December 2026, byline Stratellar."
     }
   },
   "exceptions": []

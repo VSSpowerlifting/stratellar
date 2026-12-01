@@ -1,0 +1,23 @@
+{
+  "identifier": "FI003",
+  "slug": "mp-materials-10x-financing",
+  "title": "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk",
+  "category": "Strategy & Finance",
+  "author": "Stratellar",
+  "publisher": "Stratellar LLC",
+  "version": "1.0",
+  "published": "2026-12-01",
+  "publicationStatus": "release-dated; public on the maintainer's merge",
+  "candidateDate": "2026-12-01",
+  "evidenceCutoff": "2026-11-06",
+  "filingsReviewedThrough": "2026-11-30",
+  "observationDate": "2026-09-30",
+  "assetFolder": "public/research/fi003",
+  "assets": {
+    "report": "/research/fi003/report.pdf",
+    "presentation": "/research/fi003/presentation.pptx",
+    "presentationPdf": "/research/fi003/presentation.pdf",
+    "citation": "/research/fi003/citation.bib",
+    "evidence": "/research/fi003/evidence-register.csv"
+  }
+}

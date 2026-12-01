@@ -37,6 +37,7 @@ test("Research remains accessible on mobile and in the footer", () => {
 
 test("Published research back links use reliable document navigation", () => {
   const articles = [
+    "mp-materials-10x-financing",
     "second-source-traction-magnets",
     "escondida-copper",
     "hemerdon-financing",
@@ -61,12 +62,13 @@ test("Escondida report downloads open separately without changing approved copy"
 
 test("Social previews serve the generated brand cards at their routes", () => {
   // The cards are drawn by `npm run brand:build` and committed; the routes return those files unchanged. The
-  // root `/opengraph-image` stays the default card. All six published studies name their own card.
+  // root `/opengraph-image` stays the default card. All seven published studies name their own card.
   const root = readFileSync("app/opengraph-image.tsx", "utf8");
   assert.match(root, /socialCard\("og-default\.png"\)/);
   assert.match(root, /width: 1200, height: 630/);
   assert.match(root, /contentType = "image\/png"/);
   const studies = [
+    "mp-materials-10x-financing",
     "second-source-traction-magnets",
     "escondida-copper",
     "china-export-control-suspension-extension",

@@ -1,0 +1,199 @@
+{
+  "deck": "public/research/fi003/presentation.pptx",
+  "derived_from": {
+    "path": "research/fi003/presentation/render/FI003_presentation_review_v6_composed.pptx",
+    "sha256": "34322b12a4fd5ebf0f23bfc77327e588ed7cf21f1d5f6c061dec00ef410bbc5f",
+    "render_manifest": "research/fi003/presentation/render/FI003_presentation_review_v6_composed.manifest.json",
+    "render_manifest_status": {
+      "review_gates": "pending-human-review",
+      "publication_authorization": "not-granted"
+    }
+  },
+  "pptx_sha256": "3b1b0d941d12d34a6f1c1bd76bba2a64679a499a36a226a0ffb23615f24ac2fe",
+  "pptx_properties": {
+    "slides_with_title_placeholder": 17,
+    "document_title": "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk",
+    "author": "Stratellar",
+    "company": "Stratellar LLC"
+  },
+  "pdf": "public/research/fi003/presentation.pdf",
+  "pages": 17,
+  "embedded_fonts": [
+    "ABAAAA+Archivo-Bold",
+    "BAAAAA+Spectral-Regular",
+    "BBAAAA+Archivo-Regular",
+    "CAAAAA+Spectral-Regular",
+    "CBAAAA+Archivo-Regular",
+    "DAAAAA+Archivo-Regular",
+    "DBAAAA+Archivo-Regular",
+    "EAAAAA+Archivo-Regular",
+    "EBAAAA+Archivo-Bold",
+    "FAAAAA+Archivo-Bold",
+    "FBAAAA+Archivo-Regular",
+    "GAAAAA+Archivo-Regular",
+    "HAAAAA+Archivo-Regular",
+    "IAAAAA+Archivo-Regular",
+    "JAAAAA+Archivo-Regular",
+    "KAAAAA+Archivo-Bold",
+    "LAAAAA+Archivo-Bold",
+    "MAAAAA+Archivo-Bold",
+    "NAAAAA+Archivo-Regular",
+    "OAAAAA+Archivo-Bold",
+    "PAAAAA+Archivo-Regular",
+    "QAAAAA+Archivo-Regular",
+    "RAAAAA+Archivo-Bold",
+    "SAAAAA+Archivo-Bold",
+    "TAAAAA+Archivo-Regular",
+    "UAAAAA+Archivo-Regular",
+    "VAAAAA+Archivo-Regular",
+    "WAAAAA+Archivo-Bold",
+    "XAAAAA+Archivo-Regular",
+    "YAAAAA+Archivo-Bold",
+    "ZAAAAA+Archivo-Bold"
+  ],
+  "tagged": true,
+  "lang": "en",
+  "pdf_info": {
+    "/Author": "Stratellar",
+    "/Subject": "FI003 · Strategy & Finance",
+    "/Title": "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk"
+  },
+  "text_check": "each page equals the LibreOffice export of the review copy minus the badge and cover notice, with the one enumerated slide 12 date label replaced (whitespace ignored); each slide title appears on its page",
+  "pdf_sha256": "87f3eb8393710f90e171c8f29e4129fd68639f72ac50633c31a3724bb961c0a3",
+  "contact_sheet": "research/fi003/presentation/qc/contact-sheet.png",
+  "contact_sheet_sha256": "95f378cfb94807467a5687a6cf8a69901d1513118dea910f3fb5e4714f708ebf",
+  "renders": [
+    "research/fi003/presentation/qc/slides/slide-01.png",
+    "research/fi003/presentation/qc/slides/slide-02.png",
+    "research/fi003/presentation/qc/slides/slide-03.png",
+    "research/fi003/presentation/qc/slides/slide-04.png",
+    "research/fi003/presentation/qc/slides/slide-05.png",
+    "research/fi003/presentation/qc/slides/slide-06.png",
+    "research/fi003/presentation/qc/slides/slide-07.png",
+    "research/fi003/presentation/qc/slides/slide-08.png",
+    "research/fi003/presentation/qc/slides/slide-09.png",
+    "research/fi003/presentation/qc/slides/slide-10.png",
+    "research/fi003/presentation/qc/slides/slide-11.png",
+    "research/fi003/presentation/qc/slides/slide-12.png",
+    "research/fi003/presentation/qc/slides/slide-13.png",
+    "research/fi003/presentation/qc/slides/slide-14.png",
+    "research/fi003/presentation/qc/slides/slide-15.png",
+    "research/fi003/presentation/qc/slides/slide-16.png",
+    "research/fi003/presentation/qc/slides/slide-17.png"
+  ],
+  "changes": {
+    "shapes_removed": {
+      "ppt/slides/slide1.xml": [
+        "frame:cover-notice"
+      ],
+      "ppt/slides/slide2.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide3.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide4.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide5.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide6.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide7.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide8.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide9.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide10.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide11.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide12.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide13.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide14.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide15.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide16.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ],
+      "ppt/slides/slide17.xml": [
+        "frame:draft-badge",
+        "frame:rule-tick"
+      ]
+    },
+    "note_labels_removed": 84,
+    "font_replacements": {
+      "ppt/slideMasters/slideMaster1.xml": 9,
+      "ppt/theme/theme1.xml": 5
+    },
+    "titles": {
+      "ppt/slides/slide1.xml": "MP Materials' 10X Financing Cash, Covenants, and Construction Risk",
+      "ppt/slides/slide2.xml": "Equity gave MP greater financing flexibility during construction",
+      "ppt/slides/slide3.xml": "MP raised equity and signed a revolver before its construction financing commitment expired undrawn",
+      "ppt/slides/slide4.xml": "JPMorgan participated in all three stages of the financing",
+      "ppt/slides/slide5.xml": "MP secured permanent capital alongside conditional borrowing capacity",
+      "ppt/slides/slide6.xml": "The offering raised $724 million net at 7.68% isolated dilution",
+      "ppt/slides/slide7.xml": "The financing alternatives differ in ownership cost and construction-period risk",
+      "ppt/slides/slide8.xml": "Construction debt becomes more attractive when repayment follows operating receipts",
+      "ppt/slides/slide9.xml": "10X must fund construction before contracted operating payments begin",
+      "ppt/slides/slide10.xml": "Capital expenditure drove a $492 million decline in liquid assets",
+      "ppt/slides/slide11.xml": "Letters of credit account for the revolver's outstanding utilization",
+      "ppt/slides/slide12.xml": "A Defense payment suspension could restrict MP's access to revolving credit",
+      "ppt/slides/slide13.xml": "MP's credit facility shifts from a cash floor to earnings-based covenants",
+      "ppt/slides/slide14.xml": "Two cash-netting provisions produce different illustrative leverage thresholds",
+      "ppt/slides/slide15.xml": "Completion funding depends on remaining expenditure and available liquidity",
+      "ppt/slides/slide16.xml": "Project financing should accommodate a delayed start to commercial operations",
+      "ppt/slides/slide17.xml": "Evidence and analytical limitations"
+    },
+    "text_replacements": [
+      {
+        "part": "ppt/slides/slide12.xml",
+        "from": "Current state, as of 2026-09-30",
+        "to": "Current state at 30 September 2026"
+      }
+    ]
+  },
+  "unchanged": "all other package parts and XML bytes are identical to FI003_presentation_review_v6_composed.pptx (verified)",
+  "removed_frame_shapes": "cover: frame:cover-notice; content slides: frame:draft-badge and frame:rule-tick",
+  "evidence_cutoff": "2026-11-06",
+  "filings_reviewed_through": "2026-11-30",
+  "observation_date": "2026-09-30",
+  "publication_date": "2026-12-01",
+  "review_gates": "agent QC recorded; human gates A-E pending",
+  "publication_authorization": "pending human approval",
+  "tools": {
+    "libreoffice": "LibreOffice 26.8.2.2 9dea406ab7695df6325b11b0e19fdca8db4b7276",
+    "pymupdf": "2.2",
+    "pikepdf": "10.18.3"
+  }
+}

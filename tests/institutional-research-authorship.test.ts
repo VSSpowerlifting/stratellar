@@ -6,7 +6,7 @@ import { buildSearchIndex } from "../lib/search";
 import { researchReportJsonLd } from "../lib/structured-data";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
-const slugs = ["antimony-supply-resilience","china-export-control-suspension-extension","escondida-copper","hemerdon-financing","second-source-traction-magnets","tungsten-supply-security"] as const;
+const slugs = ["antimony-supply-resilience","china-export-control-suspension-extension","escondida-copper","hemerdon-financing","mp-materials-10x-financing","second-source-traction-magnets","tungsten-supply-security"] as const;
 
 test("corporate research web pages use institutional bylines and metadata", () => {
   assert.doesNotMatch(read("app/research/page.tsx"), /<p>Benjamin Yang<\/p>/);

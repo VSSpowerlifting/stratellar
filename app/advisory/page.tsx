@@ -101,6 +101,13 @@ type Study = {
 
 const studies: readonly Study[] = [
   {
+    href: "/research/mp-materials-10x-financing",
+    title: "MP Materials chose equity to build its 10X magnet plant",
+    figure: "$724.2m",
+    line: "of net proceeds from MP Materials’ July 2025 share offering, tested against an expired bank construction commitment and a $275 million revolver.",
+    demonstrates: engagements[1],
+  },
+  {
     href: "/research/second-source-traction-magnets",
     title: "Preparing a second source of EV magnets: Narva and Sumter",
     figure: "2",
@@ -257,7 +264,7 @@ export default function AdvisoryPage() {
       <section id="studies" aria-labelledby="studies-heading" className="on-seam scroll-mt-24">
         <Container width="wide" className="py-14 sm:py-20">
           <p className="kicker">Published research</p>
-          <h2 id="studies-heading" className="display-2 mt-3">Six published studies show the standard</h2>
+          <h2 id="studies-heading" className="display-2 mt-3">Seven published studies show the standard</h2>
           <p className="standfirst mt-4 max-w-2xl">
             Stratellar’s published studies are independent research, written from public sources and free to read.
             Each shows the standard of sourcing an engagement of that kind would carry.
