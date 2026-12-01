@@ -103,7 +103,7 @@ export function SiteHeader() {
   }, [router]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-[2px]">
+    <header className="site-header sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-[2px]">
       <div ref={menuBox}>
         {/* One row, three columns: the name, the four destinations on the centre line, search and menu. */}
         <Container width="wide" className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[auto_1fr_auto] md:gap-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-4">

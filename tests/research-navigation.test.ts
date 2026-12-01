@@ -15,9 +15,11 @@ test("Research is promoted on the homepage without crowding desktop navigation",
   const capabilities = source.indexOf('id="capabilities"');
   const research = source.indexOf('id="latest-heading"');
   const explore = source.indexOf('id="tools"');
-  const photo = source.indexOf('photo="escondida-tailings"');
+  // The page opens on type and the capability triptych; the homepage no longer places a site photograph.
+  const triptych = source.indexOf("<CapabilityTriptych />");
   const featured = source.indexOf("<FeaturedCase />");
-  assert.ok(photo >= 0 && photo < capabilities && capabilities < featured);
+  assert.ok(triptych >= 0 && triptych < capabilities && capabilities < featured);
+  assert.ok(!source.includes("<PhotoPlate"));
   assert.ok(featured < research && research < explore);
   assert.match(source.slice(research, explore), /href="\/research"[^>]*>\s*Explore research/);
   assert.match(source.slice(explore), /href="\/explore"[^>]*>Explore the data/);

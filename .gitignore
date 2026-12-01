@@ -20,6 +20,9 @@
 # production
 /build
 
+# Boska and Switzer (ITF Free Font License): fetched by scripts/fetch-brand-fonts.mjs, never redistributed here.
+/app/fonts/fontshare/
+
 # misc
 .DS_Store
 *.pem
