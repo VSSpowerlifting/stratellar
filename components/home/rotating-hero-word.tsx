@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const defaultWord = "Intelligence";
 const sequence = ["Research", "Advisory", defaultWord] as const;
 
-/** One brief decorative cycle. Measure actual rendered type, never reserve the longest word's width. */
+/** One decorative cycle on arrival, replayable on mouse entry. Measure the actual rendered type. */
 export function RotatingHeroWord() {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
@@ -16,28 +16,33 @@ export function RotatingHeroWord() {
     if (!wrapper || !word || typeof wrapper.animate !== "function") return;
 
     const media = window.matchMedia("(min-width: 64rem) and (prefers-reduced-motion: no-preference)");
-    if (!media.matches || document.hidden) return;
-
-    let stopped = false;
+    let disposed = false;
+    let fontsReady = false;
+    let active = false;
+    let generation = 0;
     let timer: number | undefined;
     const animations = new Set<Animation>();
 
-    function stop() {
-      stopped = true;
+    const eligible = () => !disposed && fontsReady && media.matches && !document.hidden;
+
+    const stop = () => {
+      generation += 1;
+      active = false;
       window.clearTimeout(timer);
+      timer = undefined;
       animations.forEach((animation) => animation.cancel());
       animations.clear();
-      wrapper!.style.width = "";
-      word!.style.opacity = "";
-      word!.textContent = defaultWord;
-    }
-
-    const onVisibility = () => {
-      if (document.hidden) stop();
+      wrapper.style.width = "";
+      word.style.opacity = "";
+      word.textContent = defaultWord;
     };
 
-    async function rotate(index: number) {
-      if (stopped || !wrapper || !word || !media.matches || document.hidden) return;
+    const rotate = async (index: number, run: number) => {
+      if (run !== generation) return;
+      if (!eligible()) {
+        stop();
+        return;
+      }
       try {
         const from = word.getBoundingClientRect().width;
         wrapper.style.width = `${from}px`;
@@ -48,7 +53,7 @@ export function RotatingHeroWord() {
         );
         animations.add(leave);
         await leave.finished;
-        if (stopped) return;
+        if (run !== generation) return;
 
         word.style.opacity = "0";
         leave.cancel();
@@ -63,8 +68,7 @@ export function RotatingHeroWord() {
         );
         animations.add(glide);
 
-        // A shorter word can reveal while the suffix moves left. A longer word
-        // waits until its full width is available so it never overlaps the suffix.
+        // Give longer words their full width before revealing them.
         word.style.opacity = "";
         const enter = word.animate(
           [{ opacity: 0, transform: "translateY(0.18em)" }, { opacity: 1, transform: "translateY(0)" }],
@@ -72,34 +76,57 @@ export function RotatingHeroWord() {
         );
         animations.add(enter);
         await Promise.all([glide.finished, enter.finished]);
-        if (stopped) return;
+        if (run !== generation) return;
 
         animations.delete(glide);
         animations.delete(enter);
         wrapper.style.width = "";
         if (index + 1 < sequence.length) {
-          timer = window.setTimeout(() => void rotate(index + 1), 1200);
+          timer = window.setTimeout(() => void rotate(index + 1, run), 1200);
+        } else {
+          active = false;
+          timer = undefined;
         }
       } catch {
-        // A cancelled animation or unavailable rendering API should leave the
-        // original heading intact, including after a resize or motion change.
-        stop();
+        // Ignore cancellation from an earlier run; it must not stop a new one.
+        if (run === generation) stop();
       }
-    }
+    };
 
-    // Font loading must settle before measuring. Start with the static heading,
-    // then complete a single short sequence and leave Intelligence in place.
+    const start = () => {
+      if (active || !eligible()) return;
+      window.clearTimeout(timer);
+      timer = undefined;
+      active = true;
+      const run = ++generation;
+      void rotate(0, run);
+    };
+
+    const onPointerEnter = (event: PointerEvent) => {
+      // A fresh mouse entry replays the whole sequence, never interrupting it.
+      // Touch and pen input do not start a decorative animation.
+      if (event.pointerType === "mouse") start();
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+    };
+
+    // Allow the real font to settle before measuring, then play once on arrival.
     void document.fonts.ready.then(() => {
-      if (!stopped && media.matches && !document.hidden) {
-        timer = window.setTimeout(() => void rotate(0), 3500);
-      }
+      if (disposed) return;
+      fontsReady = true;
+      if (eligible()) timer = window.setTimeout(start, 3500);
     });
 
+    wrapper.addEventListener("pointerenter", onPointerEnter);
     media.addEventListener("change", stop);
     window.addEventListener("resize", stop);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      disposed = true;
       stop();
+      wrapper.removeEventListener("pointerenter", onPointerEnter);
       media.removeEventListener("change", stop);
       window.removeEventListener("resize", stop);
       document.removeEventListener("visibilitychange", onVisibility);
