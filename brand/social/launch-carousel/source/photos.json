@@ -1,0 +1,32 @@
+{
+  "note": "Crop manifest for the launch carousel. Boxes are [left, top, right, bottom] in the original's pixels. prepare_photos.py downloads each original to a cache outside the repository, refuses it unless its SHA-256 matches, crops, resizes with Lanczos and writes a JPEG to ../photography/. No toning, retouching or compositing is applied at this stage; colour stays as photographed.",
+  "originals": {
+    "malachite": {
+      "file": "malachite-jurvetson-51056363621.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Free-form_Malachite_Growing_like_Tree_Rings.png",
+      "sha256": "58ee652433e8862f29be39a8c895ce3bdcbc8d73a8c372ee5a52d28c9c8be579"
+    },
+    "atacama": {
+      "file": "iss064-e-000361-atacama.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/ISS-64_Salar_de_Atacama_salt_works,_Chile.jpg",
+      "sha256": "c05bedcc5ec34fe87ed1019bf80e11f05f49ad6feac0a0e2cbd4344972181fd8"
+    },
+    "kennecott": {
+      "file": "kennecott-mine-scoville.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Kennecott_Mine.jpg",
+      "sha256": "7412b3ac297361a2a83347b24c94a4ce0a1f2693ab0e1e483d624457a3ce28b0"
+    },
+    "core": {
+      "file": "usgs-crc-core.jpg",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/CRC_core.JPG",
+      "sha256": "77252ad2a3bcb9fbf3f8237085a2798c9e74daea156094e804876227be76fa36"
+    }
+  },
+  "crops": [
+    { "out": "malachite-columns.jpg", "from": "malachite", "box": [860, 260, 2100, 1810], "width": 1600 },
+    { "out": "malachite-rings.jpg", "from": "malachite", "box": [380, 1290, 1600, 1590], "width": 1220 },
+    { "out": "atacama-ponds.jpg", "from": "atacama", "box": [1160, 560, 3560, 3560], "width": 2160 },
+    { "out": "kennecott-benches.jpg", "from": "kennecott", "box": [0, 380, 3456, 1330], "width": 3456 },
+    { "out": "core-columns.jpg", "from": "core", "box": [660, 0, 2504, 2304], "width": 1844 }
+  ]
+}
