@@ -19,7 +19,7 @@ const IDENTIFIER = "FI003";
 const PUBLISHED = "2026-12-01";
 const pdf = "/research/fi003/report.pdf";
 const DESCRIPTION =
-  "A financing analysis of MP Materials' July 2025 equity offering, the expired JPMorgan and Goldman Sachs construction commitment, the $275 million revolver and its covenant tests, from public filings through 30 November 2026.";
+  "A financing analysis of MP Materials' July 2025 equity offering, the expired JPMorgan and Goldman Sachs construction commitment, the $275 million revolver and its covenant tests, from public filings through 6 November 2026, with SEC filings reviewed through 30 November 2026.";
 const STANDFIRST =
   "In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its second domestic rare-earth magnet plant. Stratellar examines the financing decision, the conditions governing its revolving credit facility, and the financial risks associated with construction and commissioning.";
 
@@ -55,7 +55,7 @@ const findings = [
   { id: "commitment", title: "MP held a construction financing commitment and let it expire undrawn", line: "The joint JPMorgan and Goldman Sachs commitment of at least $1 billion expired on 26 August 2025, after $7.4 million of fees." },
   { id: "revolver", title: "The revolver supplies liquidity subject to its draw conditions", line: "At 30 September 2026 it had no loans outstanding, $203 million of remaining capacity, and about $72 million of letters of credit (implied)." },
   { id: "debt", title: "Construction debt could have been preferable on terms the public record does not show", line: "Above all, a principal repayment schedule that waited for the plant’s first reliable offtake receipts." },
-  { id: "tests", title: "Two covenant screens and one missing schedule will test the plan through construction", line: "A $500 million quarter-end cash floor applies until a trigger expected by 14 August 2027. The first leverage test falls at 30 September 2027." },
+  { id: "tests", title: "The adequacy of MP’s construction funding depends on remaining expenditure, available cash, and covenant compliance", line: "A $500 million quarter-end cash floor applies until a trigger expected by 14 August 2027. The first leverage test falls at 30 September 2027." },
 ] as const;
 
 type Status =
@@ -222,7 +222,7 @@ export default function MpMaterials10xFinancing() {
           <p className="standfirst mt-6 max-w-[40rem]">{STANDFIRST}</p>
           <p className="mt-6 font-display text-sm text-muted">
             By <Link href="/about" className="text-foreground underline underline-offset-4">Benjamin Yang</Link>
-            {" · "}1 December 2026{" · "}Evidence cutoff 30 November 2026
+            {" · "}1 December 2026{" · "}Evidence cutoff 6 November 2026
           </p>
           <p className="mt-2 font-display text-sm text-muted">
             Stratellar research {IDENTIFIER}: <cite className="not-italic">{TITLE}</cite>
@@ -252,7 +252,7 @@ export default function MpMaterials10xFinancing() {
                   In July 2025, MP Materials agreed with the U.S. Department of Defense to build 10X, a second domestic rare-earth magnet plant, at an estimated $1.25 billion through start-up, and sold common stock in a public offering. A joint JPMorgan and Goldman Sachs construction commitment of at least $1 billion expired undrawn on 26 August 2025. MP had signed a separate $275 million revolving credit facility the day before.
                 </p>
                 <p className={body}>
-                  The question for a chief financial officer or credit committee in MP&rsquo;s position is when equity-first financing serves a construction program better than committed construction debt. Stratellar&rsquo;s assessment rests on the absence of fixed charges before 10X earns operating receipts, not on equity being the cheaper source of capital. Stratellar does not rank the two routes&rsquo; cost of capital, because the terms of the alternative were never disclosed. Later filings, through 30 November 2026, show how the choice has performed so far.
+                  The question for a chief financial officer or credit committee in MP&rsquo;s position is when equity-first financing serves a construction program better than committed construction debt. Stratellar&rsquo;s assessment rests on the absence of fixed charges before 10X earns operating receipts, not on equity being the cheaper source of capital. Stratellar does not rank the two routes&rsquo; cost of capital, because the terms of the alternative were never disclosed. Filings through 6 November 2026 show how the choice has performed so far.
                 </p>
                 <h3 className="mt-8 font-display text-[0.8125rem] font-medium text-paper-muted">Five findings</h3>
                 <ol className="mt-3 divide-y divide-paper-border border-y border-paper-border font-display">
@@ -314,7 +314,7 @@ export default function MpMaterials10xFinancing() {
                   MP signed the $275 million general corporate facility, with a $200 million letter-of-credit sublimit, on 25 August 2025. Its terms do not dedicate it to construction, and it matures on 25 August 2030. Its use moved toward letters of credit through 2026. At 31 December 2025, MP had $235 million available, implying about $40 million of letters of credit. At 30 September 2026, it had no loans outstanding and $203 million of remaining borrowing capacity, implying about $72 million of letters of credit, and it reported compliance with the applicable financial covenant.
                 </p>
                 <p className={body}>
-                  Every new loan, and every new, renewed, or increased letter of credit, requires that no Default exist and that MP&rsquo;s representations remain true, including the representation that no material adverse effect has occurred (§4.02). On Stratellar&rsquo;s reading, an actual suspension or release of a Defense payment obligation would be a Default under the credit agreement&rsquo;s Defense cross-default (§8.01(m)). The event most likely to prompt a draw could therefore restrict one. A commissioning overrun could also reach the facility through the material-adverse-effect representation or, if it became an uncured material breach of MP&rsquo;s construction obligations to Defense, through the same cross-default.
+                  Every new loan, and every new, renewed, or increased letter of credit, requires that no Default exist and that MP&rsquo;s representations remain true, including the representation that no material adverse effect has occurred (§4.02). On Stratellar&rsquo;s reading, an actual suspension or release of a Defense payment obligation would be a Default under the credit agreement&rsquo;s Defense cross-default (§8.01(m)). Events that increase MP&rsquo;s need to borrow could therefore also restrict its access to new loans. A commissioning overrun could also reach the facility through the material-adverse-effect representation or, if it became an uncured material breach of MP&rsquo;s construction obligations to Defense, through the same cross-default.
                 </p>
                 <p className={body}>
                   A Default and an Event of Default are different states. A Default bars new credit; lender remedies come only with an Event of Default. Under the Defense cross-default, that follows only if the suspension or release continues for 60 days, or for 90 days if MP certifies unrestricted cash of at least 125% of the commitments, which at $275 million is $343.75 million. The Administrative Agent may then act, and at the request of the Required Lenders it must (§8.02). These readings are Stratellar&rsquo;s interpretation of the filed text and are subject to legal review. Whether an unexercised right to suspend, or a late payment, is itself a Default that bars new credit is a question for counsel. Outside a Default, the facility remains useful for letters of credit and ordinary liquidity, and the construction itself has to be funded from cash MP already holds or from new capital.
@@ -337,7 +337,7 @@ export default function MpMaterials10xFinancing() {
 
               <section id="tests" className="scroll-mt-28 border-b border-paper-border py-10">
                 <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 5</p>
-                <h2 className="article-h2 mt-2">Two covenant screens and one missing schedule will test the plan through construction</h2>
+                <h2 className="article-h2 mt-2">The adequacy of MP&rsquo;s construction funding depends on remaining expenditure, available cash, and compliance with its financial covenants</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   The build period ran through the balance sheet. Consolidated cash and short-term investments fell from $1,830.3 million at 31 December 2025 to $1.338 billion at 30 September 2026, a decline of $492.4 million (Stratellar calculation). Over those nine months, MP spent $420.3 million on property, plant, and equipment across all its operations and received $110.9 million of price-protection payments from Defense. These are company-wide figures. They cannot be read as 10X spending, and they do not establish a 10X funding gap. In its 6 November 2026 filing, MP said it expected to invest more than $1.25 billion in 10X and to begin commissioning in 2028, and it guided to 2026 capital expenditure of $500 million to $600 million, net of awards.
                 </p>
@@ -375,7 +375,7 @@ export default function MpMaterials10xFinancing() {
               <section className="py-10" aria-labelledby="scope-heading">
                 <h2 id="scope-heading" className="article-h2">Scope and sources</h2>
                 <p className="mt-4 font-display text-base leading-8">
-                  The evidence cutoff is 30 November 2026. Balances are stated at 30 September 2026, the period covered by MP&rsquo;s Form 10-Q filed on 6 November 2026, or at an earlier reported date. The July 2025 decision analysis uses only what was known when MP priced. A review of MP&rsquo;s SEC filings from 7 to 30 November 2026 found Form 4 reports of open-market share purchases by MP officers and a director and a Schedule 13G filed by D. E. Shaw, but no new financing agreement, contract disclosure, or periodic report. MP&rsquo;s conference remarks of 11 November 2026 and its presentation of 19 November 2026 were not reviewed.
+                  The substantive evidence cutoff is 6 November 2026, when MP filed its Form 10-Q for the quarter ended 30 September 2026. Balances are stated at 30 September 2026 or at an earlier reported date. The July 2025 decision analysis uses only what was known when MP priced. After the cutoff, Stratellar reviewed MP&rsquo;s SEC filings through 30 November 2026. The filings from 7 to 30 November 2026 include Form 4 reports of open-market share purchases by MP officers and a director and a Schedule 13G filed by D. E. Shaw, but no new financing agreement, contract disclosure, or periodic report. The review had limits. Stratellar reviewed MP&rsquo;s third-quarter earnings release but not the accompanying presentation or conference call. MP executives were scheduled to speak at investor conferences on 3, 9 and 11 November 2026; those remarks were not reviewed. MP&rsquo;s investor news and events pages, checked on 1 December 2026, list no other November investor presentation.
                 </p>
                 <p className="mt-4 font-display text-base leading-8">
                   Figures marked as Stratellar calculations, sums, derivations, or screens are arithmetic on reported figures and are not forecasts. Readings of the credit agreement, transaction agreement, and offtake are Stratellar&rsquo;s plain readings of filed text, parts of which are redacted. They are subject to legal review, and the open points are questions for counsel.
@@ -397,7 +397,7 @@ export default function MpMaterials10xFinancing() {
                   ))}
                 </ul>
                 <p className="mt-8 font-display text-sm leading-7 text-paper-muted">
-                  Stratellar research FI003. Research and writing by Benjamin Yang. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 30 November 2026. Suggested citation: Yang, Benjamin. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026.
+                  Stratellar research FI003. Research and writing by Benjamin Yang. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026. Suggested citation: Yang, Benjamin. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026.
                 </p>
               </section>
             </article>

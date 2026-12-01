@@ -23,7 +23,7 @@ import html
 import json
 import sys
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -68,8 +68,14 @@ def _svg(height: float, body: str, title: str, alt: str) -> str:
             f'aria-label="{html.escape(alt)}"><title>{_esc(title)}</title><desc>{_esc(alt)}</desc>{body}</svg>')
 
 
+def _half_up(v: float, dp: int = 1) -> str:
+    """Round half away from zero on the decimal value as written (420.25 -> 420.3), matching the deck."""
+    q = Decimal(str(v)).quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_UP)
+    return f"{q:,}"
+
+
 def _money(v: float, dp: int = 0) -> str:
-    return f"${v:,.{dp}f}m"
+    return f"${_half_up(v, dp)}m"
 
 
 # ---------------------------------------------------------------------------
@@ -294,11 +300,11 @@ def liquidity_bridge(C: dict, title: str, alt: str) -> str:
             parts.append(f'<line x1="{x0 + prev_edge * k:.2f}" y1="{cy - row_h + bar_h / 2:.1f}" x2="{x0 + prev_edge * k:.2f}" '
                          f'y2="{cy - bar_h / 2:.1f}" stroke="{C["slate"]}" stroke-width="0.5" stroke-dasharray="1.5 1.5"/>')
         if kind == "total":
-            val = f"{hi:,.1f}"
+            val = _half_up(hi)
             prev_edge = hi
         else:
             delta = steps[n - 1]["delta"]
-            val = ("+" if delta > 0 else "−") + f"{abs(delta):,.1f}"
+            val = ("+" if delta > 0 else "−") + _half_up(abs(delta))
             prev_edge = hi if delta > 0 else lo
         parts.append(_text(W, cy + 2.7, val, size=7.8, weight=600 if kind == "total" else 500,
                            fill=colour[kind], anchor="end", cls="tnum"))

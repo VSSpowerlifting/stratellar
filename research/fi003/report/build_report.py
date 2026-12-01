@@ -399,10 +399,13 @@ def build_html(meta: dict[str, str], release: dict, blocks: list[tuple[str, obje
     main, _, sub = smart_quotes(title).partition(": ")
     published = long_date(release["published"]) if release["published"] else PENDING
     cutoff = long_date(release["evidenceCutoff"])
+    filings = long_date(release["filingsReviewedThrough"])
     grid = [
         ("Identifier", release["identifier"]), ("Version", release["version"]),
-        ("Publication", published), ("Evidence cutoff", cutoff),
-        ("Author", release["author"]), ("Publisher", release["publisher"]),
+        ("Publication", published), ("Author", release["author"]),
+        ("Evidence cutoff", cutoff), ("SEC filings reviewed to", filings),
+        ("Balances reported at", long_date(release["observationDate"])),
+        ("Publisher", release["publisher"]),
     ]
     dl = "".join(f'<div><dt>{k}</dt><dd>{html.escape(v)}</dd></div>' for k, v in grid)
     cover = f"""
@@ -424,7 +427,7 @@ def build_html(meta: dict[str, str], release: dict, blocks: list[tuple[str, obje
         "RUNNING_RIGHT": smart_quotes(title),
         "FOOT_LEFT": (f"{release['identifier']} · Version {release['version']} · "
                       + (f"Published {published} · " if release["published"] else "")
-                      + f"Evidence cutoff {cutoff}"),
+                      + f"Evidence cutoff {cutoff} · SEC filings reviewed to {filings}"),
     }
     for k, v in running.items():
         css = css.replace(k, v.replace('"', '\\"'))
@@ -504,12 +507,14 @@ def write_metadata(pdf_path: Path, release: dict, headings: list[str]) -> None:
     published = (f"published {long_date(release['published'])}" if release["published"]
                  else "publication pending release authorization")
     cutoff = long_date(release["evidenceCutoff"])
+    filings = long_date(release["filingsReviewedThrough"])
     writer.add_metadata({
         "/Title": release["title"],
         "/Author": release["author"],
         "/Subject": (f"Stratellar research {release['identifier']}, version {release['version']}, "
                      f"{published} ({release['category']}). Research and writing by {release['author']}. "
-                     f"Publisher {release['publisher']}. Evidence cutoff {cutoff}."),
+                     f"Publisher {release['publisher']}. Evidence cutoff {cutoff}; "
+                     f"SEC filings reviewed through {filings}."),
         "/Keywords": (f"Stratellar; {release['identifier']}; MP Materials; 10X; construction finance; "
                       "equity offering; revolving credit facility; covenants; Department of Defense"),
         "/Creator": "Stratellar",
@@ -539,6 +544,7 @@ def main() -> None:
         "author": release["author"], "publisher": release["publisher"], "version": release["version"],
         "published": release["published"] or PENDING.lower(),
         "evidence_cutoff": long_date(release["evidenceCutoff"]),
+        "filings_reviewed_through": long_date(release["filingsReviewedThrough"]),
     }
     for k, v in checks.items():
         if meta.get(k) != v:

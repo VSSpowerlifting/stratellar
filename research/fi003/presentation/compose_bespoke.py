@@ -35,6 +35,7 @@ SRC_MANIFEST = HERE / "render" / "FI003_presentation_review_v6.manifest.json"
 OUT = HERE / "render" / "FI003_presentation_review_v6_composed.pptx"
 OUT_MANIFEST = HERE / "render" / "FI003_presentation_review_v6_composed.manifest.json"
 BESPOKE = HERE / "fi003-bespoke.json"
+LOCKUP = HERE.parents[2] / "brand" / "logo" / "png" / "stratellar-lockup-horizontal-descriptor-colour.png"
 
 T = {
     "plaster": "F6F5F1", "chalk": "FBFAF7", "elevated": "EEECE5", "plate": "FDFDFB",
@@ -162,6 +163,10 @@ def cover(slide, subtitle):
     if first.text.strip() != subtitle:
         raise SystemExit(f"cover-lines first paragraph is {first.text!r}, expected the subtitle")
     first._p.getparent().remove(first._p)
+    # Official Stratellar lockup (brand/logo/png, 1600 x 329), aligned with the cover title.
+    pic = slide.shapes.add_picture(str(LOCKUP), title.left, Inches(0.72), width=Inches(2.9))
+    pic.name = "brand:cover-lockup"
+    pic._element.nvPicPr.cNvPr.set("descr", "Stratellar, Strategic Materials Intelligence")
 
 
 def executive(slide, c):
@@ -385,12 +390,12 @@ def two_figures(slide, c):
         rect(slide, f"bespoke:fig-cap-{i+1}", x, Y0, cw, 0.05, fill="malachite")
         text(slide, f"bespoke:fig-value-{i+1}", x + 0.26, Y0 + 0.20, 1.90, 0.80,
              [para(f["value"], size=40, color="malachite")], anchor="m")
-        text(slide, f"bespoke:fig-label-{i+1}", x + 2.20, Y0 + 0.30, cw - 2.40, 0.32,
-             [para(f["label"], size=13, color="graphite", bold=True)])
-        text(slide, f"bespoke:fig-formula-{i+1}", x + 2.20, Y0 + 0.64, cw - 2.40, 0.32,
-             [para(f["formula"], size=12, color="slate")])
-        text(slide, f"bespoke:fig-unit-{i+1}", x + 0.26, Y0 + 1.12, cw - 0.52, 0.30,
+        text(slide, f"bespoke:fig-unit-{i+1}", x + 2.20, Y0 + 0.34, cw - 2.40, 0.30,
              [para("Illustrative covenant EBITDA", size=10.5, color="slate")])
+        text(slide, f"bespoke:fig-formula-{i+1}", x + 2.20, Y0 + 0.64, cw - 2.40, 0.30,
+             [para(f["formula"], size=12, color="slate")])
+        text(slide, f"bespoke:fig-label-{i+1}", x + 0.26, Y0 + 1.06, cw - 0.52, 0.46,
+             [para(f["label"], size=12.5, color="graphite", bold=True)])
     text(slide, "bespoke:fig-assume-head", X0, Y0 + 1.86, W, 0.30,
          [para("Assumptions", size=12, color="graphite", bold=True)])
     text(slide, "bespoke:fig-assume", X0, Y0 + 2.18, W, 1.00,
@@ -569,6 +574,7 @@ def main() -> int:
         "composed_slides": composed,
         "cover_subtitle": "Cash, Covenants, and Construction Risk",
         "evidence_cutoff": data["cutoff"],
+        "filings_reviewed_through": data["filings_reviewed_through"],
         "observation_date": data["observation"],
         "qc_record": src_manifest["qc_record"],
         "plain_frame": src_manifest["plain_frame"],

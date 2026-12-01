@@ -1,5 +1,6 @@
 {
-  "cutoff": "30 November 2026",
+  "cutoff": "6 November 2026",
+  "filings_reviewed_through": "30 November 2026",
   "observation": "30 September 2026",
   "slides": {
     "2": {
@@ -85,7 +86,7 @@
         [
           "Construction-period debt service",
           "None",
-          "Scheduled; terms undisclosed",
+          "Depends on financing terms; undisclosed",
           "On the debt portion; terms undisclosed"
         ],
         [
@@ -196,16 +197,16 @@
     },
     "14": {
       "kind": "two-figures",
-      "copy": "The credit agreement specifies two limits on cash deductions from indebtedness. The resulting calculations illustrate the sensitivity of the leverage requirement to their interpretation.",
+      "copy": "The credit agreement caps the cash deducted from indebtedness at 50% or 100% of covenant EBITDA. The resulting calculations illustrate the sensitivity of the leverage requirement to which cap applies.",
       "figures": [
         {
           "value": "$232m",
-          "label": "50% cash netting",
+          "label": "Cash deduction capped at 50% of covenant EBITDA",
           "formula": "Debt ÷ 4.5"
         },
         {
           "value": "$209m",
-          "label": "100% cash netting",
+          "label": "Cash deduction capped at 100% of covenant EBITDA",
           "formula": "Debt ÷ 5.0"
         }
       ],
@@ -251,6 +252,7 @@
         "Stratellar reviewed 20 source documents, principally SEC filings and transaction agreements.",
         "Financial calculations use reported balances and disclosed contractual terms. The analysis distinguishes the original July 2025 financing decision from subsequent operating and financing developments.",
         "The claim register holds 79 entries (C01–C79): 77 active, one withdrawn, and one superseded. Each entry records its source, locator, and evidence class.",
+        "SEC filings were reviewed through 30 November 2026. Conference remarks on 3, 9 and 11 November 2026 and the third-quarter presentation and call were not reviewed.",
         "Contract readings are Stratellar's interpretation of the filed text, subject to legal review, and are not legal advice."
       ],
       "outstanding": [

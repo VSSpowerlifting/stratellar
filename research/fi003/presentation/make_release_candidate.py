@@ -462,6 +462,7 @@ def main() -> None:
         shutil.copy2(pdf, PUBLIC_PDF)
     QC.mkdir(parents=True, exist_ok=True)
     contact_sheet(PUBLIC_PDF, SHEET)
+    _release = json.loads((ROOT / "research" / "fi003" / "release.json").read_text(encoding="utf-8"))
     manifest = {
         "deck": str(PUBLIC_PPTX.relative_to(ROOT)),
         "derived_from": {"path": str(SRC_PPTX.relative_to(ROOT)), "sha256": sha(original),
@@ -478,8 +479,9 @@ def main() -> None:
         "changes": log,
         "unchanged": f"all other package parts and XML bytes are identical to {SRC_PPTX.name} (verified)",
         "removed_frame_shapes": "cover: frame:cover-notice; content slides: frame:draft-badge and frame:rule-tick",
-        "evidence_cutoff": "2026-11-30",
-        "observation_date": "2026-09-30",
+        "evidence_cutoff": _release["evidenceCutoff"],
+        "filings_reviewed_through": _release["filingsReviewedThrough"],
+        "observation_date": _release["observationDate"],
         "publication_date": "pending release authorization",
         "review_gates": "agent QC recorded; human gates A-E pending",
         "publication_authorization": "pending human approval",

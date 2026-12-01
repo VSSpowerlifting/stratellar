@@ -1,6 +1,6 @@
 {
   "article": "app/research/mp-materials-10x-financing/page.tsx",
-  "contentSha256": "7b3db1a75da8ad8fd8ad0e41d4b53e92dcea0e447e6c1ab8b61a54ee0298b828",
+  "contentSha256": "777c7c5287e36924fa19070d762c93403aa04dbd05d6942a0de75eaa50e98ed9",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "Outstanding: a human must confirm the figures, dates and status labels against the FI003 report and the filings, the 30 November 2026 evidence cutoff and the 7 to 30 November 2026 subsequent-events review, and that the twelve source links open the intended documents. The page links to /research/fi003/report.pdf, which is not yet present in public/research/fi003/; the PDF must be added and its hash recorded before release."
+      "notes": "Outstanding: a human must confirm the figures, dates and status labels against the FI003 report and the filings, the 6 November 2026 substantive evidence cutoff and the SEC filings review through 30 November 2026, and that the twelve source links open the intended documents. The page links to /research/fi003/report.pdf; a human must confirm that the public copy matches the final build before release."
     }
   },
   "exceptions": []

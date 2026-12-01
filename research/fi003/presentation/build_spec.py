@@ -117,7 +117,8 @@ def slide(pattern, title, subtitle, annotation, source, refs, data, table_reason
 
 
 # ---- final copy (FI003 Final Publication Edition) ----
-CUTOFF = "30 November 2026"           # evidence cutoff adopted after the 7-30 November subsequent-events review
+CUTOFF = "6 November 2026"            # substantive evidence cutoff: filing of the Q3 2026 Form 10-Q
+FILINGS = "30 November 2026"          # SEC filings reviewed through this date (subsequent-events review)
 OBSERVATION = "30 September 2026"     # latest reported balances (Q3 2026 Form 10-Q)
 BESPOKE = {}                          # slide number (cover = 1) -> native composition content
 
@@ -133,7 +134,7 @@ def bespoke(content):
 # derived checks against the frozen display figures
 assert q(Decimal(b_open["usd_m"]) - Decimal(b_close["usd_m"]), 0) == 492
 assert q(Decimal(b_close["usd_m"]) / 1000, 2) == 1.34
-assert q(-Decimal(next(r for r in bridge if r["measure"].startswith("Cash PP&E"))["usd_m"]), 0) == 420
+assert q(-Decimal(next(r for r in bridge if r["measure"].startswith("Cash PP&E"))["usd_m"]), 1) == 420.3
 assert (q(ebitda50, 0), q(ebitda100, 0)) == (232, 209)
 assert lc_q3 == 72 and cert == Decimal("343.75")
 pct_count = new_m / pre_m * 100
@@ -266,7 +267,7 @@ s7_copy = ("Equity reduced exposure to scheduled debt service and lender draw co
 ALT_COLS = ["Common equity", "Committed construction debt", "Equity and construction debt"]
 ALT_ROWS = [
     ["Ownership dilution", f"{q(pct_dil,2)}% isolated", "None", "Lower than equity alone"],
-    ["Construction-period debt service", "None", "Scheduled; terms undisclosed", "On the debt portion; terms undisclosed"],
+    ["Construction-period debt service", "None", "Depends on financing terms; undisclosed", "On the debt portion; terms undisclosed"],
     ["Availability of committed capital", "Cash at closing", "Subject to draw conditions", "Equity at closing; debt subject to draw conditions"],
     ["Exposure to commissioning delays", "Extends the funding period", "Can affect draws and repayment; terms undisclosed", "Affects the debt portion"],
     ["Recourse to corporate assets", "None", "Undisclosed; project-level recourse was permitted", "Undisclosed for the debt portion"],
@@ -289,8 +290,7 @@ bespoke({"kind": "alternatives-matrix", "copy": s7_copy, "columns": ALT_COLS, "r
 slide("condition-tree",
       "Construction debt becomes more attractive when repayment follows operating receipts",
       "Stratellar's analytical framework. Feasibility is established first; outcomes indicate a direction, not a decision.",
-      "The original commitment's financing terms remain undisclosed, limiting the comparison of capital costs and "
-      "construction-period obligations.",
+      "The undisclosed terms of the construction commitment prevent a reliable comparison of the cost of capital.",
       "S02 §§2.05, 6.01(a)–(b); 10X offtake agreement (S03) §6.2; S06 cover; S11 Note 3.",
       ["S02", "S03", "S06", "S11"],
       {"nodes": [
@@ -304,9 +304,9 @@ slide("condition-tree",
            "branches": [{"label": "No", "to": "o_equity"}, {"label": "Yes", "to": "draws"}]},
           {"id": "o_equity", "label": "Favor equity", "kind": "outcome"},
           {"id": "draws", "label": "Draws and recourse suit construction risk?", "kind": "condition",
-           "branches": [{"label": "Yes", "to": "o_debt_b"}, {"label": "No", "to": "o_combined"}]},
+           "branches": [{"label": "Yes", "to": "o_debt_b"}, {"label": "No", "to": "o_resolve"}]},
           {"id": "o_debt_b", "label": "Evaluate committed construction debt", "kind": "outcome"},
-          {"id": "o_combined", "label": "Consider combined financing", "kind": "outcome"},
+          {"id": "o_resolve", "label": "Resolve draw and recourse terms first", "kind": "outcome"},
       ]})
 
 # 9 Construction and payments (composed stage sequence)
@@ -346,7 +346,7 @@ assert len(steps10) == 7
 slide("waterfall",
       f"Capital expenditure drove a ${q(Decimal(b_open['usd_m']) - Decimal(b_close['usd_m']),0):.0f} million decline in liquid assets",
       "Consolidated cash, cash equivalents, and short-term investments, December 2025–September 2026",
-      "MP spent $420 million on property, plant, and equipment across its operations during the period. The remaining "
+      "MP spent $420.3 million on property, plant, and equipment across its operations during the period. The remaining "
       "$1.34 billion of liquid assets serves the consolidated business.",
       "S19 balance sheets, statements of cash flows, and Note 4; S11 balance sheet (restricted cash). Company-wide figures; "
       "unexplained residual 0.0.",
@@ -377,7 +377,8 @@ slide("state-diagram",
       "A Defense payment suspension could restrict MP's access to revolving credit",
       "Stratellar's interpretation of the filed credit agreement, subject to legal review",
       "Under Stratellar's reading, a qualifying suspension may restrict new credit before lenders become entitled to exercise "
-      "remedies. Construction-related breaches may engage a separate provision.",
+      "remedies. Construction-related breaches may engage a separate provision. Whether an unexercised suspension right or "
+      "late payment itself constitutes a Default remains subject to legal interpretation.",
       "S09 §§1.01 (Default, Credit Extension), 4.02(b), 8.01(m)(i)–(ii), 8.02(a)–(d); S02 §9.02(a)(ii); S19 Note 8. "
       f"$343.75m is 125% of the $275m commitment.",
       ["S02", "S09", "S19"],
@@ -423,8 +424,8 @@ bespoke({"kind": "covenant-timeline", "copy": s13_copy, "milestones": TIMELINE13
          "phases": [{"label": "Cash floor", "from": 0, "to": 1}, {"label": "Leverage ≤ 4.00× and interest coverage ≥ 3.00×", "from": 1, "to": 5}]})
 
 # 14 Leverage thresholds (composed)
-s14_copy = ("The credit agreement specifies two limits on cash deductions from indebtedness. The resulting calculations illustrate "
-            "the sensitivity of the leverage requirement to their interpretation.")
+s14_copy = ("The credit agreement caps the cash deducted from indebtedness at 50% or 100% of covenant EBITDA. The resulting "
+            "calculations illustrate the sensitivity of the leverage requirement to which cap applies.")
 slide("exhibit-with-interpretation",
       "Two cash-netting provisions produce different illustrative leverage thresholds",
       "Illustrative covenant EBITDA needed at the 4.00× maximum total leverage ratio",
@@ -433,13 +434,13 @@ slide("exhibit-with-interpretation",
       f"$1,012.8m reported principal and ${q(F('equipment_principal'),1)}m of equipment notes.",
       ["S09", "S19"],
       {"unit": "Covenant EBITDA, USD millions", "dp": 0, "columns": ["Illustrative"],
-       "rows": [{"label": "50% cash netting", "values": [q(ebitda50, 0)]},
-                {"label": "100% cash netting", "values": [q(ebitda100, 0)]}],
+       "rows": [{"label": "Cap at 50% of EBITDA", "values": [q(ebitda50, 0)]},
+                {"label": "Cap at 100% of EBITDA", "values": [q(ebitda100, 0)]}],
        "notes": [{"ref": 1, "text": PLACEHOLDER}, {"ref": 2, "text": PLACEHOLDER}]},
       table_reason="Two calculations under alternative contract readings; bars would invite reading them as a range of headroom.")
 bespoke({"kind": "two-figures", "copy": s14_copy,
-         "figures": [{"value": f"${q(ebitda50,0):.0f}m", "label": "50% cash netting", "formula": "Debt ÷ 4.5"},
-                     {"value": f"${q(ebitda100,0):.0f}m", "label": "100% cash netting", "formula": "Debt ÷ 5.0"}],
+         "figures": [{"value": f"${q(ebitda50,0):.0f}m", "label": "Cash deduction capped at 50% of covenant EBITDA", "formula": "Debt ÷ 4.5"},
+                     {"value": f"${q(ebitda100,0):.0f}m", "label": "Cash deduction capped at 100% of covenant EBITDA", "formula": "Debt ÷ 5.0"}],
          "assumptions": [f"~${q(debt/1000,3)}bn debt principal plus equipment notes, at {OBSERVATION}",
                          "4.00× maximum total leverage ratio",
                          "Eligible cash sufficient to reach the deduction cap"],
@@ -496,7 +497,7 @@ s17_copy = (f"Stratellar reviewed {len(sources)} source documents, principally S
             "calculations use reported balances and disclosed contractual terms.")
 slide("exhibit-with-interpretation",
       "Evidence and analytical limitations",
-      f"Evidence cutoff {CUTOFF}; reported balances at {OBSERVATION}",
+      f"Evidence cutoff {CUTOFF}; SEC filings reviewed through {FILINGS}; balances at {OBSERVATION}",
       s17_copy,
       f"Source register ({src_span}) and claim register ({claim_span}); SEC issuer submissions index (S18).",
       ["S15", "S18", "S19"],
@@ -511,6 +512,8 @@ bespoke({"kind": "methodology",
              "original July 2025 financing decision from subsequent operating and financing developments.",
              f"The claim register holds {len(claims)} entries ({claim_span}): {len(claims) - 2} active, one withdrawn, and one "
              "superseded. Each entry records its source, locator, and evidence class.",
+             f"SEC filings were reviewed through {FILINGS}. Conference remarks on 3, 9 and 11 November 2026 and the "
+             "third-quarter presentation and call were not reviewed.",
              "Contract readings are Stratellar's interpretation of the filed text, subject to legal review, and are not legal advice."],
          "outstanding": ["Operative construction commitment terms",
                          "Dated 10X cost-to-complete schedule",
@@ -533,6 +536,7 @@ spec = {
         "Benjamin Yang",
         "Stratellar LLC",
         f"Evidence cutoff: {CUTOFF}",
+        f"SEC filings reviewed through: {FILINGS}",
         "Publication date: pending release authorization",
     ],
     "evidence": evidence,
@@ -544,6 +548,6 @@ assert not set(LOC) - set(used), set(LOC) - set(used)
 json.dump(spec, open(OUT, "w"), indent=2, ensure_ascii=False)
 open(OUT, "a").write("\n")
 side = OUT.replace("-deck-spec.json", "-bespoke.json")
-json.dump({"cutoff": CUTOFF, "observation": OBSERVATION, "slides": BESPOKE}, open(side, "w"), indent=2, ensure_ascii=False)
+json.dump({"cutoff": CUTOFF, "filings_reviewed_through": FILINGS, "observation": OBSERVATION, "slides": BESPOKE}, open(side, "w"), indent=2, ensure_ascii=False)
 open(side, "a").write("\n")
 print("slides:", len(slides) + 1, "written", OUT, "and", side)
