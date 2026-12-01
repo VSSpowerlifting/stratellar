@@ -2,18 +2,18 @@
   "deck": "public/research/fi003/presentation.pptx",
   "derived_from": {
     "path": "research/fi003/presentation/render/FI003_presentation_review_v6_composed.pptx",
-    "sha256": "177a37bf48e3451367600acca71f379f45a8d7afe8af184e798555542dbf721d",
+    "sha256": "34322b12a4fd5ebf0f23bfc77327e588ed7cf21f1d5f6c061dec00ef410bbc5f",
     "render_manifest": "research/fi003/presentation/render/FI003_presentation_review_v6_composed.manifest.json",
     "render_manifest_status": {
       "review_gates": "pending-human-review",
       "publication_authorization": "not-granted"
     }
   },
-  "pptx_sha256": "7ec49c113f213703a5efc73655794240eb84e2e82addcf828fe6b8598278c6cd",
+  "pptx_sha256": "3b1b0d941d12d34a6f1c1bd76bba2a64679a499a36a226a0ffb23615f24ac2fe",
   "pptx_properties": {
     "slides_with_title_placeholder": 17,
     "document_title": "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk",
-    "author": "Benjamin Yang",
+    "author": "Stratellar",
     "company": "Stratellar LLC"
   },
   "pdf": "public/research/fi003/presentation.pdf",
@@ -54,14 +54,14 @@
   "tagged": true,
   "lang": "en",
   "pdf_info": {
-    "/Author": "Benjamin Yang",
+    "/Author": "Stratellar",
     "/Subject": "FI003 · Strategy & Finance",
     "/Title": "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk"
   },
   "text_check": "each page equals the LibreOffice export of the review copy minus the badge and cover notice, with the one enumerated slide 12 date label replaced (whitespace ignored); each slide title appears on its page",
-  "pdf_sha256": "adb24f170fd220aa4c648c5f9f5899fc00d70ccfdd9b041bfe64f56e4b5d0f93",
+  "pdf_sha256": "87f3eb8393710f90e171c8f29e4129fd68639f72ac50633c31a3724bb961c0a3",
   "contact_sheet": "research/fi003/presentation/qc/contact-sheet.png",
-  "contact_sheet_sha256": "b4ea8685871faa9bd86212be2d52855e39461d9f39cb846ee551bce0d839411f",
+  "contact_sheet_sha256": "95f378cfb94807467a5687a6cf8a69901d1513118dea910f3fb5e4714f708ebf",
   "renders": [
     "research/fi003/presentation/qc/slides/slide-01.png",
     "research/fi003/presentation/qc/slides/slide-02.png",

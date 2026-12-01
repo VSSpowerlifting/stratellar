@@ -1,6 +1,6 @@
 # FI003 deck: slide manifest
 
-Title: MP Materials' 10X Financing: Cash, Covenants, and Construction Risk (FI003 · Strategy & Finance). Benjamin Yang, Stratellar LLC. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026; reported balances at 30 September 2026. Published 1 December 2026 (release-dated; public on the maintainer's merge).
+Title: MP Materials' 10X Financing: Cash, Covenants, and Construction Risk (FI003 · Strategy & Finance). Stratellar LLC. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026; reported balances at 30 September 2026. Published 1 December 2026 (release-dated; public on the maintainer's merge).
 
 ## Build chain
 

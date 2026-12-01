@@ -2,7 +2,7 @@
 title: "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk"
 identifier: FI003
 category: "Strategy & Finance"
-author: Benjamin Yang
+author: Stratellar
 publisher: Stratellar LLC
 version: "1.0"
 published: 2026-12-01

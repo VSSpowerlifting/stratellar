@@ -397,7 +397,7 @@ export default function MpMaterials10xFinancing() {
                   ))}
                 </ul>
                 <p className="mt-8 font-display text-sm leading-7 text-paper-muted">
-                  Stratellar research FI003. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026. Suggested web edition citation: Stratellar. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026. The report (PDF) carries its own author attribution.
+                  Stratellar research FI003. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026. Suggested web edition citation: Stratellar. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026.
                 </p>
               </section>
             </article>

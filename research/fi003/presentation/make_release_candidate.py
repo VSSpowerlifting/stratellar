@@ -16,7 +16,7 @@ script works on an in-memory copy and proves its changes before it writes anythi
 * maps the master's legacy bullet typeface to Archivo;
 * marks each slide's visible title as its title placeholder, so PowerPoint and PDF readers
   see a title on every slide (text, position and style are unchanged; alignment stays left);
-* sets the document properties: title, author Benjamin Yang, company Stratellar LLC.
+* sets the document properties: title, author Stratellar, company Stratellar LLC.
 
 Every other package part and XML byte must equal the review copy. It then exports a tagged
 PDF with LibreOffice using Archivo and Spectral, sets the PDF title, author and /Lang, audits
@@ -65,7 +65,7 @@ RC_MANIFEST = QC / "release-candidate.json"
 SLIDES = 17
 
 TITLE = "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk"
-AUTHOR = "Benjamin Yang"
+AUTHOR = "Stratellar"
 COMPANY = "Stratellar LLC"
 SUBJECT = "FI003 · Strategy & Finance"
 DATE = "2026-12-01T00:00:00Z"

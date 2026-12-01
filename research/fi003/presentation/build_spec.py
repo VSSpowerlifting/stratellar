@@ -534,7 +534,6 @@ spec = {
     "cover_lines": [
         "Cash, Covenants, and Construction Risk",
         "FI003 · Strategy & Finance",
-        "Benjamin Yang",
         "Stratellar LLC",
         f"Evidence cutoff: {CUTOFF}",
         f"SEC filings reviewed through: {FILINGS}",
