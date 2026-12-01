@@ -482,7 +482,7 @@ def main() -> None:
         "evidence_cutoff": _release["evidenceCutoff"],
         "filings_reviewed_through": _release["filingsReviewedThrough"],
         "observation_date": _release["observationDate"],
-        "publication_date": "pending release authorization",
+        "publication_date": _release["published"],
         "review_gates": "agent QC recorded; human gates A-E pending",
         "publication_authorization": "pending human approval",
         "tools": {"libreoffice": subprocess.run([soffice(), "--version"], capture_output=True, text=True).stdout.strip(),

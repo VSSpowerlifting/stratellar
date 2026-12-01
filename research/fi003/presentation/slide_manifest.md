@@ -1,6 +1,6 @@
 # FI003 deck: slide manifest
 
-Title: MP Materials' 10X Financing: Cash, Covenants, and Construction Risk (FI003 · Strategy & Finance). Benjamin Yang, Stratellar LLC. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026; reported balances at 30 September 2026. Publication date pending release authorization.
+Title: MP Materials' 10X Financing: Cash, Covenants, and Construction Risk (FI003 · Strategy & Finance). Benjamin Yang, Stratellar LLC. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026; reported balances at 30 September 2026. Published 1 December 2026 (release-dated; public on the maintainer's merge).
 
 ## Build chain
 
@@ -19,7 +19,7 @@ Cash received, legal commitments, an expired commitment, undrawn capacity, lette
 
 | n | Headline | Exhibit | Sources |
 |---|---|---|---|
-| 1 | MP Materials' 10X Financing: Cash, Covenants, and Construction Risk | Cover (composed subtitle; evidence cutoff and pending publication date) | None |
+| 1 | MP Materials' 10X Financing: Cash, Covenants, and Construction Risk | Cover (composed subtitle; evidence cutoff, SEC filings-reviewed date and publication date) | None |
 | 2 | Equity gave MP greater financing flexibility during construction | Executive composition: three dated figures ($724.2m net equity proceeds, 7.68% isolated dilution, $275m revolver commitment), never added, and a panel stating the conditions under which construction debt could have been preferable | S06–S09, S11 |
 | 3 | MP raised equity and signed a revolver before its construction financing commitment expired undrawn | Swimlane, dated to scale (renderer) | S01, S02, S06–S08, S10, S11, S17 |
 | 4 | JPMorgan participated in all three stages of the financing | Role matrix (renderer), patched: JPMorgan in malachite, count row removed, attributed J.P. Morgan self-description note, no amounts or pricing | S01, S06, S07, S09, S15 |

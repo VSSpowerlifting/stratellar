@@ -109,7 +109,7 @@
         ],
         [
           "Funding flexibility",
-          "No lender conditions on use",
+          "No lender draw conditions",
           "Lender conditions on draws; undisclosed",
           "Partly subject to lender conditions"
         ]
@@ -213,7 +213,7 @@
       "assumptions": [
         "~$1.043bn debt principal plus equipment notes, at 30 September 2026",
         "4.00× maximum total leverage ratio",
-        "Eligible cash sufficient to reach the deduction cap"
+        "Eligible cash reaches the cap; trigger-date EBITDA no higher than in the test period"
       ],
       "qualification": "Actual covenant EBITDA, eligible cash, and compliance certificates are undisclosed. The applicable cash-netting provision remains subject to legal review."
     },
@@ -261,7 +261,7 @@
         "Covenant EBITDA and compliance certificates",
         "Eligible cash, permitted uses, and expected operating receipts"
       ],
-      "independence": "Independent research by Stratellar LLC. Not commissioned or reviewed by MP Materials, the Department of Defense, or any bank named in this study."
+      "independence": "Independent research by Stratellar LLC. Not commissioned or reviewed by MP Materials, the Department of Defense, or any bank named in this study. Stratellar is not a registered investment adviser, and this publication is not investment, legal, or financial advice."
     }
   }
 }

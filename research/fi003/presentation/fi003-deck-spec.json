@@ -9,7 +9,7 @@
     "Stratellar LLC",
     "Evidence cutoff: 6 November 2026",
     "SEC filings reviewed through: 30 November 2026",
-    "Publication date: pending release authorization"
+    "Published: 1 December 2026"
   ],
   "evidence": [
     {
@@ -157,7 +157,7 @@
       "exhibit": {
         "title": "MP raised equity and signed a revolver before its construction financing commitment expired undrawn",
         "subtitle": "July–August 2025",
-        "annotation": "Following the equity offering and execution of the revolving facility, the joint JPMorgan and Goldman Sachs commitment of at least $1 billion expired undrawn.",
+        "annotation": "Following the equity offering and execution of the revolving facility, the joint JPMorgan and Goldman Sachs commitment, originally of at least $1 billion, expired undrawn.",
         "source": "July 2025 8-K (S01) introductory paragraph; transaction agreement (S02) preamble, §§2.01, 2.05; S06 cover; S07 Schedule B; S08 Item 1.01; Q3 2025 Form 10-Q (S10) Note 11; S11 Note 3; Apple 8-K (S17) Item 8.01.",
         "evidence_refs": [
           "S01",
@@ -813,7 +813,7 @@
             {
               "id": "eod",
               "label": "Event of Default",
-              "note": "§8.01(m), after the applicable grace period"
+              "note": "§8.01(m), after any applicable grace period"
             },
             {
               "id": "remedies",
@@ -840,7 +840,7 @@
             {
               "from": "available",
               "to": "termright",
-              "label": "Uncured material breach of 10X obligations"
+              "label": "Uncured material breach of material 10X obligations"
             },
             {
               "from": "termright",

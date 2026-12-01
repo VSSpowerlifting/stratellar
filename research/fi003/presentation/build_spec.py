@@ -174,8 +174,8 @@ bespoke({"kind": "executive",
 slide("swimlane",
       "MP raised equity and signed a revolver before its construction financing commitment expired undrawn",
       "July–August 2025",
-      "Following the equity offering and execution of the revolving facility, the joint JPMorgan and Goldman Sachs commitment "
-      "of at least $1 billion expired undrawn.",
+      "Following the equity offering and execution of the revolving facility, the joint JPMorgan and Goldman Sachs commitment, "
+      "originally of at least $1 billion, expired undrawn.",
       "July 2025 8-K (S01) introductory paragraph; transaction agreement (S02) preamble, §§2.01, 2.05; S06 cover; S07 Schedule B; "
       "S08 Item 1.01; Q3 2025 Form 10-Q (S10) Note 11; S11 Note 3; Apple 8-K (S17) Item 8.01.",
       ["S01", "S02", "S06", "S07", "S08", "S10", "S11", "S17"],
@@ -271,7 +271,7 @@ ALT_ROWS = [
     ["Availability of committed capital", "Cash at closing", "Subject to draw conditions", "Equity at closing; debt subject to draw conditions"],
     ["Exposure to commissioning delays", "Extends the funding period", "Can affect draws and repayment; terms undisclosed", "Affects the debt portion"],
     ["Recourse to corporate assets", "None", "Undisclosed; project-level recourse was permitted", "Undisclosed for the debt portion"],
-    ["Funding flexibility", "No lender conditions on use", "Lender conditions on draws; undisclosed", "Partly subject to lender conditions"],
+    ["Funding flexibility", "No lender draw conditions", "Lender conditions on draws; undisclosed", "Partly subject to lender conditions"],
 ]
 slide("exhibit-with-interpretation",
       "The financing alternatives differ in ownership cost and construction-period risk",
@@ -387,14 +387,14 @@ slide("state-diagram",
            {"id": "available", "label": "Credit available", "note": "No loans at 30 September 2026"},
            {"id": "default", "label": "Default; restrictions on new credit", "note": "§4.02(b) conditions for new loans and LCs"},
            {"id": "termright", "label": "Contractual termination right", "note": "S02 §9.02(a)(ii), subject to cure and notice"},
-           {"id": "eod", "label": "Event of Default", "note": "§8.01(m), after the applicable grace period"},
+           {"id": "eod", "label": "Event of Default", "note": "§8.01(m), after any applicable grace period"},
            {"id": "remedies", "label": "Potential lender remedies", "note": "§8.02"},
        ],
        "transitions": [
            {"from": "available", "to": "default", "label": "Qualifying Defense payment suspension"},
            {"from": "default", "to": "available", "label": "Restored, if §4.02 conditions are met"},
            {"from": "default", "to": "eod", "label": "60 days; 90 if $343.75m cash certified"},
-           {"from": "available", "to": "termright", "label": "Uncured material breach of 10X obligations"},
+           {"from": "available", "to": "termright", "label": "Uncured material breach of material 10X obligations"},
            {"from": "termright", "to": "eod", "label": "Potential cross-default, §8.01(m)(ii)"},
            {"from": "eod", "to": "remedies", "label": "§8.02"},
        ]})
@@ -443,7 +443,7 @@ bespoke({"kind": "two-figures", "copy": s14_copy,
                      {"value": f"${q(ebitda100,0):.0f}m", "label": "Cash deduction capped at 100% of covenant EBITDA", "formula": "Debt ÷ 5.0"}],
          "assumptions": [f"~${q(debt/1000,3)}bn debt principal plus equipment notes, at {OBSERVATION}",
                          "4.00× maximum total leverage ratio",
-                         "Eligible cash sufficient to reach the deduction cap"],
+                         "Eligible cash reaches the cap; trigger-date EBITDA no higher than in the test period"],
          "qualification": "Actual covenant EBITDA, eligible cash, and compliance certificates are undisclosed. The applicable "
                           "cash-netting provision remains subject to legal review."})
 
@@ -520,7 +520,8 @@ bespoke({"kind": "methodology",
                          "Covenant EBITDA and compliance certificates",
                          "Eligible cash, permitted uses, and expected operating receipts"],
          "independence": "Independent research by Stratellar LLC. Not commissioned or reviewed by MP Materials, the Department "
-                         "of Defense, or any bank named in this study."})
+                         "of Defense, or any bank named in this study. Stratellar is not a registered investment adviser, "
+                         "and this publication is not investment, legal, or financial advice."})
 
 for s in slides:
     a = s["exhibit"]["annotation"]
@@ -537,7 +538,7 @@ spec = {
         "Stratellar LLC",
         f"Evidence cutoff: {CUTOFF}",
         f"SEC filings reviewed through: {FILINGS}",
-        "Publication date: pending release authorization",
+        "Published: 1 December 2026",
     ],
     "evidence": evidence,
     "slides": slides,

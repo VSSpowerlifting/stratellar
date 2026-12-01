@@ -2,14 +2,14 @@
   "deck": "public/research/fi003/presentation.pptx",
   "derived_from": {
     "path": "research/fi003/presentation/render/FI003_presentation_review_v6_composed.pptx",
-    "sha256": "9d93286f66f6e6873ed8efb9d1bda44a201d4dc25a8558a39d5d74cc58c64ce5",
+    "sha256": "177a37bf48e3451367600acca71f379f45a8d7afe8af184e798555542dbf721d",
     "render_manifest": "research/fi003/presentation/render/FI003_presentation_review_v6_composed.manifest.json",
     "render_manifest_status": {
       "review_gates": "pending-human-review",
       "publication_authorization": "not-granted"
     }
   },
-  "pptx_sha256": "953a448aeca31ba787b26179662c6e95d7a3f4ac04ae3a7b409739e36089d2d3",
+  "pptx_sha256": "7ec49c113f213703a5efc73655794240eb84e2e82addcf828fe6b8598278c6cd",
   "pptx_properties": {
     "slides_with_title_placeholder": 17,
     "document_title": "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk",
@@ -59,9 +59,9 @@
     "/Title": "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk"
   },
   "text_check": "each page equals the LibreOffice export of the review copy minus the badge and cover notice, with the one enumerated slide 12 date label replaced (whitespace ignored); each slide title appears on its page",
-  "pdf_sha256": "fbf5dd2d019b0f604fbd6796c87a4d6ea62dfd5893c1984e8d6a1b7ec0c199f5",
+  "pdf_sha256": "adb24f170fd220aa4c648c5f9f5899fc00d70ccfdd9b041bfe64f56e4b5d0f93",
   "contact_sheet": "research/fi003/presentation/qc/contact-sheet.png",
-  "contact_sheet_sha256": "b12dacfc1a042f7ea1c48d86d1d7500584fda1ec0d66109ea141a60ce84ae622",
+  "contact_sheet_sha256": "b4ea8685871faa9bd86212be2d52855e39461d9f39cb846ee551bce0d839411f",
   "renders": [
     "research/fi003/presentation/qc/slides/slide-01.png",
     "research/fi003/presentation/qc/slides/slide-02.png",
@@ -188,7 +188,7 @@
   "evidence_cutoff": "2026-11-06",
   "filings_reviewed_through": "2026-11-30",
   "observation_date": "2026-09-30",
-  "publication_date": "pending release authorization",
+  "publication_date": "2026-12-01",
   "review_gates": "agent QC recorded; human gates A-E pending",
   "publication_authorization": "pending human approval",
   "tools": {
