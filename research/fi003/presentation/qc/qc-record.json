@@ -15,19 +15,23 @@
   "gates": {
     "A_source_and_figures": {
       "agentNotes": "Locators drawn from evidence.csv and verify-reconciled.md; URLs from sources.json only.",
-      "humanApproval": "pending"
+      "humanApproval": "pending",
+      "status": "Figures and locators rest on the evidence register and automated reconciliation checks. The independent reviewer approved the financial analysis; no person has recorded a figure-by-figure source check of the deck, so this gate stays pending."
     },
     "B_legal_and_status_distinctions": {
       "agentNotes": "Contract readings labelled as Stratellar's interpretation, subject to legal review; no external legal opinion was obtained, and on 1 December 2026 the founder decided one is not a prerequisite for release (this note records no legal clearance); July 2025 context separated from balances at 30 September 2026; trigger 14 August 2027.",
-      "humanApproval": "pending"
+      "humanApproval": "founder-approved 2026-12-01",
+      "status": "The founder reviewed and approved the final presentation's legal and status distinctions on 1 December 2026, at commit 39e71218. No external legal clearance was obtained, and the founder did not require one for this publication; contract readings remain labelled as Stratellar's interpretation, subject to legal review."
     },
     "C_editorial": {
       "agentNotes": "House-style pass on titles, subtitles and annotations; no stock phrases or negation patterns flagged.",
-      "humanApproval": "pending"
+      "humanApproval": "founder-approved 2026-12-01",
+      "status": "The founder reviewed and approved the final presentation's titles, subtitles and annotations on 1 December 2026, at commit 39e71218."
     },
     "D_visual_integrity": {
       "agentNotes": "Per-slide PNGs and contact sheet regenerated from the v5-based release candidate and inspected for overlap, clipping, legibility and removal of the subtitle-rule tick.",
-      "humanApproval": "pending"
+      "humanApproval": "founder-approved 2026-12-01",
+      "status": "The founder reviewed and approved the final presentation's visual integrity on 1 December 2026, at commit 39e71218."
     },
     "E_publication_release": {
       "agentNotes": "Release candidate rebuilt from the v5 review render; render manifest remains pending-human-review / not-granted.",

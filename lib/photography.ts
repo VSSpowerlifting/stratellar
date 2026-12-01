@@ -170,6 +170,29 @@ export const photographs = {
     shortSite: "ORNL",
     focus: "28% 50%",
   },
+  "ames-europium-rods": {
+    src: "/photography/ames-extruded-europium-9396651716.jpg",
+    width: 1800,
+    height: 1012,
+    alt: "A pile of extruded metal rods with an iridescent blue, violet and gold surface, lying across one another.",
+    site: "Materials Preparation Center, Ames Laboratory",
+    place: "Ames Laboratory, Iowa, United States",
+    shows: "Extruded europium metal from the Materials Preparation Center; the colours come from surface oxidation and the banding from the extrusion process",
+    limits: "A laboratory sample of a rare-earth metal photographed in 2011. Europium is not a constituent of NdFeB magnets, and the photograph does not show MP Materials, its products, Mountain Pass, Independence or 10X.",
+    acquired: "2011-09-07",
+    dateLabel: "September 2011",
+    photoId: "DOE 408 058 001; Flickr 9396651716",
+    credit: "U.S. Department of Energy, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy_-_Science_-_408_058_001_(9396651716).jpg",
+    rights: {
+      statement: "Public domain as a work of the U.S. Department of Energy (Wikimedia Commons PD-USGov-DOE, with Flickr licence review passed)",
+      url: "https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy_-_Science_-_408_058_001_(9396651716).jpg",
+    },
+    license: "Public domain",
+    byline: "U.S. Department of Energy",
+    shortSite: "Ames Laboratory",
+    focus: "50% 40%",
+  },
 } as const satisfies Record<string, Photograph>;
 
 export type PhotographId = keyof typeof photographs;
@@ -350,6 +373,7 @@ export const researchCovers: Record<string, ResearchCover> = {
   "antimony-supply-resilience": { kind: "photo", photo: "antimony-ingot" },
   "tungsten-supply-security": { kind: "photo", photo: "tungsten-usgs" },
   "second-source-traction-magnets": { kind: "photo", photo: "ornl-magnet-rotor" },
+  "mp-materials-10x-financing": { kind: "photo", photo: "ames-europium-rods" },
 };
 
 // A small approved pool makes automatic assignment predictable and source-traceable.
