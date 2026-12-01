@@ -8,33 +8,34 @@ import { homePhotographs, type HomePhotographId } from "@/lib/photography";
 /**
  * The three capabilities as one photographic triptych: three adjacent panels, each a single link to the
  * capability's page with its name, one line and a direction set over the photograph. The photographs are
- * architectural (registered in `homePhotographs`) and are credited together in one line under the panels.
+ * illustration (registered in `homePhotographs`) and are credited together in one line under the panels.
  * The picture is decorative inside the link, so its text alternative is empty and the link is named by its text.
  */
-/** `where` is the city named in the credit line; the source of the third photograph names no building or city. */
+/** `where` is the place named after the subject in the credit line. */
 const panels: readonly { href: string; name: string; line: string; cue: string; photo: HomePhotographId; where?: string }[] = [
   {
     href: "/intelligence",
     name: "Intelligence",
     line: "Source-linked data on policy, capital, and industrial development.",
     cue: "Records and licensing",
-    photo: "hyogo-spiral-stair",
-    where: "Kobe",
+    photo: "tacoma-container-cranes",
+    where: "Port of Tacoma",
   },
   {
     href: "/research",
     name: "Research",
     line: "Independent analysis of markets, policy, and project economics.",
     cue: "Published studies",
-    photo: "disney-hall-metal",
-    where: "Los Angeles",
+    photo: "bamberg-wire-coils",
+    where: "Bamberg",
   },
   {
     href: "/advisory",
     name: "Advisory",
     line: "Focused strategic analysis for consequential commercial decisions.",
     cue: "Scoped work",
-    photo: "fujimoto-concrete-stair",
+    photo: "compressor-rotor-blades",
+    where: "Deutsches Museum, Munich",
   },
 ];
 
@@ -85,7 +86,7 @@ export function CapabilityTriptych() {
               </Fragment>
             );
           })}
-          . They are architectural photographs, not sites in the record.
+          . They are illustrative; none shows a site, shipment or facility in the record.
         </p>
       </Container>
     </section>

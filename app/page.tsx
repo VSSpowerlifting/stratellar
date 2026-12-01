@@ -141,7 +141,7 @@ export default function Home() {
             industrial world.
           </h1>
           <p className="home-lede">
-            Independent intelligence, research, and advisory across global strategic-material supply chains.
+            Independent intelligence, research, and advisory at the intersection of strategic materials, policy, and capital.
           </p>
         </Container>
       </section>

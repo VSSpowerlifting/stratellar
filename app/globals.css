@@ -791,15 +791,15 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 .home-hero { display: grid; row-gap: 1rem; padding-block: 2.25rem 2rem; }
 .home-tagline { font-size: .9375rem; line-height: 1.25rem; font-weight: 500; color: var(--accent); }
 .home-display { font-family: var(--home-serif); font-weight: 400; font-size: clamp(2.75rem, 11vw, 4.75rem); line-height: .98; letter-spacing: -0.03em; color: var(--accent); text-wrap: balance; }
-.home-lede { max-width: 34rem; font-size: 1.0625rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.home-lede { max-width: 34rem; font-size: 1.1875rem; line-height: 1.45; font-weight: 500; letter-spacing: -0.005em; color: var(--accent); text-wrap: pretty; }
 @media (min-width: 64rem) {
   .home-hero { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; row-gap: 1.25rem; padding-block: 2.75rem 2.25rem; }
   .home-tagline, .home-display { grid-column: 1 / -1; }
   .home-display { grid-row: 2; font-size: clamp(4.5rem, 7.8vw, 7rem); line-height: .96; white-space: nowrap; }
-  .home-lede { grid-column: 1 / span 6; font-size: 1rem; line-height: 1.55; }
+  .home-lede { grid-column: 1 / span 6; font-size: 1.1875rem; line-height: 1.4; }
 }
 @media (min-width: 75rem) {
-  .home-lede { grid-column: 9 / -1; grid-row: 2; align-self: end; padding-bottom: 1.1rem; }
+  .home-lede { grid-column: 8 / -1; grid-row: 2; align-self: end; max-width: 30.5rem; padding-bottom: 1.05rem; font-size: 1.125rem; text-wrap: balance; }
 }
 
 /* Capability triptych: three adjacent photographs, each one link. The scrim is the text's contrast ground. */

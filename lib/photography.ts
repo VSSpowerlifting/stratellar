@@ -6,8 +6,9 @@
  *
  * Rules: public-domain or openly licensed documentary imagery only; no generated images; `shows` says exactly
  * what is in frame and `limits` says what a reader might wrongly assume is there. A file is added to
- * `public/photography/` only together with its entry here. The one exception to "documentary" is
- * `homePhotographs`, below: three architectural photographs of real buildings, held apart from the other sets.
+ * `public/photography/` only together with its entry here. `homePhotographs`, below, is held apart from the
+ * other sets: three photographs of real industrial subjects used as illustration behind the homepage panels
+ * and credited together in one line, not captioned as plates.
  */
 export interface Photograph {
   /** Local path under `public/`, or an HTTPS URL at the verified publishing source. */
@@ -252,79 +253,81 @@ export const firmPhotographs = {
 export type FirmPhotographId = keyof typeof firmPhotographs;
 
 /**
- * Photographs behind the three capability panels on the homepage. They are architectural photographs chosen
- * for form and tone: none depicts a mine, a plant, a shipment, a record, a study or an engagement, and each
- * `limits` says so. The homepage prints one credit line under the panels naming every photograph, its
- * photographer and its license. Kept apart from `photographs` and `firmPhotographs` so the research-cover
- * pool and the firm-page placements stay exactly the sets their policies approve. The local files are upright
- * crops of the originals at `sourceUrl`, resized and re-encoded with no other change; a crop of a CC BY-SA
- * original is offered under the same license.
+ * Photographs behind the three capability panels on the homepage: port cranes, coiled wire on rail wagons and
+ * compressor blades, chosen for subject, form and a shared graphite-and-silver tone. They are illustration.
+ * None depicts a site, shipment, record, study or engagement, and each `limits` says what a reader should not
+ * assume. The homepage prints one credit line under the panels naming every photograph, its photographer and
+ * its license. Kept apart from `photographs` and `firmPhotographs` so the research-cover pool and the
+ * firm-page placements stay exactly the sets their policies approve. The local files are upright crops of the
+ * originals at `sourceUrl`, resized and re-encoded with no other change; a crop of a CC BY-SA original is
+ * offered under the same license. License, author and date were read from each file's Wikimedia Commons
+ * record on 2026-12-01.
  */
 export const homePhotographs = {
-  "hyogo-spiral-stair": {
-    src: "/photography/hyogo-prefectural-museum-spiral-stair-upright.jpg",
+  "tacoma-container-cranes": {
+    src: "/photography/port-of-tacoma-container-crane-3657-upright.jpg",
     width: 1600,
     height: 2000,
-    alt: "A spiral concrete staircase seen from directly above, its pale elliptical flights nested inside one another.",
-    site: "Hyogo Prefectural Museum of Art, spiral staircase",
-    shortSite: "Hyogo Prefectural Museum of Art stair",
-    place: "Kobe, Japan",
-    shows: "The spiral concrete staircase at the Hyogo Prefectural Museum of Art, seen from above",
-    limits: "An architectural photograph; it does not depict a site, record, or source in the dataset.",
-    acquired: "2026-06-20",
-    photoId: "Hyogo Prefectural Museum of Art spiral staircase Kobe 2026 dllu.jpg",
-    credit: "Daniel Lu (dllu), via Wikimedia Commons; cropped",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Hyogo_Prefectural_Museum_of_Art_spiral_staircase_Kobe_2026_dllu.jpg",
+    alt: "Dark steel beams and crossed diagonal braces of container cranes against a pale sky.",
+    site: "Container cranes at Sitcum Waterway, Port of Tacoma",
+    shortSite: "Container cranes",
+    place: "Tacoma, Washington, United States",
+    shows: "Detail of container cranes at Sitcum Waterway, Port of Tacoma",
+    limits: "An illustrative photograph; it does not depict a site, shipment, record, or source in the dataset.",
+    acquired: "2018-07-13",
+    photoId: "Container crane detail at Sitcum Waterway, Port of Tacoma 2018 - 3657.jpg",
+    credit: "Thorsten Lindner, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Container_crane_detail_at_Sitcum_Waterway,_Port_of_Tacoma_2018_-_3657.jpg",
     rights: {
       statement: "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); the crop is offered under the same license",
       url: "https://creativecommons.org/licenses/by-sa/4.0/",
     },
     license: "CC BY-SA 4.0",
-    byline: "Daniel Lu",
+    byline: "Thorsten Lindner",
     focus: "50% 50%",
   },
-  "disney-hall-metal": {
-    src: "/photography/walt-disney-concert-hall-steel-32360482998-upright.jpg",
+  "bamberg-wire-coils": {
+    src: "/photography/bamberg-wire-coils-freight-wagons-0342-upright.jpg",
     width: 1600,
     height: 2000,
-    alt: "A narrow passage between tall, curved, metal-clad walls that reflect cool blue-gray light.",
-    site: "Walt Disney Concert Hall",
-    shortSite: "Walt Disney Concert Hall",
-    place: "Los Angeles, California",
-    shows: "Curved metal-clad exterior walls of the Walt Disney Concert Hall",
-    limits: "An architectural photograph; it does not depict a subject of any study.",
-    acquired: "2018-12-01",
-    photoId: "Flickr 32360482998",
-    credit: "Nan Palmero, via Wikimedia Commons; cropped",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall_(32360482998).jpg",
-    rights: {
-      statement: "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
-      url: "https://creativecommons.org/licenses/by/2.0/",
-    },
-    license: "CC BY 2.0",
-    byline: "Nan Palmero",
-    focus: "50% 50%",
-  },
-  "fujimoto-concrete-stair": {
-    src: "/photography/concrete-spiral-staircase-fujimoto-upright.jpg",
-    width: 1600,
-    height: 2000,
-    alt: "A helical concrete staircase rising through a bare gray concrete room lit from one side.",
-    site: "Concrete spiral staircase",
-    shortSite: "Concrete spiral staircase",
-    place: "Japan, by the source's category (Spiral stairs in Japan); the building is not named",
-    shows: "A concrete spiral staircase, photographed by Kazunori Fujimoto",
-    limits: "An architectural photograph; the source names neither the building nor its designer, and it does not depict a Stratellar engagement.",
-    acquired: "2019-05-31",
-    photoId: "Concrete spiral staircase by Kazunori Fujimoto.jpg",
-    credit: "Kazunori Fujimoto, via Wikimedia Commons; cropped",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Concrete_spiral_staircase_by_Kazunori_Fujimoto.jpg",
+    alt: "Two long rows of bright coiled wire loaded on flat rail wagons, seen from above between railway tracks.",
+    site: "Freight wagons loaded with wire coils, Bamberg station",
+    shortSite: "Wire coils on freight wagons",
+    place: "Bamberg, Bavaria, Germany",
+    shows: "Freight wagons loaded with coils of wire at Bamberg station; the source's title calls them wire coils (Drahtrollen) and its English caption cable reels",
+    limits: "An illustrative photograph; the source names neither the metal, the producer nor the consignment, and it does not depict a subject of any study.",
+    acquired: "2017-08-15",
+    photoId: "Bamberg Bahnhof Güterwägen mit Drahtrollen 0342.jpg",
+    credit: "Ermell, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Bamberg_Bahnhof_G%C3%BCterw%C3%A4gen_mit_Drahtrollen_0342.jpg",
     rights: {
       statement: "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); the crop is offered under the same license",
       url: "https://creativecommons.org/licenses/by-sa/4.0/",
     },
     license: "CC BY-SA 4.0",
-    byline: "Kazunori Fujimoto",
+    byline: "Ermell",
+    focus: "50% 50%",
+  },
+  "compressor-rotor-blades": {
+    src: "/photography/axial-compressor-rotor-blades-deutsches-museum-upright.jpg",
+    width: 1600,
+    height: 2000,
+    alt: "Rows of twisted metal compressor blades fanning out from a rotor, pewter and graphite in raking light.",
+    site: "Axial compressor rotor, Deutsches Museum",
+    shortSite: "Axial compressor rotor blades",
+    place: "Munich, Germany",
+    shows: "Blades of an axial compressor rotor on display at the Deutsches Museum",
+    limits: "An illustrative photograph; the rotor is a museum exhibit, and it does not depict a production line or a Stratellar engagement.",
+    acquired: "2024-02-01",
+    photoId: "Blades of an axial compressor rotor, Deutsches Museum.jpg",
+    credit: "Wilfredor, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Blades_of_an_axial_compressor_rotor,_Deutsches_Museum.jpg",
+    rights: {
+      statement: "Creative Commons CC0 1.0 Universal Public Domain Dedication; attribution is not required and is given as a courtesy",
+      url: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+    license: "CC0 1.0",
+    byline: "Wilfredor",
     focus: "50% 50%",
   },
 } as const satisfies Record<string, Photograph>;

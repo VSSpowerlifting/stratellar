@@ -1,12 +1,12 @@
 # Homepage redesign: type opening and capability triptych
 
-The homepage opens on type alone and hands the first screen to three adjacent architectural photographs, one per capability. Display type is Boska and supporting type is Switzer, both scoped to the homepage; the header navigation takes Switzer on every page. The palette, logo and wordmark are unchanged. The page lives in [app/page.tsx](../../../../app/page.tsx), the panels in [capability-triptych.tsx](../../../../components/home/capability-triptych.tsx), and the styles in the homepage block of [globals.css](../../../../app/globals.css).
+The homepage opens on type alone and hands the first screen to three adjacent photographs of industrial subjects, one per capability. Display type is Boska and supporting type is Switzer, both scoped to the homepage; the header navigation takes Switzer on every page. The palette, logo and wordmark are unchanged. The page lives in [app/page.tsx](../../../../app/page.tsx), the panels in [capability-triptych.tsx](../../../../components/home/capability-triptych.tsx), and the styles in the homepage block of [globals.css](../../../../app/globals.css).
 
 ## Sections
 
 | Section | What it holds |
 | --- | --- |
-| Opening | The tagline as a small label, the headline "Intelligence for a changing industrial world." in Boska on the paper ground, and one supporting sentence. No photograph. At 1440 × 900 the three panel names sit inside the first screen. |
+| Opening | The tagline as a small label, the headline "Intelligence for a changing industrial world." in Boska on the paper ground, and one supporting sentence in Switzer medium, Malachite, set beside the headline from 1200 px. No photograph. At 1440 × 900 the three panel names sit inside the first screen. |
 | Capability triptych | Intelligence, Research and Advisory as three upright photographic panels with narrow paper gutters and square edges. Each panel is one link; its heading, sentence and directional arrow are set on the photograph over a dark scrim. One credit line under the panels names each photograph, photographer and license, with links to the original and the license. |
 | One example from each | The existing evidence cards (one Controls record, the Hemerdon financing split, the illustrative antimony trade-off), kept with their source lines. |
 | Selected research | Published studies as a portfolio list with covers, read from the research registry. |
@@ -25,27 +25,29 @@ The license permits self-hosting and forbids modifying the files or redistributi
 
 ## Photographs
 
-Each file in `public/photography/` is a 1600 × 2000 crop of its original, registered in `homePhotographs` in [lib/photography.ts](../../../../lib/photography.ts) with its source, rights and a statement of what it does not depict. These are architectural photographs of real buildings, not sites in the record, and the credit line on the page says so.
+Each file in `public/photography/` is a 1600 × 2000 crop of its original, registered in `homePhotographs` in [lib/photography.ts](../../../../lib/photography.ts) with its source, rights and a statement of what it does not depict. They show real industrial subjects and are used as illustration: none is a site, shipment or facility in the record, and the credit line on the page says so. License, author and date were read from each file's Wikimedia Commons record on 1 December 2026.
 
 | Panel | Photograph | Photographer | License | Original |
 | --- | --- | --- | --- | --- |
-| Intelligence | Hyogo Prefectural Museum of Art, spiral staircase, Kobe | Daniel Lu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hyogo_Prefectural_Museum_of_Art_spiral_staircase_Kobe_2026_dllu.jpg) |
-| Research | Walt Disney Concert Hall, Los Angeles | Nan Palmero | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall_(32360482998).jpg) |
-| Advisory | Concrete spiral staircase; the source names neither the building nor its city | Kazunori Fujimoto | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Concrete_spiral_staircase_by_Kazunori_Fujimoto.jpg) |
+| Intelligence | Container cranes at Sitcum Waterway, Port of Tacoma, 2018 | Thorsten Lindner | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Container_crane_detail_at_Sitcum_Waterway,_Port_of_Tacoma_2018_-_3657.jpg) |
+| Research | Freight wagons loaded with wire coils, Bamberg station, 2017; the source names neither the metal nor the producer | Ermell | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bamberg_Bahnhof_G%C3%BCterw%C3%A4gen_mit_Drahtrollen_0342.jpg) |
+| Advisory | Blades of an axial compressor rotor, a museum exhibit at the Deutsches Museum, Munich, 2024 | Wilfredor | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blades_of_an_axial_compressor_rotor,_Deutsches_Museum.jpg) |
 
-The two CC BY-SA crops are offered under the same license.
+The two CC BY-SA crops are offered under the same license. The CC0 photograph needs no attribution; it is credited anyway.
+
+These replaced three architectural photographs (two staircases and a concert-hall facade) on 1 December 2026, after the founder's review found that they made the firm read as an architecture practice.
 
 ## Checks
 
 - `tests/brand-fonts.test.ts`: the pinned files, the ignore rule, that no Boska or Switzer binary is tracked, and that Boska is used only inside `.home`.
 - `tests/home-photography.test.ts`: provenance fields for each photograph, three full-panel links, the credit line with source and license links, and a type-only opening.
-- Rendered in Chromium at 390, 768, 1024, 1100, 1200, 1366 × 657 and 1440 × 900: no horizontal overflow and a clean console. Each panel is one tab stop with a Malachite focus ring drawn in the paper gutter. Under reduced motion the opening and the panels appear settled, without transitions.
+- Rendered in Chromium at 390, 768, 1024, 1100, 1200, 1366 × 657 and 1440 × 900 for the first version: no horizontal overflow and a clean console. The 1 December refinement (photographs and supporting sentence) was rechecked at 1440 × 900 and 390 × 844 only. Each panel is one tab stop with a Malachite focus ring drawn in the paper gutter. Under reduced motion the opening and the panels appear settled, without transitions.
 - Not tested: Safari, Firefox, screen readers, touch devices.
 
 ## Open founder decisions
 
 - The headline and the Advisory panel sentence are the brief's working copy, kept verbatim. An editorial review pass flagged both as general rather than specific; the wording is the founder's call.
-- This change amends the brand system (§4.1 typefaces, §5 photography) to admit Boska, Switzer and the three architectural photographs on the homepage.
+- This change amends the brand system (§4.1 typefaces, §5 photography) to admit Boska, Switzer and the three overlaid photographs on the homepage.
 - The header navigation is set in Switzer on every page, and both font files are preloaded site-wide.
 
 ## Screenshots

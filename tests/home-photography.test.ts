@@ -7,9 +7,9 @@ import Home from "../app/page";
 import { firmPhotographs, homePhotographs, photographs } from "../lib/photography";
 
 const panels = {
-  "hyogo-spiral-stair": "/intelligence",
-  "disney-hall-metal": "/research",
-  "fujimoto-concrete-stair": "/advisory",
+  "tacoma-container-cranes": "/intelligence",
+  "bamberg-wire-coils": "/research",
+  "compressor-rotor-blades": "/advisory",
 } as const;
 
 test("every homepage photograph is a local upright crop with registered provenance", () => {
@@ -19,15 +19,17 @@ test("every homepage photograph is a local upright crop with registered provenan
     assert.ok(existsSync(`public${photo.src}`), `${id}: ${photo.src}`);
     assert.ok(photo.height > photo.width, `${id}: upright crop`);
     assert.ok(photo.sourceUrl.startsWith("https://commons.wikimedia.org/"), id);
-    assert.ok(photo.rights.url.startsWith("https://creativecommons.org/licenses/"), id);
+    assert.match(photo.rights.url, /^https:\/\/creativecommons\.org\/(licenses|publicdomain)\//, id);
     assert.ok(photo.alt && photo.site && photo.shortSite && photo.place && photo.shows, id);
     assert.ok(photo.credit && photo.byline && photo.license && photo.photoId, id);
-    assert.match(photo.license, /^CC BY(-SA)? \d\.\d$/, id);
+    assert.match(photo.license, /^(CC BY(-SA)? \d\.\d|CC0 1\.0)$/, id);
+    // A share-alike original keeps its license on the crop, and the rights statement has to say so.
+    if (photo.license.startsWith("CC BY-SA")) assert.match(photo.rights.statement, /same license/, id);
     assert.match(photo.acquired, /^\d{4}(-\d{2}-\d{2})?$/, id);
     // Every local file is a crop of its original, and the credit has to say so.
     assert.match(photo.credit, /cropped/, id);
-    // These are architectural photographs, and each registry entry says what it does not depict.
-    assert.match(photo.limits, /^An architectural photograph; .*\bdoes not depict /, id);
+    // These are illustration, and each registry entry says what it does not depict.
+    assert.match(photo.limits, /^An illustrative photograph; .*\bdoes not depict /, id);
   }
 });
 
@@ -60,7 +62,7 @@ test("the triptych is three full-panel links, each named by its text and credite
   assert.equal(triptych.split('alt=""').length - 1, 3);
   assert.equal(triptych.split("<h2").length - 1, 3);
   assert.match(triptych, /Photographs, each cropped/);
-  assert.match(triptych, /architectural photographs, not sites in the record/);
+  assert.match(triptych, /none shows a site, shipment or facility in the record/);
 });
 
 test("the hero is type only: one headline, the tagline, and no photograph before the triptych", () => {
