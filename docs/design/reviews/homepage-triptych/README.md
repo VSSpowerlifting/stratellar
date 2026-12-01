@@ -6,7 +6,7 @@ The homepage opens on type alone and hands the first screen to three adjacent ph
 
 | Section | What it holds |
 | --- | --- |
-| Opening | The tagline as a small label, the headline "Intelligence for a changing industrial world." in Boska on the paper ground, and one supporting sentence in Switzer medium, Malachite, set beside the headline from 1200 px. No photograph. At 1440 × 900 the three panel names sit inside the first screen. |
+| Opening | The tagline as a small label, the headline "Intelligence for a changing industrial world." in Boska on the paper ground, and one supporting sentence in Switzer medium with the three capability words emphasized, set beside the headline from 1200 px. On wide screens the first word of the headline cycles once through the three capability names and again on mouse hover; under reduced motion it stays still. No photograph. At 1440 × 900 the three panel names sit inside the first screen. |
 | Capability triptych | Intelligence, Research and Advisory as three upright photographic panels with narrow paper gutters and square edges. Each panel is one link; its heading, sentence and directional arrow are set on the photograph over a dark scrim. One credit line under the panels names each photograph, photographer and license, with links to the original and the license. |
 | One example from each | The existing evidence cards (one Controls record, the Hemerdon financing split, the illustrative antimony trade-off), kept with their source lines. |
 | Selected research | Published studies as a portfolio list with covers, read from the research registry. |
@@ -20,6 +20,17 @@ The homepage opens on type alone and hands the first screen to three adjacent ph
 | --- | --- | --- |
 | Boska (variable, upright) | Homepage headings only | Indian Type Foundry, [Fontshare](https://www.fontshare.com/fonts/boska), ITF Free Font License v2.0 |
 | Switzer (variable, upright) | Homepage text and labels; header navigation and mobile menu on every page; sans text of the footer under the homepage | Indian Type Foundry, [Fontshare](https://www.fontshare.com/fonts/switzer), ITF Free Font License v2.0 |
+
+Weights, set on 1 December 2026 after the founder's review found Boska too thin at 400:
+
+| Text | Face and weight |
+| --- | --- |
+| Headline | Boska Medium (500) |
+| Capability names on the panels and in the example columns, section headings, method step names, research titles, the featured study title, record counts, the closing heading | Boska Semibold (600) |
+| Exhibit headlines on the evidence cards, the featured chart and the capital-flow exhibit; route labels under "Explore the record" | Switzer Semibold (600) |
+| The statement under each example; figures inside exhibits | Switzer Medium (500) |
+
+Boska is not used under about 1.5rem. Both files are variable, so the weights needed no new font files. The shared evidence-card and featured-case components are restyled through `.home` rules only, so they are unchanged on other pages.
 
 The license permits self-hosting and forbids modifying the files or redistributing them through a repository. This repository is public, so the two files are not committed: `scripts/fetch-brand-fonts.mjs` downloads the foundry's own WOFF2 files before `dev` and `build` and checks each against a pinned SHA-256. Details and the license text are in [docs/brand/fonts](../../../brand/fonts/README.md). `next/font` preloads both files on every route because the declaration has to sit in the root layout.
 
@@ -41,7 +52,7 @@ These replaced three architectural photographs (two staircases and a concert-hal
 
 - `tests/brand-fonts.test.ts`: the pinned files, the ignore rule, that no Boska or Switzer binary is tracked, and that Boska is used only inside `.home`.
 - `tests/home-photography.test.ts`: provenance fields for each photograph, three full-panel links, the credit line with source and license links, and a type-only opening.
-- Rendered in Chromium at 390, 768, 1024, 1100, 1200, 1366 × 657 and 1440 × 900 for the first version: no horizontal overflow and a clean console. The 1 December refinement (photographs and supporting sentence) was rechecked at 1440 × 900 and 390 × 844 only. Each panel is one tab stop with a Malachite focus ring drawn in the paper gutter. Under reduced motion the opening and the panels appear settled, without transitions.
+- Rendered in Chromium at 390, 768, 1024, 1100, 1200, 1366 × 657 and 1440 × 900 for the first version: no horizontal overflow and a clean console. The 1 December refinements (photographs and supporting sentence, then type weights) were rechecked at 1440 × 900 and 390 × 844; after the weight change the two-line headline was also measured at 1024, 1200 and 1280 and clears the supporting sentence at each, and the headline cycle was confirmed to run on load and on hover. Each panel is one tab stop with a Malachite focus ring drawn in the paper gutter. Under reduced motion the opening and the panels appear settled, without transitions.
 - Not tested: Safari, Firefox, screen readers, touch devices.
 
 ## Open founder decisions

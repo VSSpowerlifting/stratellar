@@ -780,7 +780,14 @@ nav[data-spy-ready] a[aria-current="location"] { color: var(--fg); }
 }
 .home { font-family: var(--home-sans); }
 .home :where(.font-display, .font-sans, .kicker, .label, .research-button, .research-button-secondary, .plate-caption) { font-family: var(--home-sans); }
-.home :where(.font-editorial, .display-1, .display-2, .display-3, .figure-xl, .article-figure) { font-family: var(--home-serif); }
+.home :where(.font-editorial, .display-1, .display-2, .figure-xl, .article-figure) { font-family: var(--home-serif); }
+/* Weights. Boska is thin at 400 below hero size, so the hero takes Medium and every other Boska heading
+   Semibold. Exhibit headlines, statements and figures at about 1.4rem and under are set in Switzer instead:
+   Semibold for a headline, Medium for a figure. */
+.home :where(.display-1, .display-2, .figure-xl, .article-figure) { font-weight: 600; }
+.home :where(.display-3) { font-family: var(--home-sans); font-weight: 600; letter-spacing: -0.014em; }
+.home :where(.evidence-card, .featured-link) :where(p.font-editorial) { font-family: var(--home-sans); font-weight: 600; letter-spacing: -0.012em; }
+.home :where(.evidence-card, .featured-link) :where(span.font-editorial) { font-family: var(--home-sans); font-weight: 500; }
 .site-header :where(.font-display) { font-family: var(--home-sans); }
 .site-header nav :where(.font-editorial) { font-family: var(--home-sans); }
 /* The footer under the homepage takes its sans; the lockup and the tagline keep Spectral. */
@@ -790,7 +797,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
    only from 75rem, where its column sets it in two lines that clear the first line's descenders. */
 .home-hero { display: grid; row-gap: 1rem; padding-block: 2.25rem 2rem; }
 .home-tagline { font-size: .9375rem; line-height: 1.25rem; font-weight: 500; color: var(--accent); }
-.home-display { font-family: var(--home-serif); font-weight: 400; font-size: clamp(2.75rem, 11vw, 4.75rem); line-height: .98; letter-spacing: -0.03em; color: var(--accent); text-wrap: balance; }
+.home-display { font-family: var(--home-serif); font-weight: 500; font-size: clamp(2.75rem, 11vw, 4.75rem); line-height: .98; letter-spacing: -0.03em; color: var(--accent); text-wrap: balance; }
 .home-lede { max-width: 34rem; font-size: 1.1875rem; line-height: 1.45; font-weight: 500; letter-spacing: -0.005em; color: var(--accent); text-wrap: pretty; }
 @media (min-width: 64rem) {
   .home-hero { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; row-gap: 1.25rem; padding-block: 2.75rem 2.25rem; }
@@ -813,7 +820,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
     color-mix(in oklab, var(--seam) 10%, transparent);
 }
 .home-panel-body { position: absolute; inset: auto 0 0 0; padding: clamp(1.25rem, 2.2vw, 2rem); }
-.home-panel-title { font-family: var(--home-serif); font-weight: 400; font-size: clamp(2.25rem, 3.6vw, 3.375rem); line-height: 1; letter-spacing: -0.022em; }
+.home-panel-title { font-family: var(--home-serif); font-weight: 600; font-size: clamp(2.25rem, 3.6vw, 3.375rem); line-height: 1; letter-spacing: -0.022em; }
 .home-panel-line { margin-top: .75rem; max-width: 30ch; font-size: 1rem; line-height: 1.5; color: var(--malachite-mist); text-wrap: pretty; }
 .home-panel-cue { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding-top: .875rem; border-top: 1px solid color-mix(in oklab, var(--bg) 38%, transparent); font-size: .875rem; font-weight: 500; }
 .home-panel-link:hover .home-panel-cue, .home-panel-link:focus-visible .home-panel-cue { border-top-color: var(--bg); }
@@ -830,8 +837,8 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 
 /* Section heads: the title on the left, one sentence on the right of the same line. */
 .home-head { display: grid; gap: 1rem; }
-.home-h2 { font-family: var(--home-serif); font-weight: 400; font-size: clamp(2.125rem, 4.6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.024em; color: var(--fg); text-wrap: balance; }
-.home-h3 { font-family: var(--home-serif); font-weight: 400; font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; }
+.home-h2 { font-family: var(--home-serif); font-weight: 600; font-size: clamp(2.125rem, 4.6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.024em; color: var(--fg); text-wrap: balance; }
+.home-h3 { font-family: var(--home-serif); font-weight: 600; font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; }
 .home-intro { max-width: 30rem; font-size: 1rem; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 @media (min-width: 64rem) {
   .home-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2.5rem; align-items: end; }
@@ -845,7 +852,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 .home-counts { display: grid; gap: 1rem; border-top: 1px solid var(--border-strong); padding-top: 1rem; }
 .home-counts ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .home-counts li { display: flex; flex-direction: column; gap: .375rem; }
-.home-count { font-family: var(--home-serif); font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; color: var(--fg); font-variant-numeric: lining-nums tabular-nums; }
+.home-count { font-family: var(--home-serif); font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; color: var(--fg); font-variant-numeric: lining-nums tabular-nums; }
 @media (min-width: 64rem) {
   .home-counts { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2.5rem; }
   .home-counts > p { grid-column: 1 / span 3; }
@@ -853,7 +860,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 }
 
 /* Selected research: the title is the link and covers the whole item; credit links stay reachable above it. */
-.home-work-title { font-family: var(--home-serif); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; }
+.home-work-title { font-family: var(--home-serif); font-weight: 600; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; }
 .home-work:hover .home-work-title a { color: var(--accent); }
 .home-work figcaption a { position: relative; z-index: 1; }
 
@@ -870,7 +877,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 
 /* Closing band on Malachite. Paper on Malachite is 7.1:1 and Mist on Malachite 5.2:1. */
 .home-close { background: var(--accent); color: var(--bg); }
-.home-close-title { font-family: var(--home-serif); font-weight: 400; font-size: clamp(3rem, 8.4vw, 7rem); line-height: .94; letter-spacing: -0.032em; text-wrap: balance; }
+.home-close-title { font-family: var(--home-serif); font-weight: 600; font-size: clamp(3rem, 8.4vw, 7rem); line-height: .94; letter-spacing: -0.032em; text-wrap: balance; }
 .home-close-lede { max-width: 30rem; font-size: 1.0625rem; line-height: 1.65; color: var(--malachite-mist); text-wrap: pretty; }
 .home-close-button { display: inline-flex; align-items: center; gap: .625rem; min-height: 3rem; padding: .75rem 1.375rem; background: var(--bg); color: var(--accent-strong); font-size: .9375rem; font-weight: 500; }
 .home-close-button:hover { background: var(--malachite-mist); }

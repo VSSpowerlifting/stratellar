@@ -233,7 +233,7 @@ export default function Home() {
                       <AntimonyCard />
                     )}
                   </div>
-                  <p className="mt-6 max-w-[32ch] font-editorial text-[1.375rem] leading-[1.28] text-foreground">{c.lead}</p>
+                  <p className="mt-6 max-w-[32ch] font-display text-[1.25rem] font-medium leading-[1.35] tracking-[-0.012em] text-foreground">{c.lead}</p>
                   <p className="mt-3 max-w-[44ch] font-display text-[0.9375rem] leading-7 text-muted lg:self-start">{c.engage}</p>
                   {/* Its own subgrid row, so the three actions share one line at desktop widths. */}
                   <p className="mt-4 font-display text-sm">
@@ -340,7 +340,7 @@ export default function Home() {
                       href={journey.href}
                       className="group grid gap-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
                     >
-                      <span className="font-editorial text-[1.375rem] leading-7 text-foreground group-hover:text-accent">
+                      <span className="font-display text-[1.25rem] font-semibold leading-7 tracking-[-0.012em] text-foreground group-hover:text-accent">
                         {journey.label}
                       </span>
                       <span className="font-display text-sm leading-6 text-muted">{journeyNotes[journey.href]}</span>
