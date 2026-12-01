@@ -4,7 +4,7 @@
 
 - Attach `introducing-stratellar.pdf` as a LinkedIn document post. The PNGs in `png/` are for other channels.
 - The captions use only statements in the carousel and on stratellar.com (About, Intelligence, Research, Advisory). They name no clients, staff, partners, prices or licence terms. Keep it that way in any edit.
-- The carousel's source count (page 2) is computed from the November 12, 2026 release. Rebuild the edition before posting if a newer release has shipped.
+- The source count on page 2 is computed from the public register when the edition is built (214 on November 30, 2026), as the About page shows it. Rebuild the edition before posting if the register has changed.
 
 ## Company page
 

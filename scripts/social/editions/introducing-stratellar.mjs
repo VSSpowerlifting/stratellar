@@ -10,15 +10,14 @@
 import { getAllSources } from "../../../lib/data.ts";
 import { hemerdonFinding } from "../../../lib/work-examples.ts";
 import { site } from "../../../lib/site.ts";
-import { C, esc, foot, formatDate, head, logo, photo, photoCaption, strata } from "../system.mjs";
+import { C, esc, foot, head, logo, photo, photoCaption, strata } from "../system.mjs";
 
 const LABEL = "Introducing Stratellar";
 const TOTAL = 7;
 const h = (n, tone = "paper") => head({ label: LABEL, n, total: TOTAL, tone });
 
-/** The public register's size at the release named in site.lastUpdated (computed, never typed). */
+/** The public register's current size, as the About page shows it (computed at build, never typed). */
 const SOURCE_COUNT = getAllSources().length;
-const RELEASE = formatDate(site.lastUpdated, { us: true });
 
 const css = `
 /* 01 Cover */
@@ -124,7 +123,7 @@ function question() {
     <h1 class="title-l">How do regulation and capital become industrial capacity and commercial outcomes?</h1>
     <p class="body">Stratellar is an independent strategic-materials intelligence and advisory firm, founded in 2026 and led by ${esc(site.founder)}.</p>
     <p class="body">He maintains the records, leads the research, and conducts the advisory work personally. Stratellar retains editorial control over its public records and research.</p>
-    <div class="register"><span class="n">${SOURCE_COUNT}</span><p><b>sources in the public register</b><br>Government and company disclosures are attributed to their publishers. Release of ${RELEASE}.</p></div>
+    <div class="register"><span class="n">${SOURCE_COUNT}</span><p><b>sources in the public register</b><br>Government and company disclosures are attributed to their publishers.</p></div>
   </div>
   ${foot("The public record and the published studies carry their sources, method, and coverage limits.")}
 </section>`;
