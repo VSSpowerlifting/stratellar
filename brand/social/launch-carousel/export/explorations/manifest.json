@@ -1,0 +1,26 @@
+[
+  {
+    "id": "x1-cover-malachite-three",
+    "label": "Cover A: malachite numeral"
+  },
+  {
+    "id": "x2-cover-faulted-specimen",
+    "label": "Cover B: faulted specimen"
+  },
+  {
+    "id": "x3-cover-paper",
+    "label": "Cover C: paper and strata band"
+  },
+  {
+    "id": "x4-capability-faulted-bed",
+    "label": "System 1: faulted bed (Intelligence)"
+  },
+  {
+    "id": "x5-capability-faulted-bed-2",
+    "label": "System 1: faulted bed (Research)"
+  },
+  {
+    "id": "x6-capability-panel",
+    "label": "System 2: panel over photograph"
+  }
+]
