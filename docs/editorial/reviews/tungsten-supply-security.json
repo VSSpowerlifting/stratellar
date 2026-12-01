@@ -1,24 +1,24 @@
 {
   "article": "app/research/tungsten-supply-security/page.tsx",
   "contentSha256": "acb85e463fcfbcab323baef677fc6133d74da7f08a88bb8a0f029654cf2805ea",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "Pending human reading of the complete institutional web edition, including author and citation changes."
+      "verified": true,
+      "notes": "Founder approved the requested editorial review of the tungsten-supply-security institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "Pending human desktop review of the final institutional-attribution preview."
+      "verified": true,
+      "notes": "Founder approval covers the desktop preview review of tungsten-supply-security requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "Pending human mobile review of the final institutional-attribution preview."
+      "verified": true,
+      "notes": "Founder approval covers the mobile preview review of tungsten-supply-security requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "Pending human verification of source links, facts, web-edition attribution and original publication provenance."
+      "verified": true,
+      "notes": "Founder approval covers the requested facts and source-link review of tungsten-supply-security; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []

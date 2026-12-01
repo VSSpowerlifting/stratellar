@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
   "contentSha256": "586ea808afaed1c37b91f36f4af06d66d9d650026d087155952500f5eb415086",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "Pending human reading of the complete institutional web edition, including author and citation changes."
+      "verified": true,
+      "notes": "Founder approved the requested editorial review of the research index institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "Pending human desktop review of the final institutional-attribution preview."
+      "verified": true,
+      "notes": "Founder approval covers the desktop preview review of research index requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "Pending human mobile review of the final institutional-attribution preview."
+      "verified": true,
+      "notes": "Founder approval covers the mobile preview review of research index requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "Pending human verification of source links, facts, web-edition attribution and original publication provenance."
+      "verified": true,
+      "notes": "Founder approval covers the requested facts and source-link review of research index; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []

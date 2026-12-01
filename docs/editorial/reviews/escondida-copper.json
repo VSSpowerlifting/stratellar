@@ -1,24 +1,24 @@
 {
   "article": "app/research/escondida-copper/page.tsx",
   "contentSha256": "693190018408bb070fe0e5fc309e97c7dadb431b44075140dbe3daa786cd5a3d",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "Pending human reading of the complete institutional web edition, including author and citation changes."
+      "verified": true,
+      "notes": "Founder approved the requested editorial review of the escondida-copper institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "Pending human desktop review of the final institutional-attribution preview."
+      "verified": true,
+      "notes": "Founder approval covers the desktop preview review of escondida-copper requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "Pending human mobile review of the final institutional-attribution preview."
+      "verified": true,
+      "notes": "Founder approval covers the mobile preview review of escondida-copper requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "Pending human verification of source links, facts, web-edition attribution and original publication provenance."
+      "verified": true,
+      "notes": "Founder approval covers the requested facts and source-link review of escondida-copper; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []
