@@ -1,24 +1,24 @@
 {
   "article": "app/research/tungsten-supply-security/page.tsx",
-  "contentSha256": "9250ce07ad35f4b09e268f3fb64fb94d01ff77b9a89d6280d19448e007cfcfc2",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "contentSha256": "acb85e463fcfbcab323baef677fc6133d74da7f08a88bb8a0f029654cf2805ea",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Approved the Stratellar Open Graph title suffix and the study-specific social card. The packet diff preserves the visible copy, including the historical citation and all three frozen dataset references."
+      "verified": false,
+      "notes": "Pending human reading of the complete institutional web edition, including author and citation changes."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "The packet’s 1440 px captures show the Japan comparison, frozen dataset attribution and records section."
+      "verified": false,
+      "notes": "Pending human desktop review of the final institutional-attribution preview."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "The packet’s 390 px captures show the Japan comparison, frozen dataset attribution and records section at phone width."
+      "verified": false,
+      "notes": "Pending human mobile review of the final institutional-attribution preview."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The packet confirms the three SMPT attributions, the frozen dataset commit link at 4fc59c7 and the historical suggested citation are preserved. The Policy Research card identifies Tungsten Supply Security, Benjamin Yang and 3 November 2026."
+      "verified": false,
+      "notes": "Pending human verification of source links, facts, web-edition attribution and original publication provenance."
     }
   },
   "exceptions": []

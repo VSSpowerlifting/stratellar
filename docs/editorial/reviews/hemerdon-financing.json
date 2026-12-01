@@ -1,24 +1,24 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
-  "contentSha256": "698dab97c5557d8bfbf32378d927305d8597f475dc41f2cebfb4d638a5a52943",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "contentSha256": "75beca1baa42e5976c74eb7602f84c8edfc1d6f493c19b7cbe59f387cb72fd88",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Approved the committed Sources standfirst, which attributes the sensitivity calculations to Stratellar and says Tungsten West issued no such forecasts. The packet also shows the updated title suffix and study card."
+      "verified": false,
+      "notes": "Pending human reading of the complete institutional web edition, including author and citation changes."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "The packet’s 1440 px captures show the approved Sources standfirst and the closing note."
+      "verified": false,
+      "notes": "Pending human desktop review of the final institutional-attribution preview."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "The packet’s 390 px captures show the approved Sources standfirst and the closing note at phone width."
+      "verified": false,
+      "notes": "Pending human mobile review of the final institutional-attribution preview."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The packet cites the memo and model guide for the analyst-combined sensitivity and the evidence appendix for the approximately £3 million company-reported delay input. The SHA-pinned downloads and SMPT_FI001 file names are preserved. The Strategy & Finance card identifies the study, Benjamin Yang and 5 November 2026."
+      "verified": false,
+      "notes": "Pending human verification of source links, facts, web-edition attribution and original publication provenance."
     }
   },
   "exceptions": []

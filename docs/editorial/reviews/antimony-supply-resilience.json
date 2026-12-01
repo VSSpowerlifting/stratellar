@@ -1,24 +1,24 @@
 {
   "article": "app/research/antimony-supply-resilience/page.tsx",
-  "contentSha256": "ac715ff1d27f6f2bb119965bd2b4bbd0dc244bf74a8d3f040d5866612c241aab",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "contentSha256": "e3587a72cccfbf533e7660dc4192436f42650599daeb32ca5bc09aa42d708f31",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Approved the Stratellar name for the live antimony records and the Open Graph title, along with the study-specific social card. The suggested citation retains the historical SMPT imprint."
+      "verified": false,
+      "notes": "Pending human reading of the complete institutional web edition, including author and citation changes."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "The packet’s 1440 px captures show the live records sentence and the suggested citation."
+      "verified": false,
+      "notes": "Pending human desktop review of the final institutional-attribution preview."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "The packet’s 390 px captures show the live records sentence and the suggested citation at phone width."
+      "verified": false,
+      "notes": "Pending human mobile review of the final institutional-attribution preview."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The packet confirms that /materials/antimony remains the live records link and that the historical Applied Strategy 001 citation is preserved. The Strategy & Finance card identifies U.S. Antimony Supply Resilience, 2027–2031, Benjamin Yang and 4 November 2026."
+      "verified": false,
+      "notes": "Pending human verification of source links, facts, web-edition attribution and original publication provenance."
     }
   },
   "exceptions": []
