@@ -1,3 +1,18 @@
+## 2026-11-30 — Social editorial system and two LinkedIn carousels (draft PR, not merged)
+
+- Branch `claude/social-editorial-system`, from `main` at f911a69. Adds a reusable carousel renderer (`scripts/social/`, `npm run social:build`) and two editions, versioned in `brand/social/editions/<id>/v1/` (vector PDF, 2160 × 2700 PNG per page, contact sheet, `captions.md`). Rules, composition families and the design-direction decision are in [Social editions](docs/design/social/SOCIAL_EDITIONS.md). No seed data, website route, research text or public asset changed.
+- Editions:
+  - AS001, "Preparing a second source of EV magnets: Narva and Sumter", 8 pages. Keeps the hypothetical buyer and illustrative inputs, and uses the ORNL rotor with its full caption and limits.
+  - "Introducing Stratellar", 7 pages, using only statements from `lib/site.ts`, About, Intelligence, Research and Advisory.
+- Direction A ("Seam and plate") was chosen; Direction B ("Core log", a vertical strata column) was rejected because it cramped the comparison tables.
+- Checks (30 November 2026):
+  - `validate`, `lint`, `typecheck` and `build` pass; tests pass 1,443/1,443, including `tests/social-editions.test.ts` (verbatim source phrases, embedded assets only, editorial screen, no client/staff/price claims, output completeness).
+  - The built-in layout check reports no issues on either edition, and `pdffonts` lists only Archivo and Spectral.
+  - The PDFs carry link annotations to stratellar.com.
+  - One recorded editorial exception: the quoted Hemerdon "rather than money already committed" sentence.
+- Status: READY FOR HUMAN PUBLICATION REVIEW. Nothing was posted to LinkedIn or deployed.
+- Next action: the founder reads every page and both captions files and approves or requests changes; any copy change gets a `v2` folder.
+
 ## 2026-11-30 — AS001 web edition refinement (PR #306)
 
 - Branch `claude/as001-editorial-refinement`, from `main` at 6fe29d1. Presentation and web copy only: the PDF (SHA-256 `f12c355e…850a`), canonical URLs, AS001, formal title and citation, dates, authorship, independence framing, hypothetical scenario, conclusions and the nine source links are unchanged.

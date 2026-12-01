@@ -35,6 +35,7 @@ Text on a plate fill (`#FDFDFB`) is allowed only on graphite or malachite. Pure 
 | Executive memo | US Letter, 0.9 in margins, Spectral title, Archivo body, one exhibit table | `scripts/publication/memo.py` | PDF font and page-count check |
 | Report cover | US Letter, centred Spectral title, hairline sheet rule with registration tick, definition grid | `scripts/publication/cover.py` | PDF font check |
 | Social image | 1200 x 630 PNG, same title block; flattened, so the page that uses it supplies the alt text | `scripts/publication/cover.py` | Visual review |
+| LinkedIn document carousel | 4:5 pages (1080 x 1350 CSS px), seam covers and closes, plaster interiors; rules in [Social editions](social/SOCIAL_EDITIONS.md) | `scripts/social/` (`npm run social:build`) | Built-in layout check, `tests/social-editions.test.ts`, `pdffonts`, full-size page review |
 | Financial exhibits | Native shapes, true to scale from zero, labelled units and status, one idea per exhibit | `scripts/exhibit-system/` renderers; rules in [Exhibit and Chart Rules](presentations/EXHIBIT_AND_CHART_RULES.md) | `exhibits:verify` (editable objects and geometry) |
 
 Both generators also brand the PPTX theme part (colour scheme "Stratellar Studio", Archivo/Spectral theme faces), so a shape a user adds in PowerPoint starts from Stratellar colours and fonts rather than the Office defaults.
