@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-data.ts",
     "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",
+    "social:build": "node --import tsx scripts/social/build.mjs",
     "check:links": "tsx scripts/check-links.ts",
     "ingest:markets": "tsx scripts/ingest-markets.ts",
     "ingest:markets:imf": "tsx scripts/ingest-markets-imf.ts",
