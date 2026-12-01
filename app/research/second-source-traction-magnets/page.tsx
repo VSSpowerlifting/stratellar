@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: `${HEADLINE} — Strategy & Finance`,
   description: DESCRIPTION,
   alternates: { canonical: `/research/${SLUG}` },
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
     type: "article",
     url: `${site.url}/research/${SLUG}`,
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: `${HEADLINE} | Stratellar`,
     description: STANDFIRST,
     publishedTime: PUBLISHED,
-    authors: ["Benjamin Yang"],
+    authors: [site.url],
     images: [{
       url: `/research/${SLUG}/opengraph-image`,
       width: 1200,
@@ -346,7 +347,7 @@ export default function SecondSourceTractionMagnets() {
           <h1 className="article-title mt-4 text-foreground">{HEADLINE}</h1>
           <p className="standfirst mt-6 max-w-[40rem]">{STANDFIRST}</p>
           <p className="mt-6 font-display text-sm text-muted">
-            By <Link href="/about" className="text-foreground underline underline-offset-4">Benjamin Yang</Link>
+            Stratellar
             {" · "}30 November 2026{" · "}Evidence cutoff 29 November 2026
           </p>
           <p className="mt-2 font-display text-sm text-muted">
@@ -574,7 +575,7 @@ export default function SecondSourceTractionMagnets() {
                   ))}
                 </ul>
                 <p className="mt-8 font-display text-sm leading-7 text-paper-muted">
-                  Stratellar research AS001. Research and writing by Benjamin Yang. Published by Stratellar LLC on 30 November 2026. Evidence cutoff 29 November 2026. Suggested citation: Yang, Benjamin. &ldquo;Qualifying a second source for traction magnets: Narva and Sumter.&rdquo; Stratellar Research AS001, 30 November 2026.
+                  Stratellar research AS001. Published by Stratellar LLC on 30 November 2026. Evidence cutoff 29 November 2026. Suggested web edition citation: Stratellar. &ldquo;Qualifying a second source for traction magnets: Narva and Sumter.&rdquo; Stratellar Research AS001, 30 November 2026. The original memo retains its issued attribution.
                 </p>
               </section>
             </article>

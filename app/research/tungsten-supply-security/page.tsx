@@ -8,9 +8,11 @@ export const metadata: Metadata = {
   title: "Tungsten Supply Security — Policy Research",
   description: "A comparison of tungsten export controls, financing and industrial projects across China, the European Union, the United Kingdom and Japan.",
   alternates: { canonical: "/research/tungsten-supply-security" },
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
     images: [{ url: "/research/tungsten-supply-security/opengraph-image", width: 1200, height: 630, alt: "Stratellar Policy Research: Tungsten Supply Security" }],
     type: "article",
+    authors: [site.url],
     url: `${site.url}/research/tungsten-supply-security`,
     siteName: site.name,
     title: "Tungsten Supply Security | Stratellar",
@@ -134,7 +136,7 @@ export default function TungstenResearchDossier() {
           <p className="mt-8 font-display text-[0.8125rem] font-medium text-accent">Policy Research</p>
           <h1 className="article-title mt-4 text-foreground">Tungsten Supply Security</h1>
           <p className="standfirst mt-6 max-w-[38rem]">Policy, financing and industrial development across China, the EU, the UK and Japan.</p>
-          <p className="mt-7 font-display text-sm text-muted">By <Link href="/about" className="text-foreground underline underline-offset-4">Benjamin Yang</Link> · Research cutoff <time dateTime="2026-11-03">3 November 2026</time></p>
+          <p className="mt-7 font-display text-sm text-muted">Stratellar · Research cutoff <time dateTime="2026-11-03">3 November 2026</time></p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a href={downloads[0].href} className="research-button" download>Download the full dossier (PDF)</a>
             <a href={downloads[1].href} className="research-button-secondary" download>Executive memo (PDF)</a>
@@ -208,7 +210,7 @@ export default function TungstenResearchDossier() {
               <section aria-labelledby="research-record-heading" className="pt-10">
                 <h2 id="research-record-heading" className="font-display text-base font-semibold">Research record</h2>
                 <p className="mt-3 font-display text-sm leading-7 text-paper-muted">Research cutoff: 3 November 2026. The comparison uses the SMPT dataset frozen at GitHub commit <a href="https://github.com/VSSpowerlifting/strategic-materials-policy-tracker/commit/4fc59c7ea38ca788eb7537353274a953c90e13eb" target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-2 underline-offset-4">4fc59c7</a>, supplemented by the original sources linked above. The complete dossier contains the supporting exhibits, original-source register and methodology.</p>
-                <p className="mt-4 font-display text-sm text-paper-muted">Suggested citation: Yang, Benjamin. “Tungsten Supply Security.” Strategic Materials Policy Tracker, Research Dossier 001 (November 2026).</p>
+                <p className="mt-4 font-display text-sm text-paper-muted">Suggested web edition citation: Stratellar. “Tungsten Supply Security.” Research Dossier 001 (November 2026). The original dossier retains its issued attribution and imprint.</p>
               </section>
             </article>
             <aside className="lg:sticky lg:top-32">

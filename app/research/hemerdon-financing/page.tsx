@@ -23,9 +23,11 @@ export const metadata: Metadata = {
   title: "Inside Tungsten West's £71 Million Restart Financing — Strategy & Finance",
   description: "How the National Wealth Fund's Hemerdon financing is structured, what Tungsten West still needs to spend and when its core loan must be repaid.",
   alternates: { canonical: "/research/hemerdon-financing" },
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
     images: [{ url: "/research/hemerdon-financing/opengraph-image", width: 1200, height: 630, alt: "Stratellar Strategy & Finance: Inside Tungsten West’s £71 Million Restart Financing" }],
     type: "article",
+    authors: [site.url],
     url: site.url + "/research/hemerdon-financing",
     siteName: site.name,
     title: "Inside Tungsten West's £71 Million Restart Financing | Stratellar",
@@ -76,7 +78,7 @@ export default function HemerdonFinancing() {
                   The £71 million headline includes £10 million in borrowing capacity that has yet to be committed, while a short-term loan adds a repayment deadline to the mine&rsquo;s restart.
                 </p>
           <p className="mt-6 font-display text-sm text-muted">
-            By <Link href="/about" className="underline underline-offset-4 hover:text-accent">Benjamin Yang</Link>
+            Stratellar
             {" · "}5 November 2026{" · "}Research cutoff: 4 November 2026
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
