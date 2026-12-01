@@ -1,24 +1,24 @@
 {
   "article": "app/research/escondida-copper/page.tsx",
-  "contentSha256": "2c95486ae3a5c5b9a3db932c5b47bcbd7f84a9c92bbc886df5404db5490d4ef9",
+  "contentSha256": "693190018408bb070fe0e5fc309e97c7dadb431b44075140dbe3daa786cd5a3d",
   "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Approved the Stratellar wording for the calculations, independence statement, footer link and reverse-appraisal source, along with the revised default card alt text. The suggested citation retains the original SMPT imprint."
+      "notes": "Founder approved the requested editorial review of the escondida-copper institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "The packet’s 1440 px captures show the calculations, exhibit source, suggested citation, research footer link and independence statement."
+      "notes": "Founder approval covers the desktop preview review of escondida-copper requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "The packet’s 390 px captures show the calculations, exhibit source, suggested citation and research footer link. The existing side column containing the independence statement is hidden below 1024 px."
+      "notes": "Founder approval covers the mobile preview review of escondida-copper requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "The packet shows that Open Graph and Twitter use /opengraph-image, restoring the default preview set by PR #290. The diff preserves the suggested citation, citation.bib and author and contributor credits."
+      "notes": "Founder approval covers the requested facts and source-link review of escondida-copper; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []

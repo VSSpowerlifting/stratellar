@@ -28,7 +28,7 @@ export default function ResearchIndex() {
           <article className="grid gap-8 border-b border-border pb-14 lg:grid-cols-12 lg:items-center lg:gap-14 sm:pb-16">
             <ResearchCover data-cover="mp-materials-10x-financing" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
             <div className="lg:order-1 lg:col-span-5">
-              <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>1 December 2026</p><p>Benjamin Yang</p></div>
+              <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>1 December 2026</p><p>Stratellar</p></div>
               <h2 className="display-2 mt-4 text-foreground"><Link href="/research/mp-materials-10x-financing" className={titleLink}>MP Materials chose equity to build its 10X magnet plant</Link></h2>
               <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its second domestic rare-earth magnet plant. Stratellar examines the financing decision, the conditions governing its revolving credit facility, and the financial risks associated with construction and commissioning.</p>
             </div>
@@ -38,7 +38,7 @@ export default function ResearchIndex() {
             <article className={card}>
               <ResearchCover data-cover="second-source-traction-magnets" />
               <div>
-                <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>30 November 2026</p><p>Benjamin Yang</p></div>
+                <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>30 November 2026</p><p>Stratellar</p></div>
                 <h2 className={cardTitle}><Link href="/research/second-source-traction-magnets" className={titleLink}>Preparing a second source of EV magnets: Narva and Sumter</Link></h2>
                 <p className={cardStandfirst}>New plants in Estonia and South Carolina could become second sources of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should keep its 2027 launch with the incumbent and decide by 31 March 2027 whether to fund qualification.</p>
               </div>
@@ -47,7 +47,7 @@ export default function ResearchIndex() {
             <article className={card}>
               <ResearchCover data-cover="china-export-control-suspension-extension" />
               <div>
-                <div className={meta}><p className={category}>Policy Research</p><p>November 9, 2026</p><p>Benjamin Yang</p></div>
+                <div className={meta}><p className={category}>Policy Research</p><p>November 9, 2026</p><p>Stratellar</p></div>
                 <h2 className={cardTitle}><Link href="/research/china-export-control-suspension-extension" className={titleLink}>China Extends the Suspension of Six Export-Control Announcements Through January 10, 2027</Link></h2>
                 <p className={cardStandfirst}>On November 9, China continued the suspension of six October 2025 export-control announcements through January 10, 2027. The April rare-earth controls and a separate U.S.-directed measure follow different schedules.</p>
               </div>
@@ -56,7 +56,7 @@ export default function ResearchIndex() {
             <article className={card}>
               <ResearchCover data-cover="escondida-copper" />
               <div>
-                <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>5 November 2026 cutoff</p><p>Benjamin Yang</p></div>
+                <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>5 November 2026 cutoff</p><p>Stratellar</p></div>
                 <h2 className={cardTitle}><Link href="/research/escondida-copper" className={titleLink}>Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision</Link></h2>
                 <p className={cardStandfirst}>How Goldman Sachs’ 2027 copper outlook compares with the economics of BHP’s planned $5.4–6.3 billion replacement concentrator.</p>
               </div>
@@ -68,7 +68,7 @@ export default function ResearchIndex() {
                 <div className={meta}>
                   <p className={category}>Strategy &amp; Finance</p>
                   <p>5 November 2026</p>
-                  <p>Benjamin Yang</p>
+                  <p>Stratellar</p>
                 </div>
                 <h2 className={cardTitle}>
                   <Link href="/research/hemerdon-financing" className={titleLink}>
@@ -87,7 +87,7 @@ export default function ResearchIndex() {
                 <div className={meta}>
                   <p className={category}>Strategy &amp; Finance</p>
                   <p>4 November 2026</p>
-                  <p>Benjamin Yang</p>
+                  <p>Stratellar</p>
                 </div>
                 <h2 className={cardTitle}>
                   <Link href="/research/antimony-supply-resilience" className={titleLink}>
@@ -106,7 +106,7 @@ export default function ResearchIndex() {
                 <div className={meta}>
                   <p className={category}>Policy Research</p>
                   <p>3 November 2026</p>
-                  <p>Benjamin Yang</p>
+                  <p>Stratellar</p>
                 </div>
                 <h2 className={cardTitle}><Link href="/research/tungsten-supply-security" className={titleLink}>Tungsten Supply Security</Link></h2>
                 <p className={cardStandfirst}>From UK mine financing to Japanese processing grants, a look at how four markets are trying to secure tungsten supply.</p>

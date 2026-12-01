@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { ResearchCover } from "@/components/editorial/research-cover";
 import { site } from "@/lib/site";
@@ -27,6 +26,7 @@ export const metadata: Metadata = {
   title: `${HEADLINE} — Strategy & Finance`,
   description: DESCRIPTION,
   alternates: { canonical: `/research/${SLUG}` },
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
     type: "article",
     url: `${site.url}/research/${SLUG}`,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: `${HEADLINE} | Stratellar`,
     description: STANDFIRST,
     publishedTime: PUBLISHED,
-    authors: ["Benjamin Yang"],
+    authors: [site.url],
     images: [{
       url: `/research/${SLUG}/opengraph-image`,
       width: 1200,
@@ -221,7 +221,7 @@ export default function MpMaterials10xFinancing() {
           <h1 className="article-title mt-4 text-foreground">{HEADLINE}</h1>
           <p className="standfirst mt-6 max-w-[40rem]">{STANDFIRST}</p>
           <p className="mt-6 font-display text-sm text-muted">
-            By <Link href="/about" className="text-foreground underline underline-offset-4">Benjamin Yang</Link>
+            Stratellar
             {" · "}1 December 2026{" · "}Evidence cutoff 6 November 2026
           </p>
           <p className="mt-2 font-display text-sm text-muted">
@@ -397,7 +397,7 @@ export default function MpMaterials10xFinancing() {
                   ))}
                 </ul>
                 <p className="mt-8 font-display text-sm leading-7 text-paper-muted">
-                  Stratellar research FI003. Research and writing by Benjamin Yang. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026. Suggested citation: Yang, Benjamin. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026.
+                  Stratellar research FI003. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026. Suggested web edition citation: Stratellar. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026. The report (PDF) carries its own author attribution.
                 </p>
               </section>
             </article>

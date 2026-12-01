@@ -137,8 +137,8 @@ export function eventJsonLd(event: PolicyEvent, sources: Source[]) {
 }
 
 /**
- * A published research study. The founder is the author and the company the publisher; the PDF, where there
- * is one, is the encoded edition of the same report.
+ * The institutional web edition of a published research study. Stratellar is the author and publisher.
+ * Issued PDF attribution remains governed by the original edition.
  */
 export function researchReportJsonLd(report: {
   slug: string;
@@ -160,7 +160,7 @@ export function researchReportJsonLd(report: {
     description: report.description,
     identifier: report.identifier,
     datePublished: report.datePublished,
-    author: { "@type": "Person", name: site.founder, url: `${site.url}/about` },
+    author: publisherJsonLd(),
     publisher: publisherJsonLd(),
     url,
     inLanguage: "en",

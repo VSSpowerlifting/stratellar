@@ -1,6 +1,6 @@
 {
   "article": "app/research/page.tsx",
-  "contentSha256": "35974b402692b67633750034e53262accc1a511305012c104edf4c7b0701df68",
+  "contentSha256": "9cddf4e4f5ef60e570f4a9c13d511bb7d4420d81f81f92b6acbd61dffc188cfd",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
@@ -18,7 +18,7 @@
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "Outstanding: a human must confirm that the FI003 card's claims match the FI003 report, and that the card links to /research/mp-materials-10x-financing with category Strategy & Finance, dated 1 December 2026, byline Benjamin Yang."
+      "notes": "Outstanding: a human must confirm that the FI003 card's claims match the FI003 report, and that the card links to /research/mp-materials-10x-financing with category Strategy & Finance, dated 1 December 2026, byline Stratellar. The founder approval recorded in PR #312 covered the index before the FI003 card was merged in; it does not cover this content."
     }
   },
   "exceptions": []
