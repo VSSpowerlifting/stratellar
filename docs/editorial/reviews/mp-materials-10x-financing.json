@@ -1,0 +1,25 @@
+{
+  "article": "app/research/mp-materials-10x-financing/page.tsx",
+  "contentSha256": "7b3db1a75da8ad8fd8ad0e41d4b53e92dcea0e447e6c1ab8b61a54ee0298b828",
+  "reviewer": "",
+  "reviewDate": "",
+  "checks": {
+    "readAllCopy": {
+      "verified": false,
+      "notes": "Outstanding: a human reviewer has not yet read the whole FI003 web edition as revised on 1 December 2026 to match the final report (headline, standfirst, executive summary, five findings, Exhibit 01 key figures by status, Exhibit 02 forward calendar, scope, cutoff and independence text, citation line, sources and downloads). An automated scan of the page's prose blocks against the house-style rules found no flags; that scan is not an editorial approval."
+    },
+    "desktopPreview": {
+      "verified": false,
+      "notes": "Outstanding: no human has checked the article at desktop width on a preview deployment. No preview has been built for this change."
+    },
+    "mobilePreview": {
+      "verified": false,
+      "notes": "Outstanding: no human has checked the article at phone width on a preview deployment, including the stacked list form of Exhibit 01 and the forward calendar."
+    },
+    "sourceLinksAndFacts": {
+      "verified": false,
+      "notes": "Outstanding: a human must confirm the figures, dates and status labels against the FI003 report and the filings, the 30 November 2026 evidence cutoff and the 7 to 30 November 2026 subsequent-events review, and that the twelve source links open the intended documents. The page links to /research/fi003/report.pdf, which is not yet present in public/research/fi003/; the PDF must be added and its hash recorded before release."
+    }
+  },
+  "exceptions": []
+}

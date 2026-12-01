@@ -1,0 +1,1132 @@
+{
+  "classification": "research",
+  "plain_frame": true,
+  "title": "MP Materials' 10X Financing",
+  "cover_lines": [
+    "Cash, Covenants, and Construction Risk",
+    "FI003 · Strategy & Finance",
+    "Benjamin Yang",
+    "Stratellar LLC",
+    "Evidence cutoff: 30 November 2026",
+    "Publication date: pending release authorization"
+  ],
+  "evidence": [
+    {
+      "id": "S01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796d8k.htm",
+      "title": "July 2025 transaction 8-K",
+      "locator": "Introductory paragraph; Item 1.01, 10X Facility Funding (C01, C02, C70)"
+    },
+    {
+      "id": "S02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex101.htm",
+      "title": "Transaction agreement, effective July 9, 2025",
+      "locator": "Preamble; recitals; Sections 2.01, 2.05, 2.07(a)(iv), 6.01(a)–(b), 6.01(f)–(g), 9.02(a)(ii) (C03, C51, C65, C70, C72, C76)"
+    },
+    {
+      "id": "S03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex105.htm",
+      "title": "10X magnet offtake agreement",
+      "locator": "Sections 1.2, 6.2, 8.3.1 and 8.4.1(a) (C66, C73, C74)"
+    },
+    {
+      "id": "S06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525160635/d923027d424b5.htm",
+      "title": "Equity prospectus supplement dated July 16, 2025",
+      "locator": "Cover page; The Offering (S-7); Use of Proceeds (C08, C46, C51)"
+    },
+    {
+      "id": "S07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525161255/d923222dex11.htm",
+      "title": "July 16 underwriting agreement",
+      "locator": "Schedules A and B (C08, C09, C75)"
+    },
+    {
+      "id": "S08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525187776/d15553d8k.htm",
+      "title": "August 25 revolving credit 8-K",
+      "locator": "Item 1.01 (C13)"
+    },
+    {
+      "id": "S09",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525187776/d15553dex101.htm",
+      "title": "August 25 credit agreement",
+      "locator": "Cover and signature pages; Sections 1.01, 4.02(b), 6.01(b), 7.11(a)–(c), 8.01(b), 8.01(m)(i)–(ii), 8.02(a)–(d) (C11–C15, C55–C68, C78)"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136825000054/mp-20250930.htm",
+      "title": "Q3 2025 Form 10-Q",
+      "locator": "Note 11 Commitment Letter (C05)"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000008/mp-20251231.htm",
+      "title": "2025 Form 10-K",
+      "locator": "Note 3 Commitment Letter and Consideration Exchanged; Note 10; Note 18; MD&A Recent Developments (C05–C07, C25, C35)"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000048/mp-20260630.htm",
+      "title": "Q2 2026 Form 10-Q",
+      "locator": "Note 8 Revolving Credit Facility (revolver snapshot at 30 June 2026)"
+    },
+    {
+      "id": "S15",
+      "url": "https://www.jpmorgan.com/insights/banking/investment-banking/mp-materials",
+      "title": "J.P. Morgan transaction article and embedded podcast transcript",
+      "locator": "Article opening and structuring discussion (C33)"
+    },
+    {
+      "id": "S17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000119312525159093/d904727d8k.htm",
+      "title": "July 15 Apple agreement 8-K",
+      "locator": "Item 8.01 (C35)"
+    },
+    {
+      "id": "S18",
+      "url": "https://data.sec.gov/submissions/CIK0001801368.json",
+      "title": "SEC issuer submissions index",
+      "locator": "Recent filings, accession 0001801368-26-000057 (C32)"
+    },
+    {
+      "id": "S19",
+      "url": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/mp-20260930.htm",
+      "title": "Q3 2026 Form 10-Q",
+      "locator": "Balance sheets; statements of cash flows; Notes 1, 4, 6 and 8; MD&A 10X Facility and Liquidity (C14, C28, C29, C30, C45, C48, C59, C61–C64, C77)"
+    }
+  ],
+  "slides": [
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "Equity gave MP greater financing flexibility during construction",
+        "subtitle": "July 2025 equity offering; revolving facility signed 25 August 2025",
+        "annotation": "By raising permanent capital in July 2025, MP avoided scheduled debt service on the equity proceeds during construction. The revolving facility provides additional liquidity, subject to its contractual draw conditions.",
+        "source": "Prospectus supplement (S06) cover and The Offering; underwriting agreement (S07) Schedules A and B; 2025 Form 10-K (S11) Note 18; credit agreement (S09) §1.01; revolver 8-K (S08) Item 1.01.",
+        "evidence_refs": [
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "S11"
+        ],
+        "data": {
+          "unit": "As stated",
+          "dp": 2,
+          "columns": [
+            "Value"
+          ],
+          "rows": [
+            {
+              "label": "Net common equity, USD m",
+              "values": [
+                724.2
+              ]
+            },
+            {
+              "label": "Isolated dilution, %",
+              "values": [
+                7.68
+              ]
+            },
+            {
+              "label": "Revolver commitment, USD m",
+              "values": [
+                275.0
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Composed executive summary; three headline figures with different units, never added."
+    },
+    {
+      "pattern": "swimlane",
+      "exhibit": {
+        "title": "MP raised equity and signed a revolver before its construction financing commitment expired undrawn",
+        "subtitle": "July–August 2025",
+        "annotation": "Following the equity offering and execution of the revolving facility, the joint JPMorgan and Goldman Sachs commitment of at least $1 billion expired undrawn.",
+        "source": "July 2025 8-K (S01) introductory paragraph; transaction agreement (S02) preamble, §§2.01, 2.05; S06 cover; S07 Schedule B; S08 Item 1.01; Q3 2025 Form 10-Q (S10) Note 11; S11 Note 3; Apple 8-K (S17) Item 8.01.",
+        "evidence_refs": [
+          "S01",
+          "S02",
+          "S06",
+          "S07",
+          "S08",
+          "S10",
+          "S11",
+          "S17"
+        ],
+        "data": {
+          "lanes": [
+            {
+              "name": "Defense transaction agreement",
+              "items": [
+                {
+                  "type": "point",
+                  "label": "Effective, 9 Jul",
+                  "date": "2025-07-09"
+                }
+              ]
+            },
+            {
+              "name": "Apple supply agreement",
+              "items": [
+                {
+                  "type": "point",
+                  "label": "Announced, 15 Jul",
+                  "date": "2025-07-15"
+                }
+              ]
+            },
+            {
+              "name": "Common stock offering",
+              "items": [
+                {
+                  "type": "point",
+                  "label": "Priced, 16 Jul",
+                  "date": "2025-07-16"
+                }
+              ]
+            },
+            {
+              "name": "Construction financing commitment",
+              "items": [
+                {
+                  "type": "period",
+                  "label": "Expired undrawn, 26 Aug",
+                  "start": "2025-07-09",
+                  "end": "2025-08-26",
+                  "highlight": true
+                }
+              ]
+            },
+            {
+              "name": "Revolving credit facility",
+              "items": [
+                {
+                  "type": "point",
+                  "label": "Signed, 25 Aug",
+                  "date": "2025-08-25"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pattern": "role-matrix",
+      "exhibit": {
+        "title": "JPMorgan participated in all three stages of the financing",
+        "subtitle": "Documented roles in the filed agreements, July–August 2025",
+        "annotation": "JPMorgan and Goldman Sachs shared the construction commitment and led the equity offering. JPMorgan subsequently became administrative and collateral agent for the revolving facility.",
+        "source": "S01 introductory paragraph and Item 1.01; S06 cover; S07 Schedule A; S09 cover and signature pages; J.P. Morgan article (S15).",
+        "evidence_refs": [
+          "S01",
+          "S06",
+          "S07",
+          "S09",
+          "S15"
+        ],
+        "data": {
+          "roles": [
+            "Commitment",
+            "Equity offering",
+            "Revolver"
+          ],
+          "orgs": [
+            {
+              "label": "MP Materials",
+              "cells": [
+                {
+                  "qualifier": "Recipient"
+                },
+                {
+                  "qualifier": "Issuer"
+                },
+                {
+                  "qualifier": "Borrower"
+                }
+              ]
+            },
+            {
+              "label": "JPMorgan",
+              "cells": [
+                {
+                  "qualifier": "Joint provider"
+                },
+                {
+                  "qualifier": "Lead bookrunner"
+                },
+                {
+                  "qualifier": "Agent and lender"
+                }
+              ]
+            },
+            {
+              "label": "Goldman Sachs",
+              "cells": [
+                {
+                  "qualifier": "Joint provider"
+                },
+                {
+                  "qualifier": "Lead bookrunner"
+                },
+                {
+                  "qualifier": "Lead arranger"
+                }
+              ]
+            },
+            {
+              "label": "Morgan Stanley",
+              "cells": [
+                null,
+                {
+                  "qualifier": "Bookrunner"
+                },
+                {
+                  "qualifier": "Lead arranger"
+                }
+              ]
+            },
+            {
+              "label": "Citi",
+              "cells": [
+                null,
+                null,
+                {
+                  "qualifier": "Co-syndication"
+                }
+              ]
+            },
+            {
+              "label": "Bank of America",
+              "cells": [
+                null,
+                null,
+                {
+                  "qualifier": "Co-syndication"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "table_reason": "Roles are categorical relationships between parties and instruments; there is no quantity to chart."
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "MP secured permanent capital alongside conditional borrowing capacity",
+        "subtitle": "Cash received and credit capacity are separate instruments and are not added together",
+        "annotation": "The revolver serves general corporate purposes. Public filings provide no allocation of the company's available cash to 10X.",
+        "source": "S11 Note 3 and MD&A Recent Developments; S09 §1.01; Q3 2026 Form 10-Q (S19) Note 8 Revolving Credit Facility.",
+        "evidence_refs": [
+          "S09",
+          "S11",
+          "S19"
+        ],
+        "data": {
+          "unit": "USD millions",
+          "dp": 1,
+          "columns": [
+            "Amount"
+          ],
+          "rows": [
+            {
+              "label": "Net common equity",
+              "values": [
+                724.2
+              ]
+            },
+            {
+              "label": "Defense preferred equity",
+              "values": [
+                400.0
+              ]
+            },
+            {
+              "label": "Revolver commitment",
+              "values": [
+                275.0
+              ]
+            },
+            {
+              "label": "Remaining capacity",
+              "values": [
+                203.0
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Cash received and dated credit capacity sit in different status classes; a chart would invite adding them."
+    },
+    {
+      "pattern": "parallel-basis-panels",
+      "exhibit": {
+        "title": "The offering raised $724 million net at 7.68% isolated dilution",
+        "subtitle": "Excludes other share issuances, preferred conversion, warrants, and convertible securities.",
+        "annotation": "The offering increased the basic share count by 8.31%. Existing shareholders retained 92.32% of the isolated post-offering share base.",
+        "source": "S06 The Offering (S-7); S07 Schedules A and B; S11 Note 18 and MD&A Recent Developments. Other expenses are a derived residual: 747.5 gross less 22.4 discount less 724.2 net.",
+        "evidence_refs": [
+          "S06",
+          "S07",
+          "S11"
+        ],
+        "data": {
+          "panels": [
+            {
+              "basis": "Shares",
+              "unit": "Basic shares, millions, 9 July 2025 base",
+              "dp": 3,
+              "items": [
+                {
+                  "label": "Isolated post-offering",
+                  "value": 177.069
+                },
+                {
+                  "label": "Pre-offering",
+                  "value": 163.478
+                },
+                {
+                  "label": "New shares",
+                  "value": 13.591
+                }
+              ]
+            },
+            {
+              "basis": "Proceeds",
+              "unit": "USD millions",
+              "dp": 1,
+              "items": [
+                {
+                  "label": "Gross proceeds",
+                  "value": 747.5
+                },
+                {
+                  "label": "Net proceeds",
+                  "value": 724.2
+                },
+                {
+                  "label": "Underwriting discount",
+                  "value": 22.4
+                },
+                {
+                  "label": "Other expenses, approximately",
+                  "value": 0.9
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "The financing alternatives differ in ownership cost and construction-period risk",
+        "subtitle": "Stratellar's qualitative assessment on the July 2025 record. The revolving facility is assessed separately.",
+        "annotation": "Equity reduced exposure to scheduled debt service and lender draw conditions. Construction debt could have preserved ownership, subject to its financing terms and the project's ability to service the debt.",
+        "source": "S02 recitals, §§2.05, 6.01(a)–(b), 6.01(g); S06 Use of Proceeds; S07 Schedule A; S11 Note 3.",
+        "evidence_refs": [
+          "S02",
+          "S06",
+          "S07",
+          "S11"
+        ],
+        "data": {
+          "unit": "Qualitative",
+          "dp": 0,
+          "columns": [
+            "Criteria"
+          ],
+          "rows": [
+            {
+              "label": "Ownership dilution",
+              "values": [
+                1
+              ]
+            },
+            {
+              "label": "Construction-period debt s",
+              "values": [
+                2
+              ]
+            },
+            {
+              "label": "Availability of committed ",
+              "values": [
+                3
+              ]
+            },
+            {
+              "label": "Exposure to commissioning ",
+              "values": [
+                4
+              ]
+            },
+            {
+              "label": "Recourse to corporate asse",
+              "values": [
+                5
+              ]
+            },
+            {
+              "label": "Funding flexibility",
+              "values": [
+                6
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Qualitative assessments against stated criteria; the record supports no numeric score."
+    },
+    {
+      "pattern": "condition-tree",
+      "exhibit": {
+        "title": "Construction debt becomes more attractive when repayment follows operating receipts",
+        "subtitle": "Stratellar's analytical framework. Feasibility is established first; outcomes indicate a direction, not a decision.",
+        "annotation": "The original commitment's financing terms remain undisclosed, limiting the comparison of capital costs and construction-period obligations.",
+        "source": "S02 §§2.05, 6.01(a)–(b); 10X offtake agreement (S03) §6.2; S06 cover; S11 Note 3.",
+        "evidence_refs": [
+          "S02",
+          "S03",
+          "S06",
+          "S11"
+        ],
+        "data": {
+          "nodes": [
+            {
+              "id": "feas",
+              "label": "Funding covers a delayed start?",
+              "kind": "condition",
+              "branches": [
+                {
+                  "label": "No",
+                  "to": "o_reassess"
+                },
+                {
+                  "label": "Yes",
+                  "to": "equity"
+                }
+              ]
+            },
+            {
+              "id": "o_reassess",
+              "label": "Reassess financing feasibility",
+              "kind": "outcome"
+            },
+            {
+              "id": "equity",
+              "label": "Equity available at acceptable cost?",
+              "kind": "condition",
+              "branches": [
+                {
+                  "label": "No",
+                  "to": "o_debt_a"
+                },
+                {
+                  "label": "Yes",
+                  "to": "service"
+                }
+              ]
+            },
+            {
+              "id": "o_debt_a",
+              "label": "Evaluate committed construction debt",
+              "kind": "outcome"
+            },
+            {
+              "id": "service",
+              "label": "Debt service follows operating receipts?",
+              "kind": "condition",
+              "branches": [
+                {
+                  "label": "No",
+                  "to": "o_equity"
+                },
+                {
+                  "label": "Yes",
+                  "to": "draws"
+                }
+              ]
+            },
+            {
+              "id": "o_equity",
+              "label": "Favor equity",
+              "kind": "outcome"
+            },
+            {
+              "id": "draws",
+              "label": "Draws and recourse suit construction risk?",
+              "kind": "condition",
+              "branches": [
+                {
+                  "label": "Yes",
+                  "to": "o_debt_b"
+                },
+                {
+                  "label": "No",
+                  "to": "o_combined"
+                }
+              ]
+            },
+            {
+              "id": "o_debt_b",
+              "label": "Evaluate committed construction debt",
+              "kind": "outcome"
+            },
+            {
+              "id": "o_combined",
+              "label": "Consider combined financing",
+              "kind": "outcome"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "10X must fund construction before contracted operating payments begin",
+        "subtitle": "Construction and payment sequence, as reported at 30 September 2026",
+        "annotation": "Under the Defense offtake agreement, facilitation payments begin in the quarter following commercial operation. A delayed start therefore extends the construction funding period.",
+        "source": "S03 §§1.2, 6.2; S19 Notes 1 and 6, and MD&A 10X Facility.",
+        "evidence_refs": [
+          "S03",
+          "S19"
+        ],
+        "data": {
+          "unit": "Stage",
+          "dp": 0,
+          "columns": [
+            "Order"
+          ],
+          "rows": [
+            {
+              "label": "Construction",
+              "values": [
+                1
+              ]
+            },
+            {
+              "label": "Commissioning",
+              "values": [
+                2
+              ]
+            },
+            {
+              "label": "Commercial operation",
+              "values": [
+                3
+              ]
+            },
+            {
+              "label": "First facilitation payment",
+              "values": [
+                4
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Composed stage sequence; dates are reported, expected or undisclosed and carry no numeric scale."
+    },
+    {
+      "pattern": "waterfall",
+      "exhibit": {
+        "title": "Capital expenditure drove a $492 million decline in liquid assets",
+        "subtitle": "Consolidated cash, cash equivalents, and short-term investments, December 2025–September 2026",
+        "annotation": "MP spent $420 million on property, plant, and equipment across its operations during the period. The remaining $1.34 billion of liquid assets serves the consolidated business.",
+        "source": "S19 balance sheets, statements of cash flows, and Note 4; S11 balance sheet (restricted cash). Company-wide figures; unexplained residual 0.0.",
+        "evidence_refs": [
+          "S11",
+          "S19"
+        ],
+        "data": {
+          "unit": "USD m",
+          "dp": 1,
+          "start": {
+            "label": "Opening balance",
+            "value": 1830.286
+          },
+          "steps": [
+            {
+              "label": "Operating cash flow",
+              "delta": -7.757
+            },
+            {
+              "label": "Capital expenditure",
+              "delta": -420.25
+            },
+            {
+              "label": "Government award proceeds",
+              "delta": 6.5
+            },
+            {
+              "label": "Financing cash flow",
+              "delta": -91.145
+            },
+            {
+              "label": "Investment accretion",
+              "delta": 20.876
+            },
+            {
+              "label": "Restricted cash released",
+              "delta": 0.821
+            },
+            {
+              "label": "Investment valuation changes",
+              "delta": -1.42
+            }
+          ],
+          "end": {
+            "label": "Closing balance",
+            "value": 1337.911
+          }
+        },
+        "layout": "wide"
+      }
+    },
+    {
+      "pattern": "stacked-bar",
+      "exhibit": {
+        "title": "Letters of credit account for the revolver's outstanding utilization",
+        "subtitle": "Revolving credit facility, USD millions",
+        "annotation": "At 30 September 2026, MP reported $203 million of available capacity and no outstanding revolver loans. The $200 million letter-of-credit sublimit sits within the $275 million facility.",
+        "source": "S11 Note 10; Q2 2026 Form 10-Q (S13) Note 8; S19 Note 8 Revolving Credit Facility. Letters of credit are implied: commitment less available capacity and loans.",
+        "evidence_refs": [
+          "S11",
+          "S13",
+          "S19"
+        ],
+        "data": {
+          "unit": "USD m",
+          "dp": 0,
+          "components": [
+            "Implied letters of credit outstanding",
+            "Remaining borrowing capacity"
+          ],
+          "accent": "Implied letters of credit outstanding",
+          "rows": [
+            {
+              "label": "Dec 2025",
+              "values": [
+                40.0,
+                235.0
+              ]
+            },
+            {
+              "label": "Jun 2026",
+              "values": [
+                72.0,
+                203.0
+              ]
+            },
+            {
+              "label": "Sep 2026",
+              "values": [
+                72.0,
+                203.0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pattern": "state-diagram",
+      "exhibit": {
+        "title": "A Defense payment suspension could restrict MP's access to revolving credit",
+        "subtitle": "Stratellar's interpretation of the filed credit agreement, subject to legal review",
+        "annotation": "Under Stratellar's reading, a qualifying suspension may restrict new credit before lenders become entitled to exercise remedies. Construction-related breaches may engage a separate provision.",
+        "source": "S09 §§1.01 (Default, Credit Extension), 4.02(b), 8.01(m)(i)–(ii), 8.02(a)–(d); S02 §9.02(a)(ii); S19 Note 8. $343.75m is 125% of the $275m commitment.",
+        "evidence_refs": [
+          "S02",
+          "S09",
+          "S19"
+        ],
+        "data": {
+          "asOf": "2026-09-30",
+          "currentId": "available",
+          "states": [
+            {
+              "id": "available",
+              "label": "Credit available",
+              "note": "No loans at 30 September 2026"
+            },
+            {
+              "id": "default",
+              "label": "Default; restrictions on new credit",
+              "note": "§4.02(b) conditions for new loans and LCs"
+            },
+            {
+              "id": "termright",
+              "label": "Contractual termination right",
+              "note": "S02 §9.02(a)(ii), subject to cure and notice"
+            },
+            {
+              "id": "eod",
+              "label": "Event of Default",
+              "note": "§8.01(m), after the applicable grace period"
+            },
+            {
+              "id": "remedies",
+              "label": "Potential lender remedies",
+              "note": "§8.02"
+            }
+          ],
+          "transitions": [
+            {
+              "from": "available",
+              "to": "default",
+              "label": "Qualifying Defense payment suspension"
+            },
+            {
+              "from": "default",
+              "to": "available",
+              "label": "Restored, if §4.02 conditions are met"
+            },
+            {
+              "from": "default",
+              "to": "eod",
+              "label": "60 days; 90 if $343.75m cash certified"
+            },
+            {
+              "from": "available",
+              "to": "termright",
+              "label": "Uncured material breach of 10X obligations"
+            },
+            {
+              "from": "termright",
+              "to": "eod",
+              "label": "Potential cross-default, §8.01(m)(ii)"
+            },
+            {
+              "from": "eod",
+              "to": "remedies",
+              "label": "§8.02"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "MP's credit facility shifts from a cash floor to earnings-based covenants",
+        "subtitle": "Credit agreement milestones on Stratellar's reading of the filed text, subject to legal review",
+        "annotation": "The earlier delivery of a qualifying EBITDA certificate may accelerate the covenant transition. The convertible notes may also bring forward revolver maturity, subject to the agreement's exceptions.",
+        "source": "S09 §§1.01 (Covenant Trigger Event, Maturity Date), 6.01(b), 7.11(a)–(c); S08 Item 1.01; S19 Note 8.",
+        "evidence_refs": [
+          "S08",
+          "S09",
+          "S19"
+        ],
+        "data": {
+          "unit": "Milestone",
+          "dp": 0,
+          "columns": [
+            "Order"
+          ],
+          "rows": [
+            {
+              "label": "Before trigger",
+              "values": [
+                1
+              ]
+            },
+            {
+              "label": "August 2027",
+              "values": [
+                2
+              ]
+            },
+            {
+              "label": "September 2027",
+              "values": [
+                3
+              ]
+            },
+            {
+              "label": "November 2029",
+              "values": [
+                4
+              ]
+            },
+            {
+              "label": "March 2030",
+              "values": [
+                5
+              ]
+            },
+            {
+              "label": "August 2030",
+              "values": [
+                6
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Composed chronological timeline of contractual milestones."
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "Two cash-netting provisions produce different illustrative leverage thresholds",
+        "subtitle": "Illustrative covenant EBITDA needed at the 4.00× maximum total leverage ratio",
+        "annotation": "The credit agreement specifies two limits on cash deductions from indebtedness. The resulting calculations illustrate the sensitivity of the leverage requirement to their interpretation.",
+        "source": "S09 §§1.01 (Total Leverage Ratio, Consolidated Net Indebtedness), 7.11(b); S19 Note 8. Debt is a Stratellar sum of $1,012.8m reported principal and $30.3m of equipment notes.",
+        "evidence_refs": [
+          "S09",
+          "S19"
+        ],
+        "data": {
+          "unit": "Covenant EBITDA, USD millions",
+          "dp": 0,
+          "columns": [
+            "Illustrative"
+          ],
+          "rows": [
+            {
+              "label": "50% cash netting",
+              "values": [
+                232.0
+              ]
+            },
+            {
+              "label": "100% cash netting",
+              "values": [
+                209.0
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Two calculations under alternative contract readings; bars would invite reading them as a range of headroom."
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "Completion funding depends on remaining expenditure and available liquidity",
+        "subtitle": "Inputs to a quarterly funding test through commissioning",
+        "annotation": "Management needs a quarterly funding schedule through commissioning and the initial production ramp. A projected liquidity shortfall or covenant breach would warrant additional financing or amendments before it materializes.",
+        "source": "S09 §§7.11(a), 8.01(b); S03 §6.2; S19 Note 8 and MD&A 10X Facility.",
+        "evidence_refs": [
+          "S03",
+          "S09",
+          "S19"
+        ],
+        "data": {
+          "unit": "Input",
+          "dp": 0,
+          "columns": [
+            "Order"
+          ],
+          "rows": [
+            {
+              "label": "Remaining expenditure",
+              "values": [
+                1
+              ]
+            },
+            {
+              "label": "Cash for project uses",
+              "values": [
+                2
+              ]
+            },
+            {
+              "label": "Receipt timing",
+              "values": [
+                3
+              ]
+            },
+            {
+              "label": "Covenants and credit",
+              "values": [
+                4
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Composed list of funding inputs; none is publicly quantified."
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "Project financing should accommodate a delayed start to commercial operations",
+        "subtitle": "Stratellar's analytical judgment for sponsors of capital-intensive materials projects",
+        "annotation": "MP's access to public equity, government support, and an existing operating business makes its financing structure difficult for earlier-stage sponsors to replicate.",
+        "source": "S01 Item 1.01; S02 §6.01(a)–(b); S03 §6.2; S17 Item 8.01; S19 balance sheet.",
+        "evidence_refs": [
+          "S01",
+          "S02",
+          "S03",
+          "S17",
+          "S19"
+        ],
+        "data": {
+          "unit": "Principle",
+          "dp": 0,
+          "columns": [
+            "Order"
+          ],
+          "rows": [
+            {
+              "label": "Fund the construction peri",
+              "values": [
+                1
+              ]
+            },
+            {
+              "label": "Align repayment with recei",
+              "values": [
+                2
+              ]
+            },
+            {
+              "label": "Preserve access to liquidi",
+              "values": [
+                3
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Composed principles; no quantity to chart."
+    },
+    {
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "Evidence and analytical limitations",
+        "subtitle": "Evidence cutoff 30 November 2026; reported balances at 30 September 2026",
+        "annotation": "Stratellar reviewed 20 source documents, principally SEC filings and transaction agreements. Financial calculations use reported balances and disclosed contractual terms.",
+        "source": "Source register (S01–S20) and claim register (C01–C79); SEC issuer submissions index (S18).",
+        "evidence_refs": [
+          "S15",
+          "S18",
+          "S19"
+        ],
+        "data": {
+          "unit": "Count",
+          "dp": 0,
+          "columns": [
+            "Count"
+          ],
+          "rows": [
+            {
+              "label": "Source documents",
+              "values": [
+                20
+              ]
+            },
+            {
+              "label": "Register entries",
+              "values": [
+                79
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "Native composition; see the bespoke content file."
+            },
+            {
+              "ref": 2,
+              "text": "Native composition; see the bespoke content file."
+            }
+          ]
+        }
+      },
+      "table_reason": "Composed methodology statement."
+    }
+  ]
+}

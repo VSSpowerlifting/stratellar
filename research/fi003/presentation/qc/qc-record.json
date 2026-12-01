@@ -1,0 +1,38 @@
+{
+  "publication": "FI003 presentation",
+  "spec": "research/fi003/presentation/fi003-deck-spec.json",
+  "recordedOn": "2026-12-01",
+  "automatedChecks": {
+    "renderer_checks": "all 16 content exhibits pass parse and check on the v5 spec",
+    "deck_review_strict": "0 hold, 0 review, 0 info (v5 spec)",
+    "figures": "numbers and dates matched against figures.json allowed forms; no forbidden sums",
+    "note": "Automated checks never grant approval.",
+    "review_render": "render/FI003_presentation_review_v5.pptx (rendered with --qc-record)",
+    "editability": "structural tier passes on the v5 review render; LibreOffice and PowerPoint tiers not run",
+    "release_transforms": "cover notice, draft badges and subtitle-rule ticks removed; slide 12 current-state label changed from ISO to 'Current state at 30 September 2026'; recorded in qc/release-candidate.json",
+    "text_scan": "public PPTX (slide text, notes, chart values, document properties) and PDF: no ISO dates in reader-facing text (only the docProps creation timestamp), no '15 August', no internal workflow words, no cross-instrument sums; the slide 9 stage-ladder caption reads 'as of 30 Sep 2026'; 'pending' inside 'spending' is a false positive"
+  },
+  "gates": {
+    "A_source_and_figures": {
+      "agentNotes": "Locators drawn from evidence.csv and verify-reconciled.md; URLs from sources.json only.",
+      "humanApproval": "pending"
+    },
+    "B_legal_and_status_distinctions": {
+      "agentNotes": "Contract readings labelled as Stratellar's plain reading for counsel to confirm; July 2025 context separated from balances at 30 September 2026; trigger 14 August 2027.",
+      "humanApproval": "pending"
+    },
+    "C_editorial": {
+      "agentNotes": "House-style pass on titles, subtitles and annotations; no stock phrases or negation patterns flagged.",
+      "humanApproval": "pending"
+    },
+    "D_visual_integrity": {
+      "agentNotes": "Per-slide PNGs and contact sheet regenerated from the v5-based release candidate and inspected for overlap, clipping, legibility and removal of the subtitle-rule tick.",
+      "humanApproval": "pending"
+    },
+    "E_publication_release": {
+      "agentNotes": "Release candidate rebuilt from the v5 review render; render manifest remains pending-human-review / not-granted.",
+      "humanApproval": "pending"
+    }
+  },
+  "publicationAuthorization": "not-granted"
+}

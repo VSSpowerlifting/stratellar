@@ -1,3 +1,18 @@
+## 2026-12-01 — FI003 final publication candidate (draft PR; not released)
+
+- Branch `claude/fi003-final-publication-58f233`, rebased on `main` at `813743d0`. *MP Materials' 10X Financing: Cash, Covenants, and Construction Risk*, Strategy & Finance, version 1.0. Evidence cutoff 30 November 2026; balances observed at 30 September 2026. The July 2025 decision analysis uses only the record available at pricing; later filings appear only in the subsequent-events section. `research/fi003/release.json` keeps `published: null` and `publicationStatus: "pending release authorization"`.
+- Fingerprints (SHA-256): report PDF `eaa6466aa0197f5c…` (18 pages, tagged, fonts embedded; `public/research/fi003/report.pdf` is the identical file); presentation PPTX `b34912eae7a5388f…` and PDF `cd2e708c2e283edb…` (17 slides); presentation contact sheet `6c94f19b61d09dfd…`; report contact sheet `7d7c3dd04c27d068…`. The claim register holds C01–C79 (77 active, one withdrawn, one superseded) over 20 sources.
+- Model: the frozen v1 model was not rebuilt. The `inputs.json` status string, which no calculation reads, was reworded to remove a private reviewer reference. `model_spec.json` `input_sha256` changed from `1b343618…1daa` to `353ff9a9…00b3` to match. No input value changed, and the 24 model and prototype tests pass.
+- Checks (1 December 2026): `validate`, `lint`, `typecheck`, `test` and `build` pass. The editorial gate reports 0 style flags on both changed pages and fails only on the empty human-reviewer fields, by design. Chrome renders at 1440 and 375 px with no overflow and no console errors.
+- Isolation: no in-code gate exists. Merging to `main` publishes the article, the research-index feature card, the sitemap entry and the downloads. Vercel previews are disabled for this branch. A draft PR makes the files readable on GitHub.
+- Release actions, all outstanding:
+  - human editorial approval recorded in both review records;
+  - legal review of the credit-agreement readings;
+  - confirmation of the independent reviewer's contribution and credit;
+  - `published`, `PUBLISHED` and the sitemap date set to the actual release date;
+  - the maintainer's merge.
+- Nothing is approved, merged, deployed or posted.
+
 ## 2026-12-01 — "Introducing Stratellar" LinkedIn launch carousel (PR #311)
 
 - Branch `claude/stratellar-launch-carousel-f43402`. All deliverables are in `brand/social/launch-carousel/`: five 4:5 pages (2160 × 2700 PNGs), a raster-only PDF with no embedded fonts, a contact sheet, phone-width previews, reproducible source and an image rights record (`ATTRIBUTION.md`). No site, data or brand-system file changed. The only addition outside that folder is a one-paragraph reference pointer in `docs/institution/templates.md`.

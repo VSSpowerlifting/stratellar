@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
-  "contentSha256": "bfbff059219b124671e18f83a5e4dc19cb2ad7b7d727fccd0882703373ad5a5a",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-30",
+  "contentSha256": "35974b402692b67633750034e53262accc1a511305012c104edf4c7b0701df68",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Benjamin Yang attested in the session on 30 November 2026, on the PR #306 Vercel preview, to reading the AS001 card on /research: the display headline and the two-sentence standfirst. The other cards are unchanged."
+      "verified": false,
+      "notes": "Outstanding: a human reviewer has not yet read the revised /research index: the new FI003 featured card (display headline and two-sentence standfirst) and the AS001 card, which moves from the feature slot to the first grid card with unchanged copy. The other cards are unchanged."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Benjamin Yang attested to checking /research at desktop width on the PR #306 preview. Claude's 1440 px render showed no horizontal overflow and the AS001 card with the registered ORNL cover photograph."
+      "verified": false,
+      "notes": "Outstanding: no human has checked /research at desktop width on a preview deployment with FI003 featured and AS001 in the grid."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Benjamin Yang attested to checking /research at phone width on the PR #306 preview. Claude's 375 px render showed no horizontal overflow, with the cover stacked above the display headline."
+      "verified": false,
+      "notes": "Outstanding: no human has checked /research at phone width on a preview deployment with FI003 featured and AS001 in the grid."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "Benjamin Yang attested that the card's claims match the AS001 memo. The card links to /research/second-source-traction-magnets, category Strategy & Finance, dated 30 November 2026, byline Benjamin Yang."
+      "verified": false,
+      "notes": "Outstanding: a human must confirm that the FI003 card's claims match the FI003 report, and that the card links to /research/mp-materials-10x-financing with category Strategy & Finance, dated 1 December 2026, byline Benjamin Yang."
     }
   },
   "exceptions": []

@@ -26,15 +26,24 @@ export default function ResearchIndex() {
         </header>
         <div className="mt-12 sm:mt-16">
           <article className="grid gap-8 border-b border-border pb-14 lg:grid-cols-12 lg:items-center lg:gap-14 sm:pb-16">
-            <ResearchCover data-cover="second-source-traction-magnets" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
+            <ResearchCover data-cover="mp-materials-10x-financing" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
             <div className="lg:order-1 lg:col-span-5">
-              <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>30 November 2026</p><p>Benjamin Yang</p></div>
-              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/second-source-traction-magnets" className={titleLink}>Preparing a second source of EV magnets: Narva and Sumter</Link></h2>
-              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">New plants in Estonia and South Carolina could become second sources of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should keep its 2027 launch with the incumbent and decide by 31 March 2027 whether to fund qualification.</p>
+              <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>1 December 2026</p><p>Benjamin Yang</p></div>
+              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/mp-materials-10x-financing" className={titleLink}>MP Materials chose equity to build its 10X magnet plant</Link></h2>
+              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its second domestic rare-earth magnet plant. Stratellar examines the financing decision, the conditions governing its revolving credit facility, and the financial risks associated with construction and commissioning.</p>
             </div>
           </article>
 
           <div className="grid gap-x-12 gap-y-16 pt-14 sm:pt-16 md:grid-cols-2 lg:gap-x-16">
+            <article className={card}>
+              <ResearchCover data-cover="second-source-traction-magnets" />
+              <div>
+                <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>30 November 2026</p><p>Benjamin Yang</p></div>
+                <h2 className={cardTitle}><Link href="/research/second-source-traction-magnets" className={titleLink}>Preparing a second source of EV magnets: Narva and Sumter</Link></h2>
+                <p className={cardStandfirst}>New plants in Estonia and South Carolina could become second sources of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should keep its 2027 launch with the incumbent and decide by 31 March 2027 whether to fund qualification.</p>
+              </div>
+            </article>
+
             <article className={card}>
               <ResearchCover data-cover="china-export-control-suspension-extension" />
               <div>

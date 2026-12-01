@@ -562,6 +562,7 @@ function brandOverview() {
 /* Titles, categories, dates and bylines as published on /research. */
 /** Research cards an `opengraph-image` route reads from `public/brand/social/research/`. */
 export const SERVED_RESEARCH_CARDS = [
+  "mp-materials-10x-financing",
   "second-source-traction-magnets",
   "escondida-copper",
   "china-export-control-suspension-extension",
@@ -571,6 +572,8 @@ export const SERVED_RESEARCH_CARDS = [
 ];
 
 export const RESEARCH_CARDS = [
+  { slug: "mp-materials-10x-financing", category: "Strategy & Finance", date: "1 December 2026", author: "Benjamin Yang",
+    title: "MP Materials chose equity to build its 10X magnet plant" },
   { issuedType: true, slug: "second-source-traction-magnets", category: "Strategy & Finance", date: "30 November 2026", author: "Benjamin Yang",
     title: "Preparing a second source of EV magnets: Narva and Sumter" },
   { issuedType: true, slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Benjamin Yang",
