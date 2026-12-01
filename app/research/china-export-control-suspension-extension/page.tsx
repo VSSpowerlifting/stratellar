@@ -14,8 +14,10 @@ export const metadata: Metadata = {
   title: `${TITLE} — Policy Research`,
   description: DESCRIPTION,
   alternates: { canonical: `/research/${SLUG}` },
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
     type: "article",
+    authors: [site.url],
     url: `${site.url}/research/${SLUG}`,
     siteName: site.name,
     title: TITLE,
@@ -181,10 +183,7 @@ export default function ChinaSuspensionExtensionPage() {
             rules and a separate U.S.-directed restriction remain subject to their own provisions.
           </p>
           <p className="mt-6 font-display text-sm text-muted">
-            By{" "}
-            <Link href="/about" className="underline underline-offset-4 hover:text-accent">
-              Benjamin Yang
-            </Link>
+            Stratellar
             {" · "}November 9, 2026{" · "}Research cutoff: November 9, 2026
           </p>
           <ResearchCover

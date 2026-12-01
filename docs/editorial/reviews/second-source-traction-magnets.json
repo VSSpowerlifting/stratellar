@@ -1,24 +1,24 @@
 {
   "article": "app/research/second-source-traction-magnets/page.tsx",
-  "contentSha256": "f7a329e5fd5eaec3cf684552cac2c5e5161ea6c95e560ce2085c47b07e2c42df",
+  "contentSha256": "8265daa22573f231ec45b0fb1c68df13fb8453ceeb37c5a89fc0f0240fd4e969",
   "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-30",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Benjamin Yang attested in the session on 30 November 2026, on the PR #306 Vercel preview, to reading the whole revised article: headline, standfirst and summary, the five findings, the four exhibits, the scope, independence and citation text, and the sources. Claude's preliminary audit had checked each factual sentence against the published AS001 memo."
+      "notes": "Founder approved the requested editorial review of the second-source-traction-magnets institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested to checking the article at desktop width on the PR #306 preview. Claude's 1440 px render of the same content showed no horizontal overflow, no broken images, the ORNL cover with its full credit and limits caption, and all four exhibits legible."
+      "notes": "Founder approval covers the desktop preview review of second-source-traction-magnets requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested to checking the article at phone width on the PR #306 preview. Claude's 375 px render showed no horizontal overflow; Exhibits 02 and 03 switch to stacked cards and the cover crop keeps the whole rotor."
+      "notes": "Founder approval covers the mobile preview review of second-source-traction-magnets requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "Benjamin Yang attested that the figures, dates and claims match the AS001 memo, the source links open the intended documents, and the PDF link opens the published memo. The nine source links and the PDF (SHA-256 f12c355e...850a) are unchanged; the open checks disclosed in the memo remain on the human recheck list."
+      "notes": "Founder approval covers the requested facts and source-link review of second-source-traction-magnets; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []

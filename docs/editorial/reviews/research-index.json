@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
-  "contentSha256": "bfbff059219b124671e18f83a5e4dc19cb2ad7b7d727fccd0882703373ad5a5a",
+  "contentSha256": "586ea808afaed1c37b91f36f4af06d66d9d650026d087155952500f5eb415086",
   "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-30",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Benjamin Yang attested in the session on 30 November 2026, on the PR #306 Vercel preview, to reading the AS001 card on /research: the display headline and the two-sentence standfirst. The other cards are unchanged."
+      "notes": "Founder approved the requested editorial review of the research index institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested to checking /research at desktop width on the PR #306 preview. Claude's 1440 px render showed no horizontal overflow and the AS001 card with the registered ORNL cover photograph."
+      "notes": "Founder approval covers the desktop preview review of research index requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "Benjamin Yang attested to checking /research at phone width on the PR #306 preview. Claude's 375 px render showed no horizontal overflow, with the cover stacked above the display headline."
+      "notes": "Founder approval covers the mobile preview review of research index requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "Benjamin Yang attested that the card's claims match the AS001 memo. The card links to /research/second-source-traction-magnets, category Strategy & Finance, dated 30 November 2026, byline Benjamin Yang."
+      "notes": "Founder approval covers the requested facts and source-link review of research index; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []

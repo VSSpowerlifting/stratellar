@@ -13,9 +13,11 @@ export const metadata: Metadata = {
   description:
     "A defense-manufacturing procurement strategy case comparing qualified supplier diversification, inventory and prospective domestic offtake, with a source-linked scenario model.",
   alternates: { canonical: "/research/antimony-supply-resilience" },
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
     images: [{ url: "/research/antimony-supply-resilience/opengraph-image", width: 1200, height: 630, alt: "Stratellar Strategy & Finance: U.S. Antimony Supply Resilience, 2027–2031" }],
     type: "article",
+    authors: [site.url],
     url: site.url + "/research/antimony-supply-resilience",
     siteName: site.name,
     title: "U.S. Antimony Supply Resilience | Stratellar",
@@ -71,7 +73,7 @@ export default function AntimonySupplyResilience() {
                 </p>
           
           <p className="mt-6 font-display text-sm text-muted">
-            By <Link href="/about" className="text-foreground underline underline-offset-4">Benjamin Yang</Link>
+            Stratellar
             {" · "}4 November 2026
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -198,9 +200,9 @@ export default function AntimonySupplyResilience() {
                   ))}
                 </ul>
                 <p className="mt-8 font-display text-sm leading-7 text-paper-muted">
-                  Research and source retrieval: 4 November 2026. Suggested citation: Yang, Benjamin.
-                  “U.S. Antimony Supply Resilience, 2027–2031.” Strategic Materials Policy Tracker,
-                  Applied Strategy 001 (November 2026).
+                  Research and source retrieval: 4 November 2026. Suggested web edition citation: Stratellar.
+                  “U.S. Antimony Supply Resilience, 2027–2031.” Applied Strategy 001 (November 2026).
+                  The original report retains its issued attribution and imprint.
                 </p>
               </section>
             </article>

@@ -22,6 +22,10 @@ Use these reader-facing labels consistently in article headers, the research ind
 
 This is an editorial grouping, not a change in method. Legal-status research, forecast-based financial modeling and hypothetical strategy cases retain their separate evidence, scenario and publication standards.
 
+## Institutional authorship (web editions)
+
+Use Stratellar as the institutional byline for corporate research listings, article headers and web-edition author metadata, including Open Graph and structured data. Use Stratellar LLC as the publisher. Individual opinion pieces may use named authors. Maintain accurate named contributor and reviewer records; honor agreed credit and obtain consent before removing previously promised or published credit. Make contributor confirmation available on request. Preserve original editions, their citations, imprints, source attributions, and audit records; distinguish citations of the web edition from citations of issued artifacts. This policy does not authorize a research release or override review gates.
+
 ## Language and evidence
 
 - Write descriptive headings that identify the company, jurisdiction, instrument, financing status, industrial project, or documented activity.

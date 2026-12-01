@@ -10,6 +10,10 @@ The public name is **Stratellar**, with the descriptor **Strategic Materials Int
 
 The project published as Strategic Materials Policy Tracker (SMPT) until the Stratellar launch. That name stays wherever changing it would break a reference or misstate a record: file and skill names (`SMPT_*`, `smpt-*`), environment variables, citation keys, dataset versions, schema identifiers, workflow names, historical repository and deployment references, dated review records, and the files of research released under the earlier imprint (`public/research/**`). Name the earlier imprint only where provenance or compatibility needs it; do not add "formerly" lines elsewhere. `docs/brand/STRATELLAR_CUTOVER.md` documents production addresses and historical compatibility.
 
+## Institutional research authorship
+
+Corporate research web editions use Stratellar as the byline and institutional author in public listings and metadata. Keep accurate individual research and review records and honor agreed credits; obtain contributor consent before removing existing public credit. Preserve original editions, bibliographic provenance, source authorship, and the founder's About-page identification. Apply the research house style and existing human release gates.
+
 ## Mandatory publication writing guide
 
 For every new or substantially revised public-facing research article, policy analysis, report, executive memo, social research edition or publication landing page, **read [Stratellar Research Publication House Style](docs/research/SMPT_RESEARCH_PUBLICATION_HOUSE_STYLE.md) before drafting and revisit its natural-language review checklist before delivery**. This requirement applies to narrative articles and website copy, not just decks. It complements the legal/source and publication gates below; a fluent rewrite must never erase a material qualifier, source or legal-status distinction. Automated adherence checks can verify the guide is routed and files compile, but human editorial judgment is still required to approve the writing.

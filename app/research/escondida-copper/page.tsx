@@ -21,10 +21,10 @@ export const metadata: Metadata = {
   title: `${fi002.title} — Strategy & Finance`,
   description: fi002.description,
   alternates: { canonical: fi002.path },
-  authors: [{ name: "Benjamin Yang", url: `${site.url}/about` }],
-  other: { "DC.contributor": [...fi002.contributors] },
+  authors: [{ name: site.name, url: site.url }],
   openGraph: {
     type: "article",
+    authors: [site.url],
     title: fi002.title,
     description: fi002.description,
     url: site.url + fi002.path,
@@ -80,10 +80,7 @@ export default function EscondidaCopper() {
                   How copper-price forecasts and the cost of preserving mine output shape BHP&rsquo;s Escondida investment.
                 </p>
               <p className="fi-byline">
-                By <Link href="/about">Benjamin Yang</Link>
-                {" · "}Research cutoff <time dateTime={fi002.cutoff}>5 November 2026</time>
-                <br />
-                Research contribution by {fi002.contributors.join(", ")}
+                Stratellar{" · "}Research cutoff <time dateTime={fi002.cutoff}>5 November 2026</time>
               </p>
               <div className="fi-actions">
                 <a
@@ -419,12 +416,12 @@ export default function EscondidaCopper() {
             <div className="fi-citation">
               <h3>Cite this research</h3>
               <p>
-                Yang, Benjamin. “Goldman Sachs’ Copper Outlook and BHP’s $6
-                Billion Escondida Decision.” Strategic Materials Policy Tracker,
-                Financial Intelligence 002. Research cutoff: 5 November 2026.
+                Web edition: Stratellar. “Goldman Sachs’ Copper Outlook and BHP’s $6
+                Billion Escondida Decision.” Financial Intelligence 002.
+                Research cutoff: 5 November 2026.
               </p>
               <a href={`${fi002.assets}/citation.bib`} download>
-                Download BibTeX citation ↓
+                Download original edition BibTeX citation ↓
               </a>
               <p className="fi-note">
                 Independent financial and corporate strategy research for

@@ -1,24 +1,24 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
-  "contentSha256": "698dab97c5557d8bfbf32378d927305d8597f475dc41f2cebfb4d638a5a52943",
+  "contentSha256": "75beca1baa42e5976c74eb7602f84c8edfc1d6f493c19b7cbe59f387cb72fd88",
   "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Approved the committed Sources standfirst, which attributes the sensitivity calculations to Stratellar and says Tungsten West issued no such forecasts. The packet also shows the updated title suffix and study card."
+      "notes": "Founder approved the requested editorial review of the hemerdon-financing institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "The packet’s 1440 px captures show the approved Sources standfirst and the closing note."
+      "notes": "Founder approval covers the desktop preview review of hemerdon-financing requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "The packet’s 390 px captures show the approved Sources standfirst and the closing note at phone width."
+      "notes": "Founder approval covers the mobile preview review of hemerdon-financing requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "The packet cites the memo and model guide for the analyst-combined sensitivity and the evidence appendix for the approximately £3 million company-reported delay input. The SHA-pinned downloads and SMPT_FI001 file names are preserved. The Strategy & Finance card identifies the study, Benjamin Yang and 5 November 2026."
+      "notes": "Founder approval covers the requested facts and source-link review of hemerdon-financing; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []

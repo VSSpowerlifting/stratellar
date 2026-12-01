@@ -1,24 +1,24 @@
 {
   "article": "app/research/china-export-control-suspension-extension/page.tsx",
-  "contentSha256": "73559687dfe0ad2b96033194472396e831bacd20f742be4c0d6373aa844a3369",
+  "contentSha256": "8fc5cce90151ab80da672203b33d2d78d395b4f7286f56630d678714d56e3d43",
   "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Approved the Stratellar records heading and matching accessible label, plus the revised social card alt text. The packet diff preserves the article prose and legal-status wording."
+      "notes": "Founder approved the requested editorial review of the china-export-control-suspension-extension institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "The packet’s 1440 px records capture shows the renamed Stratellar records section."
+      "notes": "Founder approval covers the desktop preview review of china-export-control-suspension-extension requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "The packet’s 390 px records capture shows the renamed Stratellar records section at phone width."
+      "notes": "Founder approval covers the mobile preview review of china-export-control-suspension-extension requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "The packet diff preserves article sources, dates and legal-status statements. The served 1200 by 630 card identifies Policy Research, the six-announcement suspension through January 10, 2027, Benjamin Yang and November 9, 2026."
+      "notes": "Founder approval covers the requested facts and source-link review of china-export-control-suspension-extension; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []

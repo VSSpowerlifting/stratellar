@@ -1,24 +1,24 @@
 {
   "article": "app/research/antimony-supply-resilience/page.tsx",
-  "contentSha256": "ac715ff1d27f6f2bb119965bd2b4bbd0dc244bf74a8d3f040d5866612c241aab",
+  "contentSha256": "e3587a72cccfbf533e7660dc4192436f42650599daeb32ca5bc09aa42d708f31",
   "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-11-24",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Approved the Stratellar name for the live antimony records and the Open Graph title, along with the study-specific social card. The suggested citation retains the historical SMPT imprint."
+      "notes": "Founder approved the requested editorial review of the antimony-supply-resilience institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "The packet’s 1440 px captures show the live records sentence and the suggested citation."
+      "notes": "Founder approval covers the desktop preview review of antimony-supply-resilience requested in the same checklist; local 1440 px captures were reported clean in PR #312."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "The packet’s 390 px captures show the live records sentence and the suggested citation at phone width."
+      "notes": "Founder approval covers the mobile preview review of antimony-supply-resilience requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "The packet confirms that /materials/antimony remains the live records link and that the historical Applied Strategy 001 citation is preserved. The Strategy & Finance card identifies U.S. Antimony Supply Resilience, 2027–2031, Benjamin Yang and 4 November 2026."
+      "notes": "Founder approval covers the requested facts and source-link review of antimony-supply-resilience; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
     }
   },
   "exceptions": []
