@@ -4,9 +4,9 @@ Status: v3.0, **draft awaiting maintainer approval** of the palette and type pos
 
 This document is the map between the website identity in [Architectural Research Studio](ARCHITECTURAL_RESEARCH_STUDIO.md), the name and mark in [the brand system](../brand/STRATELLAR_BRAND_SYSTEM.md), and the things Stratellar produces off the website: decks, executive memos, report covers, social images and financial exhibits. The rules for each product stay in their own standards; this file says where the shared values live, how each medium applies them, and which tools enforce them.
 
-## One source of values
+## Shared values
 
-`docs/design/publication-tokens.json` is the only place publication colours, faces, sizes and geometry are defined. It is read by `scripts/publication/tokens.ts` (the exhibit system) and `scripts/publication/tokens.py` (python-pptx, reportlab, Pillow). `tests/publication-tokens.test.ts` compares it with `app/globals.css`, so the website and the publication files cannot drift apart silently. Change the JSON, then the CSS if the website should follow; do not copy hex values into a generator.
+`docs/design/publication-tokens.json` defines the shared palette and chart series alongside formal publication typography and geometry. It is read by `scripts/publication/tokens.ts` and `scripts/publication/tokens.py`. `tests/publication-tokens.test.ts` checks the palette and series against the website. The [brand system](../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) defines the separate institutional type roles.
 
 | Role | Value | Notes |
 | --- | --- | --- |
@@ -22,10 +22,14 @@ Text on a plate fill (`#FDFDFB`) is allowed only on graphite or malachite. Pure 
 
 ## Type
 
+**Formal output.** The following rules govern research PDFs and memos, financial intelligence decks, advisory and consulting presentations, and formal analytical templates.
+
 - **Spectral** (Regular; 300 to 500 available): covers, section dividers, one governing statement on an executive-answer slide, and memo and report titles. Never below 28 pt, never inside an exhibit.
 - **Archivo**: analytical slide titles (26 pt), body text, tables, chart labels, source footers and dense financial content. Sentence-case labels, no tracked capitals.
 - **JetBrains Mono**: record identifiers only.
-- A missing Spectral or Archivo stops every build. PowerPoint cannot embed fonts, so the **PDF export is the canonical form**; the PPTX is the editable source and needs both faces installed. Font binaries are never committed.
+- A missing Spectral or Archivo stops a formal deliverable build. PowerPoint cannot embed fonts, so the **PDF export is the canonical form**; the PPTX is the editable source and needs both faces installed. Formal publication fonts are resolved from local installations.
+
+**Institutional output.** Web publications, marketing, commercial documents and new social editions use Boska and Switzer. Use Boska 500 for large display and 600 for editorial titles, Switzer 400–500 for reading and supporting text, and Switzer 500–600 for analytical headlines, figures, tables and chart labels. Apply the [font acquisition and licensing rules](../brand/fonts/README.md). Keep the formal type policy in `publication-tokens.json` as the formal renderer’s input.
 
 ## Applying the system by medium
 
@@ -34,7 +38,9 @@ Text on a plate fill (`#FDFDFB`) is allowed only on graphite or malachite. Pure 
 | Research deck (cover, answer, exhibits, method) | 13.333 x 7.5 in, plaster ground, hairline rules, 0.62 in margins, source footer on every slide | `templates/create_master.py` (python-pptx starter) and `scripts/exhibit-system/` (pptxgenjs exhibits and research decks) | `scripts/publication/check_deck.py`, `npm run exhibits:verify`, rendered-page review |
 | Executive memo | US Letter, 0.9 in margins, Spectral title, Archivo body, one exhibit table | `scripts/publication/memo.py` | PDF font and page-count check |
 | Report cover | US Letter, centred Spectral title, hairline sheet rule with registration tick, definition grid | `scripts/publication/cover.py` | PDF font check |
-| Social image | 1200 x 630 PNG, same title block; flattened, so the page that uses it supplies the alt text | `scripts/publication/cover.py` | Visual review |
+| Social image | 1200 × 630 PNG with the existing title block in Boska and Switzer. Supply alt text with the publication. | `scripts/publication/cover.py --format social` or the brand card master | Phone-size visual review |
+| LinkedIn carousel | Portrait 4:5. Boska cover and Switzer editorial exhibits, captions and sources. | [LinkedIn carousel template](../institution/templates.md#linkedin-research-carousel) | Phone-size visual review and source-link check |
+| Commercial cover and letterhead | US Letter, with the existing lockup and institutional type roles | `npm run brand:templates` | Print-size visual review |
 | Financial exhibits | Native shapes, true to scale from zero, labelled units and status, one idea per exhibit | `scripts/exhibit-system/` renderers; rules in [Exhibit and Chart Rules](presentations/EXHIBIT_AND_CHART_RULES.md) | `exhibits:verify` (editable objects and geometry) |
 
 Both generators also brand the PPTX theme part (colour scheme "Stratellar Studio", Archivo/Spectral theme faces), so a shape a user adds in PowerPoint starts from Stratellar colours and fonts rather than the Office defaults.
@@ -50,7 +56,9 @@ python3 scripts/publication/check_deck.py --strict out.pptx
 
 # Memo and cover (reportlab)
 uv run --with reportlab python scripts/publication/memo.py spec.json memo.pdf
-uv run --with reportlab python scripts/publication/cover.py spec.json out_dir
+uv run --with reportlab --with pillow python scripts/publication/cover.py spec.json out_dir --format report
+uv run --with reportlab --with pillow python scripts/publication/cover.py spec.json out_dir --format social
+npm run brand:templates
 
 # Exhibit system (pptxgenjs)
 npm run exhibits:build && npm run exhibits:verify

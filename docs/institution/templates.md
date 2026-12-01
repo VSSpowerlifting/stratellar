@@ -106,6 +106,20 @@ Founder acceptance, revisions, change approval route and authorized signers:
 
 For the advisory handoff, use the executive memo and attach a scope-to-output check, version, recipient permission, limitations, open decisions, evidence annex and agreed feedback or refresh date. Keep private details in the authorized engagement workspace.
 
+## LinkedIn research carousel
+
+Use the [research house style](../research/SMPT_RESEARCH_PUBLICATION_HOUSE_STYLE.md#formats) for the portrait 4:5 edition and the [brand system](../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) for type and licensing. Set the cover in Boska 600 and Switzer 400–500. Use Switzer 500–600 for analytical headlines, figures and chart labels, and 400–500 for body text and source notes. Use Boska 500 for a large standalone display line when the composition calls for one.
+
+~~~text
+Cover | Research title, one supported finding, author and source cutoff
+Analysis pages | Finding, one exhibit or concise comparison, unit/basis, evidence ID and source
+Access page | Full study, methods or evidence link, cutoff and material limitations
+Asset register | Photographer, licence and crop, source IDs and text equivalents
+Delivery | Portrait source master, flattened review and export, accompanying text and links
+~~~
+
+Keep the existing editorial composition, registered photography and analytical exhibits. At phone size, split a dense comparison across pages before reducing the type. Retain units, qualifications and source notes. Supply accompanying text for the findings and links, and follow the [Fontshare rules](../brand/fonts/README.md#licence) for exports. Use the existing square announcement master for the associated feed post.
+
 ## Presentation storyboard
 
 ~~~text

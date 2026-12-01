@@ -26,6 +26,12 @@ Use concise, specific, natural editorial copy. A visible sentence must provide a
 
 Do not remove source attribution, legal/financial status distinctions, uncertainty, methodological qualifications or accessibility information to achieve shorter copy. Check the resulting page at mobile and desktop widths; compare before/after reading time, navigation clarity and content availability. This standard applies to all new public pages and future revisions.
 
+## Institutional typography
+
+Apply the [Stratellar brand system](docs/brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) to web pages, intelligence interfaces, web research, commercial and marketing materials, and new social editions. Use Boska 500 for large display and 600 for substantial editorial headings. Use Switzer 400–600 for reading, UI and compact analytical type, and JetBrains Mono for identifiers and code. Use the repository’s pinned [Fontshare acquisition](docs/brand/fonts/README.md) and check the actual render at the smallest intended reading size. Preserve the official lockup.
+
+Formal PDFs and memos, financial intelligence decks, advisory and consulting presentations, and formal analytical templates follow the [formal publication type policy](docs/design/PUBLICATION_DESIGN_SYSTEM.md#type). Use the [social template](docs/institution/templates.md#linkedin-research-carousel) for new LinkedIn research editions. Preserve issued research and historical social files.
+
 ## Stratellar editorial positioning
 
 Treat Stratellar as a comparative economic-security and industrial-policy research platform, not as a China- or Mandarin-centered project. Apply these principles to all public-facing copy, metadata and project documentation:
@@ -38,7 +44,7 @@ For **Applied Strategy** and **Financial Intelligence** research products, read 
 
 For every new or revised Stratellar research deck, also read [Presentation Standard v2](docs/design/presentations/SMPT_PRESENTATION_STANDARD_V2.md), [Exhibit and Chart Rules](docs/design/presentations/EXHIBIT_AND_CHART_RULES.md), and the mandatory [Editorial Authenticity & Visual Integrity Standard](docs/design/presentations/EDITORIAL_AUTHENTICITY_AND_VISUAL_INTEGRITY.md). Record the five review gates in the publication QC handoff. Prefer affirmative, specific analytical prose; preserve material factual negations and evidence distinctions. Do not infer human approval from automated review.
 
-Also apply the [Visual Repertoire & Consulting References](docs/design/presentations/VISUAL_REPERTOIRE_AND_REFERENCES.md): plan exhibit families in the existing slide manifest, actively consider graphics for timing/change/state questions, and review the contact sheet for purposeful visual variety. Keep Archivo and Stratellar's visual identity consistent; retain tables where precise comparison warrants them. External examples are linked and discussed, while Stratellar graphics remain original and editable.
+Also apply the [Visual Repertoire & Consulting References](docs/design/presentations/VISUAL_REPERTOIRE_AND_REFERENCES.md): plan exhibit families in the existing slide manifest, actively consider graphics for timing/change/state questions, and review the contact sheet for purposeful visual variety. Keep the formal deck type policy and Stratellar’s visual identity consistent; retain tables where precise comparison warrants them. External examples are linked and discussed, while Stratellar graphics remain original and editable.
 
 Preserve the existing schema, source rights, reviewer authority and publication gates when changing language. Do not rewrite historically or country-specific sourced records merely to make aggregate messaging geographically neutral.
 

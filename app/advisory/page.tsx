@@ -212,7 +212,7 @@ export default function AdvisoryPage() {
                 className="grid scroll-mt-24 gap-6 border-t border-border-strong py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16 sm:py-12"
               >
                 <div className="min-w-0">
-                  <p aria-hidden className="tnum font-editorial text-2xl leading-none text-accent">
+                  <p aria-hidden className="tnum font-display font-medium text-2xl leading-none text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   <h3 id={`${e.id}-heading`} className="display-3 mt-3 text-foreground">{e.title}</h3>
@@ -231,7 +231,7 @@ export default function AdvisoryPage() {
                     <dd className="m-0">
                       <ul role="list" className="m-0 list-none space-y-3 p-0">
                         {e.questions.map((q) => (
-                          <li key={q} className="font-editorial text-[1.0625rem] italic leading-7 text-foreground">
+                          <li key={q} className="font-display text-[1.0625rem] italic leading-7 text-foreground">
                             “{q}”
                           </li>
                         ))}
@@ -274,11 +274,11 @@ export default function AdvisoryPage() {
                 </p>
                 <div className="min-w-0">
                   <p className="seam-quiet m-0 max-w-[36rem] font-display text-[0.9375rem] leading-7">{s.line}</p>
-                  <h3 className="mt-2 font-editorial text-xl leading-7">
+                  <h3 className="mt-2 font-display text-xl font-semibold leading-7">
                     <Link href={s.href} className="link-quiet inline-block py-1">{s.title}</Link>
                   </h3>
                 </div>
-                <p className="seam-quiet m-0 font-display text-sm leading-6 md:col-start-2 lg:col-start-3 lg:whitespace-nowrap">
+                <p className="seam-quiet m-0 font-display text-sm leading-6 md:col-start-2 lg:col-start-3">
                   {s.demonstrates ? (
                     <>
                       Shows{" "}
@@ -312,7 +312,7 @@ export default function AdvisoryPage() {
             {steps.map(([name, text], i) => (
               <li key={name} className="border-t border-border-strong pt-4">
                 <p className="m-0 flex items-baseline gap-3">
-                  <span className="tnum font-editorial text-xl leading-none text-accent">
+                  <span className="tnum font-display font-medium text-xl leading-none text-accent">
                     <span className="sr-only">Step </span>
                     {i + 1}
                   </span>

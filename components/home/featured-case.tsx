@@ -38,7 +38,7 @@ export function FeaturedCase() {
           <figure className="m-0 min-w-0 border border-border bg-plate p-5 transition-colors group-hover:border-border-strong sm:p-6">
             <figcaption>
               <p className="font-display text-xs leading-5 text-muted">Modeled requirement · thousand tonnes of copper a year</p>
-              <p className="mt-2 font-editorial text-[1.3125rem] leading-[1.25] text-pretty text-foreground">
+              <p className="mt-2 font-display text-[1.3125rem] font-semibold tracking-[-0.012em] leading-[1.25] text-pretty text-foreground">
                 How much yearly value would justify BHP’s investment?
               </p>
             </figcaption>
@@ -52,7 +52,7 @@ export function FeaturedCase() {
                       style={{ width: `${(s.exact / SCALE_MAX) * 100}%`, background: i === 0 ? "var(--accent)" : "var(--fg)" }}
                     />
                   </span>
-                  <span className="tnum text-right font-editorial text-lg leading-none text-foreground sm:row-start-auto">
+                  <span className="tnum text-right font-display text-lg font-medium leading-none text-foreground sm:row-start-auto">
                     {s.ktpa}
                   </span>
                 </li>

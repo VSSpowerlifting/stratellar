@@ -36,7 +36,7 @@ export function MaterialRecord({ payload }: { payload: DossierPayload }) {
       <RecordTitleBlock
         breadcrumbs={[{ href: "/materials", label: "Materials" }, { label: payload.nameEn }]}
         device={
-          <p className="mb-3 font-editorial text-[2.5rem] font-light leading-none text-faint sm:text-[3.25rem]" title="Symbol, for identification only">
+          <p className="mb-3 font-mono text-[2.5rem] font-medium leading-none text-faint sm:text-[3.25rem]" title="Symbol, for identification only">
             {payload.symbol}
           </p>
         }
@@ -74,7 +74,7 @@ export function MaterialRecord({ payload }: { payload: DossierPayload }) {
       <RecordFacts label={`${payload.nameEn} counts`} flush={!payload.groupNote}>
         {payload.stats.map((s) => (
           <RecordFact key={s.key} label={s.label} data-stat={s.key}>
-            <span className="tnum block font-editorial text-[2rem] font-light leading-none text-foreground">{s.value}</span>
+            <span className="tnum block font-display text-[2rem] font-medium leading-none text-foreground">{s.value}</span>
             <FactNote>{s.basis}</FactNote>
             {s.sublabel ? <FactNote>{s.sublabel}</FactNote> : null}
           </RecordFact>

@@ -48,6 +48,11 @@
   --negative: #9a3324;
   --ochre: #9a6a12;
   --ink-soft: #3a3f44;
+
+  /* Institutional typography. The separate lockup faces never enter the reading scale. */
+  --type-text: var(--font-switzer), ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --type-editorial: var(--font-boska), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --type-mono: var(--font-jetbrains), ui-monospace, "SF Mono", "JetBrains Mono", monospace;
 }
 
 @theme inline {
@@ -86,14 +91,12 @@
   --color-ochre: var(--ochre);
   --color-ink-soft: var(--ink-soft);
 
-  /* Archivo is the sitewide text family for reading, interface and data. Spectral (`font-editorial`) sets
-     titles, standfirsts and large figures only. The serif token stays an Archivo alias so older classes
-     keep their meaning; JetBrains is reserved for actual codes/IDs. */
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", "JetBrains Mono", monospace;
-  --font-editorial: var(--font-spectral), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--type-text);
+  --font-display: var(--type-text);
+  --font-editorial: var(--type-editorial);
+  --font-mono: var(--type-mono);
+  --font-lockup: var(--font-lockup-serif), Georgia, serif;
+  --font-descriptor: var(--font-lockup-descriptor), ui-sans-serif, sans-serif;
 }
 
 @layer base {
@@ -113,11 +116,14 @@
     background-color: var(--bg);
     background-image: none;
     color: var(--fg);
-    /* Archivo is the baseline for all site content, including long-form reading. */
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--type-text);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     font-synthesis-weight: none;
+  }
+
+  b, strong {
+    font-weight: 600;
   }
 
   ::selection {
@@ -179,12 +185,12 @@
   }
 
   /*
-   * Classification metadata rail — uppercase Archivo provenance/label strip
+   * Classification metadata rail — uppercase Switzer provenance/label strip
    * on dossiers (FramingQuote footer, event-card header, framing category
    * bands). Quiet, instrument-like; structural, not decorative.
    */
   .rail {
-    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--type-text);
     font-size: 0.75rem; /* 12px */
     line-height: 1.2;
     letter-spacing: 0.08em;
@@ -345,9 +351,9 @@
 }
 
 /* Research edition: content hierarchy and shared investigation surfaces. */
-.skip-link { position: fixed; z-index: 100; top: .75rem; left: .75rem; transform: translateY(-180%); padding: .75rem 1rem; background: var(--accent); color: var(--accent-fg); font-family: var(--font-display); }
+.skip-link { position: fixed; z-index: 100; top: .75rem; left: .75rem; transform: translateY(-180%); padding: .75rem 1rem; background: var(--accent); color: var(--accent-fg); font-family: var(--type-text); }
 .skip-link:focus { transform: translateY(0); }
-.research-button, .research-button-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem 1.25rem; border-radius: 0; font-family: var(--font-display); font-size: .875rem; font-weight: 500; letter-spacing: .01em; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.research-button, .research-button-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem 1.25rem; border-radius: 0; font-family: var(--type-text); font-size: .875rem; font-weight: 500; letter-spacing: .01em; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
 .research-button { background: var(--fg); color: var(--bg); }
 .research-button:hover { background: var(--accent); }
 /* The primary call to action where one malachite button leads a page (the homepage opening). */
@@ -355,20 +361,20 @@
 .research-button-accent:hover { background: var(--seam); }
 .research-button-secondary { border: 1px solid var(--fg); }
 .research-button-secondary:hover { background: var(--fg); color: var(--bg); }
-.research-text-link { display: inline-block; margin-top: 1rem; font-family: var(--font-display); font-size: .875rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.material-entry { display: block; padding: .6rem .85rem; border: 1px solid var(--border-strong); border-radius: 0; font-family: var(--font-display); font-size: .875rem; }
+.research-text-link { display: inline-block; margin-top: 1rem; font-family: var(--type-text); font-size: .875rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.material-entry { display: block; padding: .6rem .85rem; border: 1px solid var(--border-strong); border-radius: 0; font-family: var(--type-text); font-size: .875rem; }
 .material-entry:hover { border-color: var(--accent); color: var(--accent); background: var(--surface); }
 .investigation-lanes { display: grid; gap: 1rem; }
 .investigation-lane { min-width: 0; padding: 1.25rem; border: 1px solid var(--border); background: var(--surface); border-radius: 0; }
-.investigation-lane h2 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+.investigation-lane h2 { font-family: var(--type-text); font-size: 1rem; font-weight: 600; }
 .investigation-lane p { margin-top: .65rem; color: var(--muted); font-size: .9375rem; line-height: 1.75; }
 .research-chronology { border-left: 1px solid var(--border-strong); padding-left: 1.25rem; }
 .research-chronology > li + li { margin-top: 1.5rem; }
 @media (min-width: 768px) { .investigation-lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 
-/* Interface notes, editorial headings and reading all use Archivo. */
-.investigation-lane p, .research-chronology, .project-evidence { font-family: var(--font-display); }
+/* Investigation notes and evidence use the reading face. */
+.investigation-lane p, .research-chronology, .project-evidence { font-family: var(--type-text); }
 html { scroll-padding-top: 7rem; }
 
 @media (min-width: 1024px) { .selected-evidence > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; } }
@@ -472,21 +478,20 @@ html { scroll-padding-top: 7rem; }
 }
 
 /* ---------------------------------------------------------------------------------------------------------
-   Editorial scale. Titles set in Spectral at a light weight; one title size per page so composition, not
-   type size, carries hierarchy. See docs/design/ARCHITECTURAL_RESEARCH_STUDIO.md.
+   Editorial titles use Boska Semibold. See docs/design/ARCHITECTURAL_RESEARCH_STUDIO.md.
    --------------------------------------------------------------------------------------------------------- */
-.page-title { font-family: var(--font-editorial); font-weight: 400; font-size: 2.25rem; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
+.page-title { font-family: var(--type-editorial); font-weight: 600; font-size: 2.25rem; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
 @media (min-width: 640px) { .page-title { font-size: 2.875rem; } }
 @media (min-width: 1024px) { .page-title { font-size: 3.5rem; line-height: 1.04; letter-spacing: -0.018em; } }
 
 /* Research article furniture: a centred title block for the hero and serif section headings on the paper. */
 .article-hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.article-title { font-family: var(--font-editorial); font-weight: 300; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.06; letter-spacing: -0.018em; max-width: 23ch; text-wrap: balance; }
-.article-h2 { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(1.625rem, 2.6vw, 2.125rem); line-height: 1.16; letter-spacing: -0.012em; text-wrap: pretty; }
-.article-figure { font-family: var(--font-editorial); font-weight: 400; font-size: 2.25rem; line-height: 1; letter-spacing: -0.012em; font-variant-numeric: lining-nums tabular-nums; }
+.article-title { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1.06; letter-spacing: -0.018em; max-width: 23ch; text-wrap: balance; }
+.article-h2 { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(1.625rem, 2.6vw, 2.125rem); line-height: 1.16; letter-spacing: -0.012em; text-wrap: pretty; }
+.article-figure { font-family: var(--type-text); font-weight: 500; font-size: 2.25rem; line-height: 1; letter-spacing: -0.012em; font-variant-numeric: lining-nums tabular-nums; }
 
-/* Small structural label above a section or column: Archivo, sentence case, no tracking games. */
-.kicker { font-family: var(--font-display); font-size: .8125rem; font-weight: 500; line-height: 1.25rem; letter-spacing: .01em; color: var(--muted); }
+/* Small structural label above a section or column, in Switzer Medium and sentence case. */
+.kicker { font-family: var(--type-text); font-size: .8125rem; font-weight: 500; line-height: 1.25rem; letter-spacing: .01em; color: var(--muted); }
 .on-paper .kicker { color: var(--paper-muted); }
 
 /* Evidence cards (components/editorial/evidence-card.tsx): the whole plate is one link target; the frame
@@ -545,17 +550,18 @@ html { scroll-padding-top: 7rem; }
    in registration ticks, plates for photography and exhibits. Square corners throughout.
    --------------------------------------------------------------------------------------------------------- */
 
-/* Serif display roles. `display-1` is the homepage and flagship scale; `display-2` a section title;
-   `display-3` a card or exhibit title; `figure-xl` a large published figure. */
-.display-1, .display-2, .display-3, .figure-xl, .standfirst { font-family: var(--font-editorial); text-wrap: balance; }
-.display-1 { font-weight: 300; font-size: clamp(2.5rem, 6.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.022em; }
-.display-2 { font-weight: 400; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -0.012em; }
-.display-3 { font-weight: 400; font-size: clamp(1.3125rem, 2vw, 1.625rem); line-height: 1.2; letter-spacing: -0.006em; }
-.figure-xl { font-weight: 300; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+/* Boska for display and section titles. Switzer for compact headings and figures. */
+.display-1, .display-2 { font-family: var(--type-editorial); text-wrap: balance; }
+.display-3, .figure-xl, .standfirst { font-family: var(--type-text); text-wrap: balance; }
+.display-1 { font-weight: 500; font-size: clamp(2.5rem, 6.4vw, 5.25rem); line-height: 1.02; letter-spacing: -0.022em; }
+.display-2 { font-weight: 600; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.12; letter-spacing: -0.012em; }
+.display-3 { font-weight: 600; font-size: clamp(1.3125rem, 2vw, 1.625rem); line-height: 1.2; letter-spacing: -0.014em; }
+.research-card-title { font-family: var(--type-editorial); font-size: clamp(1.5rem, 2vw, 1.625rem); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.figure-xl { font-weight: 500; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
 .standfirst { font-weight: 400; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.5; color: var(--muted); text-wrap: pretty; }
 
 /* A small sans label for a field, a figure or a plate. Sentence case; never tracked capitals. */
-.label { font-family: var(--font-display); font-size: .8125rem; line-height: 1.25rem; font-weight: 500; letter-spacing: .01em; color: var(--muted); }
+.label { font-family: var(--type-text); font-size: .8125rem; line-height: 1.25rem; font-weight: 500; letter-spacing: .01em; color: var(--muted); }
 
 /* The sheet rule: a hairline that ends in two short registration ticks, as on a drawing sheet border. */
 .sheet-rule { position: relative; height: 1px; background: var(--border-strong); border: 0; }
@@ -572,13 +578,13 @@ html { scroll-padding-top: 7rem; }
 /* A plate holds a photograph or an exhibit. The caption strip sits under it on the same measure. */
 .photo-plate { position: relative; overflow: hidden; background: var(--elevated); }
 .photo-plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.plate-caption { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: space-between; padding-top: .625rem; font-family: var(--font-display); font-size: .75rem; line-height: 1.125rem; color: var(--faint); }
+.plate-caption { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: space-between; padding-top: .625rem; font-family: var(--type-text); font-size: .75rem; line-height: 1.125rem; color: var(--faint); }
 /* Compact caption: one short editorial line; the full caption, credit and rights open beneath it. */
 .plate-caption-compact { padding-top: .625rem; }
-.plate-caption-compact summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; cursor: pointer; list-style: none; font-family: var(--font-editorial); font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
+.plate-caption-compact summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; cursor: pointer; list-style: none; font-family: var(--type-text); font-size: .875rem; line-height: 1.25rem; color: var(--muted); }
 .plate-caption-compact summary::-webkit-details-marker { display: none; }
 .plate-caption-compact summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.plate-caption-compact .plate-more { font-family: var(--font-display); font-size: .75rem; line-height: 1.125rem; color: var(--faint); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+.plate-caption-compact .plate-more { font-family: var(--type-text); font-size: .75rem; line-height: 1.125rem; color: var(--faint); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
 .plate-caption-compact summary:hover .plate-more { color: var(--accent); text-decoration-color: var(--accent); }
 .plate-caption-compact .plate-more::after { content: " +"; content: " +" / ""; }
 .plate-caption-compact details[open] .plate-more::after { content: " \2212"; content: " \2212" / ""; }
@@ -591,8 +597,8 @@ html { scroll-padding-top: 7rem; }
 /* Definition grid for record facts: label over value, divided by hairlines. */
 .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); border-top: 1px solid var(--border-strong); }
 .fact-grid > div { padding: .875rem 1rem .875rem 0; border-bottom: 1px solid var(--border); }
-.fact-grid dt { font-family: var(--font-display); font-size: .75rem; line-height: 1.125rem; color: var(--faint); }
-.fact-grid dd { margin-top: .125rem; font-family: var(--font-display); font-size: .9375rem; line-height: 1.375rem; color: var(--fg); }
+.fact-grid dt { font-family: var(--type-text); font-size: .75rem; line-height: 1.125rem; color: var(--faint); }
+.fact-grid dd { margin-top: .125rem; font-family: var(--type-text); font-size: .9375rem; line-height: 1.375rem; color: var(--fg); }
 
 /* One page-load moment: the title block settles in. Nothing else on the page animates unprompted. */
 @media (prefers-reduced-motion: no-preference) {
@@ -748,17 +754,17 @@ nav[data-spy-ready] a[aria-current="location"] { color: var(--fg); }
 .seam-rule { border-top: 1px solid color-mix(in oklab, var(--malachite-light) 32%, var(--seam)); }
 
 /* Cover headline: the firm pages' largest type, left-aligned as on the research covers. */
-.cover-title { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(2.375rem, 5.6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+.cover-title { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(2.375rem, 5.6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
 .firm-head .kicker { color: var(--accent); }
 /* Beside a photograph the headline takes a narrower column, so it steps down a size from the lg breakpoint. */
 @media (min-width: 64rem) { .cover-title-paired { font-size: clamp(2.75rem, 4.3vw, 3.875rem); line-height: 1.06; } }
 /* Caption under a firm-page photograph: one short factual line in the small sans. */
-.firm-caption { margin-top: .75rem; max-width: 44rem; font-family: var(--font-display); font-size: .75rem; line-height: 1.125rem; color: var(--faint); text-wrap: pretty; }
+.firm-caption { margin-top: .75rem; max-width: 44rem; font-family: var(--type-text); font-size: .75rem; line-height: 1.125rem; color: var(--faint); text-wrap: pretty; }
 .on-seam .firm-caption { color: var(--on-malachite); }
 .on-seam .photo-plate { background: var(--seam-bed); }
 
 /* One oversized figure per panel; companions use `.article-figure`. */
-.figure-xxl { font-family: var(--font-editorial); font-weight: 400; font-size: clamp(3rem, 8vw, 5.75rem); line-height: .95; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; color: var(--accent); }
+.figure-xxl { font-family: var(--type-text); font-weight: 500; font-size: clamp(3rem, 8vw, 5.75rem); line-height: .95; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; color: var(--accent); }
 .on-seam .figure-xxl, .on-seam .article-figure { color: var(--malachite-light); }
 
 @media print {
@@ -767,37 +773,11 @@ nav[data-spy-ready] a[aria-current="location"] { color: var(--fg); }
   .on-seam .photo-plate { background: none; }
 }
 
-/* ---------------------------------------------------------------------------------------------------------
-   Homepage (app/page.tsx, components/home/*) and the header's navigation type.
-   Boska sets display type and Switzer sets navigation, text and labels, in these two places only: every other
-   page keeps Spectral and Archivo. The four font files are fetched at build (scripts/fetch-brand-fonts.mjs)
-   and loaded in app/layout.tsx. The rules are scoped by `.home` and `.site-header`, and each sits after the
-   role class it re-sets, so no existing token or class is redefined.
-   --------------------------------------------------------------------------------------------------------- */
-:root {
-  --home-serif: var(--font-boska), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --home-sans: var(--font-switzer), ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
-}
-.home { font-family: var(--home-sans); }
-.home :where(.font-display, .font-sans, .kicker, .label, .research-button, .research-button-secondary, .plate-caption) { font-family: var(--home-sans); }
-.home :where(.font-editorial, .display-1, .display-2, .figure-xl, .article-figure) { font-family: var(--home-serif); }
-/* Weights. Boska is thin at 400 below hero size, so the hero takes Medium and every other Boska heading
-   Semibold. Exhibit headlines, statements and figures at about 1.4rem and under are set in Switzer instead:
-   Semibold for a headline, Medium for a figure. */
-.home :where(.display-1, .display-2, .figure-xl, .article-figure) { font-weight: 600; }
-.home :where(.display-3) { font-family: var(--home-sans); font-weight: 600; letter-spacing: -0.014em; }
-.home :where(.evidence-card, .featured-link) :where(p.font-editorial) { font-family: var(--home-sans); font-weight: 600; letter-spacing: -0.012em; }
-.home :where(.evidence-card, .featured-link) :where(span.font-editorial) { font-family: var(--home-sans); font-weight: 500; }
-.site-header :where(.font-display) { font-family: var(--home-sans); }
-.site-header nav :where(.font-editorial) { font-family: var(--home-sans); }
-/* The footer under the homepage takes its sans; the lockup and the tagline keep Spectral. */
-main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family: var(--home-sans); }
-
 /* Opening: type alone. At desktop widths the headline holds two lines. The sentence sits beside the second line
    only from 75rem, where its column sets it in two lines that clear the first line's descenders. */
 .home-hero { display: grid; row-gap: 1rem; padding-block: 2.25rem 2rem; }
 .home-tagline { font-size: .9375rem; line-height: 1.25rem; font-weight: 500; color: var(--accent); }
-.home-display { font-family: var(--home-serif); font-weight: 500; font-size: clamp(2.75rem, 11vw, 4.75rem); line-height: .98; letter-spacing: -0.03em; color: var(--accent); text-wrap: balance; }
+.home-display { font-family: var(--type-editorial); font-weight: 500; font-size: clamp(2.75rem, 11vw, 4.75rem); line-height: .98; letter-spacing: -0.03em; color: var(--accent); text-wrap: balance; }
 .home-lede { max-width: 34rem; font-size: 1.1875rem; line-height: 1.45; font-weight: 500; letter-spacing: -0.005em; color: var(--accent); text-wrap: pretty; }
 @media (min-width: 64rem) {
   .home-hero { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; row-gap: 1.25rem; padding-block: 2.75rem 2.25rem; }
@@ -820,7 +800,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
     color-mix(in oklab, var(--seam) 10%, transparent);
 }
 .home-panel-body { position: absolute; inset: auto 0 0 0; padding: clamp(1.25rem, 2.2vw, 2rem); }
-.home-panel-title { font-family: var(--home-serif); font-weight: 600; font-size: clamp(2.25rem, 3.6vw, 3.375rem); line-height: 1; letter-spacing: -0.022em; }
+.home-panel-title { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(2.25rem, 3.6vw, 3.375rem); line-height: 1; letter-spacing: -0.022em; }
 .home-panel-line { margin-top: .75rem; max-width: 30ch; font-size: 1rem; line-height: 1.5; color: var(--malachite-mist); text-wrap: pretty; }
 .home-panel-cue { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding-top: .875rem; border-top: 1px solid color-mix(in oklab, var(--bg) 38%, transparent); font-size: .875rem; font-weight: 500; }
 .home-panel-link:hover .home-panel-cue, .home-panel-link:focus-visible .home-panel-cue { border-top-color: var(--bg); }
@@ -837,8 +817,8 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 
 /* Section heads: the title on the left, one sentence on the right of the same line. */
 .home-head { display: grid; gap: 1rem; }
-.home-h2 { font-family: var(--home-serif); font-weight: 600; font-size: clamp(2.125rem, 4.6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.024em; color: var(--fg); text-wrap: balance; }
-.home-h3 { font-family: var(--home-serif); font-weight: 600; font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; }
+.home-h2 { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(2.125rem, 4.6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.024em; color: var(--fg); text-wrap: balance; }
+.home-h3 { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; }
 .home-intro { max-width: 30rem; font-size: 1rem; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 @media (min-width: 64rem) {
   .home-head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2.5rem; align-items: end; }
@@ -852,7 +832,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 .home-counts { display: grid; gap: 1rem; border-top: 1px solid var(--border-strong); padding-top: 1rem; }
 .home-counts ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .home-counts li { display: flex; flex-direction: column; gap: .375rem; }
-.home-count { font-family: var(--home-serif); font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; color: var(--fg); font-variant-numeric: lining-nums tabular-nums; }
+.home-count { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; color: var(--fg); font-variant-numeric: lining-nums tabular-nums; }
 @media (min-width: 64rem) {
   .home-counts { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2.5rem; }
   .home-counts > p { grid-column: 1 / span 3; }
@@ -860,7 +840,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 }
 
 /* Selected research: the title is the link and covers the whole item; credit links stay reachable above it. */
-.home-work-title { font-family: var(--home-serif); font-weight: 600; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; }
+.home-work-title { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; }
 .home-work:hover .home-work-title a { color: var(--accent); }
 .home-work figcaption a { position: relative; z-index: 1; }
 
@@ -877,7 +857,7 @@ main:has(.home) + footer :where(.font-display):not(.text-brand *) { font-family:
 
 /* Closing band on Malachite. Paper on Malachite is 7.1:1 and Mist on Malachite 5.2:1. */
 .home-close { background: var(--accent); color: var(--bg); }
-.home-close-title { font-family: var(--home-serif); font-weight: 600; font-size: clamp(3rem, 8.4vw, 7rem); line-height: .94; letter-spacing: -0.032em; text-wrap: balance; }
+.home-close-title { font-family: var(--type-editorial); font-weight: 600; font-size: clamp(3rem, 8.4vw, 7rem); line-height: .94; letter-spacing: -0.032em; text-wrap: balance; }
 .home-close-lede { max-width: 30rem; font-size: 1.0625rem; line-height: 1.65; color: var(--malachite-mist); text-wrap: pretty; }
 .home-close-button { display: inline-flex; align-items: center; gap: .625rem; min-height: 3rem; padding: .75rem 1.375rem; background: var(--bg); color: var(--accent-strong); font-size: .9375rem; font-weight: 500; }
 .home-close-button:hover { background: var(--malachite-mist); }

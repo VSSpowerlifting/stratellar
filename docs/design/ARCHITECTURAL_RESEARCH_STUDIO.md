@@ -2,9 +2,9 @@
 
 Status: current site design system (November 2026 redesign). Tokens and shared classes live in
 `app/globals.css`; this file says how to use them. It replaces the dark "atlas" look. Publications (decks,
-executive memos, research PDFs, covers, social images and financial exhibits) share these tokens through
+executive memos, research PDFs, covers, social images and financial exhibits) share palette and series values through
 `docs/design/publication-tokens.json` and follow `docs/design/PUBLICATION_DESIGN_SYSTEM.md`; the deck rules are in
-`docs/design/presentations/`. Change a colour or face in `app/globals.css` first, then mirror it in the token file
+`docs/design/presentations/`. When changing a shared colour, update both `app/globals.css` and the token file
 (`tests/publication-tokens.test.ts` fails until you do).
 
 The name, the mark, the lockups, the cover ground and their application rules are in
@@ -44,13 +44,11 @@ set, a dash pattern for each, and a single-hue malachite ramp for ordered magnit
 
 ## Type
 
-- **Spectral** (`font-editorial`, weights 300/400/500): page titles, publication titles, standfirsts and large
-  figures. Classes: `.display-1`, `.display-2`, `.display-3`, `.page-title`, `.standfirst`, `.figure-xl`.
-- **Archivo** (`font-display`, the body default): reading text, interface, tables, data, section headings.
-- **JetBrains Mono** (`font-mono`): record identifiers and the keyboard hint only.
-- Labels are sentence case, 13px, medium weight (`.label`). No tracked all-caps, no middot-joined meta strings
-  where a list or a definition grid would do, no arrows appended to links.
-- Numerals in tables and exhibits use `tnum`.
+- **Boska** (`font-editorial`): 500 for large display (`.display-1`); 600 for editorial titles, substantial headings and publication titles (`.display-2`, `.page-title`, `.article-title`).
+- **Switzer** (body, `font-sans` and `font-display`): 400–500 for reading, navigation, tables, captions and supporting text. Use 500–600 for figures, chart labels, small headings and analytical statements (`.display-3`, `.standfirst` and the figure styles).
+- **JetBrains Mono** (`font-mono`): technical identifiers, code and keyboard hints. Use tabular figures in data displays and sentence case in labels.
+- Use Switzer at compact sizes. The official logo, lockup and footer signature use their existing faces. See the [brand system](../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) for the formal publication exceptions and licensing.
+
 
 ## Layout
 

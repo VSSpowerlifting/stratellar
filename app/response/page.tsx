@@ -171,7 +171,7 @@ export default function IndustrialResponsePage() {
                     const cell = model.matrix.find((c) => c.key === matrixKey(finance, physical))!;
                     return (
                       <td key={cell.key} className="p-4 align-top">
-                        <span className="tnum font-display text-3xl font-bold">{cell.projects.length}</span>
+                        <span className="tnum font-display text-3xl font-semibold">{cell.projects.length}</span>
                         <p className="mt-2 text-xs leading-5 text-faint">
                           {cell.projects.length ? (
                             <a href={`#cell-${cell.key.replace("|", "-")}`} className="link-quiet">

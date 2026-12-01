@@ -53,7 +53,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div>
             <Wordmark markClassName="h-9" descriptor />
-            <p className="mt-5 max-w-xs font-editorial text-lg leading-7 text-foreground">{site.tagline}</p>
+            <p className="mt-5 max-w-xs font-lockup text-lg leading-7 text-foreground">{site.tagline}</p>
             <p className="mt-3 max-w-xs font-display text-sm leading-6 text-muted">
               {site.legalName}. Founded and led by{" "}
               <Link href="/about" className="link-quiet text-foreground">{site.founder}</Link>.

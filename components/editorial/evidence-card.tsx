@@ -40,7 +40,7 @@ export function EvidenceCard({
         <span>{label}</span>
         {tag ? <span className="text-faint">{tag}</span> : null}
       </p>
-      <p className="mt-2 font-editorial text-[1.3125rem] leading-[1.25] text-pretty text-foreground">
+      <p className="mt-2 font-display text-[1.3125rem] font-semibold tracking-[-0.012em] leading-[1.25] text-pretty text-foreground">
         <Link href={href} className="evidence-link after:absolute after:inset-0">
           {statement}
         </Link>
@@ -145,7 +145,7 @@ export function FinancingSplit() {
                 />
                 {p.label}
               </span>
-              <span className={cn("tnum font-editorial text-lg leading-6", p.committed ? "text-foreground" : "text-accent")}>{p.amount}</span>
+              <span className={cn("tnum font-display text-lg font-medium leading-6", p.committed ? "text-foreground" : "text-accent")}>{p.amount}</span>
             </li>
           ))}
         </ul>

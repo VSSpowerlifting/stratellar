@@ -8,7 +8,9 @@ All figures come from one synthetic fixture (`exhibit-system/fixtures/ranked-bar
 | --- | --- | --- | --- |
 | Presentation (5 slides: cover, executive answer, comparison exhibit, status exhibit, method and evidence) | `smpt-validation-deck.pptx`, PDF export, `slide-1..5.png` | `build_validation_deck.py` | `templates/create_master.py` helpers |
 | Executive memo page | `smpt-validation-memo.pdf`, `memo-page.png` | `scripts/publication/memo.py` | `specs/memo.json` |
-| Publication cover and social image | `smpt-validation-publication-cover.pdf`, `cover-page.png`, `smpt-validation-publication-social.png` | `scripts/publication/cover.py` | `specs/cover.json` |
+| Publication cover and archived social proof | `smpt-validation-publication-cover.pdf`, `cover-page.png`, `smpt-validation-publication-social.png` | `scripts/publication/cover.py` | `specs/cover.json` |
+
+The PNG records the original validation run. Generate a new institutional social proof with the cover tool’s social-only mode in a separate output directory.
 
 The PDF exports are the canonical rendering: PowerPoint cannot embed fonts, so the PPTX depends on Spectral and Archivo being installed where it is opened.
 
@@ -20,7 +22,7 @@ Spectral and Archivo must be installed as TrueType (builds stop if either is mis
 V=docs/design/presentations/validation
 uv run --with python-pptx python $V/build_validation_deck.py $V/output/smpt-validation-deck.pptx
 uv run --with reportlab python scripts/publication/memo.py $V/specs/memo.json $V/output/smpt-validation-memo.pdf
-uv run --with reportlab python scripts/publication/cover.py $V/specs/cover.json $V/output
+uv run --with reportlab --with pillow python scripts/publication/cover.py $V/specs/cover.json $V/output --format report
 python3 scripts/publication/check_deck.py --strict $V/output/smpt-validation-deck.pptx
 soffice --headless --convert-to pdf --outdir $V/output $V/output/smpt-validation-deck.pptx
 ```

@@ -337,7 +337,7 @@ export default function PortfoliosPage() {
                         <p className="mb-2 font-display text-xs text-faint">Materials</p>
                         <dl className="space-y-1 text-sm">
                           {mats.map((m) => (
-                            <div key={m.id} className="flex justify-between gap-3"><dt className="text-muted">{m.nameEn}</dt><dd className="tnum font-mono">{d.counts.byMaterial[m.id]}</dd></div>
+                            <div key={m.id} className="flex justify-between gap-3"><dt className="text-muted">{m.nameEn}</dt><dd className="tnum font-medium">{d.counts.byMaterial[m.id]}</dd></div>
                           ))}
                         </dl>
                       </div>

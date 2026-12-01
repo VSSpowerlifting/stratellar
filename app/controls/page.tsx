@@ -81,7 +81,7 @@ export default function ControlsPage() {
                     <ControlStatusBadge status={entry.status} />
                     <span className="tnum font-display text-xs text-muted">until {formatDate(entry.until!)}</span>
                   </div>
-                  <p className="tnum mt-3 font-editorial text-4xl">
+                  <p className="tnum mt-3 font-display font-medium text-4xl">
                     {Math.abs(daysLeft)}
                     <span className="ml-2 font-display text-sm font-normal text-muted">
                       {daysLeft < 0 ? `day${Math.abs(daysLeft) === 1 ? "" : "s"} since the stated end` : `day${daysLeft === 1 ? "" : "s"} left`}

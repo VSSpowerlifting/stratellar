@@ -46,7 +46,7 @@ export function Mark({
 }
 
 /**
- * The lockup: the mark beside the name, set in the editorial serif. The name is live text, so it stays
+ * The lockup: the mark beside the name, set in Spectral Medium. The name is live text, so it stays
  * selectable and readable by assistive technology. `descriptor` adds the line under the name; use it where the
  * name appears without other context (the footer, a cover), not in the header, where the navigation does that job.
  */
@@ -65,11 +65,11 @@ export function Wordmark({
     <span className={cn("inline-flex items-center gap-3 text-brand", className)}>
       <Mark className={markClassName} />
       <span className="flex flex-col">
-        <span className={cn("font-editorial text-[1.375rem] font-medium leading-none tracking-[0.004em] sm:text-2xl", textClassName)}>
+        <span className={cn("font-lockup text-[1.375rem] font-medium leading-none tracking-[0.004em] sm:text-2xl", textClassName)}>
           {site.name}
         </span>
         {descriptor ? (
-          <span className="mt-1.5 font-display text-[0.6875rem] font-medium leading-none text-muted">
+          <span className="mt-1.5 font-descriptor text-[0.6875rem] font-medium leading-none text-muted">
             {site.descriptor}
           </span>
         ) : null}
