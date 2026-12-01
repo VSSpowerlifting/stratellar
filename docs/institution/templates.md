@@ -120,6 +120,8 @@ Delivery | Portrait source master, flattened review and export, accompanying tex
 
 Keep the existing editorial composition, registered photography and analytical exhibits. At phone size, split a dense comparison across pages before reducing the type. Retain units, qualifications and source notes. Supply accompanying text for the findings and links, and follow the [Fontshare rules](../brand/fonts/README.md#licence) for exports. Use the existing square announcement master for the associated feed post.
 
+For an institutional brand announcement rather than a research edition, use the [Introducing Stratellar launch carousel](../../brand/social/launch-carousel/README.md) (approved 1 December 2026) as the reference. Reuse its photographic, typographic and attribution system, and adapt the layout to the content. Its layouts are not required for research publications, and its numeral-over-photograph overlap was an exception for that carousel only.
+
 ## Presentation storyboard
 
 ~~~text

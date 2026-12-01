@@ -1,6 +1,8 @@
 # Image attribution and rights: "Introducing Stratellar" launch carousel
 
-Status: **draft for founder review**. Not published.
+Status: **approved by the founder, 1 December 2026**, including the reduced on-page attribution. Not yet published.
+
+**Final attribution check (1 December 2026).** Commons metadata for the malachite (CC BY 2.0, Steve Jurvetson, attribution required), Atacama (public domain, NASA) and compressor-blade (CC0, Wilfredor) files matches this record. The USGS image page states "Public Domain", and the USGS copyright page suggests a credit to the USGS. NASA's media guidelines say NASA "should be acknowledged as the source" and that use must not imply endorsement. Every credit set on the pages matches the "Credit as set" rows below, and the malachite credit meets CC BY 2.0 section 4.
 Licence metadata was rechecked against the Wikimedia Commons API and `lib/photography.ts` on 1 December 2026. The CC BY 2.0 attribution terms were read in the licence's legal code (https://creativecommons.org/licenses/by/2.0/legalcode, section 4) on the same date.
 
 Every photograph in this carousel is an authentic documentary photograph. None is AI-generated, composited from several sources, retouched or toned. The only changes are cropping and Lanczos resizing (`source/prepare_photos.py`). The carousel then places one copy of each crop on either side of a drawn fault, with the right-hand copy shifted upward (`faultPhoto` in `source/page.mjs`). Colour stays as photographed. The numerals, marker-bed band and lockup are original, programmatically drawn graphics.

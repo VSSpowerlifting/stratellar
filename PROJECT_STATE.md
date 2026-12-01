@@ -1,3 +1,10 @@
+## 2026-12-01 — "Introducing Stratellar" LinkedIn launch carousel (PR #311)
+
+- Branch `claude/stratellar-launch-carousel-f43402`. All deliverables are in `brand/social/launch-carousel/`: five 4:5 pages (2160 × 2700 PNGs), a raster-only PDF with no embedded fonts, a contact sheet, phone-width previews, reproducible source and an image rights record (`ATTRIBUTION.md`). No site, data or brand-system file changed. The only addition outside that folder is a one-paragraph reference pointer in `docs/institution/templates.md`.
+- The founder approved all five pages, the copy and the reduced attribution treatment on 1 December 2026, with the numeral-over-photograph overlap as an exception for this carousel only. The `site.boundary` sentence is omitted from the pages because no rule requires it on brand or social material; it remains in the site footer.
+- Final attribution check, 1 December 2026: Commons, NASA and USGS licence terms match the record, and the malachite credit meets CC BY 2.0 section 4 (author, title, licence URI and change).
+- The carousel is the reference for future institutional brand communications. It is not a layout for research publications. Not yet posted to LinkedIn.
+
 ## 2026-12-01 — Institutional typography migration (draft)
 
 - Based on `origin/main` at `7778bc3e` (PR #309). Shared web roles extend Boska and Switzer to institutional pages, intelligence interfaces and research. The homepage cycle starts 1200 ms after fonts are ready.

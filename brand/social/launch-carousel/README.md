@@ -2,7 +2,9 @@
 
 Five portrait pages (1080 × 1350, 4:5) for the founder's company announcement. This is institutional brand communication, not a research edition.
 
-**Status:** final refinement pass, visually verified and ready for founder review. The founder approved the creative direction and the numeral-over-photograph exception on 1 December 2026. Committed for review on a draft pull request; not published or posted. The refined copy and credits still need the founder's sign-off, and no automated check here stands in for it.
+**Status:** approved. Benjamin Yang, the founder, reviewed and approved all five pages on 1 December 2026: design, typography, photography, copy, compositions and the reduced attribution treatment. The final attribution check was completed the same day (see `ATTRIBUTION.md`). Not yet published or posted; posting is the founder's step.
+
+**Reference status.** This carousel is the reference for future Stratellar institutional brand communications, such as company announcements and capability introductions. Reuse its system: faulted documentary photography in natural colour, Boska numerals and headings with Switzer text, and short credits set small that still meet each licence. Adapt the layouts to the content; they are not fixed templates. It is **not** a pattern for research publications. Research carousels follow the [LinkedIn research carousel template](../../../docs/institution/templates.md#linkedin-research-carousel) and the research house style. The numeral-over-photograph overlap was approved as an exception for this carousel only.
 
 ## Deliverables
 
@@ -130,15 +132,14 @@ Settled in the refinement pass (founder direction, 1 December 2026):
 5. **Shorter credits.** Each on-page credit is now one short line in small, subdued type. The malachite credit carries everything CC BY 2.0 requires on the page, including the work's title, which the earlier draft lacked.
 6. **Closing page.** The address is the one dominant element: the lockup at top, the faulted malachite band, "stratellar.com" at 176 px, the credit and the strata band.
 
-Still open:
+Still open (separate from this carousel), and notes for the record:
 
 7. **Faulted-photograph device.** A campaign device derived from the mark, not a documented brand pattern. Proposing it to the brand system is out of scope here.
 8. **Photograph registration.** The malachite and Atacama photographs are not in `lib/photography.ts`; the core and blades are. Registering them is a separate decision.
-9. **Copy edit.** Advisory's "addressing specific commercial and strategic decisions" became "for specific commercial and strategic decisions". All other page copy is as briefed.
-10. **Atacama subject.** The ponds are real brine-evaporation operations. The credit names the place, not an operator.
+9. **Copy edit (approved).** Advisory's "addressing specific commercial and strategic decisions" became "for specific commercial and strategic decisions". All other page copy is as briefed.
+10. **Atacama subject (note).** The ponds are real brine-evaporation operations. The credit names the place, not an operator.
 
 ## Not done (out of scope or needs approval)
 
-- Committed and pushed to `claude/stratellar-launch-carousel-f43402` for a draft pull request. Nothing was published, deployed or posted to LinkedIn.
+- Committed and pushed to `claude/stratellar-launch-carousel-f43402` for pull request review. Nothing was published, deployed or posted to LinkedIn.
 - No website, research publication, brand-system or data file was changed.
-- `PROJECT_STATE.md` was not updated: this branch stays confined to the carousel folder. Add an entry when the pull request is merged.
