@@ -1,19 +1,19 @@
 # SMPT strategy skills
 
-Eight project skills in `.claude/skills/smpt-*/` support SMPT's Applied Strategy and Financial Intelligence products (decks, memos, models). They apply the [Four-Layer Analytical Framework & Applied Strategy Standard](../SMPT_APPLIED_STRATEGY_STANDARD.md) and the presentation standards. They do not replace either one. They are not used for tracker data work (records, candidates, classifications), which stays with `ben-smpt-review`, the candidate workflow and the project agents.
+The eight analytical skills below support Applied Strategy and Financial Intelligence research and decision analysis in authorized advisory work. They apply the [Four-Layer Analytical Framework & Applied Strategy Standard](../SMPT_APPLIED_STRATEGY_STANDARD.md) and the presentation standards. They do not replace either one. They are not used for tracker data work (records, candidates, classifications), which stays with `ben-smpt-review`, the candidate workflow and the project agents. Use [deck architect](../../../.claude/skills/smpt-deck-architect/SKILL.md) for presentation production.
 
-Status: skill definitions are frontmatter-valid and version-controlled. Runtime discovery and invocation by Claude Code are recorded in [EVALUATION.md](EVALUATION.md). That file separates what was simulated from what was observed.
+The [November 8 evaluation](EVALUATION.md) records simulations and observed Claude Code runs on the previous workflow. Its paths describe that revision. The [current walkthroughs](../../institution/examples/applied-strategy-walkthroughs.md) exercise the shared issue record.
 
 ## The eight skills
 
 | Skill | Question it answers | Main deliverables |
 | --- | --- | --- |
-| `smpt-engagement-framing` | What decision, for whom, by when, on what evidence? Which skill does each piece? | Mandate, issue tree with falsifiable hypotheses, routing plan |
+| `smpt-engagement-framing` | What decision, for whom, by when, on what evidence? Which skill does each piece? | Mandate, issue tree, routed tests in the shared issue record |
 | `smpt-evidence-baseline` | What is known, at what status, from which source, as of the cutoff? | Source register, four-layer map, status ladder, fact/assumption split |
 | `smpt-market-competitive` | What does the stage structure look like, and how might competitors, buyers and governments respond? | Stage map, position table, response scenarios, optional sizing range |
 | `smpt-financing-structure` | What actually funded this, what is still available, and what did government support change? | Instrument register, facility timeline, substitution map, fee/dilution bases, tied bridge |
 | `smpt-investment-appraisal` | Does the investment clear its hurdle, and under what conditions? | Workbook structure, thresholds, sensitivities, scenarios, recomputed by script |
-| `smpt-options-decision` | Which option, under which conditions, and what would change the answer? | Options with baseline, categorical matrix, conditional recommendation, triggers, KPIs |
+| `smpt-options-decision` | Which option, under which conditions, and what would change the answer? | Feasibility screen, options comparison, supported action and unresolved decisions |
 | `smpt-executive-narrative` | How should the argument be told so a headline-only read stands up? | Executive judgment, headline sequence, slide specs, language pass |
 | `smpt-review-gate` | Is the product ready for a human publication review? | Seven-gate and A–E record, reconciliation table, findings, READY or HOLD |
 
@@ -27,7 +27,7 @@ framing ─► evidence-baseline ─┬─► market-competitive ──┐
                               └─► investment-appraisal ┘
 ```
 
-- **Framing first.** It is the router. Its mandate names the decision-maker (real or a labelled hypothetical), the cutoff and any inherited holds or frozen models.
+- **Framing first.** Start the [workplan and shared issue record](../../institution/templates.md#research-brief-and-workplan) in framing. Carry its issue IDs into analysis, options, review and handoff.
 - **Evidence before calculation.** Run `smpt-evidence-baseline` before any skill that calculates.
 - **Analysis skills are optional and composable.** Use only those the issue tree needs. A financing case note may need only financing-structure. A copper appraisal needs investment-appraisal and probably market-competitive.
 - **Review is separate.** `smpt-review-gate` never edits what it reviews, and its highest outcome is READY FOR HUMAN PUBLICATION REVIEW.
@@ -56,12 +56,12 @@ The brief listed 20 consulting capabilities. Each one below is either owned by a
 | Problem Framer | `smpt-engagement-framing` | Mandate and decision test (§2 of the standard) |
 | Situation Assessor | `smpt-evidence-baseline` | Situation as a sourced, status-graded baseline instead of a narrative |
 | Hypothesis Builder | `smpt-engagement-framing` | Each hypothesis carries a refutation test and a competing explanation |
-| Issue Tree Architect | `smpt-engagement-framing` | Four-layer chain as the default first cut |
+| Issue Tree Architect | `smpt-engagement-framing` | Branch by decision questions and use the four layers to test mechanisms |
 | Market Sizer | `smpt-market-competitive` | Optional. Bottom-up, range only, labelled modeled. No price or reserve forecasts. |
 | Profit Pool Mapper | `smpt-market-competitive` (partial) | Stage map and concentration only. Stage margins need data SMPT does not hold, so they are not estimated. |
 | Competitor War-Gamer | `smpt-market-competitive` | Response scenarios with confirming and refuting signals |
 | Customer Segmenter | Not built | Rarely decision-relevant for policy and financing questions. Buyer positions are covered in the market-competitive position table. |
-| Strategic Options Grid | `smpt-options-decision` | Categorical matrix, no weighted score |
+| Strategic Options Grid | `smpt-options-decision` | Screening and comparison under the Applied Strategy Standard |
 | Pricing Strategist | Not built | SMPT is not a pricing advisor and keeps market prices out of scope. A price term stated in an instrument is recorded as evidence. |
 | Business Case Builder | `smpt-investment-appraisal` | Thresholds and conditions instead of a single NPV verdict |
 | Portfolio Reviewer | `smpt-options-decision` (partial) | Options across a portfolio of projects. Portfolio facts come from the tracker's derived views, not new totals. |
@@ -88,7 +88,7 @@ The brief listed 20 consulting capabilities. Each one below is either owned by a
 
 1. Add a skill only when a recurring product need is not served by an existing skill's method. Otherwise add a step or a reference file to the closest skill.
 2. Create `.claude/skills/smpt-<name>/SKILL.md` with `name` equal to the directory and a `description` that says what the skill does and ends with a trigger sentence ("Use when …", "Use before …"). Follow the body order used by the other skills: purpose, governing rules, When to use, Method, Deliverables, Verification, Completion, Boundaries.
-3. Put templates and checklists in `references/` and deterministic code in `scripts/` with tests.
+3. Put shared decision forms in [institutional templates](../../institution/templates.md). Use `references/` for specialist material and `scripts/` for deterministic code with tests.
 4. Add the skill to the routing table in `smpt-engagement-framing` and to this README.
 5. Run the structural check in [EVALUATION.md](EVALUATION.md#structural-validation) and evaluate the skill against a real product read-only before relying on it.
 

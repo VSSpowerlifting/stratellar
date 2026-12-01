@@ -1,8 +1,8 @@
 # Stratellar — Four-Layer Analytical Framework & Applied Strategy Standard
 
-**Status:** Standing research and publication standard  
-**Adopted:** 5 November 2026  
-**Applies to:** New Stratellar Applied Strategy products and financial/industrial-strategy analyses, including presentation decks and accompanying spreadsheets. Existing published work is not retroactively changed by this document.
+- **Status:** Standing analytical standard
+- **Adopted:** 5 November 2026
+- **Applies to:** New Stratellar Applied Strategy products and financial/industrial-strategy analyses, including presentation decks and accompanying spreadsheets, and decision analysis in authorized advisory engagements. Existing issued work retains its original method and cutoff.
 
 This document defines how Stratellar turns its research corpus into **decision-oriented corporate analysis**. The tracker remains a source-linked comparative record of policy, capital and reported activity. Applied Strategy products are **separate, attributed analytical outputs**: they may use explicit assumptions, scenarios, sensitivities and recommendations, but must not insert inferred prices, forecasts, valuations or model outputs into the factual tracker as though they were source records.
 
@@ -25,16 +25,29 @@ A product must make the chain legible from original-source evidence through calc
 
 ## 2. Applied Strategy product mandate
 
-Build products around a real decision rather than a topic:
+Use the institutional [brief and workplan](../institution/templates.md#research-brief-and-workplan), [options comparison](../institution/templates.md#options-comparison) and [shared issue record](../institution/templates.md#shared-issue-record).
 
-1. **Decision-maker:** Name the company, institution or specific stakeholder perspective; for hypothetical users, label the perspective explicitly.
-2. **Decision:** State the actionable question, time horizon, alternatives and constraints. Do not imply an actual organization commissioned or endorsed the research.
-3. **Evidence and baseline:** Freeze an as-of/source cutoff, record original-source locators and reconcile factual inputs before modeling.
-4. **Economic mechanism:** Explain how policy, financing and industrial execution affect cost, revenue, availability, timing, risk or strategic flexibility. Use financial or operational methods suited to that mechanism; do not add a DCF, valuation or quantitative score merely to appear sophisticated.
-5. **Options and recommendation:** Compare feasible alternatives under stated criteria; identify conditional recommendations, milestones, triggers and the evidence that would change the conclusion.
-6. **Uncertainty:** Separate facts, arithmetic, assumptions and judgment. Show important missing information, competing explanations, and downside cases.
+### Frame the decision and build the issue tree
 
-The flagship format is a **consulting-style presentation with a reproducible Excel model when the decision depends materially on quantitative economics**. A short decision memo or deeper technical note may accompany the package. Research dossiers, source reviews and the tracker remain the evidence infrastructure rather than competing product identities.
+1. **Mandate.** Name the decision-maker and ask what they should do, when or how much. State the objective, horizon, cost of being wrong, constraints and what better performance would mean. Record discarded framings and intentional exclusions with reasons. Label hypothetical perspectives and include an accurate independence or commissioning statement. For advisory, use the actual authorized mandate and distribution terms.
+2. **Baseline and alternatives.** Describe the current course, wait or no-build case where credible, including what happens over the same horizon if the decision is deferred. Define plausible alternatives as distinct commitments at the same decision point, with actor, instrument and timing. Where actions can be combined or staged, define the combined or staged option explicitly and show which decisions come later. Flag feasibility that still requires evidence. Freeze the evidence cutoff and carry forward inherited holds and frozen inputs with their file paths. Reconcile factual inputs before modeling.
+3. **Issue tree.** Start at the decision and branch by the questions that distinguish the alternatives or determine whether they can proceed. Make branches mutually exclusive and collectively exhaustive (MECE) for this decision. Assign each question one home and cover the baseline, each option and each material constraint. For each leaf, assign a stable issue ID, a falsifiable hypothesis, a credible competing explanation, the evidence that could distinguish them and one responsible owner or skill with a deliverable. Disclose omitted tests and what their omission limits.
+4. **Mechanisms and dependencies.** Use policy, capital, execution and commercial implications to test the mechanisms behind the relevant leaves. Identify immaterial or unsupported links. Cite shared evidence wherever it bears on a question and cross-reference shared dependencies by issue ID. Name where a shared economic effect enters the comparison. For example, an offtake agreement may affect financing and the volume available to a new buyer. If both paths affect the same tonnes, timing or cash flow, reconcile the effects on the same baseline and count the overlap once. Use a bridge or model reference where the amounts matter.
+
+### Screen options before comparing trade-offs
+
+- **Find the conditions that can rule out an action.** Check the legal, technical, funding, capacity, timing or other requirements that bind at the relevant stage. A failed requirement rules out the affected action on the stated horizon. An unresolved requirement keeps the action conditional and can still leave reversible diligence or preparatory work available. Carry that distinction into the options comparison.
+- **Order tests by their effect on the action and the cost of resolving them.** Ask which plausible result changes whether, when or how much to commit. Use the quickest credible test for prerequisites that could eliminate an option. Weigh evidence access, effort, expense and time against the deadline and the consequence of committing or waiting. Defer tests unlikely to change the action and state the stopping rule or escalation point.
+- **Define the decision boundary.** Use a numerical threshold when evidence and assumptions support one. State its direction, unit, basis, time window and assumptions. Otherwise identify an observable event or document and who can verify it. Separate the test result from the action it can support. An unresolved input stays visible and cannot support a finding that a condition has cleared.
+- **Compare the options the evidence supports.** Define criteria and evidence from the decision-maker’s objective. Use the same baseline, scope and horizon. Cite claims or inputs for categorical assessments, identify judgment and label modeled results and scenarios. Keep unknowns visible and explain why a credible option or competing explanation did not carry the decision. Use categories without weighted totals or synthetic scores. When a comparable baseline or decisive evidence is missing, stop at the defensible result, such as a bounded threshold, a reversible step or a named test, and leave the ranking open.
+
+### Carry the decision through review and handoff
+
+Maintain one shared issue record through framing, analysis, review and handoff. Keep issue IDs stable across revisions and distinguish them from claim, source and option IDs. At planning, enter the proposed test, pass/fail condition or trigger, owner and expected evidence. As work proceeds, add evidence locators and cutoff, result and disposition, what could reverse it, and the action supported at that cutoff. When a test or conclusion changes, preserve the dated prior disposition and reason. At review, record the strongest credible attempt to overturn the proposed recommendation, the result and any change to the disposition or action on the same issue ID.
+
+State the recommendation as an attributed, dated, conditional judgment. Name its strongest evidence and the next steps, owners, dependencies and material risks or mitigations. For each unresolved decision, carry its issue ID, owner, observable trigger and fallback into the handoff. If monitoring is warranted, record the indicator, baseline value and date, source and cadence. Use observable public sources for public research and authorized evidence for private advisory. Use decision-maker targets where available and leave unknown targets open.
+
+Use the lightest deliverable that answers the decision. The flagship format is a consulting-style presentation with a reproducible Excel model when the decision depends materially on quantitative economics. A short memo or technical note may suffice. Use financial and operational methods suited to the mechanism. Test material downside cases and distinguish facts, arithmetic, assumptions and judgment. Research dossiers, source reviews and the tracker supply the evidence infrastructure.
 
 ## 3. Presentation standard
 
@@ -96,7 +109,7 @@ Before a product is declared **publication-ready**, review the following:
 - **Four-layer map:** Policy, capital, execution and commercial effects are examined where relevant; unsupported causal links are removed or qualified; material gaps are visible.
 - **Financial integrity:** Instruments, roles, currencies, time periods, project stages and ownership/recipient identities have been reconciled. No double counting, misleading aggregation, phantom cash flow or unsupported capacity-to-output conversion.
 - **Model QA:** Inputs and assumptions are distinct, formulas recalculate, scenario behavior is tested, sample calculations are independently checked, and quantitative exhibits reconcile exactly with the workbook.
-- **Decision value:** The deck names a decision-maker, assesses credible alternatives, states a recommendation with conditions and identifies the next due-diligence question.
+- **Decision value:** Check the decision and its current action against the §2 issue record. The recorded challenge must test a recommendation or the strongest supported action and show its effect on the disposition. Check that unresolved conditions and fallbacks reach the handoff. Where a decision test is inapplicable to a non-recommending product, record why.
 - **Editorial QA:** Prose reads as professional analysis, not promotional AI copy; slide titles reflect evidence; exported presentations have been visually inspected; sources and hyperlinks work.
 - **Governance:** Human editorial review is completed. Research drafts, private candidates and unpublished findings do not enter the public site, API or data exports through this process.
 

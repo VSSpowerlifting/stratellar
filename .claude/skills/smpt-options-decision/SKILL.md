@@ -1,13 +1,13 @@
 ---
 name: smpt-options-decision
-description: Turn SMPT evidence and analysis into a decision — a mutually exclusive option set, explicit criteria, an option-by-criterion comparison, a conditional recommendation, triggers that would change it, implementation steps and monitoring indicators. Use when a product must recommend, rank or choose among policy, financing or corporate options, or when a draft's recommendation is unconditional, unranked or untied to evidence.
+description: Screen SMPT options for feasibility and use the evidence to compare trade-offs, recommend conditional action or identify what would resolve an open decision. Use when a strategy product must choose among options or when the recommendation lacks an evidence-based baseline, conditions or fallback.
 ---
 
 # SMPT options and decision
 
-Converts analysis into a recommendation a decision-maker can act on and audit: what the options are, how they were judged, which wins under which conditions, and what would change the answer. The recommendation is a labelled judgment resting on named evidence, never a finding.
+Use the framed decision, evidence baseline and specialist analysis to state what action the evidence supports.
 
-Governing rules: `docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md` §2 (mandate: decision, decision-maker, options), §5 Decision value and Governance; the "no synthetic scores" rule in `CLAUDE.md`.
+Read the [Applied Strategy Standard’s options method](../../../docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md#screen-options-before-comparing-trade-offs) and use the [options comparison](../../../docs/institution/templates.md#options-comparison) and [shared issue record](../../../docs/institution/templates.md#shared-issue-record).
 
 ## When to use
 
@@ -17,33 +17,21 @@ Governing rules: `docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md` §2 (mandate:
 
 ## Method
 
-1. **Options.** Three to five options that are mutually exclusive and include "do nothing / continue current course" as a baseline. Each is described concretely enough to be implemented (who does what, with which instrument, by when).
-2. **Criteria.** Four to six criteria tied to the decision-maker's stated objective (from the mandate): e.g. supply security at a named stage, fiscal exposure, legal feasibility, time to effect, reversibility, partner alignment. Define each and say what evidence measures it.
-3. **Comparison.** Fill `references/decision-matrix-template.md` with categorical assessments (stronger / comparable / weaker, or met / partly / not met) and the evidence ID behind each cell. No weighted numeric total. Where a cell rests on a modeled figure or scenario, label it.
-4. **Recommendation.** State the preferred option as a conditional judgment: "Under conditions X and Y, option B is preferred because …; if Z, option C." Name whose judgment it is (draft, author) and the two or three pieces of evidence it rests on most.
-5. **Triggers.** List the observable events that would change the recommendation, each with the source to watch and the option it would favour.
-6. **Implementation and risks.** Sequence first steps, owners and dependencies; list the main risks with mitigations. Keep it short — this is a research product, not a project plan.
-7. **Monitoring.** Three to six indicators (KPIs) that are observable from public sources, with baseline value, source and review date. Do not invent targets the decision-maker has not set.
+1. Use the planned screening tests to establish which commitments are available, excluded or conditional at each decision point. Return missing decisive inputs to the owning skill by issue ID.
+2. Compare feasible options against the baseline where the evidence permits. Document the supported action and any unresolved comparison in the shared record.
+3. Hand the conditional judgment, first steps, monitoring where warranted and unresolved issues to the narrative author and reviewer. Use the same issue IDs in the handoff.
 
 ## Deliverables
 
-- Option set with baseline.
-- Criteria definitions.
-- Decision matrix with evidence IDs.
-- Conditional recommendation with its basis.
-- Trigger table, implementation sketch, monitoring indicators.
+The completed options comparison, dated action and disposition for decision-critical issues, and the handoff using the [memo template](../../../docs/institution/templates.md#executive-memo-or-research-publication).
 
 ## Verification
 
-- Options are mutually exclusive and include the baseline.
-- Every matrix cell cites evidence or is marked judgment; no composite score.
-- The recommendation states its conditions and at least one trigger that would reverse it.
-- No recommendation depends on a figure the baseline marks unresolved.
-- Run `references/decision-checklist.md`.
+Check the result against the [options method and handoff rules](../../../docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md#screen-options-before-comparing-trade-offs). Trace the conditions for the proposed action back to the shared record.
 
 ## Completion
 
-Complete when the decision-maker can see why the preferred option beats each alternative on the stated criteria, what would make them choose differently, and how they will know.
+The decision-maker can see what they can do now, what evidence could change that action and what to do while a decision remains open.
 
 ## Boundaries
 

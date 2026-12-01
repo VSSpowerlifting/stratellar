@@ -1,20 +1,15 @@
 # SMPT deck brief — copy into the product folder
 
-Do not treat blank fields as permission to invent facts.
+For new or substantively revised analysis, link the [shared brief and workplan](../../../../docs/institution/templates.md#research-brief-and-workplan). For a format-only redesign or audit, link the accepted decision and research record. Use this brief for deck production details. Mark missing inputs open.
 
 - **Working title / product ID:**
 - **Mode:** new / substantive successor / format-only redesign / production audit
 - **Publication state and approval owner:**
-- **Decision-maker / audience:** (real or explicitly hypothetical)
-- **Decision or research question:**
-- **Intended decision / outcome measure:**
 - **Product type:** executive briefing / Applied Strategy / Financial Intelligence / research dossier
 - **Total slide target and governing maximum:** (all front matter and appendices counted)
 - **Evidence cutoff / issue date:**
 - **Controlling source register and version:**
 - **Controlling model, checks and version:** (or reason N/A)
-- **Four-layer chain:** policy → capital → execution → commercial; distinguish evidenced from hypothetical links
-- **Primary alternatives / scenarios / uncertainties:**
 - **Research conclusions or claims already approved and frozen:**
 - **Must-preserve facts, numbers, sourcing, rights and wording constraints:**
 - **Available assets and their source licences:**

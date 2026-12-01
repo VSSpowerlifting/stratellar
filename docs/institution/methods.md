@@ -4,9 +4,7 @@
 
 ## Begin with a decision and a test
 
-Name the decision owner, date, options and cost of being wrong. Ask what that person could do differently after reading. Write a provisional answer and at least one credible alternative. Use an issue tree to divide the decision into questions that can be resolved separately. For a project, start with permission and timing, funding availability, operating performance and the value of the output under each alternative. Keep cross-dependencies visible. For example, off-take terms can affect both financing conditions and commercial exposure. Count the same effect once when estimating value.
-
-For each branch specify the evidence that would support or overturn the view, the fastest credible test and the stopping rule. Prioritize large effects and reversible checks. Stop at the most defensible output the evidence permits: an observed state, a conditional implication, a threshold or a full appraisal. The [workplan template](templates.md#research-brief-and-workplan) captures the reasoning.
+Use the [Applied Strategy Standard](../research/SMPT_APPLIED_STRATEGY_STANDARD.md#2-applied-strategy-product-mandate) and [workplan](templates.md#research-brief-and-workplan) to frame the decision. Select the specialist methods below for the issues that need them.
 
 ## 1. Policy transmission
 
