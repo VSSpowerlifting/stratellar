@@ -6,6 +6,11 @@
 - Checks (30 November 2026): tests 1,432/1,432, `validate`, `typecheck`, `build` pass; `lint` 0 errors. Renders at 1440 and 375 px in `docs/editorial/screenshots/as001-web-edition/`.
 - Editorial review: Benjamin Yang attested in session on 30 November 2026 to reading both pages on the PR #306 preview at desktop and phone width and checking facts and links against the memo; recorded in both review records.
 
+## 2026-11-30 — Applied Strategy workflow consolidation (founder review pending)
+
+- Docs-only change based on `origin/main` at `f911a69381e4b9e9d7952065cbafd737a8f25e15`, the same revision as the review. The [Applied Strategy Standard](docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md#2-applied-strategy-product-mandate) owns the method, and the [institutional templates](docs/institution/templates.md#research-brief-and-workplan) carry the workplan, options and review record. Six superseded skill reference forms and checklists were retired.
+- The [AS001 and FI002 walkthroughs](docs/institution/examples/applied-strategy-walkthroughs.md) exercise the same issue IDs through planning, challenge and handoff at the issued cutoffs. They document staged diligence and the missing operating counterfactual without altering the case records. The method changes are pending founder review.
+
 ## 2026-11-30 — AS001 published: Qualifying a second source for traction magnets: Narva and Sumter
 
 - Stratellar research AS001 (Strategy & Finance), published 30 November 2026, evidence cutoff 29 November 2026. Landing page `/research/second-source-traction-magnets` (JSON-LD `Report`, OG card, sitemap entry), PDF `/research/as001/second-source-traction-magnets.pdf` (15 pages, Author "Stratellar LLC"). Lead entry on `/research`; first study on `/advisory`, presented as independent research applying an illustrative scenario for a hypothetical buyer.

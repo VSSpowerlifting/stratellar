@@ -19,10 +19,7 @@ Stratellar studies how policy and capital change what industrial projects can de
 
 ## First assignment
 
-1. Write the decision, decision owner, alternatives, evidence cutoff and acceptance criteria. Select a method and identify the authoritative workflow for the deliverable.
-2. Set up a claim register. Look for the evidence most likely to change the conclusion before investing in broad research, complex modeling or slides.
-3. Draft the shortest deliverable that supports the decision. Link material judgments to source locators, assumptions or reproduced figures. Record which unknowns matter and how to resolve them.
-4. Give the reviewer the exact revision, source and model inputs, decision-critical claims and remaining holds. Read the [Escondida worked packet](examples/fi002.md) for a completed example.
+For decision analysis, start with the [Applied Strategy Standard](../research/SMPT_APPLIED_STRATEGY_STANDARD.md#2-applied-strategy-product-mandate) and its [brief, workplan and shared record](templates.md#research-brief-and-workplan). The [AS001 and FI002 walkthroughs](examples/applied-strategy-walkthroughs.md) trace issues from planning through handoff. See the [Escondida worked packet](examples/fi002.md) for supporting calculations and an exhibit.
 
 ## Library maintenance
 

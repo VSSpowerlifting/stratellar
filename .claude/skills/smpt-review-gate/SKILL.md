@@ -7,7 +7,7 @@ description: Run SMPT's pre-publication review of an Applied Strategy or Financi
 
 An adversarial, evidence-producing review. It checks; it does not fix silently, approve, merge or publish. Its highest outcome is **READY FOR HUMAN PUBLICATION REVIEW**. Human approval is recorded only by a human.
 
-Governing rules: `docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md` §5–6 and `docs/design/presentations/EDITORIAL_AUTHENTICITY_AND_VISUAL_INTEGRITY.md` §4–6 (gates, hard holds, review record). Read both; this skill gives the procedure.
+Read the [Applied Strategy Standard §5–6](../../../docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md#5-evidence-and-analytical-review-gate) and the [Editorial Authenticity and Visual Integrity Standard §4–6](../../../docs/design/presentations/EDITORIAL_AUTHENTICITY_AND_VISUAL_INTEGRITY.md#4-production-contract-for-agents-and-engineers).
 
 ## When to use
 
@@ -21,12 +21,12 @@ Governing rules: `docs/research/SMPT_APPLIED_STRATEGY_STANDARD.md` §5–6 and `
 2. **Evidence gate.** Sample material claims back to the source register and the original documents (not summaries). Check dates, issuers, status words and translation provenance.
 3. **Four-layer gate.** For each causal or cross-layer claim, confirm the evidence supports the link; otherwise it must be qualified as temporal, shared-material or hypothesis.
 4. **Financial integrity gate.** Reconcile instruments, roles, currencies, periods and bases. Look for double counting, commitment-as-cash, mixed fee bases, private capital shown as public support, and capacity-to-output conversion.
-5. **Model QA gate.** Recompute every headline figure independently, using `../smpt-investment-appraisal/scripts/strategy_calc.py` (bridge, totals, threshold, npv, annuity, irr) or a rebuild from inputs. Record payloads and results in `references/reconciliation-template.md`. Any mismatch beyond display rounding is a hold.
-6. **Decision value gate.** Decision-maker named, credible alternatives assessed, recommendation conditional, next diligence question stated (or N/A for a non-recommending product, recorded as such).
+5. **Model QA gate.** Recompute every headline figure independently, using [strategy_calc.py](../smpt-investment-appraisal/scripts/strategy_calc.py) (bridge, totals, threshold, npv, annuity, irr) or a rebuild from inputs. Pass decimals as strings when using `python3 -B strategy_calc.py <command> --json '<payload>'`. Use the [reconciliation form](../../../docs/institution/templates.md#independent-figure-reconciliation). Any mismatch beyond display rounding is a hold.
+6. **Decision value gate.** Apply the standard’s decision-value check. Record the challenge on the reviewed [issue ID](../../../docs/institution/templates.md#shared-issue-record) in the shared record through the author, or cite that ID in the review finding for the author to enter. Check the handoff against the resulting disposition.
 7. **Editorial gates A–E.** A analytical substance; B prose authenticity (full-copy read); C visual integrity (every slide rendered and inspected — if rendering is unavailable, C cannot PASS); D quantitative and source fidelity (from steps 2 and 5); E publication coherence (title-only and whole-deck read).
 8. **Governance gate.** Confirm no draft, candidate or unpublished finding enters the public site, API or data exports, and that human approval is absent or recorded by a human.
-9. **Hard holds.** Apply `references/hard-holds.md`. Any one → overall HOLD.
-10. **Record.** Fill the review record (Editorial Authenticity §6) plus the seven-gate table in `references/gate-record-template.md`, including what did **not** run.
+9. **Hard holds.** Apply the [specialist hard-hold checks](references/hard-holds.md), including their treatment of pending human approval.
+10. **Record.** Use the [final review record and publication QC form](../../../docs/institution/templates.md#final-review-record) and the applicable Editorial Authenticity §6 record. Identify checks that did not run.
 
 ## Deliverables
 

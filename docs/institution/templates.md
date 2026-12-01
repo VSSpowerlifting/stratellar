@@ -4,22 +4,62 @@ Copy the relevant block into the governing project or authorized private workspa
 
 ## Research brief and workplan
 
-~~~text
-Decision owner and audience:
-Decision and deadline:
-What action could change after this work:
-Current baseline and feasible alternatives:
-Material, product/form, actor, geography, scope and cutoff:
-Provisional answer and credible competing explanation:
-Deliverable, evidence access/rights, constraints and acceptance test:
-Reviewer and distribution authority:
+Use the [Applied Strategy decision method](../research/SMPT_APPLIED_STRATEGY_STANDARD.md#2-applied-strategy-product-mandate). Complete fields or mark them open with a reason. For research, the brief can serve as the product’s mandate.
 
-Issue | Decision relevance | Hypothesis and falsifier | Evidence/input and locator
-      | Method/denominator | Owner/date | Stop or escalate if
-Start with the most decision-critical test:
-Boundaries for assumptions, scenarios and confidentiality:
-Milestone and review plan:
+~~~text
+Product ID/version, decision owner (label a hypothetical role) and audience:
+Decision, deadline/horizon and action the answer could change:
+Independence or commissioning statement:
+Current course and credible alternatives (option IDs):
+Objective, outcome measure and cost of error:
+Scope (material/form, actor, geography) and constraints:
+Provisional answer, economic mechanism and credible alternative explanation:
+Evidence cutoff (new or inherited), holds/frozen inputs and file paths:
+Deliverable and rationale, evidence access/rights and acceptance test:
+Human reviewer (or PENDING), distribution authority and checkpoints:
+Boundaries for assumptions, scenarios and confidential inputs:
+Rejected framings and deliberate gaps, with reasons and disclosure:
+
+Decision → distinct branch questions → leaf question and issue ID
+Shared dependency → linked issue IDs → where its economic effect is counted
+Ordered tests → issue ID, owner or skill, deliverable and due date
 ~~~
+
+### Shared issue record
+
+Start this record during planning. Update it through review and cite the same IDs in the options comparison and handoff. Link evidence in the source and claim register.
+
+~~~text
+Issue ID | Leaf question and affected option IDs | Layer(s) and linked issues
+Plan | Hypothesis and competing explanation | Proposed test and falsifier
+     | Required evidence, method and basis | Threshold or observable trigger
+     | Screening condition or trade-off | Action it can change
+     | Cost/time to resolve and priority | Owner or skill, output and due date
+     | Stop or escalate when
+Result | Claim/input IDs, locators and cutoff | Evidence class and test result
+       | Disposition (open / supported / refuted / unresolved) and why
+       | Effect on option (cleared / excluded / conditional, where applicable)
+       | What could reverse it | Action supported at the cutoff
+Challenge | Reviewer and date | Attempt to overturn, evidence and outcome
+          | Change to disposition or action, with reason
+Open decision | Owner | Trigger and review date if applicable | Fallback
+History | Date, previous disposition and reason for change
+~~~
+
+### Options comparison
+
+~~~text
+Option ID | Action, actor, instrument and timing | Baseline?
+          | Screening issue IDs and disposition
+Criterion ID | Definition, comparison basis and evidence that measures it
+Option ID | Criterion ID | Assessment, claim/input IDs and relevant issue IDs
+          | Evidence class or judgment | Qualification
+Judgment | Author, draft date, conditions, strongest evidence and fallback
+First steps | Action, owner, dependencies and main risks/mitigations (issue IDs)
+Monitoring | Indicator, baseline (value/date), source and review cadence
+~~~
+
+Use categorical assessments such as stronger, comparable, weaker, met, partly met or unknown. Include the issue ID and reason where the evidence leaves an option or comparison open.
 
 ## Source and claim register
 
@@ -44,8 +84,8 @@ Answer in one paragraph:
 What the evidence establishes (claim IDs):
 Options and trade-offs:
 Economics/mechanism and principal assumptions:
-What could change the answer:
-Action or diligence, owner/trigger:
+Decision issues and what could reverse the answer (issue IDs):
+Action now and unresolved decisions (issue ID, owner, trigger, fallback):
 Sources and review disposition:
 ~~~
 
@@ -80,10 +120,10 @@ Move the accepted outline into the existing [presentation manifest and review wo
 ## Final review record
 
 ~~~text
-Deliverable and exact revision:
-Intended audience, distribution and evidence cutoff:
+Deliverable, exact artifact paths and revision:
+Reviewer and role, intended audience, distribution and evidence cutoff:
 Check | Owner | Evidence/test and result | Pass / hold / not applicable | Next action
-Decision and scope:
+Decision and scope, including challenge outcome by shared issue ID:
 Primary sources, translations, dates, eligibility and lifecycle:
 Critical calculations, bases, counterfactual and boundary cases:
 Readability, figures, citations, links, render and accessible equivalent:
@@ -93,3 +133,34 @@ Residual uncertainty, follow-up and correction owner:
 ~~~
 
 Record the checks actually executed. Use a separate review line when a technical check passes and a human gate remains open.
+
+### Strategy publication QC
+
+Record the A–E results using the [editorial authenticity review record](../design/presentations/EDITORIAL_AUTHENTICITY_AND_VISUAL_INTEGRITY.md#6-review-record-template) where it applies. Use the final review record above to pin artifacts, version or commit, cutoff, reviewer and role.
+
+| Applied Strategy gate | PASS / REVISE / HOLD / N/A | Evidence and issue IDs where applicable |
+| --- | --- | --- |
+| Evidence | | |
+| Four-layer map | | |
+| Financial integrity | | |
+| Model QA | | |
+| Decision value | | |
+| Editorial QA (A–E) | | |
+| Governance | | |
+
+~~~text
+Finding | Location, issue ID if applicable, evidence, severity and proposed correction
+Checks not run and reason:
+Agent assessment (READY FOR HUMAN PUBLICATION REVIEW / HOLD):
+Human editorial approval (PENDING until recorded by a human):
+~~~
+
+### Independent figure reconciliation
+
+~~~text
+Figure and location | Issue ID if applicable | Recompute method and payload/formula
+                   | Full-precision result | Match within display rounding?
+                   | Unit, currency, period, basis and evidence class checked
+~~~
+
+See [review-gate](../../.claude/skills/smpt-review-gate/SKILL.md#method) for the calculator and specialist checks.
