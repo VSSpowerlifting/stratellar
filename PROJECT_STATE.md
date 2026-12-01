@@ -1,3 +1,12 @@
+## 2026-11-30 — Homepage redesign: type opening and capability triptych (draft PR, not merged)
+
+- Branch `claude/stratellar-homepage-redesign-2a363d`, from `main` at 310b100. Homepage, header navigation, scoped typography and visual assets only: no seed data, research text, route or record changed.
+- The homepage opens on a Boska headline with no photograph, followed by three full-panel photographic links (Intelligence, Research, Advisory), the existing evidence cards, selected research, entry to the record, the policy-to-commercial-outcomes method band and a Malachite closing. Boska is scoped to `.home`; Switzer to the homepage, the header navigation on every page and the sans text of the homepage's footer.
+- Fonts: Boska and Switzer (Indian Type Foundry, ITF Free Font License v2.0). The licence forbids redistribution through a repository, so the files are fetched before `dev` and `build` with pinned SHA-256 and are git-ignored; see `docs/brand/fonts/README.md`. A build now needs network access to Fontshare's CDN once per checkout, or the two files placed by hand.
+- Photographs: three Wikimedia Commons crops (Daniel Lu, CC BY-SA 4.0; Nan Palmero, CC BY 2.0; Kazunori Fujimoto, CC BY-SA 4.0), registered in `homePhotographs` in `lib/photography.ts` and credited under the panels.
+- Checks (30 November 2026): tests 1,440/1,440, `validate`, `typecheck`, `build` pass; `lint` 0 errors. Chromium from 390 to 1440 px: no overflow, clean console. Not tested: Safari, Firefox, screen readers, touch devices. Review record and screenshots in `docs/design/reviews/homepage-triptych/`.
+- Founder decisions: the headline and Advisory panel sentence (the brief's working copy, kept verbatim); the brand-system amendment (§4.1, §5); Switzer in the header on every page with both font files preloaded site-wide; whether Vercel's build can reach the font CDN. No human editorial approval is recorded for the new homepage copy.
+
 ## 2026-11-30 — AS001 web edition refinement (PR #306)
 
 - Branch `claude/as001-editorial-refinement`, from `main` at 6fe29d1. Presentation and web copy only: the PDF (SHA-256 `f12c355e…850a`), canonical URLs, AS001, formal title and citation, dates, authorship, independence framing, hypothetical scenario, conclusions and the nine source links are unchanged.

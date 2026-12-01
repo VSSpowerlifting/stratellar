@@ -112,7 +112,7 @@ Malachite stays the brand's one green. The rebrand adds a dark ground and four s
 
 Rules of use:
 
-1. The site is a light sheet. Seam is for covers, social artwork, document title pages and reversed lockups. On the website it appears in three places only, all on the firm pages: the opening cover (`FirmCover`) on Intelligence and Advisory, the closing band (`CallBand`) on Intelligence, Advisory, and About, and the closing strata band on Contact. The homepage, About, and Contact open on the light sheet (the homepage with a centered title block, About and Contact with `FirmHead`). Data workspaces, record pages and research articles stay on the light sheet. Seam is not an interface theme.
+1. The site is a light sheet. Seam is for covers, social artwork, document title pages and reversed lockups. On the website it appears as a full ground in three places only, all on the firm pages: the opening cover (`FirmCover`) on Intelligence and Advisory, the closing band (`CallBand`) on Intelligence, Advisory, and About, and the closing strata band on Contact. The homepage, About, and Contact open on the light sheet (the homepage with a typographic title block, About and Contact with `FirmHead`). On the homepage, Seam is used only as the scrim under the text of the capability triptych; the page's two green fields are a Tint band for the method and a Malachite closing band for contact, with Paper text on Malachite and Mist for the secondary sentence. Data workspaces, record pages and research articles stay on the light sheet. Seam is not an interface theme.
 2. One green per composition carries meaning. On a light ground that is Malachite; on Seam it is Malachite Light.
 3. Status colours (Hematite, Ochre) keep the meanings the data pages already give them. They are never decoration.
 4. Chart series colours come from the categorical set in `docs/design/publication-tokens.json` and `components/markets/types.ts`. Brand colours do not replace them.
@@ -130,6 +130,9 @@ Measured contrast (WCAG 2.x):
 | Malachite Light on Seam | 7.43 | AAA |
 | Paper on Malachite | 7.14 | AAA |
 | On Malachite on Malachite | 4.54 | AA; used for the icon's marker bed, a graphic |
+| Mist on Malachite | 5.18 | AA; the secondary sentence in the homepage closing band |
+| Slate on Tint | 5.78 | AA; body text in the homepage method band |
+| Malachite on Tint | 6.54 | AA; step numbers and nodes in the homepage method band |
 | Ochre on Paper | 4.33 | Graphic use only; never small text |
 
 ## 4. Typography
@@ -145,13 +148,26 @@ Measured contrast (WCAG 2.x):
 - Numbers in tables and exhibits use tabular figures.
 - The font files used to outline the logo assets are bundled in `assets/fonts/` under the SIL Open Font License; their licence files sit beside them.
 
+### 4.1 Homepage and header faces (added November 2026)
+
+| Face | Role | Scope |
+| --- | --- | --- |
+| **Boska** | Display type and headings | Homepage only |
+| **Switzer** | Navigation, body, labels and supporting type | Site header on every page; homepage body; the sans text of the footer under the homepage |
+
+- The homepage is the one page set in Boska and Switzer. The header navigation and the mobile menu are set in Switzer on every page so the chrome does not change face between routes. Boska appears nowhere else. The wordmark and the footer lockup stay in Spectral, as section 2.3 specifies.
+- The tagline keeps Spectral wherever it is a display line, including the footer under the homepage (section 2.5). The homepage opening is the one exception: there the tagline is a small Switzer label above the Boska headline, because two serif display lines would compete.
+- The faces are scoped in `app/globals.css` through `--home-serif` and `--home-sans`: Boska to `.home` only, Switzer to `.home`, `.site-header` and the footer that follows the homepage. The site's font tokens are not redefined, and intelligence workspaces, record pages and research publications are unchanged.
+- Boska is set at weight 400 with tight tracking at display sizes. Figures set in Boska use lining tabular numerals. Only the upright variable files are loaded; neither face is set in italic.
+- Both faces are published by Indian Type Foundry under the ITF Free Font License v2.0, which permits self-hosting and prohibits modification and redistribution through a repository. The files are therefore fetched at build time, pinned by SHA-256, and never committed. See [`fonts/README.md`](fonts/README.md).
+
 ## 5. Layout and graphic language
 
 - **Square corners.** No radius on cards, buttons, images or icons. The maskable app icon is the one asset a platform may round.
 - **Hairlines.** One-pixel rules in Rule or Rule strong separate content. Shadows are not used.
 - **Strata bands.** Covers and social cards carry a band of beds built with the same construction as the mark (`markerBed` with a wide width and an off-centre fault). A band always includes exactly one marker bed and one fault. It runs along an edge and never sits behind text.
 - **Spacing.** A 4 px base. Lockup gaps, card padding and cover margins are multiples of it; covers use 64 px margins at 1200 px wide and scale proportionally.
-- **Photography.** Documentary images with registered provenance only, as the automatic cover policy requires. No stock mining imagery, no synthetic imagery, no geographically misleading photographs. Firm pages take theirs from `firmPhotographs` in `lib/photography.ts` through `FirmPlate`: one photograph on the Intelligence cover, one on the Advisory cover, and one beside the evidence links on About, each a local crop with a caption naming the site, place, date, photographer, and license. A cover photograph sits beside the type from 1024 px and after the actions below that. Color stays as photographed, and nothing is laid over the image. A photograph of a place that is not the page's subject carries the registry's `limits` sentence in its caption.
+- **Photography.** Documentary images with registered provenance only, as the automatic cover policy requires. No stock mining imagery, no synthetic imagery, no geographically misleading photographs. Firm pages take theirs from `firmPhotographs` in `lib/photography.ts` through `FirmPlate`: one photograph on the Intelligence cover, one on the Advisory cover, and one beside the evidence links on About, each a local crop with a caption naming the site, place, date, photographer, and license. A cover photograph sits beside the type from 1024 px and after the actions below that. Color stays as photographed, and nothing is laid over the image. A photograph of a place that is not the page's subject carries the registry's `limits` sentence in its caption. The homepage is the one exception to "nothing is laid over the image": its capability triptych (`CapabilityTriptych`) sets each capability's name, one sentence and a direction over an architectural photograph from `homePhotographs`, on a Seam scrim that keeps the text at AA contrast. Those three photographs are architecture, chosen for form and material; they are credited together in one line under the panels, which also says they are not sites in the record, and each registry entry carries a `limits` statement saying that it is an architectural photograph and what it does not depict. They are decorative inside their links, so their text alternative is empty there. Documentary photographs of sites in the record are still never overlaid.
 - **Charts.** Unchanged. Exhibits keep their plate ground, direct labels, source lines and status vocabulary.
 
 ## 6. Voice

@@ -6,7 +6,8 @@
  *
  * Rules: public-domain or openly licensed documentary imagery only; no generated images; `shows` says exactly
  * what is in frame and `limits` says what a reader might wrongly assume is there. A file is added to
- * `public/photography/` only together with its entry here.
+ * `public/photography/` only together with its entry here. The one exception to "documentary" is
+ * `homePhotographs`, below: three architectural photographs of real buildings, held apart from the other sets.
  */
 export interface Photograph {
   /** Local path under `public/`, or an HTTPS URL at the verified publishing source. */
@@ -249,6 +250,86 @@ export const firmPhotographs = {
 } as const satisfies Record<string, Photograph>;
 
 export type FirmPhotographId = keyof typeof firmPhotographs;
+
+/**
+ * Photographs behind the three capability panels on the homepage. They are architectural photographs chosen
+ * for form and tone: none depicts a mine, a plant, a shipment, a record, a study or an engagement, and each
+ * `limits` says so. The homepage prints one credit line under the panels naming every photograph, its
+ * photographer and its license. Kept apart from `photographs` and `firmPhotographs` so the research-cover
+ * pool and the firm-page placements stay exactly the sets their policies approve. The local files are upright
+ * crops of the originals at `sourceUrl`, resized and re-encoded with no other change; a crop of a CC BY-SA
+ * original is offered under the same license.
+ */
+export const homePhotographs = {
+  "hyogo-spiral-stair": {
+    src: "/photography/hyogo-prefectural-museum-spiral-stair-upright.jpg",
+    width: 1600,
+    height: 2000,
+    alt: "A spiral concrete staircase seen from directly above, its pale elliptical flights nested inside one another.",
+    site: "Hyogo Prefectural Museum of Art, spiral staircase",
+    shortSite: "Hyogo Prefectural Museum of Art stair",
+    place: "Kobe, Japan",
+    shows: "The spiral concrete staircase at the Hyogo Prefectural Museum of Art, seen from above",
+    limits: "An architectural photograph; it does not depict a site, record, or source in the dataset.",
+    acquired: "2026-06-20",
+    photoId: "Hyogo Prefectural Museum of Art spiral staircase Kobe 2026 dllu.jpg",
+    credit: "Daniel Lu (dllu), via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Hyogo_Prefectural_Museum_of_Art_spiral_staircase_Kobe_2026_dllu.jpg",
+    rights: {
+      statement: "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); the crop is offered under the same license",
+      url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    license: "CC BY-SA 4.0",
+    byline: "Daniel Lu",
+    focus: "50% 50%",
+  },
+  "disney-hall-metal": {
+    src: "/photography/walt-disney-concert-hall-steel-32360482998-upright.jpg",
+    width: 1600,
+    height: 2000,
+    alt: "A narrow passage between tall, curved, metal-clad walls that reflect cool blue-gray light.",
+    site: "Walt Disney Concert Hall",
+    shortSite: "Walt Disney Concert Hall",
+    place: "Los Angeles, California",
+    shows: "Curved metal-clad exterior walls of the Walt Disney Concert Hall",
+    limits: "An architectural photograph; it does not depict a subject of any study.",
+    acquired: "2018-12-01",
+    photoId: "Flickr 32360482998",
+    credit: "Nan Palmero, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Walt_Disney_Concert_Hall_(32360482998).jpg",
+    rights: {
+      statement: "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
+      url: "https://creativecommons.org/licenses/by/2.0/",
+    },
+    license: "CC BY 2.0",
+    byline: "Nan Palmero",
+    focus: "50% 50%",
+  },
+  "fujimoto-concrete-stair": {
+    src: "/photography/concrete-spiral-staircase-fujimoto-upright.jpg",
+    width: 1600,
+    height: 2000,
+    alt: "A helical concrete staircase rising through a bare gray concrete room lit from one side.",
+    site: "Concrete spiral staircase",
+    shortSite: "Concrete spiral staircase",
+    place: "Japan, by the source's category (Spiral stairs in Japan); the building is not named",
+    shows: "A concrete spiral staircase, photographed by Kazunori Fujimoto",
+    limits: "An architectural photograph; the source names neither the building nor its designer, and it does not depict a Stratellar engagement.",
+    acquired: "2019-05-31",
+    photoId: "Concrete spiral staircase by Kazunori Fujimoto.jpg",
+    credit: "Kazunori Fujimoto, via Wikimedia Commons; cropped",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Concrete_spiral_staircase_by_Kazunori_Fujimoto.jpg",
+    rights: {
+      statement: "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0); the crop is offered under the same license",
+      url: "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+    license: "CC BY-SA 4.0",
+    byline: "Kazunori Fujimoto",
+    focus: "50% 50%",
+  },
+} as const satisfies Record<string, Photograph>;
+
+export type HomePhotographId = keyof typeof homePhotographs;
 
 /**
  * Explicit overrides only: historically published artwork stays fixed.
