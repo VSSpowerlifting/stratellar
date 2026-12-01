@@ -8,6 +8,7 @@ import { AntimonyCard, EvidenceCard, Figure, HemerdonCard, RecordFields, StatusV
 import { ResearchCover } from "@/components/editorial/research-cover";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { CapabilityTriptych } from "@/components/home/capability-triptych";
+import { RotatingHeroWord } from "@/components/home/rotating-hero-word";
 import { FeaturedCase } from "@/components/home/featured-case";
 import { HomeMarketPreview } from "@/components/home/home-market-preview";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -136,8 +137,8 @@ export default function Home() {
       <section aria-labelledby="home-heading">
         <Container width="wide" className="home-hero settle">
           <p className="home-tagline">{site.tagline}</p>
-          <h1 id="home-heading" className="home-display">
-            Intelligence for a changing <br className="hidden lg:inline" />
+          <h1 id="home-heading" className="home-display" aria-label="Intelligence for a changing industrial world.">
+            <RotatingHeroWord />{" "}for a changing <br className="hidden lg:inline" />
             industrial world.
           </h1>
           <p className="home-lede" style={{ color: "var(--muted)" }}>
