@@ -35,7 +35,7 @@ The eight routes returned HTTP 200 at 1440×900 and 390×844 without document-le
 
 The eight records in [reviews/](reviews/) contain the current page content fingerprints. The ledger also records SHA-256 for the Escondida screen and shared metadata source, which sit outside the page-only fingerprint. The automated prose screen flagged one Hemerdon sentence. Its scoped exception preserves the distinction between Stratellar's modeled cost sensitivity and company guidance.
 
-All eight records are ready for the founder’s inspection. The tungsten fingerprint was regenerated for the revised paragraph. The other seven were rechecked against the candidate.
+On 2 December 2026, Benjamin Yang reviewed and approved the editorial handoff, then confirmed that he had read all eight full candidate pages, including metadata and tables, inspected the full desktop and mobile renders, and reviewed their source links and facts. The eight fingerprint-bound records below capture his confirmation and handoff observations.
 
 | Preview route | Review record |
 | --- | --- |
@@ -48,7 +48,9 @@ All eight records are ready for the founder’s inspection. The tungsten fingerp
 | `/research/second-source-traction-magnets` | [Second-source traction magnets](reviews/second-source-traction-magnets.json) |
 | `/research/tungsten-supply-security#section-2` | [Tungsten supply security](reviews/tungsten-supply-security.json) |
 
-Review each full page and its metadata, desktop preview, mobile preview, and facts and source links. Record the actual reviewer, date, and specific notes for the four completed checks in each record. For the qualitative read, compare how the MP opening leads into borrowing terms, how the Escondida screen distinguishes economic equivalence from physical output, and how the magnet sourcing and policy articles place their timing and legal qualifications. The wording approval above applies to all 92 replacements. The existing publication gate requires completed human attestations for all eight routes.
+Benjamin found the revised copy more accessible and consistent with Stratellar’s institutional voice, particularly the explanations of financial mechanisms in the MP Materials and Escondida studies. He found that the supplied desktop materials showed the copy fitting the existing layouts and that the mobile captures and results showed the layouts accommodating longer headings, tables, and exhibits. He approved the documented Elmet correction and the preservation of the analytical findings and qualifications.
+
+The agent performed the automated Chromium checks and the primary-source verification documented above. Benjamin’s review of those results and his confirmation of the full-page review are the basis for the human records.
 
 ## Lint, tests and production build
 
