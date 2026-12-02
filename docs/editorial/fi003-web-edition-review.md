@@ -27,7 +27,7 @@ The final voice pass revises the standfirst, findings, financing argument, contr
 
 ### Outstanding verification for the revised candidate
 
-Run the editorial gate, lint, typecheck, tests and production build against the final head; regenerate the fingerprint and both full-page screenshots; verify the headline and supporting facts against the original report. SEC access was limited in the earlier verification. Record the actual human review after these checks; do not infer signoff from the earlier design review.
+GitHub CI at `da0d86a8` ([run 46778625805](https://github.com/VSSpowerlifting/stratellar/actions/runs/46778625805)) passed dependency audit and data validation. The actual editorial gate reported 21 changed paragraphs/headings, zero flags, and fingerprint `78dda1fa5b71b200675b4f9c8d40749bfa5bad92aa13197facb190b41498fca8`, now recorded in the pending review. The gate stopped on the then-stale hash and incomplete human attestation; typecheck, lint, tests, and build were skipped. Regenerate both full-page screenshots; verify the headline and supporting facts against the original report. Complete the human review and rerun CI on the final head. SEC access was limited in the earlier verification. Record the actual human review after these checks; do not infer signoff from the earlier design review.
 
 ## Founder signoff
 
