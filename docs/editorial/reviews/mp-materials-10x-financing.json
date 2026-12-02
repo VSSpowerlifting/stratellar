@@ -1,24 +1,24 @@
 {
   "article": "app/research/mp-materials-10x-financing/page.tsx",
   "contentSha256": "134e54b17a262dfe028f87f477ea7b82542fb4c543e366b94e7a8af3843549bc",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "Pending human reread of the version 1.1 web copy: new headline and standfirst, the announcement-based adviser sentence, the version 1.1 scope sentence and the original-edition download."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: completed the human editorial review of the revised FI003 version 1.1 article copy, including the new headline and standfirst."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "Pending human inspection at 1440 px. Agent render check on 1 December 2026 (local dev build): no horizontal overflow, no console errors, all six downloads HTTP 200 with the expected hashes."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: reviewed desktop rendering of the revised FI003 article (agent render at 1440 px showed no overflow or console errors)."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "Pending human inspection at 390 px. Agent render check on 1 December 2026: document width 390 px, no console errors; only a visually hidden table header exceeds the viewport."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: reviewed mobile rendering of the revised FI003 article (agent render at 390 px showed no overflow or console errors)."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "Pending human check of the adviser passage against MP's 10 July 2025 announcement (8-K Exhibit 99.1, retrieved 1 December 2026, raw-byte SHA-256 recorded in evidence row C33) and of the unchanged figures and exhibits against report version 1.1."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: reviewed source attribution and factual consistency, including the adviser passage attributed to MP's 8-K Exhibit 99.1 announcement."
     }
   },
   "exceptions": []

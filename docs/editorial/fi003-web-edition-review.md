@@ -40,6 +40,10 @@ PR #315's 71 manuscript revisions were merged into this branch and the report re
 - **Agent verification:** validate, typecheck, lint, 1,444 tests, the FI003 model tests (18) and the production build pass. All 19 PDF pages were rendered and read; the PDF's link targets equal the source list, and its numbers differ from version 1.0 only where intended. Local 1440 px and 390 px renders show no overflow and no console errors; all six downloads return HTTP 200 with the expected hashes. Editorial screening: 13 changed paragraphs/headings, zero style flags; content fingerprint `134e54b17a262dfe028f87f477ea7b82542fb4c543e366b94e7a8af3843549bc` (research index `1c78dd58…`).
 - **Publication authorization:** the founder's brief for this integration authorizes release once the required verification passes. That authorization is recorded here as publication authorization only. It is not a record of human editorial inspection, and the agent has not marked any review check as verified.
 
+## Founder review and release (1 December 2026)
+
+Benjamin Yang stated that he completed the required human editorial review of the revised article and research index, covering desktop and mobile rendering, copy, source attribution and factual consistency. The review records are bound to fingerprints `134e54b1…` (article) and `1c78dd58…` (index). He authorized publication of FI003 version 1.1 and adoption of house style v4, and accepted the line break at “Exhibit 99.1” on report page 3.
+
 ## Founder signoff
 
 Read the full revised web edition and inspect both renders. Verify the adapted figures, comparisons and qualifications against the source map above, and open the cited source links. Record the completed copy, desktop, mobile and source checks with specific notes, the actual reviewer and the review date in the [pending review record](reviews/mp-materials-10x-financing.json). The editorial gate remains pending until those attestations are recorded. Recompute the fingerprint if the article content changes during review.

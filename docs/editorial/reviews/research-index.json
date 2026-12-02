@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
   "contentSha256": "1c78dd585317c976c20b65c5aa749c9ec8ef7c2224306736a1255a5b15d48cd0",
-  "reviewer": "",
-  "reviewDate": "",
+  "reviewer": "Benjamin Yang",
+  "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
-      "verified": false,
-      "notes": "Pending human reread of the FI003 card's revised title and summary (version 1.1). The founder's 1 December 2026 attestation covered the earlier card at b4fd296d and does not carry over to this content."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: completed the human editorial review of the /research index with the revised FI003 card title and summary."
     },
     "desktopPreview": {
-      "verified": false,
-      "notes": "Pending human inspection of /research at 1440 px with the revised FI003 card."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: reviewed desktop rendering of the /research index with the revised FI003 card."
     },
     "mobilePreview": {
-      "verified": false,
-      "notes": "Pending human inspection of /research at 390 px. Agent check: document width 390 px, no console errors."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: reviewed mobile rendering of the /research index with the revised FI003 card."
     },
     "sourceLinksAndFacts": {
-      "verified": false,
-      "notes": "Pending human confirmation that the card title and summary match the version 1.1 article headline and standfirst and link to /research/mp-materials-10x-financing."
+      "verified": true,
+      "notes": "Founder statement, 1 December 2026: reviewed the FI003 card for source attribution and factual consistency with the version 1.1 article."
     }
   },
   "exceptions": []
