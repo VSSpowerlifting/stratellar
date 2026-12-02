@@ -1,6 +1,6 @@
-# Stratellar research publication house style — v3
+# Stratellar research publication house style — v4 (proposed editorial revision)
 
-**Adopted on 4 November 2026; typography updated on 6 November 2026; aligned with the Architectural Research Studio identity on 11 November 2026.** Applies to the website, social research editions, executive memos, long-form research dossiers, and reader-facing research pages. Existing publication binaries remain frozen until a separately reviewed and verified replacement is authorized. v3 governs new and re-issued publications only; it does not restyle any frozen binary.
+**Adopted on 4 November 2026; typography updated on 6 November 2026; aligned with the Architectural Research Studio identity on 11 November 2026.** Applies to the website, social research editions, executive memos, long-form research dossiers, and reader-facing research pages. Existing publication binaries remain frozen until a separately reviewed and verified replacement is authorized. The proposed voice revision governs new and re-issued publications upon founder approval; it does not restyle any frozen binary.
 
 The formal publication tokens in `docs/design/publication-tokens.json` specify palette, chart series, type and geometry. The web and formal formats share palette and series colours. `docs/design/PUBLICATION_DESIGN_SYSTEM.md` explains how decks, memos, covers and exhibits apply it. `tests/publication-tokens.test.ts` fails when the tokens drift from the website.
 
@@ -27,6 +27,18 @@ This is an editorial grouping, not a change in method. Legal-status research, fo
 Use Stratellar as the institutional byline for corporate research listings, article headers and web-edition author metadata, including Open Graph and structured data. Use Stratellar LLC as the publisher. Individual opinion pieces may use named authors. Maintain accurate named contributor and reviewer records; honor agreed credit and obtain consent before removing previously promised or published credit. Make contributor confirmation available on request. Preserve original editions, their citations, imprints, source attributions, and audit records; distinguish citations of the web edition from citations of issued artifacts. This policy does not authorize a research release or override review gates.
 
 ## Language and evidence
+
+### Institutional voice
+
+Write with the cultivated, commercially literate precision of an experienced financial journalist and institutional research analyst. Lead with a specific supported finding, then explain the mechanism and commercial consequence. Financial Times long-form financial journalism is a quality reference, not a style to imitate mechanically.
+
+- Prefer affirmative propositions and integrate material qualifications where they change interpretation. Retain necessary negative facts, legal distinctions, and evidence limits.
+- Develop narrative paragraphs through relationships and consequences. Replace numbered prose, repeated “whether” clauses, and semicolon-separated checklists with an argument when the sequence is not itself meaningful. Preserve functional tables, navigation, timelines, source registers, and enumerated contract clauses.
+- Use fronted adverbial or participial clauses where natural, varying longer analytical sentences with shorter consequential ones. Avoid repetitive bold paragraph leads, fragments, and mechanical transitions.
+- Use precise financial, industrial, and commercial vocabulary, the Oxford comma, and occasional familiar expressions such as vis-à-vis, de facto, or du jour only where idiomatic. Complexity and foreign expressions are not requirements for every paragraph.
+- Write concise, commercially meaningful headlines that accurately reflect the scope of evidence. Avoid exaggerated contrast, unsupported causality, generic stakes, and repeated defensive qualifications.
+
+### Language and evidence boundaries
 
 - Write descriptive headings that identify the company, jurisdiction, instrument, financing status, industrial project, or documented activity.
 - Avoid two-sentence punchlines, rhetorical negations, repeated disclaimers, AI-style framing, and standalone asides explaining what the research is supposedly not.
@@ -57,11 +69,24 @@ Use Stratellar as the institutional byline for corporate research listings, arti
 
 **Before handing off a publication**, perform one focused editorial read of the rendered text, not just the source code. Check: Is the opening worth reading? Does each paragraph contribute a fact or meaningful interpretation? Do readers understand the commercial stakes without being told that they are “significant”? Does the conclusion add a real point rather than repeat the lead? Are any negations legally necessary? Are uncertainty, quotation, dates, instrument scope and links unchanged? Read at mobile and desktop widths. Note unresolved editorial questions in the review handoff; an automated checker cannot certify natural voice.
 
+### FI003 teaching examples
+
+The following examples adapt the issued FI003 manuscript at its original evidence cutoff. They illustrate editorial direction, not new research or a revised financing conclusion.
+
+| Labored drafting | Preferred direction |
+| --- | --- |
+| “Stratellar’s assessment rests on the absence of fixed charges before 10X earns operating receipts, not on equity being the cheaper source of capital.” | “During the years preceding 10X’s first operating receipts, equity offered MP the advantage of capital without scheduled debt service. A comparison of financing costs would require the terms of the alternative facility, which remain undisclosed.” |
+| “These are company-wide figures. They cannot be read as 10X spending, and they do not establish a 10X funding gap.” | “As consolidated figures covering MP’s entire business, they inform an assessment of corporate liquidity; 10X expenditure and any project-level funding gap remain unquantified by these figures.” |
+| “A chief financial officer with the missing terms in hand would test four things: whether principal repayment begins …” | Develop the relationship between the timing of offtake receipts and principal repayments, then explain how draw conditions and lender recourse affect the comparison with equity dilution. Preserve all four tests without an artificial numbered sequence. |
+| “The joint commitment … never funded. It supported the closing.” | “Having supported the Defense transaction’s closing, the joint commitment was reduced dollar for dollar by the offering and subsequent revolver before expiring undrawn.” |
+
+**Required qualitative reread:** Before handoff, reread the complete candidate as a publication, not as a sequence of isolated paragraphs. Assess voice, opening, paragraph rhythm, argument continuity, headline accuracy, repetitive lists and negations, and whether qualifications remain intact. The actual human reviewer must describe the result of this reread in the existing copy-review notes (or the applicable formal-artifact review record). Include concrete examples of improvements or remaining issues. This applies to web editions, research reports, presentations, data notes, advisory deliverables, and public analytical copy. Zero automated findings cannot establish editorial quality. Use the existing review workflow for each format; do not create parallel approval systems.
+
 ## Editorial release gate for public research pages
 
 **Every PR changing the research content of `app/research/page.tsx` or `app/research/<slug>/page.tsx` must pass the editorial gate in GitHub CI.** This is a publication review in addition to data validation, typechecking, linting, tests, and build. The check is scoped to public research pages for now; PDF, memo, slide, and other website publication workflows still require an explicit editorial review under this guide.
 
-1. **Run the screening:** `npm run editorial:check` in CI (with `EDITORIAL_BASE_SHA` set to the PR's merge base with `main`) checks newly edited JSX paragraphs/headings for rhetorical negations, artificial contrasts, process narration, and empty claims of significance. It specifically catches semicolon-led language such as “; it does not” and contrast-led omissions such as “but offers no explanation.” Warnings are actionable errors until fixed or justified.
+1. **Run the screening:** `npm run editorial:check` in CI (with `EDITORIAL_BASE_SHA` set to the PR's merge base with `main`) checks newly edited JSX paragraphs/headings for rhetorical negations, artificial contrasts, process narration, empty claims of significance, and narrow patterns of mechanical enumeration or repeated rhetorical negation. It specifically catches semicolon-led language such as “; it does not” and contrast-led omissions such as “but offers no explanation.” Warnings are actionable errors until fixed or justified.
 2. **Read the entire candidate as published:** Before signoff, read all article copy including metadata and tables, then inspect the rendered page at both desktop and mobile widths. Check link spacing, captions, table overflow, publication dates, opening, conclusion, source links and factual/legal/financial status boundaries. A passing code build or a Vercel deployment status is not evidence of a visual read.
 3. **Add a fresh review record:** Create or update `docs/editorial/reviews/<slug>.json` (or `research-index.json` for the index) **in the same PR** using `docs/editorial/REVIEW_TEMPLATE.json` as the schema. Generate the content fingerprint after the final article edit with `npm run editorial:check -- --hash app/research/<slug>/page.tsx` and record it as `contentSha256`. The fingerprint covers the page's research content: visible text, metadata, tables and data arrays, numbers, links, image sources and alt text, and the page's own logic. Any change to those invalidates a prior signoff, and the CI check then requires a record changed in the same PR. Class names, inline styles, element and component names, wrapper elements, layout props and imports used only for markup are outside the fingerprint, so a layout, typography or styling change keeps the existing signoff and needs no new record. Earlier records that carry an exact-source `pageSha256` remain valid while the file is byte-identical.
 4. **Document judgment, not mechanical censorship:** A legally necessary negation or distinction may be retained by specifying the rule ID, a concrete excerpt from that paragraph, and a substantive reason in the record's `exceptions` array. A generic exception, blanket waiver or rewritten phrasing with an obsolete review hash fails.
