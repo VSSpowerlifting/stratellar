@@ -1,20 +1,20 @@
 {
   "article": "app/research/mp-materials-10x-financing/page.tsx",
-  "contentSha256": "b2d973b9738f209c04700fabfebe07334a615b8214773bcbc5073e9017b7882d",
+  "contentSha256": "PENDING-CANDIDATE-FINGERPRINT",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "Pending founder read of the complete revised web edition, including exhibits, source notes, metadata and scope."
+      "notes": "Pending founder qualitative reread of complete revised web copy, including voice, paragraph rhythm, enumerations, headlines, evidence limits, and source notes."
     },
     "desktopPreview": {
       "verified": false,
-      "notes": "Pending founder inspection of the full-page 1440 px render listed in the FI003 web edition review packet."
+      "notes": "Pending new 1440 px render after copy revision; the previously committed preview is superseded."
     },
     "mobilePreview": {
       "verified": false,
-      "notes": "Pending founder inspection of the full-page 390 px render listed in the FI003 web edition review packet."
+      "notes": "Pending new 390 px render after copy revision; the previously committed preview is superseded."
     },
     "sourceLinksAndFacts": {
       "verified": false,
