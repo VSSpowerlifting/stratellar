@@ -21,7 +21,7 @@ const pdf = "/research/fi003/report.pdf";
 const DESCRIPTION =
   "A financing analysis of MP Materials' July 2025 equity offering, the expired JPMorgan and Goldman Sachs construction commitment, the $275 million revolver and its covenant tests, from public filings through 6 November 2026, with SEC filings reviewed through 30 November 2026.";
 const STANDFIRST =
-  "In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its second domestic rare-earth magnet plant. The offering reduced its dependence on construction debt, leaving access to revolving credit during the build subject to the terms of a separate facility.";
+  "In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its second domestic rare-earth magnet plant. The offering and subsequent revolver displaced its original construction commitment, while access to new credit during the build remains subject to the terms of the revolving facility.";
 
 export const metadata: Metadata = {
   title: `${HEADLINE} — Strategy & Finance`,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       url: `/research/${SLUG}/opengraph-image`,
       width: 1200,
       height: 630,
-      alt: "Stratellar Strategy & Finance: MP Materials’ equity raise reshaped its 10X financing",
+      alt: "Stratellar Strategy & Finance: MP Materials chose equity to build its 10X magnet plant",
     }],
   },
   twitter: {
@@ -56,7 +56,7 @@ const findings = [
   { id: "commitment", label: "Construction commitment", title: "Equity and the revolver displaced the construction commitment", line: "The joint JPMorgan and Goldman Sachs commitment, originally of at least $1 billion, was reduced dollar for dollar and expired on 26 August 2025, after $7.4 million of fees." },
   { id: "revolver", label: "Revolving credit", title: "The revolver supplies liquidity subject to its draw conditions", line: "At 30 September 2026 it had no loans outstanding, $203 million of remaining capacity, and about $72 million of letters of credit (implied)." },
   { id: "debt", label: "Financing alternatives", title: "Construction debt could have been preferable on different terms", line: "The timing of principal repayments relative to reliable offtake receipts would be central to that comparison." },
-  { id: "tests", label: "Funding adequacy", title: "The adequacy of MP’s construction funding depends on remaining expenditure, available cash, and covenant compliance", line: "A $500 million quarter-end cash floor applies until a trigger that, on ordinary filing timing, falls by mid-August 2027. On that timing, the first leverage test falls at 30 September 2027." },
+  { id: "tests", label: "Funding adequacy", title: "MP’s construction funding faces a transition in covenant tests", line: "A $500 million quarter-end cash floor applies until a trigger that, on ordinary filing timing, falls by mid-August 2027. On that timing, the first leverage test falls at 30 September 2027." },
 ] as const;
 
 const keyFigureGroups = [
