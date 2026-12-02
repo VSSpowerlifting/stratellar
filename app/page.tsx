@@ -115,12 +115,6 @@ const framework = [
   ["Commercial outcomes", "What changed for supply, cost, and access, with anticipated implications kept apart from observed results."],
 ] as const;
 
-const mastheadRows = [
-  ["Intelligence", "Records and licensing", "/intelligence"],
-  ["Research", "Published studies", "/research"],
-  ["Advisory", "Scoped work", "/advisory"],
-] as const;
-
 function RowArrow() {
   return (
     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden className="home-caps-arrow">
@@ -157,7 +151,6 @@ export default function Home() {
         />
       </noscript>
 
-      {/* The masthead sits on the ground: descriptor, headline, one sentence, and the three capabilities as rows. */}
       <section aria-labelledby="home-heading" data-zone="settle" className="home-masthead">
         <div className="home-hero settle">
           <p className="home-tagline">{site.descriptor}.</p>
@@ -169,19 +162,6 @@ export default function Home() {
             Independent analysis of the markets, policies, financing, and industrial developments shaping critical
             mineral and strategic material supply chains.
           </p>
-          <nav aria-label="Capability links" className="home-caps">
-            <ul>
-              {mastheadRows.map(([name, cue, href]) => (
-                <li key={href}>
-                  <Link href={href}>
-                    <span className="home-caps-name">{name}</span>
-                    <span className="home-caps-cue">{cue}</span>
-                    <RowArrow />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
           <HomeMotionToggle variant="icon" />
         </div>
       </section>

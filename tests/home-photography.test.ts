@@ -80,6 +80,8 @@ test("the masthead is type on the ground: one headline, the descriptor, and no p
   assert.match(html.slice(0, html.indexOf('class="home-ground"')), /aria-hidden="true"[^>]*$/);
   assert.equal((ground.match(/<img/g) ?? []).length, 1);
   assert.match(ground, /<img[^>]*alt=""/);
-  assert.doesNotMatch(hero.slice(hero.indexOf('class="home-masthead"')), /<img|<figure/);
+  const masthead = hero.slice(hero.indexOf('class="home-masthead"'));
+  assert.doesNotMatch(masthead, /<img|<figure|<nav/);
+  assert.match(masthead, /aria-label="Pause motion"/);
   assert.doesNotMatch(hero, /<figure/);
 });
