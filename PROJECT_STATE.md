@@ -1,3 +1,7 @@
+## 2026-12-02 — Restored pre-compaction homepage
+
+- Restored the homepage presentation and film treatment byte-for-byte from `033071da`, the last release with the three original hero service links. Mockup C remains in release history at `0f9e64c4`. Its additional seam still and the experimental film library remain in the repository.
+
 ## 2026-12-02 — Independently framed Homepage Mockup C
 
 - The homepage uses separate full-bleed stills from Film 002, *Throw*. The masthead uses the Stone in the Hall frame at 00:15.84 and the capabilities use the malachite seam at 00:01.44. The shorter introduction, transparent outlined capability link, and three service panels carry through. The pre-compaction full-height masthead remains available at `033071da`.
