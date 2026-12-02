@@ -115,6 +115,12 @@ const framework = [
   ["Commercial outcomes", "What changed for supply, cost, and access, with anticipated implications kept apart from observed results."],
 ] as const;
 
+const mastheadRows = [
+  ["Intelligence", "Records and licensing", "/intelligence"],
+  ["Research", "Published studies", "/research"],
+  ["Advisory", "Scoped work", "/advisory"],
+] as const;
+
 function RowArrow() {
   return (
     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden className="home-caps-arrow">
@@ -151,38 +157,37 @@ export default function Home() {
         />
       </noscript>
 
-      <section aria-labelledby="home-heading" className="home-masthead">
-        <picture aria-hidden="true" className="home-masthead-image">
-          <source
-            media="(max-width: 47.99rem), (max-aspect-ratio: 5/4)"
-            srcSet="/home/hall-portrait.webp"
-            width={800}
-            height={900}
-          />
-          {/* The source files already supply the two responsive crops. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/hall-wide.webp" width={1920} height={1080} alt="" decoding="async" fetchPriority="high" />
-        </picture>
-        <div className="home-feature-wrap home-hero settle">
+      {/* The masthead sits on the ground: descriptor, headline, one sentence, and the three capabilities as rows. */}
+      <section aria-labelledby="home-heading" data-zone="settle" className="home-masthead">
+        <div className="home-hero settle">
+          <p className="home-tagline">{site.descriptor}.</p>
           <h1 id="home-heading" className="home-display" aria-label="Intelligence for the world’s strategic materials.">
             <RotatingHeroWord />{" "}for the world’s <br className="hidden lg:inline" />
             strategic materials.
           </h1>
           <p className="home-lede">
-            Independent analysis of the forces shaping global strategic materials markets and supply chains.
+            Independent analysis of the markets, policies, financing, and industrial developments shaping critical
+            mineral and strategic material supply chains.
           </p>
-          <a href="#home-capabilities" className="home-hero-cta">
-            Explore our capabilities
-            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden>
-              <path d="M3 10h13m-5-5 5 5-5 5" />
-            </svg>
-          </a>
+          <nav aria-label="Capability links" className="home-caps">
+            <ul>
+              {mastheadRows.map(([name, cue, href]) => (
+                <li key={href}>
+                  <Link href={href}>
+                    <span className="home-caps-name">{name}</span>
+                    <span className="home-caps-cue">{cue}</span>
+                    <RowArrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <HomeMotionToggle variant="icon" />
         </div>
       </section>
 
-      <section id="home-capabilities" aria-label="Capabilities" className="home-band" tabIndex={-1}>
-        <div className="home-feature-wrap">
+      <section aria-label="Capabilities" data-zone="seam" className="home-band">
+        <div className="home-wrap">
           <p className="home-band-tagline">{site.tagline}</p>
           <CapabilityTriptych />
         </div>
@@ -192,7 +197,7 @@ export default function Home() {
       <div className="home-sheet home-sheet-a">
       {/* One piece of evidence per capability: a record, a published finding, an illustrative decision analysis. */}
       <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20">
-        <div className="home-feature-wrap home-evidence">
+        <Container width="wide" className="py-16 sm:py-24">
           <div className="home-head">
             <h2 id="capabilities-heading" className="home-h2">One example from each</h2>
             <p className="home-intro">
@@ -285,7 +290,7 @@ export default function Home() {
               ))}
             </ul>
           </ScrollReveal>
-        </div>
+        </Container>
       </section>
 
       <FeaturedCase />
@@ -503,7 +508,7 @@ export default function Home() {
       </div>
 
       {/* Second cut-out: one invitation and the three reasons people write. The footer continues on the ground. */}
-      <section aria-labelledby="contact-heading" className="home-close">
+      <section aria-labelledby="contact-heading" data-zone="fault" className="home-close">
         <div className="home-close-inner">
           <h2 id="contact-heading" className="home-close-title">Bring a question</h2>
           <p className="home-close-lede">

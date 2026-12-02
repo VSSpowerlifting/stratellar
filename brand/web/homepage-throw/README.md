@@ -1,6 +1,6 @@
 # Homepage hero from Film 002, *Throw*
 
-The founder selected **04 · Stone in the Hall** on 2 December 2026. The masthead uses a high-priority responsive still, with a separate 00:01.44 seam still behind the capability band. The stone, reflected floor and light are from the approved 16:9 film master. The archive records the five reviewed alternatives for the Fable reconstruction.
+The founder selected **04 · Stone in the Hall** on 2 December 2026. The full-height masthead uses a high-priority responsive still, above the masthead text on tall screens and behind its lower right on wide screens. The capability band uses the seam loop and its static poster on the original shared backdrop. The stone, reflected floor and light are from the approved 16:9 film master. The archive records the five reviewed alternatives for the Fable reconstruction.
 
 ## Alternatives and source times
 
@@ -35,4 +35,4 @@ python3 brand/web/homepage-throw/derive-media.py \
 
 [review-runtime.patch](review-runtime.patch) stores the original five-way Next.js preview implementation. In a disposable checkout of `43690d3727eedf1c4c331f5877d6229b20f6c5c6`, apply it with `git apply --unidiff-zero /path/to/review-runtime.patch`, copy the archived `media/` files to `public/home/hero-review/`, and start Next.js with `STRATELLAR_HERO_REVIEW=1`. The query values are `fault`, `inlay`, `seam`, `hall` and `drift`. Option 05 paints the 00:10.08 WebP before requesting the appropriate 131 KB wide or 122 KB portrait video. It starts after page load and uses the poster for reduced motion, Data Saver, pause, or unavailable video. The shipped homepage uses only the Option 04 still.
 
-The full-height Stone in the Hall implementation is retained at commit `033071da`. To recover the earlier Settle treatment, use the `mastheads.settle` configuration in that revision’s `components/home/home-ground.tsx`. The previous desktop and portrait JPEG posters and the 720p, 1080p and portrait loops remain at their original [public paths](../../../public/home/).
+The full-height Stone in the Hall implementation comes from commit `033071da`. The independently framed Mockup C treatment is retained at `0f9e64c4`, and its [00:01.44 seam still](../../../public/home/seam-wide.webp) remains available. To recover the earlier Settle treatment, select `mastheads.settle` in [home-ground.tsx](../../../components/home/home-ground.tsx). The previous desktop and portrait JPEG posters and the 720p, 1080p and portrait loops remain at their original [public paths](../../../public/home/).
