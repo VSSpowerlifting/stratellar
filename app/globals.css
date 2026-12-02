@@ -791,6 +791,8 @@ html:has(.home) .site-header { --site-max: 90rem; --site-pad: var(--home-gutter)
 .site-nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 500; color: var(--fg); }
 .site-nav-primary .site-nav-link:hover, .site-nav-primary .site-nav-link[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 .site-contact { padding: 0 1.125rem; border: 1px solid currentColor; }
+/* Below 22rem the lockup, Contact and menu button no longer fit the bar at their full spacing. */
+@media (max-width: 22rem) { .site-bar { gap: .5rem; } .site-lockup { height: 1.875rem; } .site-contact { padding-inline: .75rem; } }
 .site-contact:hover, .site-contact[aria-current="page"] { background: var(--fg); color: var(--bg); }
 .site-menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -.75rem; color: var(--fg); }
 .site-menu-bars { display: grid; gap: 5px; width: 1.375rem; }
