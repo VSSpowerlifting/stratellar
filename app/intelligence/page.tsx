@@ -49,12 +49,24 @@ const WORKED_EXAMPLES = {
   ],
 } as const;
 
-const USE_TERMS = [
-  ["What you receive", "The downloadable Controls snapshot", "A versioned Controls release with documentation"],
-  ["Terms", "CC BY 4.0", "A written agreement with Stratellar LLC"],
-  ["Commercial reuse", "Permitted under CC BY 4.0", "Permitted uses of the licensed package are set in the agreement"],
-  ["Attribution", "As CC BY 4.0 requires", "As specified in the agreement"],
-  ["Updates", "New snapshots as issued, on no fixed schedule", "As agreed in writing"],
+/**
+ * The two offers compared in the licensing section. Each line names something that exists today: the public
+ * snapshot ships status histories, versioned JSON with checksums, and a data dictionary (SNAPSHOT_CONTENTS), so
+ * the public list says so rather than leaving them to read as licensed-only. Update schedules are agreed in writing.
+ */
+const PUBLIC_OFFER = [
+  "Selected regulatory records",
+  "Published dataset snapshot, with status histories and a data dictionary",
+  "Source citations and methodology",
+  "CC BY 4.0 reuse, including commercial use",
+] as const;
+
+const COMMERCIAL_OFFER = [
+  "Source-linked regulatory intelligence",
+  "Clause-level status histories",
+  "Versioned, machine-readable datasets",
+  "Documented data structures",
+  "Agreed update schedules",
 ] as const;
 
 const SNAPSHOT_CONTENTS = [
@@ -222,53 +234,69 @@ export default function IntelligencePage() {
 
       <section id="licensing" aria-labelledby="licensing-heading" className="scroll-mt-24 border-t border-border bg-background">
         <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="licensing-heading" className="display-2 max-w-[20em]">
-            The Controls package and public snapshot
+          <p className="kicker">Stratellar Controls</p>
+          <h2 id="licensing-heading" className="display-2 mt-3 max-w-[20em]">
+            Regulatory intelligence, built for integration.
           </h2>
           <p className="standfirst mt-4 max-w-3xl">
-            The licensed package includes an identified Controls release and its documentation, with delivery
-            set out in your agreement. Anyone can copy, share, and adapt the public snapshot, including
-            commercially, under{" "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" className="link-quiet text-foreground">CC BY 4.0</a>.
-            The public license grants those rights directly, with attribution, a link to the license, and
-            a note if you make changes.
+            Structured intelligence on the trade restrictions and regulatory developments shaping
+            strategic-material supply chains. Designed for organizations incorporating regulatory evidence into
+            their products, research, and commercial workflows.
           </p>
 
-          <div
-            role="table"
-            aria-label="Public use and licensed use compared"
-            className="mt-10 border-t border-border-strong font-display text-[0.9375rem] leading-6"
-          >
-            <div role="row" className="hidden border-b border-border-strong sm:grid sm:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)]">
-              <span role="columnheader" className="sr-only">Term</span>
-              <span role="columnheader" className="col-start-2 px-4 py-3 font-medium text-foreground">Public use</span>
-              <span role="columnheader" className="bg-malachite-tint px-4 py-3 font-medium text-foreground">Licensed use</span>
-            </div>
-            {USE_TERMS.map(([term, open, licensed]) => (
-              <div key={term} role="row" className="grid border-b border-border sm:grid-cols-[10rem_minmax(0,1fr)_minmax(0,1fr)]">
-                <span role="rowheader" className="pb-1 pt-4 text-sm font-medium text-foreground sm:py-4 sm:pr-4 sm:font-normal sm:text-muted">
-                  {term}
-                </span>
-                <span role="cell" className="py-2 text-foreground sm:px-4 sm:py-4">
-                  <span className="block text-xs leading-5 text-muted sm:hidden">Public use</span>
-                  {open}
-                </span>
-                <span role="cell" className="mb-4 bg-malachite-tint px-3 py-2 text-foreground sm:mb-0 sm:px-4 sm:py-4">
-                  <span className="block text-xs leading-5 text-muted sm:hidden">Licensed use</span>
-                  {licensed}
-                </span>
-              </div>
-            ))}
+          <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-stretch">
+            <section
+              aria-labelledby="offer-public-heading"
+              className="flex min-w-0 flex-col border border-border bg-card p-6 sm:p-8"
+            >
+              <p className="kicker">Open access</p>
+              <h3 id="offer-public-heading" className="display-3 mt-2">Public Controls</h3>
+              <ul className="m-0 mt-6 list-none border-t border-border-strong p-0 font-display text-[0.9375rem] leading-6 text-foreground">
+                {PUBLIC_OFFER.map((line) => (
+                  <li key={line} className="border-b border-border py-3">{line}</li>
+                ))}
+              </ul>
+              <p className="mt-auto pt-8">
+                <Link href="/data" className="research-button-secondary">Explore public data</Link>
+              </p>
+            </section>
+
+            <section
+              aria-labelledby="offer-commercial-heading"
+              className="on-seam flex min-w-0 flex-col p-6 sm:p-10"
+            >
+              <p className="kicker">Commercial licensing</p>
+              <h3 id="offer-commercial-heading" className="display-2 mt-2">Commercial Controls</h3>
+              <ul className="seam-rule m-0 mt-6 list-none p-0 font-display text-base leading-6">
+                {COMMERCIAL_OFFER.map((line) => (
+                  <li
+                    key={line}
+                    className="border-b border-[color-mix(in_oklab,var(--malachite-light)_32%,var(--seam))] py-3"
+                  >
+                    {line}
+                  </li>
+                ))}
+              </ul>
+              <InquiryLink kind="licence" label="Discuss licensing" primary tone="seam" className="mt-auto pt-8" />
+            </section>
           </div>
 
           <div className="mt-8 max-w-[44rem] font-display">
-            <p className="text-sm leading-6 text-muted">
-              Price series on the <Link href="/markets" className="link-quiet text-foreground">Market Monitor</Link>{" "}
-              are republished from the World Bank, the IMF, and USGS under each publisher&rsquo;s terms and are
-              outside any Stratellar license. Quoted source text and photographs keep their own rights.
+            <p className="text-[0.9375rem] leading-7 text-foreground">
+              Commercial packages are individually scoped according to each organization&rsquo;s coverage,
+              integration, and analytical requirements. Public datasets remain available under their existing
+              open-access terms.
+            </p>
+            <p className="mt-4 text-sm leading-6 text-muted">
+              A commercial license is a written agreement with Stratellar LLC. The public snapshot is licensed
+              under{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/" className="link-quiet text-foreground">CC BY 4.0</a>,
+              which requires attribution, a link to the license, and a note of any changes. Price series on the{" "}
+              <Link href="/markets" className="link-quiet text-foreground">Market Monitor</Link> are republished
+              from the World Bank, the IMF, and USGS under each publisher&rsquo;s terms and are outside any
+              Stratellar license. Quoted source text and photographs keep their own rights.
             </p>
           </div>
-          <InquiryLink kind="licence" label="Request license terms" primary className="mt-8" />
         </Container>
       </section>
 
