@@ -1,24 +1,24 @@
 {
   "article": "app/research/mp-materials-10x-financing/page.tsx",
-  "contentSha256": "78dda1fa5b71b200675b4f9c8d40749bfa5bad92aa13197facb190b41498fca8",
+  "contentSha256": "134e54b17a262dfe028f87f477ea7b82542fb4c543e366b94e7a8af3843549bc",
   "reviewer": "",
   "reviewDate": "",
   "checks": {
     "readAllCopy": {
       "verified": false,
-      "notes": "Pending founder qualitative reread of complete revised web copy, including voice, paragraph rhythm, enumerations, headlines, evidence limits, and source notes."
+      "notes": "Pending human reread of the version 1.1 web copy: new headline and standfirst, the announcement-based adviser sentence, the version 1.1 scope sentence and the original-edition download."
     },
     "desktopPreview": {
       "verified": false,
-      "notes": "Pending new 1440 px render after copy revision; the previously committed preview is superseded."
+      "notes": "Pending human inspection at 1440 px. Agent render check on 1 December 2026 (local dev build): no horizontal overflow, no console errors, all six downloads HTTP 200 with the expected hashes."
     },
     "mobilePreview": {
       "verified": false,
-      "notes": "Pending new 390 px render after copy revision; the previously committed preview is superseded."
+      "notes": "Pending human inspection at 390 px. Agent render check on 1 December 2026: document width 390 px, no console errors; only a visually hidden table header exceeds the viewport."
     },
     "sourceLinksAndFacts": {
       "verified": false,
-      "notes": "Pending founder comparison of the adapted exhibits with the issued report and presentation, including the contractual and consolidated-balance qualifications."
+      "notes": "Pending human check of the adviser passage against MP's 10 July 2025 announcement (8-K Exhibit 99.1, retrieved 1 December 2026, raw-byte SHA-256 recorded in evidence row C33) and of the unchanged figures and exhibits against report version 1.1."
     }
   },
   "exceptions": []

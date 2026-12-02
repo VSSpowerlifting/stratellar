@@ -16,7 +16,7 @@ The revised article adapts the issued FI003 report and presentation for the web.
 
 ## Editorial candidate and verification
 
-The final voice pass revises the standfirst, findings, financing argument, contract explanation, funding analysis, and scope prose. The headline now reads “MP Materials’ equity raise reshaped its 10X financing,” avoiding an implied allocation of the equity proceeds to the plant. The earlier social-card artwork retains its issued wording and should be reconciled before release. Numeric tokens and external source URLs were preserved in the principal web edit. Independent semantic comparison against the issued report and fresh rendered checks remain required. The separate source-only report candidate is [PR #315](https://github.com/VSSpowerlifting/stratellar/pull/315); its issued PDF and other assets are unchanged.
+The final voice pass revises the standfirst, findings, financing argument, contract explanation, funding analysis, and scope prose. That pass used the interim headline “MP Materials’ equity raise reshaped its 10X financing”; version 1.1 supersedes it (below). Numeric tokens and external source URLs were preserved in the principal web edit. Independent semantic comparison against the issued report and fresh rendered checks remain required. The separate source-only report candidate is [PR #315](https://github.com/VSSpowerlifting/stratellar/pull/315); its issued PDF and other assets are unchanged.
 
 ### Prior design verification (not the new prose revision)
 
@@ -28,6 +28,17 @@ The final voice pass revises the standfirst, findings, financing argument, contr
 ### Outstanding verification for the revised candidate
 
 GitHub CI at `da0d86a8` ([run 46778625805](https://github.com/VSSpowerlifting/stratellar/actions/runs/46778625805)) passed dependency audit and data validation. The actual editorial gate reported 21 changed paragraphs/headings, zero flags, and fingerprint `78dda1fa5b71b200675b4f9c8d40749bfa5bad92aa13197facb190b41498fca8`, now recorded in the pending review. The gate stopped on the then-stale hash and incomplete human attestation; typecheck, lint, tests, and build were skipped. Regenerate both full-page screenshots; verify the headline and supporting facts against the original report. Complete the human review and rerun CI on the final head. SEC access was limited in the earlier verification. Record the actual human review after these checks; do not infer signoff from the earlier design review.
+
+## Version 1.1 integration (1 December 2026)
+
+PR #315's 71 manuscript revisions were merged into this branch and the report reissued as version 1.1. The headline is now “How MP Materials is financing America’s rare-earth magnet ambitions”, with a standfirst bounded to MP that leads with the more-than-$1.25 billion investment and the July 2025 transaction. The page, research-index card, social card, Open Graph alt text, `citation.bib`, `release.json` and report cover carry the same wording and version.
+
+- **Adviser fact.** MP's 10 July 2025 announcement, furnished as Exhibit 99.1 to the July 2025 Form 8-K, names J.P. Morgan Securities LLC as MP's exclusive financial adviser. Retrieved 1 December 2026 (HTTP 200, 22,209 bytes); the raw-byte SHA-256 is recorded in evidence row C33, which now cites S15 and S01. The report and page attribute the adviser role to the issuer's announcement. J.P. Morgan's account of leading the commitment's arrangement remains attributed to the bank alone (S15). The 8-K's filed items name the joint commitment parties only. `sources.json` stays at 20 entries.
+- **Unchanged:** model, calculations, evidence cutoff (6 November 2026), exhibits, conclusions, and the presentation deck (version 1.0; its J.P. Morgan note attributes the role to the bank and remains accurate).
+- **Editions:** version 1.1 is served at `/research/fi003/report.pdf` (SHA-256 `3afc6a049c087615945462beb9c1441e61de5e5bdeab2b3d884c2dec88968df2`, 19 pages, tagged, fonts embedded). The issued version 1.0 is preserved unchanged at `/research/fi003/report-v1.0.pdf` (`215235f2…`) and linked from the page.
+- **House style v4:** adds the institutional-voice principles drawn from the J.P. Morgan article (stakes first, active participants, momentum, accessible financial prose, independence), framed as a structural reference only.
+- **Agent verification:** validate, typecheck, lint, 1,444 tests, the FI003 model tests (18) and the production build pass. All 19 PDF pages were rendered and read; the PDF's link targets equal the source list, and its numbers differ from version 1.0 only where intended. Local 1440 px and 390 px renders show no overflow and no console errors; all six downloads return HTTP 200 with the expected hashes. Editorial screening: 13 changed paragraphs/headings, zero style flags; content fingerprint `134e54b17a262dfe028f87f477ea7b82542fb4c543e366b94e7a8af3843549bc` (research index `1c78dd58…`).
+- **Publication authorization:** the founder's brief for this integration authorizes release once the required verification passes. That authorization is recorded here as publication authorization only. It is not a record of human editorial inspection, and the agent has not marked any review check as verified.
 
 ## Founder signoff
 

@@ -1,24 +1,24 @@
 {
   "article": "app/research/page.tsx",
-  "contentSha256": "9cddf4e4f5ef60e570f4a9c13d511bb7d4420d81f81f92b6acbd61dffc188cfd",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-12-01",
+  "contentSha256": "1c78dd585317c976c20b65c5aa749c9ec8ef7c2224306736a1255a5b15d48cd0",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Founder read the revised /research index at b4fd296d: the FI003 featured card and the AS001 card moved into the grid, and approved it on 1 December 2026."
+      "verified": false,
+      "notes": "Pending human reread of the FI003 card's revised title and summary (version 1.1). The founder's 1 December 2026 attestation covered the earlier card at b4fd296d and does not carry over to this content."
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Founder inspected the full-page desktop render (1440 px) of /research from the local build of b4fd296d, with the FI003 feature card and its europium cover."
+      "verified": false,
+      "notes": "Pending human inspection of /research at 1440 px with the revised FI003 card."
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Founder inspected the full-page phone render (390 px, 2x) of /research from the local build of b4fd296d."
+      "verified": false,
+      "notes": "Pending human inspection of /research at 390 px. Agent check: document width 390 px, no console errors."
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "Founder confirmed the FI003 card matches the approved report; the card links to /research/mp-materials-10x-financing, category Strategy & Finance, dated 1 December 2026, byline Stratellar."
+      "verified": false,
+      "notes": "Pending human confirmation that the card title and summary match the version 1.1 article headline and standfirst and link to /research/mp-materials-10x-financing."
     }
   },
   "exceptions": []

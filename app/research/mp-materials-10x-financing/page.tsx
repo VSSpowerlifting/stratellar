@@ -14,14 +14,14 @@ import styles from "./publication.module.css";
  */
 const SLUG = "mp-materials-10x-financing";
 const TITLE = "MP Materials' 10X Financing: Cash, Covenants, and Construction Risk";
-const HEADLINE = "MP Materials’ equity raise reshaped its 10X financing";
+const HEADLINE = "How MP Materials is financing America’s rare-earth magnet ambitions";
 const IDENTIFIER = "FI003";
 const PUBLISHED = "2026-12-01";
 const pdf = "/research/fi003/report.pdf";
 const DESCRIPTION =
-  "A financing analysis of MP Materials' July 2025 equity offering, the expired JPMorgan and Goldman Sachs construction commitment, the $275 million revolver and its covenant tests, from public filings through 6 November 2026, with SEC filings reviewed through 30 November 2026.";
+  "A financing analysis of how MP Materials is funding 10X, its second rare-earth magnet plant: the July 2025 equity offering, the expired JPMorgan and Goldman Sachs construction commitment, the $275 million revolver and its covenant tests, from public filings through 6 November 2026, with SEC filings reviewed through 30 November 2026.";
 const STANDFIRST =
-  "In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its second domestic rare-earth magnet plant. The offering and subsequent revolver displaced its original construction commitment, while access to new credit during the build remains subject to the terms of the revolving facility.";
+  "MP Materials expects to invest more than $1.25 billion in 10X, its second domestic rare-earth magnet plant. A $724.2 million equity raise and a $275 million revolver replaced its bank construction commitment in 2025; MP’s cash, the revolver’s draw conditions, and the facility’s move from a cash floor to earnings-based covenants now shape how it funds the rest of the build.";
 
 export const metadata: Metadata = {
   title: `${HEADLINE} — Strategy & Finance`,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       url: `/research/${SLUG}/opengraph-image`,
       width: 1200,
       height: 630,
-      alt: "Stratellar Strategy & Finance: MP Materials chose equity to build its 10X magnet plant",
+      alt: "Stratellar Strategy & Finance: How MP Materials is financing America’s rare-earth magnet ambitions",
     }],
   },
   twitter: {
@@ -98,6 +98,7 @@ const calendar: readonly { date: string; event: string; kind: CalendarKind; mile
 
 const sourceLinks = {
   defense8k: { label: "MP Materials, Form 8-K on the Department of Defense transaction (July 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796d8k.htm" },
+  announcement: { label: "MP Materials, announcement of the Defense transaction, furnished as Exhibit 99.1 (10 July 2025)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex991.htm" },
   transaction: { label: "Transaction agreement, effective 9 July 2025 (Exhibit 10.1)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex101.htm" },
   offtake: { label: "10X magnet offtake agreement (Exhibit 10.5)", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex105.htm" },
   prospectus: { label: "Equity prospectus supplement dated 16 July 2025", href: "https://www.sec.gov/Archives/edgar/data/1801368/000119312525160635/d923027d424b5.htm" },
@@ -112,7 +113,8 @@ const sourceLinks = {
 } as const;
 
 const downloads = [
-  { name: "Research report (PDF)", detail: "Full report, with section-level source citations", url: pdf },
+  { name: "Research report (PDF)", detail: "Version 1.1, with section-level source citations", url: pdf },
+  { name: "Original edition (PDF)", detail: "Version 1.0 as first issued, preserved unchanged", url: "/research/fi003/report-v1.0.pdf" },
   { name: "Presentation (PPTX)", detail: "Editable slides of the findings and exhibits", url: "/research/fi003/presentation.pptx" },
   { name: "Presentation (PDF)", detail: "The same slides as a PDF", url: "/research/fi003/presentation.pdf" },
   { name: "Citation (BibTeX)", detail: "Reference entry for citation managers", url: "/research/fi003/citation.bib" },
@@ -439,7 +441,7 @@ export default function MpMaterials10xFinancing() {
                   <FinancingChronology />
                 </Exhibit>
                 <p className={body}>
-                  For a sponsor with access to the equity market, the documented sequence is consistent with securing a commitment for closing and subsequently replacing that capacity through the offering and revolver. MP&rsquo;s attribution of the expiry to those reductions lends little support to the suggestion that the banks declined to fund. JPMorgan and Goldman Sachs were joint providers of the commitment and joint lead bookrunners of the offering, with Morgan Stanley as bookrunner, and JPMorgan is administrative agent of the revolver. Bank-specific fees remain undisclosed. J.P. Morgan describes itself as MP&rsquo;s sole financial adviser on the Defense transaction, an account that remains unconfirmed by MP&rsquo;s filings.
+                  For a sponsor with access to the equity market, the documented sequence is consistent with securing a commitment for closing and subsequently replacing that capacity through the offering and revolver. MP&rsquo;s attribution of the expiry to those reductions lends little support to the suggestion that the banks declined to fund. JPMorgan and Goldman Sachs were joint providers of the commitment and joint lead bookrunners of the offering, with Morgan Stanley as bookrunner, and JPMorgan is administrative agent of the revolver. Bank-specific fees remain undisclosed. MP&rsquo;s own {sourceLink("announcement", "announcement of the Defense transaction")}, furnished to the SEC with its July 2025 Form 8-K, names J.P. Morgan Securities as its exclusive financial adviser; J.P. Morgan&rsquo;s further account of leading the construction commitment&rsquo;s arrangement is the bank&rsquo;s own.
                 </p>
                 <Exhibit
                   n="01"
@@ -559,7 +561,7 @@ export default function MpMaterials10xFinancing() {
                   Independent Stratellar research. None of MP Materials, the Department of Defense, JPMorgan, Goldman Sachs, or Morgan Stanley commissioned, sponsored, or endorsed it. The chief financial officer and credit committee perspective is an illustrative framing. Stratellar is not a registered investment adviser, and this publication is not investment, legal, or financial advice.
                 </p>
                 <p className="mt-4 font-display text-base leading-8">
-                  This web edition is written for a general business reader. The report (PDF) governs and carries the section-level citations, the full contract analysis, and the questions for counsel.
+                  This web edition is written for a general business reader. The report (PDF) governs and carries the section-level citations, the full contract analysis, and the questions for counsel. Version 1.1 of the report revises the wording of version 1.0 and adds MP&rsquo;s announcement as corroboration of J.P. Morgan&rsquo;s advisory role; its figures, exhibits, evidence cutoff, and conclusions are unchanged, and the original edition remains available.
                 </p>
                 <h3 className="mt-8 font-display text-base font-semibold">Selected original sources</h3>
                 <ul className="mt-3 space-y-2 font-display text-sm leading-7">
@@ -572,7 +574,7 @@ export default function MpMaterials10xFinancing() {
                   ))}
                 </ul>
                 <p className="mt-8 font-display text-sm leading-7 text-paper-muted">
-                  Stratellar research FI003. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026. Suggested web edition citation: Stratellar. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026.
+                  Stratellar research FI003, version 1.1. Published by Stratellar LLC on 1 December 2026. Evidence cutoff 6 November 2026; SEC filings reviewed through 30 November 2026. Suggested web edition citation: Stratellar. &ldquo;{TITLE}.&rdquo; Stratellar Research FI003, 1 December 2026.
                 </p>
               </section>
             </article>

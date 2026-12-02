@@ -573,7 +573,7 @@ export const SERVED_RESEARCH_CARDS = [
 
 export const RESEARCH_CARDS = [
   { slug: "mp-materials-10x-financing", category: "Strategy & Finance", date: "1 December 2026", author: "Stratellar",
-    title: "MP Materials chose equity to build its 10X magnet plant" },
+    title: "How MP Materials is financing America’s rare-earth magnet ambitions" },
   { issuedType: true, slug: "second-source-traction-magnets", category: "Strategy & Finance", date: "30 November 2026", author: "Stratellar",
     title: "Preparing a second source of EV magnets: Narva and Sumter" },
   { issuedType: true, slug: "china-export-control-suspension-extension", category: "Policy Research", date: "November 9, 2026", author: "Stratellar",

@@ -4,15 +4,15 @@ identifier: FI003
 category: "Strategy & Finance"
 author: Stratellar
 publisher: Stratellar LLC
-version: "1.0"
+version: "1.1"
 published: 2026-12-01
 evidence_cutoff: 6 November 2026
 filings_reviewed_through: 30 November 2026
 standfirst: >-
-  In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its
-  second domestic rare-earth magnet plant. Stratellar examines the financing decision, the
-  conditions governing its revolving credit facility, and the financial risks associated with
-  construction and commissioning.
+  MP Materials expects to invest more than $1.25 billion in 10X, its second domestic rare-earth
+  magnet plant, with commissioning expected to begin in 2028. Stratellar examines how the July 2025
+  equity raise and the revolving credit facility that replaced a bank construction commitment now
+  shape MP's cash, its access to credit, and the risks of completing construction.
 ---
 
 # MP Materials' 10X Financing: Cash, Covenants, and Construction Risk
@@ -21,7 +21,7 @@ standfirst: >-
 
 **Equity gave MP greater financing flexibility during construction.** In July 2025, MP agreed with the U.S. Department of Defense to build 10X, a second domestic rare-earth magnet plant, at an estimated $1.25 billion through start-up (S02 recitals). The agreement required MP to seek at least $350 million of incremental net financing within 45 days of closing (S02 recitals and §6.01(a)–(b)). MP's common stock offering, priced on 16 July 2025, produced $724.2 million of net proceeds (S07 Schedules A and B; S11 Note 18).
 
-As permanent equity capital, the proceeds carry neither a repayment date nor scheduled debt service and are available without lender draw conditions, subject to the Defense agreement's restrictions on specified uses unless Defense consents (S02 §6.01(g)). Its cost is ownership: existing holders' share fell by 7.68% on an isolated basis (Stratellar calculation from S06 p. S-7 and S11 Note 18). During the years preceding 10X's first operating receipts, the principal advantage of equity lay in avoiding fixed financing charges. A comparison of the two routes' cost of capital would require the terms of the alternative facility, which remain undisclosed.
+As permanent equity capital, the proceeds carry neither a repayment date nor scheduled debt service and are available without lender draw conditions, although the Defense agreement directs part of the proceeds to specified uses unless Defense consents (S02 §6.01(g)). Its cost is ownership: existing holders' share fell by 7.68% on an isolated basis (Stratellar calculation from S06 p. S-7 and S11 Note 18). During the years preceding 10X's first operating receipts, the principal advantage of equity lay in avoiding fixed financing charges. A comparison of the two routes' cost of capital would require the terms of the alternative facility, which remain undisclosed.
 
 **The equity offering and revolver displaced the original construction commitment.** A joint JPMorgan and Goldman Sachs commitment of at least $1 billion supported the closing. The offering and a $275 million revolving credit facility, signed on 25 August 2025, reduced it dollar for dollar, and it expired undrawn on 26 August 2025. MP had incurred and expensed $7.4 million of nonrefundable commitment and structuring fees for it (S11 Note 3).
 
@@ -31,7 +31,7 @@ As permanent equity capital, the proceeds carry neither a repayment date nor sch
 
 **Remaining expenditure, available cash, and covenant compliance will determine the adequacy of MP's construction funding.** Until a covenant trigger that, on ordinary filing timing and absent an earlier trigger, falls by mid-August 2027, MP must hold at least $500 million of unrestricted cash and Cash Equivalents at each quarter-end (S09 §7.11(a)). The first leverage test would then apply at the 30 September 2027 quarter-end. Depending on which of two cash-netting provisions governs, the leverage test would be met at covenant EBITDA of about $232 million or about $209 million (Stratellar screens from S09 §§1.01, 7.11(b), and S19 Note 8). Both express illustrative break-even levels rather than measured covenant headroom. MP has not published a dated 10X cost-to-complete schedule matched to the cash it can use.
 
-**JPMorgan held distinct roles across the three financing transactions.** It was a joint provider of the construction commitment with Goldman Sachs (S01 Item 1.01; S02 §2.05) and a joint lead bookrunner with Goldman Sachs in the offering, with Morgan Stanley as bookrunner (S06 cover; S07 Schedule A). Under the revolver, it is administrative agent, collateral agent, lender, and letter-of-credit issuer (S09 cover and signature pages). The description of J.P. Morgan as sole financial adviser comes from J.P. Morgan's own account (S15). Bank-specific economics remain undisclosed in the filings.
+**JPMorgan held distinct roles across the three financing transactions.** It was a joint provider of the construction commitment with Goldman Sachs (S01 Item 1.01; S02 §2.05) and a joint lead bookrunner with Goldman Sachs in the offering, with Morgan Stanley as bookrunner (S06 cover; S07 Schedule A). Under the revolver, it is administrative agent, collateral agent, lender, and letter-of-credit issuer (S09 cover and signature pages). MP's announcement of the Defense transaction, furnished to the SEC as Exhibit 99.1 to the July 2025 Form 8-K, names J.P. Morgan Securities LLC as MP's exclusive financial adviser (S01 Ex. 99.1); J.P. Morgan's account of leading the construction commitment's arrangement is its own (S15). Bank-specific economics remain undisclosed in the filings.
 
 ## Key figures, by status
 
@@ -95,7 +95,7 @@ The aggregate underwriting discount was $22.4 million, a Stratellar derivation f
 
 For an assessment of the ownership cost, the prospectus provides a starting point of 163,477,816 basic shares outstanding on 9 July 2025 (S06 The Offering, p. S-7). Adding only the offering shares gives an isolated base of 177,068,724. The new shares are 7.68% of that base, leaving earlier holders with 92.32%, and the issue raised the share count by 8.31% (Stratellar calculation). In the absence of a Dilution section in the prospectus, Stratellar calculated these figures holding all other share movements fixed and excluding preferred conversion, warrants, convertible notes, and options. They measure a change in ownership percentage; the economic cost to existing holders depends on what their residual claim is later worth.
 
-The joint commitment of at least $1 billion secured conditional financing capacity and expired without a disbursement. MP disclosed that it "expired undrawn on its own terms on August 26, 2025," after reductions on a dollar-for-dollar basis following the offering and MP's execution of the revolver (S11 Note 3; S10 Note 11). MP incurred and expensed $7.4 million of nonrefundable commitment and structuring fees (S11 Note 3). Viewed as the price of a closing-date option on construction finance, that figure represents a non-annualized fee for a service distinct from the equity offering's underwriting, which was charged on a different base. The allocation of either fee among the banks remains undisclosed.
+The joint commitment of at least $1 billion provided conditional financing capacity and expired without a disbursement. MP disclosed that it "expired undrawn on its own terms on August 26, 2025," after reductions on a dollar-for-dollar basis following the offering and MP's execution of the revolver (S11 Note 3; S10 Note 11). MP incurred and expensed $7.4 million of nonrefundable commitment and structuring fees (S11 Note 3). Viewed as the price of a closing-date option on construction finance, that figure represents a non-annualized fee for a service distinct from the equity offering's underwriting, which was charged on a different base. The allocation of either fee among the banks remains undisclosed.
 
 The subsequent $275 million revolving facility, with a $200 million letter-of-credit sublimit inside it, matures on the fifth anniversary of its 25 August 2025 Effective Date, which MP reported as 25 August 2030 (S08 Item 1.01; S09 §1.01). On Stratellar's reading of the Maturity Date definition, maturity springs forward to 30 November 2029 if MP's 2030 convertible notes, which mature on 1 March 2030, remain outstanding at that date above a threshold the definition links to EBITDA. The spring does not apply if unrestricted cash plus available revolver commitments exceed 125% of the notes then outstanding, or if leverage is no more than 2.00 times (S09 §1.01, definition of Maturity Date). On the $862.793 million of notes outstanding at 30 September 2026, the 125% test is $1,078.5 million (Stratellar derivation from S19 Note 8); conversions or redemptions before then would change it.
 
@@ -119,11 +119,11 @@ The filings describe a syndicate in which several banks held distinct roles. In 
 
 Under the revolver, JPMorgan Chase Bank, N.A. is administrative agent and collateral agent and signed as a lender and letter-of-credit issuer. Goldman Sachs Bank USA and Morgan Stanley Senior Funding joined it as joint lead arrangers and bookrunners, Citibank and BofA Securities were co-syndication agents, and Bank of America, N.A. signed as a lender (S09 cover and signature pages).
 
-J.P. Morgan's own published account describes the firm as MP's sole financial adviser on the Defense transaction and as the leader of the construction commitment's arrangement (S15). That account describes the bank's own work and remains unconfirmed by MP's filings. JPMorganChase's first-year announcement for its Security and Resiliency Initiative contains no MP-specific transaction update (S16), and nothing in the record links the July 2025 financing to that program.
+MP's own announcement of the Defense transaction, furnished to the SEC as Exhibit 99.1 to the July 2025 Form 8-K rather than filed, states that J.P. Morgan Securities LLC acted as MP's exclusive financial adviser (S01 Item 7.01 and Ex. 99.1). J.P. Morgan's published account describes the same advisory role and adds that the bank led the construction commitment's arrangement (S15); that second description rests on the bank's account alone. The 8-K's filed items name JPMorgan Chase Funding Inc. and Goldman Sachs Bank USA only as joint commitment parties (S01 Item 1.01). JPMorganChase's first-year announcement for its Security and Resiliency Initiative contains no MP-specific transaction update (S16), and nothing in the record links the July 2025 financing to that program.
 
 ## The revolver's draw conditions and the Defense cross-default
 
-The contractual analysis that follows reflects Stratellar's reading of the filed credit agreement, transaction agreement, and offtake, portions of which are redacted. Subject to legal review, these interpretations are not legal advice; the unresolved questions appear in the final section, Questions for counsel.
+The contractual analysis that follows reflects Stratellar's reading of the filed credit agreement, transaction agreement, and offtake, portions of which are redacted. These interpretations remain subject to legal review and are not legal advice; the unresolved questions appear in the final section, Questions for counsel.
 
 Before the covenant trigger, the first financial constraint is the quarter-end cash floor: §7.11(a) requires unrestricted cash and Cash Equivalents of at least $500 million at the end of each Test Period, which is each fiscal quarter-end (S09 §§1.01, 7.11(a)). A breach is an immediate Event of Default under §8.01(b). The filed text gives it no grace period and no equity cure, the provision in some credit agreements that lets new equity count toward a failed test (S09 §8.01(b)).
 
@@ -159,13 +159,13 @@ For construction-related breaches, the relevant mechanism lies in the transactio
 
 Section 6.04(d) of the transaction agreement, by contrast, sets an efforts-based standard for construction timing and gives no guarantee of a completion date (S02 §6.04(d)). On this reading, so long as MP is using reasonable best efforts to meet the estimated milestones, a slipped commissioning date does not by itself breach the agreement or create a termination right.
 
-In the event of a commissioning overrun or a dispute with Defense, MP's demand for liquidity could rise precisely as the draw conditions, the material-adverse-effect representation, or the cross-default come into question. Outside a Default, the facility can support letters of credit, and §6.11 permits its proceeds to finance working capital and capital expenditures (S09 §6.11), but on Stratellar's reading its $203 million of capacity leaves construction to be funded mainly from cash MP already holds or from new capital.
+In the event of a commissioning overrun or a dispute with Defense, MP's demand for liquidity could rise just as the draw conditions, the material-adverse-effect representation, or the cross-default come into question. Outside a Default, the facility can support letters of credit, and §6.11 permits its proceeds to finance working capital and capital expenditures (S09 §6.11), but on Stratellar's reading its $203 million of capacity leaves construction to be funded mainly from cash MP already holds or from new capital.
 
 ## The cash path to 10X after July 2025
 
 Subsequent developments provide a basis for assessing how MP's financing decision has performed since the July 2025 pricing, while the assessment of the decision itself remains anchored to the information available in July 2025.
 
-**Construction began, and MP expects to invest more than $1.25 billion.** In its 6 November 2026 filing, MP reported 10X construction underway in Northlake, Texas, with anticipated investment exceeding $1.25 billion and commissioning expected to begin in 2028 (S19 MD&A and Notes 1 and 6). The July 2025 estimate was $1.25 billion (S02 recitals). Whether the wording reflects a revised estimate remains uncertain; the company has yet to publish a new figure. MP guided to 2026 capital expenditure of $500 million to $600 million, net of awards (S19 MD&A, Liquidity).
+**Construction began, and MP expects to invest more than $1.25 billion.** In its 6 November 2026 filing, MP reported 10X construction underway in Northlake, Texas, with anticipated investment exceeding $1.25 billion and commissioning expected to begin in 2028 (S19 MD&A and Notes 1 and 6). The July 2025 estimate was $1.25 billion (S02 recitals). MP has not said whether the wording reflects a revised estimate and has published no new figure. MP guided to 2026 capital expenditure of $500 million to $600 million, net of awards (S19 MD&A, Liquidity).
 
 As MP invested across its operations, consolidated cash, cash equivalents, and short-term investments fell from $1,830.3 million at 31 December 2025 to $1,337.9 million at 30 September 2026, a decline of $492.4 million (Stratellar calculation from S19 balance sheets). Over the nine months, MP spent $420.3 million of cash on property, plant, and equipment across all its operations and had net financing outflows of $91.1 million. It used $7.8 million of cash in operations even after receiving $110.9 million of price-protection payments from Defense, and it received $6.5 million of construction-award proceeds (S19 statement of cash flows and MD&A, Cash Flows).
 
@@ -255,7 +255,7 @@ The public proxies are MP's capital-expenditure guidance, its quarterly cash and
 
 ## Principles for sponsors of capital-intensive materials projects
 
-For other sponsors of capital-intensive materials projects, MP's financing provides a basis for examining capital sufficiency through construction, the timing of repayment, and access to liquidity under stress. The applicability of these lessons depends on the circumstances of each project.
+For other sponsors of capital-intensive materials projects, MP's financing provides a basis for examining capital sufficiency through construction, the timing of repayment, and access to liquidity under stress. As a single case, it offers conditions to test rather than a template.
 
 A sponsor building a first-of-a-kind plant against a government offtake would arrange enough capital against a realistic expenditure schedule, including commissioning and ramp-up contingencies. Before releasing a construction commitment, it would test the cash it has actually received, and the uses that cash is permitted to fund, against a delayed start-up. It would also treat a commitment fee for a fallback facility as the premium on an option, priced against the probability of needing the facility.
 

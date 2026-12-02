@@ -1,6 +1,6 @@
-# Stratellar research publication house style — v4 (proposed editorial revision)
+# Stratellar research publication house style — v4
 
-**Adopted on 4 November 2026; typography updated on 6 November 2026; aligned with the Architectural Research Studio identity on 11 November 2026.** Applies to the website, social research editions, executive memos, long-form research dossiers, and reader-facing research pages. Existing publication binaries remain frozen until a separately reviewed and verified replacement is authorized. The proposed voice revision governs new and re-issued publications upon founder approval; it does not restyle any frozen binary.
+**Adopted on 4 November 2026; typography updated on 6 November 2026; aligned with the Architectural Research Studio identity on 11 November 2026.** Applies to the website, social research editions, executive memos, long-form research dossiers, and reader-facing research pages. Existing publication binaries remain frozen until a separately reviewed and verified replacement is authorized. The v4 voice revision, adopted on 1 December 2026 with the founder's authorization to release FI003 version 1.1, governs new and re-issued publications; it does not restyle any frozen binary.
 
 The formal publication tokens in `docs/design/publication-tokens.json` specify palette, chart series, type and geometry. The web and formal formats share palette and series colours. `docs/design/PUBLICATION_DESIGN_SYSTEM.md` explains how decks, memos, covers and exhibits apply it. `tests/publication-tokens.test.ts` fails when the tokens drift from the website.
 
@@ -37,6 +37,13 @@ Write with the cultivated, commercially literate precision of an experienced fin
 - Use fronted adverbial or participial clauses where natural, varying longer analytical sentences with shorter consequential ones. Avoid repetitive bold paragraph leads, fragments, and mechanical transitions.
 - Use precise financial, industrial, and commercial vocabulary, the Oxford comma, and occasional familiar expressions such as vis-à-vis, de facto, or du jour only where idiomatic. Complexity and foreign expressions are not requirements for every paragraph.
 - Write concise, commercially meaningful headlines that accurately reflect the scope of evidence. Avoid exaggerated contrast, unsupported causality, generic stakes, and repeated defensive qualifications.
+- Establish the industrial and commercial stakes before introducing technical mechanics. A reader should know what is being built, financed, or contested, and why it matters commercially, before meeting a covenant, a draw condition, or an accounting treatment.
+- Present companies, governments, and financial institutions as active participants that negotiate, commit, draw, defer, and decide. Name the actor and the action in the subject and verb rather than describing transactions in the passive voice.
+- Build narrative momentum through decisions, mechanisms, and consequences: what a participant chose, how the instrument works, and what follows for cash, risk, or execution. Each paragraph should advance that sequence rather than restate it.
+- Explain complex financial arrangements in accessible yet sophisticated professional prose. Define the instrument through what it does for the parties, then give the precise legal or accounting term and its source.
+- Keep analytical independence from the institutions being studied. Narrative clarity never licenses adopting a participant's framing, promotional vocabulary, or silence about costs and risks; attribute self-descriptions to their speaker and test them against filings.
+
+J.P. Morgan's account of its role in MP Materials' July 2025 Defense transaction (["MP Materials", J.P. Morgan Insights, 2 October 2025](https://www.jpmorgan.com/insights/banking/investment-banking/mp-materials)) is a reference for the first four principles. It opens with industrial stakes, keeps the government and the company in motion, and explains the price floor, offtake, and financing in plain professional language. It is a reference for structure only. As the bank's own marketing of a mandate, it omits risks and costs and is not internally consistent on every figure; Stratellar research must supply both the narrative clarity and the independence that piece lacks.
 
 ### Language and evidence boundaries
 
