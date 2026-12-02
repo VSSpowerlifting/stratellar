@@ -337,7 +337,7 @@ export default function Home() {
                 <RowArrow />
               </li>
               {featured.map((item, i) => (
-                <li key={item.href} data-motion-item style={{ "--reveal-order": i } as React.CSSProperties}>
+                <li key={item.href} data-motion-item style={{ "--reveal-order": i + 1 } as React.CSSProperties}>
                   <p className="home-study-meta">
                     <time dateTime={item.date}>{formatDateLongUS(item.date)}</time>
                     <span>{item.category}</span>

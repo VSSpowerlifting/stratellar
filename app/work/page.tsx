@@ -21,7 +21,7 @@ const work = [
 export default function WorkPage() {
   return (
     <div data-flush-footer>
-      <FirmHead kicker="Selected work" title="Intelligence in commercial use." standfirst="Examples of Stratellar’s commercial intelligence delivery, financial research, and applied strategic analysis. Independent studies and illustrative decisions are identified separately from client engagements." />
+      <FirmHead kicker="Selected work" title="Intelligence and research in practice." standfirst="Examples of Stratellar’s commercial intelligence delivery, financial research, and applied strategic analysis. Independent studies and illustrative decisions are identified separately from client engagements." />
       <Container width="wide" className="py-14 sm:py-20">
         <div className="border-t border-border-strong">
           {work.map((item, i) => (
