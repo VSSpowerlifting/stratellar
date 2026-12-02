@@ -45,6 +45,28 @@ Write with the cultivated, commercially literate precision of an experienced fin
 
 J.P. Morgan's account of its role in MP Materials' July 2025 Defense transaction (["MP Materials", J.P. Morgan Insights, 2 October 2025](https://www.jpmorgan.com/insights/banking/investment-banking/mp-materials)) is a reference for the first four principles. It opens with industrial stakes, keeps the government and the company in motion, and explains the price floor, offtake, and financing in plain professional language. It is a reference for structure only. As the bank's own marketing of a mandate, it omits risks and costs and is not internally consistent on every figure; Stratellar research must supply both the narrative clarity and the independence that piece lacks.
 
+### Editorial accessibility — required at every reading depth
+
+Write for an informed business reader who may know finance, policy or industry, but not all three. The opening must identify the actor, decision, stakes and supported answer in ordinary professional language. Introduce specialist vocabulary after the reader understands what the instrument, process or metric does. Use the exact term where precision requires it; define unfamiliar acronyms and material-specific terms on first use, and do not stack unexplained specialist terms. Familiar audience-specific terminology need not be laboriously defined.
+
+Organize the work by reading depth rather than by internal analytical workflow:
+
+- **Executive:** the decision, principal finding, commercial consequence and material conditions; understandable without consulting the model or glossary.
+- **Analytical:** evidence, mechanisms, alternatives, risks and scenarios; explain how each supports or qualifies the finding.
+- **Technical:** exact contractual wording, definitions, calculation basis, assumptions, source locators and reproducible methods; use notes, linked models or appendices where appropriate.
+
+Adapt these layers to the format; a short note need not have three separate sections. Keep decision-critical conditions in the main text rather than burying them in an appendix. Simplifying language must not change the evidence, financing status, units, uncertainty or scope.
+
+| Technical-first wording (illustrative) | Reader-first wording |
+| --- | --- |
+| Capital-recovery threshold | How much the investment must earn to recover its cost on the stated assumptions |
+| Undrawn financing commitment | Financing committed subject to its terms, but not yet borrowed |
+| Nameplate capacity | The plant's designed production capacity |
+| Offtake agreement | An agreement governing future purchases of output |
+| Issuer-reported qualification | The company reports that its product has passed qualification; identify the scope and evidence |
+
+Use these as examples, not automatic substitutions. Preserve the actual legal and economic meaning in context. The J.P. Morgan reference above is a useful model for explaining a complex deal through actors and consequences, not for adopting a transaction participant's conclusions.
+
 ### Language and evidence boundaries
 
 - Write descriptive headings that identify the company, jurisdiction, instrument, financing status, industrial project, or documented activity.
@@ -87,7 +109,7 @@ The following examples adapt the issued FI003 manuscript at its original evidenc
 | “A chief financial officer with the missing terms in hand would test four things: whether principal repayment begins …” | Develop the relationship between the timing of offtake receipts and principal repayments, then explain how draw conditions and lender recourse affect the comparison with equity dilution. Preserve all four tests without an artificial numbered sequence. |
 | “The joint commitment … never funded. It supported the closing.” | “Having supported the Defense transaction’s closing, the joint commitment was reduced dollar for dollar by the offering and subsequent revolver before expiring undrawn.” |
 
-**Required qualitative reread:** Before handoff, reread the complete candidate as a publication, not as a sequence of isolated paragraphs. Assess voice, opening, paragraph rhythm, argument continuity, headline accuracy, repetitive lists and negations, and whether qualifications remain intact. The actual human reviewer must describe the result of this reread in the existing copy-review notes (or the applicable formal-artifact review record). Include concrete examples of improvements or remaining issues. This applies to web editions, research reports, presentations, data notes, advisory deliverables, and public analytical copy. Zero automated findings cannot establish editorial quality. Use the existing review workflow for each format; do not create parallel approval systems.
+**Required qualitative reread:** Before handoff, reread the complete candidate as a publication, not as a sequence of isolated paragraphs. Assess voice, opening, paragraph rhythm, argument continuity, headline accuracy, repetitive lists and negations, and whether qualifications remain intact. Check whether an informed reader outside the subsector can understand the opening and commercial implications, whether jargon and acronyms are explained when needed, whether technical depth is placed appropriately, and whether a deck's headlines alone convey a coherent argument. Record specific readability observations in the same review notes. The actual human reviewer must describe the result of this reread in the existing copy-review notes (or the applicable formal-artifact review record). Include concrete examples of improvements or remaining issues. This applies to web editions, research reports, presentations, data notes, advisory deliverables, and public analytical copy. Zero automated findings cannot establish editorial quality. Use the existing review workflow for each format; do not create parallel approval systems.
 
 ## Editorial release gate for public research pages
 
