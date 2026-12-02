@@ -1,3 +1,8 @@
+## 2026-12-02 — Homepage capability seam
+
+- The *Throw* malachite seam sits immediately below Stone in the Hall. “Materials. Policy. Capital.” leads into the three existing capability links on a shared ground. “One example from each” begins the light sheet.
+- The former standalone tagline band and research notch give way to a continuous light section. The capability links retain their descriptions, destinations and keyboard interaction. The seam uses the existing video, still and motion controls, with a poster when scripting is disabled.
+
 ## 2026-12-02 — Stone in the Hall homepage hero
 
 - The founder selected Option 04 from *Throw*. The homepage masthead uses the 00:15.84 master frame in 1920 × 1080 and 800 × 900 WebP crops. The masthead typography, rotating headline, navigation, service links and copy follow the existing homepage. Below the masthead, the ground continues to use its existing seam and fault loops and motion control.

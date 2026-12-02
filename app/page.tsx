@@ -152,7 +152,7 @@ export default function Home() {
         <style
           dangerouslySetInnerHTML={{
             __html:
-              ".home-band{background-image:linear-gradient(to top,rgba(10,28,26,.62),rgba(10,28,26,.62) 34%,rgba(10,28,26,0) 88%),url(/home/poster-seam.jpg);background-size:cover;background-position:42% 50%}.home-close{background-image:linear-gradient(rgba(10,28,26,.84),rgba(10,28,26,.84)),url(/home/poster-fault.jpg);background-size:cover;background-position:50% 50%}",
+              ".home-close{background-image:linear-gradient(rgba(10,28,26,.84),rgba(10,28,26,.84)),url(/home/poster-fault.jpg);background-size:cover;background-position:50% 50%}",
           }}
         />
       </noscript>
@@ -186,10 +186,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The light sheet arrives over the ground and carries the photographs, the evidence and the featured study. */}
-      <div className="home-sheet home-sheet-a">
-      <CapabilityTriptych />
+      <section aria-label="Capabilities" data-zone="seam" className="home-band">
+        <div className="home-wrap">
+          <p className="home-band-tagline">{site.tagline}</p>
+          <CapabilityTriptych />
+        </div>
+      </section>
 
+      {/* The light sheet carries the evidence and the featured study. */}
+      <div className="home-sheet home-sheet-a">
       {/* One piece of evidence per capability: a record, a published finding, an illustrative decision analysis. */}
       <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20">
         <Container width="wide" className="py-16 sm:py-24">
@@ -290,7 +295,7 @@ export default function Home() {
 
       <FeaturedCase />
 
-      {/* Record-wide coverage, computed at build: a slab that hangs past the sheet's lower edge. */}
+      {/* Record-wide coverage, computed at build. */}
       <div className="home-wrap">
         <div className="home-counts">
           <p className="home-counts-head">
@@ -314,18 +319,9 @@ export default function Home() {
       </div>
       </div>
 
-      {/* First cut-out: the tagline on the ground. */}
-      <div data-zone="seam" className="home-band">
-        <p className="home-band-tagline">
-          {site.tagline.split(" ").map((word) => (
-            <Fragment key={word}><span>{word}</span>{" "}</Fragment>
-          ))}
-        </p>
-      </div>
-
-      {/* Selected publications other than the flagship, as a ruled list under a raised tab. */}
-      <section aria-labelledby="latest-heading" className="home-research">
-        <div className="home-tabrow">
+      {/* Selected publications other than the flagship. */}
+      <section aria-labelledby="latest-heading" className="home-sheet home-research">
+        <div className="home-wrap">
           <div className="home-tab">
             <h2 id="latest-heading" className="home-h2">Selected research</h2>
             <Link href="/research" className="home-text-link">
@@ -333,27 +329,22 @@ export default function Home() {
               <ArrowUpRight />
             </Link>
           </div>
-          <div data-zone="seam" aria-hidden className="home-notch" />
-        </div>
-        <div className="home-sheet">
-          <div className="home-wrap">
-            <ScrollReveal kind="cards">
-              <ol className="home-studies">
-                {featured.map((item, i) => (
-                  <li key={item.href} data-motion-item style={{ "--reveal-order": i } as React.CSSProperties}>
-                    <p className="home-study-meta">
-                      <time dateTime={item.date}>{formatDateLongUS(item.date)}</time>
-                      <span>{item.category}</span>
-                    </p>
-                    <h3 className="home-study-title">
-                      <Link href={item.href}>{item.title}</Link>
-                    </h3>
-                    <RowArrow />
-                  </li>
-                ))}
-              </ol>
-            </ScrollReveal>
-          </div>
+          <ScrollReveal kind="cards">
+            <ol className="home-studies">
+              {featured.map((item, i) => (
+                <li key={item.href} data-motion-item style={{ "--reveal-order": i } as React.CSSProperties}>
+                  <p className="home-study-meta">
+                    <time dateTime={item.date}>{formatDateLongUS(item.date)}</time>
+                    <span>{item.category}</span>
+                  </p>
+                  <h3 className="home-study-title">
+                    <Link href={item.href}>{item.title}</Link>
+                  </h3>
+                  <RowArrow />
+                </li>
+              ))}
+            </ol>
+          </ScrollReveal>
         </div>
       </section>
 

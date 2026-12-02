@@ -41,28 +41,33 @@ test("homepage photographs stay out of the research cover and firm-page registri
   for (const [id, photo] of Object.entries(homePhotographs)) assert.ok(!others.has(photo.src), id);
 });
 
-test("the triptych is three full-panel links, each named by its text and credited under the panels", () => {
+test("the seam unites the tagline and linked capability panels between the masthead and the evidence", () => {
   const html = renderToStaticMarkup(createElement(Home));
-  const start = html.indexOf('aria-label="Capabilities"');
+  const masthead = html.indexOf('class="home-masthead"');
+  const start = html.indexOf('<section aria-label="Capabilities" data-zone="seam" class="home-band">');
   const end = html.indexOf('id="capabilities"');
-  assert.ok(start >= 0 && start < end);
-  const triptych = html.slice(start, end);
+  assert.ok(masthead >= 0 && masthead < start && start < end);
+  assert.equal(html.split('data-zone="seam"').length - 1, 1);
 
-  assert.equal(triptych.split('class="home-panel-link"').length - 1, 3);
-  for (const [id, href] of Object.entries(panels)) {
-    const photo = homePhotographs[id as keyof typeof homePhotographs];
-    assert.match(triptych, new RegExp(`<a[^>]*href="${href}"[^>]*class="home-panel-link"|<a[^>]*class="home-panel-link"[^>]*href="${href}"`), id);
-    // Credit line: a link to the original, the photographer, and a link to the license.
-    assert.ok(triptych.includes(`href="${photo.sourceUrl}"`), `${id}: source link`);
-    assert.ok(triptych.includes(`href="${photo.rights.url}"`), `${id}: license link`);
-    assert.ok(triptych.includes(photo.byline), `${id}: photographer`);
-    assert.ok(triptych.includes(photo.license), `${id}: license name`);
+  const triptych = html.slice(start, end);
+  const tagline = '<p class="home-band-tagline">Materials. Policy. Capital.</p>';
+  assert.equal(html.split(tagline).length - 1, 1);
+  assert.ok(triptych.indexOf(tagline) < triptych.indexOf('class="home-triptych"'));
+  const links = Array.from(triptych.matchAll(/<a(?=[^>]* class="home-panel-link")(?=[^>]* href="([^"]+)")[^>]*>([\s\S]*?)<\/a>/g));
+  const services = [
+    ["/intelligence", "Intelligence", "Source-linked data on policy, capital, and industrial development.", "Records and licensing"],
+    ["/research", "Research", "Independent analysis of markets, policy, and project economics.", "Published studies"],
+    ["/advisory", "Advisory", "Focused strategic analysis for consequential commercial decisions.", "Scoped work"],
+  ] as const;
+
+  assert.deepEqual(links.map((link) => link[1]), services.map(([href]) => href));
+  for (const [i, [, name, description, cue]] of services.entries()) {
+    const panel = links[i][2];
+    assert.ok(panel.includes(`<h2 class="home-panel-title">${name}</h2>`));
+    assert.ok(panel.includes(`<p class="home-panel-line">${description}</p>`));
+    assert.ok(panel.includes(`<p class="home-panel-cue">${cue}`));
   }
-  // The picture is decorative inside a link that its heading and sentence already name.
-  assert.equal(triptych.split('alt=""').length - 1, 3);
-  assert.equal(triptych.split("<h2").length - 1, 3);
-  assert.match(triptych, /Photographs, each cropped/);
-  assert.match(triptych, /none shows a site, shipment or facility in the record/);
+  assert.doesNotMatch(triptych, /<img|<figure/);
 });
 
 test("the masthead is type on the ground: one headline, the descriptor, and no photograph before the triptych", () => {
