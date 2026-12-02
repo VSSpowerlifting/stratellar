@@ -1,0 +1,1700 @@
+{
+  "classification": "research",
+  "plain_frame": true,
+  "title": "Escondida’s replacement decision",
+  "cover": {
+    "pattern": "cover_hero_split",
+    "title_lines": [
+      "Escondida’s",
+      "replacement decision"
+    ],
+    "subtitle_lines": [
+      "Copper exposure and the case",
+      "for a US$6bn concentrator"
+    ],
+    "thesis": "Higher copper prices could give BHP more room to invest. The value of replacing Los Colorados depends on how much production and cash flow the new plant preserves.",
+    "thesis_source": "FI002 issued report, Research question and Investment judgment. The deck retains the 5 November 2026 cutoff.",
+    "footer": "Benjamin Yang · Research cutoff 5 November 2026",
+    "hero": {
+      "image": "output/review/revision-6-cover-options/assets/fi002-cover-escondida-iss022-e-8282.jpg",
+      "sha256": "a1ea806791fa14fb45a1ea521c196a9a49cbb53d7097276a32464f118cb17a83",
+      "alt": "Astronaut photograph of the Escondida mine's tailings impoundment in Chile's Atacama Desert, taken from the International Space Station on 9 December 2009: pale grey and tan tailings, a green pond of liquid tailings and a straight retaining dam, set in brown desert. It shows the operation as it was in 2009, not the open pits and not the proposed New Concentrator.",
+      "caption": "Escondida tailings impoundment, 9 Dec 2009 · NASA ISS022-E-8282",
+      "credit": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. Astronaut photograph ISS022-E-8282, taken 9 December 2009 at 20:56:50 GMT by the Expedition 22 crew (Nikon D2Xs, 800 mm), https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS022&roll=E&frame=8282. NASA material, not protected by copyright. Shows the tailings impoundment in 2009, not the open pits or the proposed New Concentrator. Cropped to 4:5 and resized; the bottom 0.6 in is darkened by a gradient so the caption stays legible; no other edits. Provenance: assets/fi002-cover-escondida-iss022-e-8282.jpg.provenance.json."
+    },
+    "style": "stratellar"
+  },
+  "evidence": [
+    {
+      "id": "S01",
+      "url": "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/260818_bhpresultsfortheyearended30june2026_presentation.pdf",
+      "title": "BHP results for the year ended 30 June 2026, presentation",
+      "locator": "slides 19-22, 28, 35-36, 40, 48, 50"
+    },
+    {
+      "id": "S02",
+      "url": "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/260818_bhpresultsfortheyearended30june2026_exchangerelease.pdf",
+      "title": "BHP results for the year ended 30 June 2026, exchange release",
+      "locator": "full release"
+    },
+    {
+      "id": "S03",
+      "url": "https://www.bhp.com/-/media/documents/investors/annual-reports/2026/260818_bhpannualreport2026.pdf",
+      "title": "BHP Annual Report 2026",
+      "locator": "Escondida growth programme and group financial statements, including PDF pp. 22, 30, 36–37, 132, 136 and 163–165"
+    },
+    {
+      "id": "S05",
+      "url": "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/261020_bhpoperationalreviewforthequarterended30september2026-pdf.pdf",
+      "title": "BHP operational review for the quarter ended 30 September 2026",
+      "locator": "PDF pp. 1-2, 5"
+    },
+    {
+      "id": "S07",
+      "url": "https://www.bhp.com/news/articles/03/escondida--bhp-submits-environmental-permit-to-build-a-new-concentrator-plant",
+      "title": "BHP, Escondida environmental permit submission for a new concentrator",
+      "locator": "article"
+    },
+    {
+      "id": "S12",
+      "url": "https://thedocs.worldbank.org/en/doc/2ac43f46629cf90c2ea5b8929a343593-0050012026/original/CMO-October-2026.pdf",
+      "title": "World Bank Commodity Markets Outlook, October 2026",
+      "locator": "Table 1, PDF p. 21"
+    },
+    {
+      "id": "S16",
+      "url": "https://www.goldmansachs.com/insights/goldman-sachs-exchanges/why-oil-prices-are-surging-despite-recovering-supply",
+      "title": "Goldman Sachs Exchanges transcript, 23 October 2026",
+      "locator": "transcript"
+    },
+    {
+      "id": "S17",
+      "url": "https://ambihub.cl/seia/proyecto/2167965265",
+      "title": "Ambi mirror of the Chilean SEIA project index",
+      "locator": "Project 2167965265, indexed 4 November extension request. Held source limitation: substantive official documents unavailable at cutoff."
+    },
+    {
+      "id": "S18",
+      "url": "https://www.financialjuice.com/News/9812752/Goldman-Sachs-Copper---FJElite.aspx?xy=rss",
+      "title": "FinancialJuice report of the Goldman Sachs copper revision, 20 October 2026",
+      "locator": "article"
+    },
+    {
+      "id": "S20",
+      "url": "https://www.brecorder.com/news/40445090/copper-flat-as-china-caution-outweighs-us-stockpiling-goldman-upgrade",
+      "title": "Reuters via Business Recorder, Goldman copper upgrade",
+      "locator": "article"
+    },
+    {
+      "id": "SMPT",
+      "url": "https://stratellar.com/research/fi002/methodology.md",
+      "title": "FI002 published methodology",
+      "locator": "Primary operating exposure, secondary FY2027 proxy, reverse appraisal, scenarios, and funding controls"
+    },
+    {
+      "id": "REPORT",
+      "url": "https://stratellar.com/research/fi002/report.pdf",
+      "title": "FI002 issued research",
+      "locator": "Replacement scope, replacement economics, cost of delay, and investment judgment"
+    },
+    {
+      "id": "THRESH",
+      "url": "https://stratellar.com/research/fi002/threshold-sensitivities.csv",
+      "title": "FI002 published threshold sensitivities",
+      "locator": "Named scenario rows, kt, annual and pv_capex columns"
+    },
+    {
+      "id": "PRICE",
+      "url": "https://stratellar.com/research/fi002/price-sensitivity.csv",
+      "title": "FI002 published price sensitivities",
+      "locator": "Named 2027 price references; EBITDA on the previous Goldman basis"
+    },
+    {
+      "id": "MODEL",
+      "url": "https://stratellar.com/research/fi002/model.xlsx",
+      "title": "FI002 approved workbook",
+      "locator": "04 Operating Sensitivity, 05 Capex, 06 Project Returns and 08 Sensitivities"
+    }
+  ],
+  "slides": [
+    {
+      "label": "Executive judgment",
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "BHP has a case to prepare for replacement",
+        "subtitle": "Escondida at the 5 November 2026 evidence cutoff",
+        "annotation": "Higher copper prices increase potential earnings. Faster construction requires a costed mine plan showing what output and cash flow the replacement would preserve.",
+        "source": "BHP FY2026 results; BHP October review; FI002 methodology; FI002 issued report",
+        "evidence_refs": [
+          "S01",
+          "S05",
+          "SMPT",
+          "REPORT"
+        ],
+        "source_links": [
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "S05",
+            "label": "BHP October review"
+          },
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          },
+          {
+            "id": "REPORT",
+            "label": "FI002 issued report"
+          }
+        ],
+        "layout": "wide",
+        "data": {
+          "unit": "US$m",
+          "dp": 0,
+          "columns": [
+            "Amount"
+          ],
+          "rows": [
+            {
+              "label": "Readiness funding approved",
+              "values": [
+                800
+              ]
+            },
+            {
+              "label": "Project capital midpoint",
+              "values": [
+                5850
+              ]
+            },
+            {
+              "label": "Modeled annual benefit",
+              "values": [
+                839
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "BHP’s October approval covers preparatory work, on a gross project basis."
+            },
+            {
+              "ref": 2,
+              "text": "The August capital estimate is US$5.4–6.3bn gross."
+            },
+            {
+              "ref": 3,
+              "text": "At a 10% nominal discount rate, the model asks what benefit would recover the assumed capital."
+            }
+          ]
+        }
+      },
+      "table_reason": "The amounts represent authorization, estimated project cost, and annual modeled benefit. They are separate measures."
+    },
+    {
+      "label": "Project scope",
+      "pattern": "range-interval",
+      "exhibit": {
+        "title": "BHP’s August capital estimate rose to $5.4–6.3bn",
+        "subtitle": "New Concentrator capital ranges in nominal US$bn. Dots mark range midpoints",
+        "annotation": "BHP plans to replace Los Colorados. As design and scope changed, expected facility output rose to 230–270 ktpa from 220–260 ktpa. The figures describe planned facility output.",
+        "source": "BHP FY2026 results; BHP annual report; BHP March filing notice; FI002 issued report",
+        "evidence_refs": [
+          "S01",
+          "S03",
+          "S07",
+          "REPORT"
+        ],
+        "source_links": [
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "S03",
+            "label": "BHP annual report"
+          },
+          {
+            "id": "S07",
+            "label": "BHP March filing notice"
+          },
+          {
+            "id": "REPORT",
+            "label": "FI002 issued report"
+          }
+        ],
+        "layout": "split",
+        "data": {
+          "unit": "US$bn, nominal",
+          "dp": 2,
+          "axisMax": 7,
+          "items": [
+            {
+              "label": "March project estimate",
+              "low": 4.4,
+              "point": 5.15,
+              "high": 5.9
+            },
+            {
+              "label": "August project estimate",
+              "low": 5.4,
+              "point": 5.85,
+              "high": 6.3,
+              "highlight": true
+            },
+            {
+              "label": "BHP 57.5% share, August",
+              "low": 3.105,
+              "point": 3.36375,
+              "high": 3.6225
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Project milestones",
+      "pattern": "evidence-milestone-strip",
+      "exhibit": {
+        "title": "BHP approved readiness work ahead of sanction",
+        "subtitle": "Project stages at the 5 November 2026 cutoff",
+        "annotation": "BHP targeted a final investment decision in calendar 2027–28 and first production in 2031–32. October’s report states $0.8bn gross readiness approval. The permit was pending, with an extension request indexed on 4 November.",
+        "source": "BHP FY2026 results; BHP annual report; BHP October review; BHP March filing notice; SEIA index mirror",
+        "evidence_refs": [
+          "S01",
+          "S03",
+          "S05",
+          "S07",
+          "S17"
+        ],
+        "source_links": [
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "S03",
+            "label": "BHP annual report"
+          },
+          {
+            "id": "S05",
+            "label": "BHP October review"
+          },
+          {
+            "id": "S07",
+            "label": "BHP March filing notice"
+          },
+          {
+            "id": "S17",
+            "label": "SEIA index mirror"
+          }
+        ],
+        "layout": "wide",
+        "data": {
+          "milestones": [
+            {
+              "label": "Permit filing",
+              "date": "2026-03-17",
+              "state": "announced"
+            },
+            {
+              "label": "Capital estimate",
+              "date": "2026-08-18",
+              "state": "reported"
+            },
+            {
+              "label": "Readiness approval",
+              "date": "2026-10-20",
+              "state": "reported"
+            },
+            {
+              "label": "Extension request",
+              "date": "2026-11-04",
+              "state": "reported"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Replacement economics",
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "At 10%, replacement needs $839m a year",
+        "subtitle": "Model of gross project economics at end-2026, measured against no build",
+        "annotation": "At $10,494/t copper, a $4,000/t assumed net burden, and a 35% tax wedge, the annual benefit corresponds to 199 ktpa of copper-equivalent value.",
+        "source": "FI002 methodology; Threshold data; BHP FY2026 results; BHP annual report",
+        "evidence_refs": [
+          "SMPT",
+          "THRESH",
+          "S01",
+          "S03"
+        ],
+        "source_links": [
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          },
+          {
+            "id": "THRESH",
+            "label": "Threshold data"
+          },
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "S03",
+            "label": "BHP annual report"
+          }
+        ],
+        "layout": "wide",
+        "data": {
+          "unit": "US$m",
+          "dp": 0,
+          "columns": [
+            "Amount"
+          ],
+          "rows": [
+            {
+              "label": "Nominal capital midpoint",
+              "values": [
+                5850
+              ]
+            },
+            {
+              "label": "Present value of capital",
+              "values": [
+                4435.220520207883
+              ]
+            },
+            {
+              "label": "After-tax annual benefit",
+              "values": [
+                839.0102235826778
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "The model assumes five equal year-end payments from 2027 to 2031."
+            },
+            {
+              "ref": 2,
+              "text": "Discount the payments at 10% nominal to the end of 2026."
+            },
+            {
+              "ref": 3,
+              "text": "The base case assumes 20 full benefit years starting in 2032."
+            }
+          ]
+        }
+      },
+      "table_reason": "The appraisal uses distinct financial measures. Exact inputs and calculation steps belong together."
+    },
+    {
+      "label": "Scenario comparison",
+      "pattern": "ranked-bar",
+      "exhibit": {
+        "title": "Shorter, later benefits raise the hurdle to 333 ktpa",
+        "subtitle": "Annual copper-equivalent benefit required for modeled capital recovery",
+        "annotation": "The stress case reaches 416 ktpa with 20% higher capital, $8,500/t copper, and benefits two years later. BHP’s 230–270 ktpa estimate is facility output. The mine-wide benefit depends on what happens without replacement.",
+        "source": "Threshold data; FI002 methodology; BHP FY2026 results",
+        "evidence_refs": [
+          "THRESH",
+          "SMPT",
+          "S01"
+        ],
+        "source_links": [
+          {
+            "id": "THRESH",
+            "label": "Threshold data"
+          },
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          },
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          }
+        ],
+        "layout": "split",
+        "data": {
+          "unit": "ktpa equivalent",
+          "dp": 0,
+          "items": [
+            {
+              "label": "20 years from 2032",
+              "value": 198.76566490611626
+            },
+            {
+              "label": "10 years from 2032",
+              "value": 275.3984331796683
+            },
+            {
+              "label": "10 years from 2034",
+              "value": 333.2321041473987,
+              "highlight": true
+            },
+            {
+              "label": "Combined stress",
+              "value": 416.4932802195037
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Sensitivity",
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "A higher cash burden raises the recovery hurdle",
+        "subtitle": "One input changes at a time from the 199 ktpa base case",
+        "annotation": "At the base copper price, increasing the assumed net burden from $3,000/t to $5,000/t lowers the contribution per tonne. The required benefit rises from 172 to 235 ktpa. The rate cases test discounting separately.",
+        "source": "Threshold data; FI002 methodology",
+        "evidence_refs": [
+          "THRESH",
+          "SMPT"
+        ],
+        "source_links": [
+          {
+            "id": "THRESH",
+            "label": "Threshold data"
+          },
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          }
+        ],
+        "layout": "wide",
+        "data": {
+          "unit": "ktpa equivalent",
+          "dp": 0,
+          "columns": [
+            "Required benefit"
+          ],
+          "rows": [
+            {
+              "label": "$3,000/t burden",
+              "values": [
+                172.24237063064345
+              ]
+            },
+            {
+              "label": "$5,000/t burden",
+              "values": [
+                234.94432012429337
+              ]
+            },
+            {
+              "label": "8% discount rate",
+              "values": [
+                165.62159984917494
+              ]
+            },
+            {
+              "label": "12% discount rate",
+              "values": [
+                235.7437250178712
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 2,
+              "text": "Discount rate and timing stay at the base values."
+            },
+            {
+              "ref": 4,
+              "text": "The rate changes leave copper price, burden, and benefit timing unchanged."
+            }
+          ]
+        }
+      },
+      "table_reason": "Exact one-variable deviations retain distinct input units and show the within-pair comparisons."
+    },
+    {
+      "label": "Copper outlook",
+      "pattern": "ranked-dot",
+      "exhibit": {
+        "title": "Goldman’s revised 2027 average is $15,400/t",
+        "subtitle": "Calendar 2027 price references in US$/t, as available at the cutoff",
+        "annotation": "Public reporting supplies Goldman’s annual-average views. Its public transcript gives $15,600/t at year-end 2027. The forward is a 19 October observation.",
+        "source": "World Bank outlook; FinancialJuice reporting; Reuters reporting; Goldman public transcript; Price data",
+        "evidence_refs": [
+          "S12",
+          "S18",
+          "S20",
+          "S16",
+          "PRICE"
+        ],
+        "source_links": [
+          {
+            "id": "S12",
+            "label": "World Bank outlook"
+          },
+          {
+            "id": "S18",
+            "label": "FinancialJuice reporting"
+          },
+          {
+            "id": "S20",
+            "label": "Reuters reporting"
+          },
+          {
+            "id": "S16",
+            "label": "Goldman public transcript"
+          },
+          {
+            "id": "PRICE",
+            "label": "Price data"
+          }
+        ],
+        "layout": "split",
+        "data": {
+          "unit": "US$/t",
+          "dp": 0,
+          "axisMin": 12000,
+          "axisMax": 16000,
+          "tickStep": 1000,
+          "items": [
+            {
+              "label": "World Bank annual average",
+              "value": 13000.0
+            },
+            {
+              "label": "Goldman previous average",
+              "value": 13800.0
+            },
+            {
+              "label": "Forward, 19 Oct snapshot",
+              "value": 14405.0
+            },
+            {
+              "label": "Goldman revised average",
+              "value": 15400.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Earnings exposure",
+      "pattern": "ranked-bar",
+      "exhibit": {
+        "title": "The $1,600/t revision implies a $2.83bn EBITDA change",
+        "subtitle": "Illustrative difference in BHP underlying copper EBITDA on a fixed FY2026 basis",
+        "annotation": "BHP disclosed about $39m per US cent/lb. Apply the same FY2026 volume and cost exposure to each price difference. The sensitivity excludes equity-accounted investments.",
+        "source": "BHP FY2026 results; FinancialJuice reporting; World Bank outlook; FI002 methodology; Price data",
+        "evidence_refs": [
+          "S01",
+          "S18",
+          "S12",
+          "SMPT",
+          "PRICE"
+        ],
+        "source_links": [
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "S18",
+            "label": "FinancialJuice reporting"
+          },
+          {
+            "id": "S12",
+            "label": "World Bank outlook"
+          },
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          },
+          {
+            "id": "PRICE",
+            "label": "Price data"
+          }
+        ],
+        "layout": "split",
+        "data": {
+          "unit": "US$m",
+          "dp": 0,
+          "items": [
+            {
+              "label": "vs World Bank $13,000/t",
+              "value": 4245.624583199954
+            },
+            {
+              "label": "vs prior Goldman $13,800/t",
+              "value": 2830.4163887999694,
+              "highlight": true
+            },
+            {
+              "label": "vs forward $14,405/t",
+              "value": 1760.165191784981
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Reported results",
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "Copper EBITDA rose to $18.2bn as output slipped",
+        "subtitle": "BHP reported results for fiscal years to 30 June",
+        "annotation": "BHP’s average realized copper price rose from $4.25/lb to $5.74/lb. Higher realized prices help explain why copper earnings can move differently from tonnes.",
+        "source": "BHP FY2026 results; BHP FY2026 release; BHP annual report",
+        "evidence_refs": [
+          "S01",
+          "S02",
+          "S03"
+        ],
+        "source_links": [
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "S02",
+            "label": "BHP FY2026 release"
+          },
+          {
+            "id": "S03",
+            "label": "BHP annual report"
+          }
+        ],
+        "layout": "wide",
+        "data": {
+          "unit": "US$bn unless labelled",
+          "dp": 3,
+          "columns": [
+            "FY2025",
+            "FY2026"
+          ],
+          "rows": [
+            {
+              "label": "Copper revenue",
+              "values": [
+                22.53,
+                29.031
+              ]
+            },
+            {
+              "label": "Copper underlying EBITDA",
+              "values": [
+                12.326,
+                18.187
+              ]
+            },
+            {
+              "label": "Group underlying EBITDA",
+              "values": [
+                25.978,
+                32.947
+              ]
+            },
+            {
+              "label": "Copper production, Mt",
+              "values": [
+                2.017,
+                1.953
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 2,
+              "text": "Copper is 55.2% of group EBITDA by simple division; BHP's stated 54% share excludes Group and unallocated items."
+            },
+            {
+              "ref": 4,
+              "text": "Group copper production on the mixed basis BHP reports."
+            }
+          ]
+        }
+      },
+      "table_reason": "The titles and exact period-comparable values show earnings mix and production without a mixed-axis chart."
+    },
+    {
+      "label": "Funding",
+      "pattern": "waterfall",
+      "exhibit": {
+        "title": "FY2026 free cash flow left $656m after distributions",
+        "subtitle": "Historical group cash flow in US$m, before other financing",
+        "annotation": "Cash after distributions is one historical subtotal. The $4.3bn Antamina silver-streaming receipt sits in financing. Future project funding also depends on earnings, balance-sheet capacity, and competing commitments.",
+        "source": "BHP annual report; BHP FY2026 results; FI002 methodology",
+        "evidence_refs": [
+          "S03",
+          "S01",
+          "SMPT"
+        ],
+        "source_links": [
+          {
+            "id": "S03",
+            "label": "BHP annual report"
+          },
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          }
+        ],
+        "layout": "split",
+        "data": {
+          "unit": "US$m",
+          "dp": 0,
+          "start": {
+            "label": "Free cash flow",
+            "value": 9767
+          },
+          "steps": [
+            {
+              "label": "Cash dividends",
+              "delta": -6756
+            },
+            {
+              "label": "Minority distributions",
+              "delta": -2355
+            }
+          ],
+          "end": {
+            "label": "Before other financing",
+            "value": 656
+          }
+        }
+      }
+    },
+    {
+      "label": "Investment decision",
+      "pattern": "condition-tree",
+      "exhibit": {
+        "title": "Accelerating construction needs a costed mine plan",
+        "subtitle": "Options at the evidence cutoff, with funded readiness as the supported course",
+        "annotation": "Compare annual payable copper, alternative processing, sustaining costs, and closure with and without the replacement. Pair those paths with the capital and tax schedule.",
+        "source": "FI002 issued report; BHP FY2026 results; BHP October review; BHP annual report",
+        "evidence_refs": [
+          "REPORT",
+          "S01",
+          "S05",
+          "S03"
+        ],
+        "source_links": [
+          {
+            "id": "REPORT",
+            "label": "FI002 issued report"
+          },
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          },
+          {
+            "id": "S05",
+            "label": "BHP October review"
+          },
+          {
+            "id": "S03",
+            "label": "BHP annual report"
+          }
+        ],
+        "layout": "wide",
+        "data": {
+          "highlightOutcomeId": "ready",
+          "form": "rows",
+          "nodes": [
+            {
+              "id": "condition",
+              "label": "Does faster construction preserve enough value?",
+              "kind": "condition",
+              "branches": [
+                {
+                  "label": "Costed and viable",
+                  "to": "accelerate"
+                },
+                {
+                  "label": "Evidence pending",
+                  "to": "next"
+                }
+              ]
+            },
+            {
+              "id": "accelerate",
+              "label": "Consider faster construction",
+              "kind": "outcome",
+              "note": "Avoided loss exceeds the premium and added risk. Confirm permits, safe interfaces, and supplier availability."
+            },
+            {
+              "id": "next",
+              "label": "Can alternative circuits protect output?",
+              "kind": "condition",
+              "branches": [
+                {
+                  "label": "At lower cost",
+                  "to": "stage"
+                },
+                {
+                  "label": "Unresolved",
+                  "to": "scope"
+                }
+              ]
+            },
+            {
+              "id": "stage",
+              "label": "Stage, re-scope, or defer",
+              "kind": "outcome",
+              "note": "An alternative circuit or material redesign risk can change the scope and return."
+            },
+            {
+              "id": "scope",
+              "label": "Would early work protect the schedule?",
+              "kind": "condition",
+              "branches": [
+                {
+                  "label": "Benefit covers cost",
+                  "to": "prep"
+                },
+                {
+                  "label": "Evidence pending",
+                  "to": "ready"
+                }
+              ]
+            },
+            {
+              "id": "prep",
+              "label": "Advance selected preparation",
+              "kind": "outcome",
+              "note": "Use a bounded commitment where engineering or long-lead work can prevent a costed delay."
+            },
+            {
+              "id": "ready",
+              "label": "Maintain funded readiness",
+              "kind": "outcome",
+              "note": "Continue preparatory work that narrows scope or protects a feasible schedule before construction."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "Appendix · Exposure checks",
+      "pattern": "waterfall",
+      "exhibit": {
+        "title": "An FY2027 volume check gives a $2.27bn illustration",
+        "subtitle": "Secondary exposure calculation using the same $1,600/t copper change",
+        "annotation": "Guidance midpoints total 1.575 Mt. Apply a 95% payable factor and 5% price-linked leakage. The volume scope and year differ from the fixed FY2026 comparison.",
+        "source": "BHP October review; FI002 methodology; FI002 workbook",
+        "evidence_refs": [
+          "S05",
+          "SMPT",
+          "MODEL"
+        ],
+        "source_links": [
+          {
+            "id": "S05",
+            "label": "BHP October review"
+          },
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          },
+          {
+            "id": "MODEL",
+            "label": "FI002 workbook"
+          }
+        ],
+        "layout": "split",
+        "data": {
+          "unit": "US$m",
+          "dp": 1,
+          "start": {
+            "label": "Gross price exposure",
+            "value": 2394
+          },
+          "steps": [
+            {
+              "label": "Assumed leakage",
+              "delta": -119.7
+            }
+          ],
+          "end": {
+            "label": "EBITDA proxy",
+            "value": 2274.2999999999997
+          }
+        }
+      }
+    },
+    {
+      "label": "Appendix · Model assumptions",
+      "pattern": "exhibit-with-interpretation",
+      "exhibit": {
+        "title": "The appraisal uses flat nominal cash flows",
+        "subtitle": "FI002 base case inputs and timing conventions",
+        "annotation": "BHP’s separate 16–18% project return uses its own operating assumptions. The annual cash-flow detail required to reproduce that figure was unavailable.",
+        "source": "FI002 methodology; FI002 workbook; BHP FY2026 results",
+        "evidence_refs": [
+          "SMPT",
+          "MODEL",
+          "S01"
+        ],
+        "source_links": [
+          {
+            "id": "SMPT",
+            "label": "FI002 methodology"
+          },
+          {
+            "id": "MODEL",
+            "label": "FI002 workbook"
+          },
+          {
+            "id": "S01",
+            "label": "BHP FY2026 results"
+          }
+        ],
+        "layout": "wide",
+        "data": {
+          "unit": "US$/t and % as shown",
+          "dp": 0,
+          "columns": [
+            "Base case"
+          ],
+          "rows": [
+            {
+              "label": "Copper price, US$/t",
+              "values": [
+                10494
+              ]
+            },
+            {
+              "label": "Net cash burden, US$/t",
+              "values": [
+                4000
+              ]
+            },
+            {
+              "label": "Tax wedge, %",
+              "values": [
+                35
+              ]
+            },
+            {
+              "label": "Discount rate, %",
+              "values": [
+                10
+              ]
+            }
+          ],
+          "notes": [
+            {
+              "ref": 1,
+              "text": "BHP’s $4.76/lb planning price, converted to US$/t."
+            },
+            {
+              "ref": 2,
+              "text": "Assumed all-in net burden. BHP reports C1 operating costs on a separate basis."
+            },
+            {
+              "ref": 4,
+              "text": "Five year-end draws from 2027 to 2031. Twenty full benefit years from 2032, with zero ramp-up and terminal value in the model."
+            }
+          ]
+        }
+      },
+      "table_reason": "Exact input units and conventions are needed to reproduce the model. Chart lengths would compare incompatible units."
+    }
+  ],
+  "lineage": {
+    "version": 1,
+    "research_cutoff": "2026-11-05",
+    "sources": [
+      {
+        "id": "S01",
+        "published_at": "2026-08-18"
+      },
+      {
+        "id": "S02",
+        "published_at": "2026-08-18"
+      },
+      {
+        "id": "S03",
+        "published_at": "2026-08-18"
+      },
+      {
+        "id": "S05",
+        "published_at": "2026-10-20"
+      },
+      {
+        "id": "S07",
+        "published_at": "2026-03-17"
+      },
+      {
+        "id": "S16",
+        "published_at": "2026-10-23"
+      },
+      {
+        "id": "S18",
+        "published_at": "2026-10-20"
+      }
+    ],
+    "models": [
+      {
+        "id": "Threshold",
+        "file": "output/SMPT_FI002_Threshold_Sensitivities.csv",
+        "sha256": "f5fcbf8f59eda2478019e5aed86cdf7ca26789f12c9cf9072ce5e6d28f4b8149",
+        "as_of": "2026-11-05",
+        "outputs": [
+          {
+            "id": "PV-capex",
+            "locator": "20 years from 2032 / pv_capex",
+            "value": "4435.220520207883",
+            "unit": "US$m",
+            "basis": "Gross FI002 base case · nominal",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Annual-benefit",
+            "locator": "20 years from 2032 / annual",
+            "value": "839.0102235826778",
+            "unit": "US$m",
+            "basis": "Gross FI002 base case · nominal",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Base",
+            "locator": "20 years from 2032 / kt",
+            "value": "198.76566490611626",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Short",
+            "locator": "10 years from 2032 / kt",
+            "value": "275.3984331796683",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Short-late",
+            "locator": "10 years from 2034 / kt",
+            "value": "333.2321041473987",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Stress",
+            "locator": "Combined stress / kt",
+            "value": "416.4932802195037",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Low-burden",
+            "locator": "$3,000/t burden / kt",
+            "value": "172.24237063064345",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "High-burden",
+            "locator": "$5,000/t burden / kt",
+            "value": "234.94432012429337",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Low-rate",
+            "locator": "8% discount rate / kt",
+            "value": "165.62159984917494",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "High-rate",
+            "locator": "12% discount rate / kt",
+            "value": "235.7437250178712",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          }
+        ]
+      },
+      {
+        "id": "Prices",
+        "file": "output/SMPT_FI002_Price_Sensitivity.csv",
+        "sha256": "a69fd7942b8abb24a1e72d9d6686de8cf5ceba4722ac3240e0d1e3f3017a332c",
+        "as_of": "2026-11-05",
+        "outputs": [
+          {
+            "id": "Fwd-gap",
+            "locator": "04 Operating Sensitivity, revised and dated forward rows, or corresponding published price CSV rows",
+            "value": "1760.165191784981",
+            "unit": "US$m",
+            "basis": "FY2026-static underlying copper EBITDA differential",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          }
+        ]
+      },
+      {
+        "id": "Workbook",
+        "file": "output/SMPT_FI002_BHP_Copper_Model.xlsx",
+        "sha256": "84f4348a54d9e79f19dccc14338ebea7277c066a109f3bb248f02891a8e5afa1",
+        "as_of": "2026-11-05",
+        "outputs": [
+          {
+            "id": "WB-gap",
+            "locator": "04 Operating Sensitivity!D46",
+            "value": "4245.624583199954",
+            "unit": "US$m",
+            "basis": "FY2026-static underlying copper EBITDA differential",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "GS-gap",
+            "locator": "04 Operating Sensitivity!D45",
+            "value": "2830.4163887999694",
+            "unit": "US$m",
+            "basis": "FY2026-static underlying copper EBITDA differential",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          },
+          {
+            "id": "Volume-proxy",
+            "locator": "04 Operating Sensitivity!D28",
+            "value": "2274.2999999999997",
+            "unit": "US$m",
+            "basis": "FY2027-scale illustrative copper EBITDA change",
+            "status": "modeled",
+            "as_of": "2026-11-05"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "FI002-S02",
+        "text": "BHP has a case to prepare for replacement",
+        "evidence_class": "judgment",
+        "evidence_refs": [
+          "S01",
+          "S05",
+          "SMPT",
+          "REPORT"
+        ]
+      },
+      {
+        "id": "FI002-S03",
+        "text": "BHP’s August capital estimate rose to $5.4–6.3bn",
+        "evidence_class": "reported",
+        "evidence_refs": [
+          "S01",
+          "S03",
+          "S07",
+          "REPORT"
+        ]
+      },
+      {
+        "id": "FI002-S04",
+        "text": "BHP approved readiness work ahead of sanction",
+        "evidence_class": "reported",
+        "evidence_refs": [
+          "S01",
+          "S03",
+          "S05",
+          "S07",
+          "S17"
+        ]
+      },
+      {
+        "id": "FI002-S05",
+        "text": "At 10%, replacement needs $839m a year",
+        "evidence_class": "modeled",
+        "evidence_refs": [
+          "SMPT",
+          "THRESH",
+          "S01",
+          "S03"
+        ],
+        "model_output_refs": [
+          "Threshold/PV-capex",
+          "Threshold/Annual-benefit"
+        ]
+      },
+      {
+        "id": "FI002-S06",
+        "text": "Shorter, later benefits raise the hurdle to 333 ktpa",
+        "evidence_class": "modeled",
+        "evidence_refs": [
+          "THRESH",
+          "SMPT",
+          "S01"
+        ],
+        "model_output_refs": [
+          "Threshold/Base",
+          "Threshold/Short",
+          "Threshold/Short-late",
+          "Threshold/Stress"
+        ]
+      },
+      {
+        "id": "FI002-S07",
+        "text": "A higher cash burden raises the recovery hurdle",
+        "evidence_class": "modeled",
+        "evidence_refs": [
+          "THRESH",
+          "SMPT"
+        ],
+        "model_output_refs": [
+          "Threshold/Low-burden",
+          "Threshold/High-burden",
+          "Threshold/Low-rate",
+          "Threshold/High-rate"
+        ]
+      },
+      {
+        "id": "FI002-S08",
+        "text": "Goldman’s revised 2027 average is $15,400/t",
+        "evidence_class": "reported",
+        "evidence_refs": [
+          "S12",
+          "S18",
+          "S20",
+          "S16",
+          "PRICE"
+        ]
+      },
+      {
+        "id": "FI002-S09",
+        "text": "The $1,600/t revision implies a $2.83bn EBITDA change",
+        "evidence_class": "derived",
+        "evidence_refs": [
+          "S01",
+          "S18",
+          "S12",
+          "SMPT",
+          "PRICE"
+        ],
+        "model_output_refs": [
+          "Workbook/WB-gap",
+          "Workbook/GS-gap",
+          "Prices/Fwd-gap"
+        ]
+      },
+      {
+        "id": "FI002-S10",
+        "text": "Copper EBITDA rose to $18.2bn as output slipped",
+        "evidence_class": "reported",
+        "evidence_refs": [
+          "S01",
+          "S02",
+          "S03"
+        ]
+      },
+      {
+        "id": "FI002-S11",
+        "text": "FY2026 free cash flow left $656m after distributions",
+        "evidence_class": "reported",
+        "evidence_refs": [
+          "S03",
+          "S01",
+          "SMPT"
+        ]
+      },
+      {
+        "id": "FI002-S12",
+        "text": "Accelerating construction needs a costed mine plan",
+        "evidence_class": "judgment",
+        "evidence_refs": [
+          "REPORT",
+          "S01",
+          "S05",
+          "S03"
+        ]
+      },
+      {
+        "id": "FI002-S13",
+        "text": "An FY2027 volume check gives a $2.27bn illustration",
+        "evidence_class": "modeled",
+        "evidence_refs": [
+          "S05",
+          "SMPT",
+          "MODEL"
+        ],
+        "model_output_refs": [
+          "Workbook/Volume-proxy"
+        ]
+      },
+      {
+        "id": "FI002-S14",
+        "text": "The appraisal uses flat nominal cash flows",
+        "evidence_class": "judgment",
+        "evidence_refs": [
+          "SMPT",
+          "MODEL",
+          "S01"
+        ]
+      }
+    ],
+    "slides": [
+      {
+        "slide": 2,
+        "claim_ids": [
+          "FI002-S02"
+        ],
+        "figures": [],
+        "relations": []
+      },
+      {
+        "slide": 3,
+        "claim_ids": [
+          "FI002-S03"
+        ],
+        "figures": [],
+        "relations": []
+      },
+      {
+        "slide": 4,
+        "claim_ids": [
+          "FI002-S04"
+        ],
+        "figures": [],
+        "relations": []
+      },
+      {
+        "slide": 5,
+        "claim_ids": [
+          "FI002-S05"
+        ],
+        "figures": [
+          {
+            "value": "4435.220520207883",
+            "unit": "US$m",
+            "basis": "Gross FI002 base case · nominal",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F05-PV-capex",
+            "data_pointer": "/rows/1/values/0",
+            "evidence_refs": [
+              "SMPT",
+              "THRESH",
+              "S01",
+              "S03"
+            ],
+            "model_output_ref": "Threshold/PV-capex"
+          },
+          {
+            "value": "839.0102235826778",
+            "unit": "US$m",
+            "basis": "Gross FI002 base case · nominal",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F05-Annual-benefit",
+            "data_pointer": "/rows/2/values/0",
+            "evidence_refs": [
+              "SMPT",
+              "THRESH",
+              "S01",
+              "S03"
+            ],
+            "model_output_ref": "Threshold/Annual-benefit"
+          }
+        ],
+        "relations": []
+      },
+      {
+        "slide": 6,
+        "claim_ids": [
+          "FI002-S06"
+        ],
+        "figures": [
+          {
+            "value": "198.76566490611626",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F06-Base",
+            "data_pointer": "/items/0/value",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT",
+              "S01"
+            ],
+            "model_output_ref": "Threshold/Base"
+          },
+          {
+            "value": "275.3984331796683",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F06-Short",
+            "data_pointer": "/items/1/value",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT",
+              "S01"
+            ],
+            "model_output_ref": "Threshold/Short"
+          },
+          {
+            "value": "333.2321041473987",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F06-Short-late",
+            "data_pointer": "/items/2/value",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT",
+              "S01"
+            ],
+            "model_output_ref": "Threshold/Short-late"
+          },
+          {
+            "value": "416.4932802195037",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F06-Stress",
+            "data_pointer": "/items/3/value",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT",
+              "S01"
+            ],
+            "model_output_ref": "Threshold/Stress"
+          }
+        ],
+        "relations": [
+          {
+            "kind": "compare",
+            "figure_ids": [
+              "F06-Base",
+              "F06-Short",
+              "F06-Short-late",
+              "F06-Stress"
+            ]
+          }
+        ]
+      },
+      {
+        "slide": 7,
+        "claim_ids": [
+          "FI002-S07"
+        ],
+        "figures": [
+          {
+            "value": "172.24237063064345",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F07-Low-burden",
+            "data_pointer": "/rows/0/values/0",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT"
+            ],
+            "model_output_ref": "Threshold/Low-burden"
+          },
+          {
+            "value": "234.94432012429337",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F07-High-burden",
+            "data_pointer": "/rows/1/values/0",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT"
+            ],
+            "model_output_ref": "Threshold/High-burden"
+          },
+          {
+            "value": "165.62159984917494",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F07-Low-rate",
+            "data_pointer": "/rows/2/values/0",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT"
+            ],
+            "model_output_ref": "Threshold/Low-rate"
+          },
+          {
+            "value": "235.7437250178712",
+            "unit": "ktpa equivalent",
+            "basis": "Gross FI002 replacement versus no-build, capital-recovery hurdle",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F07-High-rate",
+            "data_pointer": "/rows/3/values/0",
+            "evidence_refs": [
+              "THRESH",
+              "SMPT"
+            ],
+            "model_output_ref": "Threshold/High-rate"
+          }
+        ],
+        "relations": []
+      },
+      {
+        "slide": 8,
+        "claim_ids": [
+          "FI002-S08"
+        ],
+        "figures": [],
+        "relations": []
+      },
+      {
+        "slide": 9,
+        "claim_ids": [
+          "FI002-S09"
+        ],
+        "figures": [
+          {
+            "value": "4245.624583199954",
+            "unit": "US$m",
+            "basis": "FY2026-static underlying copper EBITDA differential",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F09-WB-gap",
+            "data_pointer": "/items/0/value",
+            "evidence_refs": [
+              "S01",
+              "S18",
+              "S12",
+              "SMPT",
+              "PRICE"
+            ],
+            "model_output_ref": "Workbook/WB-gap"
+          },
+          {
+            "value": "2830.4163887999694",
+            "unit": "US$m",
+            "basis": "FY2026-static underlying copper EBITDA differential",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F09-GS-gap",
+            "data_pointer": "/items/1/value",
+            "evidence_refs": [
+              "S01",
+              "S18",
+              "S12",
+              "SMPT",
+              "PRICE"
+            ],
+            "model_output_ref": "Workbook/GS-gap"
+          },
+          {
+            "value": "1760.165191784981",
+            "unit": "US$m",
+            "basis": "FY2026-static underlying copper EBITDA differential",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F09-Fwd-gap",
+            "data_pointer": "/items/2/value",
+            "evidence_refs": [
+              "S01",
+              "S18",
+              "S12",
+              "SMPT",
+              "PRICE"
+            ],
+            "model_output_ref": "Prices/Fwd-gap"
+          }
+        ],
+        "relations": []
+      },
+      {
+        "slide": 10,
+        "claim_ids": [
+          "FI002-S10"
+        ],
+        "figures": [],
+        "relations": []
+      },
+      {
+        "slide": 11,
+        "claim_ids": [
+          "FI002-S11"
+        ],
+        "figures": [],
+        "relations": []
+      },
+      {
+        "slide": 12,
+        "claim_ids": [
+          "FI002-S12"
+        ],
+        "figures": [],
+        "relations": []
+      },
+      {
+        "slide": 13,
+        "claim_ids": [
+          "FI002-S13"
+        ],
+        "figures": [
+          {
+            "value": "2274.2999999999997",
+            "unit": "US$m",
+            "basis": "FY2027-scale illustrative copper EBITDA change",
+            "status": "modeled",
+            "as_of": "2026-11-05",
+            "id": "F13-Volume-proxy",
+            "data_pointer": "/end/value",
+            "evidence_refs": [
+              "S05",
+              "SMPT",
+              "MODEL"
+            ],
+            "model_output_ref": "Workbook/Volume-proxy"
+          }
+        ],
+        "relations": []
+      },
+      {
+        "slide": 14,
+        "claim_ids": [
+          "FI002-S14"
+        ],
+        "figures": [],
+        "relations": []
+      }
+    ]
+  },
+  "qc_record": "FI002_EXECUTIVE_DECK_REVIEW.md"
+}

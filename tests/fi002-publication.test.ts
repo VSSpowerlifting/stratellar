@@ -3,16 +3,17 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import JSZip from "jszip";
 import { fi002, fi002Downloads, fi002Screens } from "../lib/fi002";
 import { buildSearchIndex, searchDocs } from "../lib/search";
 const root = "public/research/fi002/";
+const originalManifestFile = "publication-manifest.json";
+const currentPackageFile = "research-package-v2.zip";
 const sha = (p: string) =>
   createHash("sha256").update(readFileSync(p)).digest("hex");
 
-test("FI002 public manifest verifies every distributed file, including reader downloads", () => {
-  const manifest = JSON.parse(
-    readFileSync(root + "publication-manifest.json", "utf8"),
-  );
+function verifyManifest(file: string) {
+  const manifest = JSON.parse(readFileSync(root + file, "utf8"));
   assert.equal(
     manifest.approvedResearchCommit,
     "1c4288916abe8fa1df9f906c87a4278647e6adcb",
@@ -25,30 +26,39 @@ test("FI002 public manifest verifies every distributed file, including reader do
     assert.equal(sha(root + file), data.sha256, file);
     assert.equal(statSync(root + file).size, data.bytes, file);
   }
+  return manifest.files as Record<string, { sha256: string; bytes: number }>;
+}
+
+test("FI002 manifests verify both editions and the current bundle matches the downloads", async () => {
+  const original = verifyManifest(originalManifestFile);
+  const current = verifyManifest(fi002.checksums);
+  const currentMembers = Object.keys(current);
   for (const d of fi002Downloads)
-    assert.ok(
-      d.file === "research-package.zip" || manifest.files[d.file],
-      d.file,
-    );
+    assert.ok(d.file === currentPackageFile || current[d.file], d.file);
+  assert.deepEqual(
+    currentMembers.sort(),
+    Object.keys(original).map((file) => file.replace(/^executive-slides\./, "executive-slides-v2.")).sort(),
+  );
   const files = readdirSync(root, { recursive: true }).filter((p) =>
     statSync(root + p).isFile(),
   );
   assert.deepEqual(
     files.sort(),
-    [
-      ...Object.keys(manifest.files),
-      "publication-manifest.json",
+    [...new Set([
+      ...Object.keys(original),
+      ...currentMembers,
+      originalManifestFile,
+      fi002.checksums,
       "research-package.zip",
-    ].sort(),
+      currentPackageFile,
+    ])].sort(),
   );
-  assert.ok(
-    files.every(
-      (p) =>
-        !p.includes("audit") &&
-        !p.includes("build/") &&
-        !p.includes("delivery"),
-    ),
-  );
+  const archive = await JSZip.loadAsync(readFileSync(root + currentPackageFile), { checkCRC32: true });
+  const packagedNames = [...currentMembers, fi002.checksums].sort();
+  assert.deepEqual(Object.keys(archive.files).sort(), packagedNames);
+  for (const name of packagedNames) {
+    assert.deepEqual(await archive.file(name)?.async("nodebuffer"), readFileSync(root + name), name);
+  }
 });
 
 test("approved model, brief, evidence and four calculation datasets are byte-identical", () => {
@@ -71,7 +81,7 @@ test("approved model, brief, evidence and four calculation datasets are byte-ide
     );
 });
 
-test("published executive slides are byte-identical to author-approved RC5", () => {
+test("previous executive slides are byte-identical to author-approved RC5", () => {
   const accepted = "docs/research/fi002-bhp-copper/output/review/release-candidate-5/";
   assert.equal(
     sha(root + "executive-slides.pdf"),

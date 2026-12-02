@@ -8,6 +8,7 @@ export const fi002 = {
   description:
     "A look at what Goldman Sachs’ 2027 copper forecast means for BHP’s earnings sensitivity and the proposed Escondida replacement concentrator.",
   assets: "/research/fi002",
+  checksums: "publication-manifest-v2.json",
 } as const;
 
 /** Precomputed approved screens, not a new valuation or a live forecast. */
@@ -101,12 +102,12 @@ export const fi002Downloads = [
     detail: "Editable Excel · 11 tabs · six scenarios · independent copy",
   },
   {
-    file: "executive-slides.pdf",
+    file: "executive-slides-v2.pdf",
     title: "Executive presentation",
-    detail: "11-slide PDF · findings and decision framework",
+    detail: "14-slide PDF · replacement economics and BHP’s decision",
   },
   {
-    file: "executive-slides.pptx",
+    file: "executive-slides-v2.pptx",
     title: "Editable presentation",
     detail: "PowerPoint · native charts and tables",
   },
@@ -131,7 +132,7 @@ export const fi002Downloads = [
     detail: "CSV · traceability for the principal claims",
   },
   {
-    file: "research-package.zip",
+    file: "research-package-v2.zip",
     title: "Complete public research package",
     detail: "ZIP · report, model, slides, evidence and calculation CSVs",
   },

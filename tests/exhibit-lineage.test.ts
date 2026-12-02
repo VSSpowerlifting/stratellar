@@ -98,6 +98,28 @@ test("lineage is opt-in: a legacy research spec still parses without added metad
   const parsed = parseResearchDeck(base, "legacy-test");
   assert.equal(parsed.lineage, undefined);
   assert.equal(parsed.slides.length, 1);
+  assert.equal(parsed.slides[0].fixture.sourceLinks, undefined);
+});
+
+test("research footer links resolve to the URL of slide-local evidence", () => {
+  const fixture = loadFixture("dumbbell");
+  const linked = {
+    classification: "research",
+    title: "Research with linked sources",
+    evidence: [
+      { id: "E1", url: "https://example.com/1", title: "Original document", locator: "Table 1" },
+      { id: "E2", url: "https://example.com/2", title: "Other source", locator: "Table 2" },
+    ],
+    slides: [{ pattern: "dumbbell", exhibit: {
+      title: fixture.title, subtitle: fixture.subtitle, annotation: fixture.annotation,
+      source: "Original document, Table 1", evidence_refs: ["E1"], data: fixture.data,
+      source_links: [{ id: "E1", label: "Table 1" }],
+    } }],
+  };
+  const parsed = parseResearchDeck(linked, "source-links-test");
+  assert.deepEqual(parsed.slides[0].fixture.sourceLinks, [{ label: "Table 1", url: "https://example.com/1" }]);
+  linked.slides[0].exhibit.source_links[0].id = "E2";
+  assert.throws(() => parseResearchDeck(linked, "source-links-test"), /source link must cite slide evidence/);
 });
 
 test("version and shape are strict; unknown keys cannot bypass validation", () => {

@@ -170,17 +170,20 @@ Keep the spec and outputs outside this synthetic exhibit-system directory. Outpu
 
 The input object requires `classification: "research"`, a title, optional `cover_lines` or `cover` (below), an `evidence` array and `slides`. Each evidence entry requires a unique `id`, an HTTP(S) `url`, document `title` and source `locator` (page, section, table or model cell). Each slide names a registered `pattern`, a `label`, optional `table_reason` and an `exhibit` containing `title`, `subtitle`, `annotation`, `source`, nonempty `evidence_refs`, renderer `data`, optional `layout` and optional `visual_text`. References must resolve to evidence entries. All renderer parsing and integrity checks run before writing. Composition HOLDs, including the 20-slide research ceiling counting the generated cover, block generation. REVIEW findings are recorded for human adjudication.
 
-Evidence references and full source metadata are retained in the manifest and speaker notes. This checks traceability and data contracts; it does **not** establish source authenticity, legal effect, analytical validity or human approval. The generated manifest records hashes of the input and PPTX, composition findings, `pending-human-review` gates and `not-granted` publication authorization. Research structural verification checks the PPTX hash, evidence-reference presence and draft labels.
+Evidence references and full source metadata are retained in the manifest and speaker notes. To give the reader direct document links, add `exhibit.source_links`, for example `[{ "id": "S01", "label": "BHP FY2026 results" }]`. Each ID must be in that slide's `evidence_refs`. The renderer uses the URL in the evidence register and displays the labels as editable PowerPoint hyperlinks. Keep labels short and check wrapping and the links in the PDF export. Specs without this field keep their source text footer.
+
+These checks validate traceability and data contracts. Source authenticity, legal effect, analytical validity, and human approval require their own review. The manifest records hashes of the input and PPTX, composition findings, `pending-human-review` gates, and `not-granted` publication authorization. Research structural verification checks the PPTX hash, evidence-reference presence, and draft labels.
 
 `qc_record` in the spec or `--qc-record <file>` attaches technical QC metadata only. A relative spec path resolves beside the spec. Its contents never confer authority: **every research slide and cover retains `DRAFT · REVIEW GATES PENDING`, even if a QC file claims approval**. Publication still requires the controlling evidence/model review and explicit human gates A–E in a separate publication workflow. This tool has no release mode.
 
 ### Cover pattern: `cover_hero_split`
 
-A research spec may replace `cover_lines` with a `cover` block (giving both is an error). The cover is a graphite field. The left 6 inches hold the title, subtitle, a one-sentence thesis, an optional key-figure callout, the draft notice and a footer. The right side is a full-height hero image under a graphite overlay at 45% transparency, so the artwork sits back and the text keeps its contrast. Every element is a named native text box or shape except the image, which is the only raster the verifier accepts.
+A research spec may replace `cover_lines` with a `cover` block (giving both is an error). The title, subtitle, one-sentence thesis, optional callout, draft notice, and footer sit on the plaster field. The right side carries a full-height image. With the optional `"style": "stratellar"`, the official lockup sits above a two-line title, and the image is shown at full strength with a high-contrast caption band when a caption is supplied. The default cover continues to use the existing graphite overlay. The typography and chart evidence remain native PowerPoint objects.
 
 ```jsonc
 "cover": {
   "pattern": "cover_hero_split",
+  "style": "stratellar",               // optional, use a short two-line title
   "title_lines": ["…", "…"],            // must join with spaces to the deck title
   "subtitle_lines": ["…"],
   "thesis": "One sentence, qualifiers kept.",

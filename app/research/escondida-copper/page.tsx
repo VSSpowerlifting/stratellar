@@ -380,10 +380,19 @@ export default function EscondidaCopper() {
                 Editable Markdown narrative
               </a>{" "}
               ·{" "}
-              <a href={`${fi002.assets}/publication-manifest.json`}>
+              <a href={`${fi002.assets}/${fi002.checksums}`}>
                 File checksums
               </a>
               .
+            </p>
+            <p className="fi-note">
+              <a href={`${fi002.assets}/executive-slides.pdf`} download>
+                Previous 11-slide edition (PDF)
+              </a>
+              {" · "}
+              <a href={`${fi002.assets}/executive-slides.pptx`} download>
+                Previous PowerPoint edition
+              </a>.
             </p>
           </section>
           <section id="research-record" className="fi-section fi-record">

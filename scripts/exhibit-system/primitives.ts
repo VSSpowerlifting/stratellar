@@ -339,7 +339,13 @@ export function drawFrame(h: RenderHelpers, spec: FrameSpec): void {
     x: LEFT + W / 2 - 0.006, y: RULE_TOP - 0.05, w: 0.012, h: 0.112,
     fill: { color: C.borderStrong }, line: { color: C.borderStrong, width: 0 },
   });
-  h.text("source-footer", "frame", synthetic ? `Source: ${f.source} · ${SYNTHETIC_NOTICE}` : `Source: ${f.source}`, {
+  const footer = f.sourceLinks?.length
+    ? [{ text: "Sources: " }, ...f.sourceLinks.flatMap(({ label, url }, i) => [
+        ...(i ? [{ text: "  ·  " }] : []),
+        { text: label, options: { hyperlink: { url }, color: C.accent } },
+      ])]
+    : synthetic ? `Source: ${f.source} · ${SYNTHETIC_NOTICE}` : `Source: ${f.source}`;
+  h.text("source-footer", "frame", footer, {
     x: LEFT, y: RULE_BOTTOM + 0.08, w: W, h: 0.36, fontSize: TYPE.footnote, color: C.faint, valign: "top",
   });
 
