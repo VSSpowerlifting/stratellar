@@ -151,8 +151,19 @@ export default function Home() {
         />
       </noscript>
 
-      <section aria-labelledby="home-heading" data-zone="settle" className="home-masthead">
-        <div className="home-hero settle">
+      <section aria-labelledby="home-heading" className="home-masthead">
+        <picture aria-hidden="true" className="home-masthead-image">
+          <source
+            media="(max-width: 47.99rem), (max-aspect-ratio: 5/4)"
+            srcSet="/home/hall-portrait.webp"
+            width={800}
+            height={900}
+          />
+          {/* The source files already supply the two responsive crops. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/home/hall-wide.webp" width={1920} height={1080} alt="" decoding="async" fetchPriority="high" />
+        </picture>
+        <div className="home-feature-wrap home-hero settle">
           <h1 id="home-heading" className="home-display" aria-label="Intelligence for the world’s strategic materials.">
             <RotatingHeroWord />{" "}for the world’s <br className="hidden lg:inline" />
             strategic materials.
@@ -170,8 +181,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="home-capabilities" aria-label="Capabilities" data-zone="seam" className="home-band" tabIndex={-1}>
-        <div className="home-wrap">
+      <section id="home-capabilities" aria-label="Capabilities" className="home-band" tabIndex={-1}>
+        <div className="home-feature-wrap">
           <p className="home-band-tagline">{site.tagline}</p>
           <CapabilityTriptych />
         </div>
@@ -181,7 +192,7 @@ export default function Home() {
       <div className="home-sheet home-sheet-a">
       {/* One piece of evidence per capability: a record, a published finding, an illustrative decision analysis. */}
       <section id="capabilities" aria-labelledby="capabilities-heading" className="scroll-mt-20">
-        <Container width="wide" className="py-16 sm:py-24">
+        <div className="home-feature-wrap home-evidence">
           <div className="home-head">
             <h2 id="capabilities-heading" className="home-h2">One example from each</h2>
             <p className="home-intro">
@@ -274,7 +285,7 @@ export default function Home() {
               ))}
             </ul>
           </ScrollReveal>
-        </Container>
+        </div>
       </section>
 
       <FeaturedCase />
@@ -492,7 +503,7 @@ export default function Home() {
       </div>
 
       {/* Second cut-out: one invitation and the three reasons people write. The footer continues on the ground. */}
-      <section aria-labelledby="contact-heading" data-zone="fault" className="home-close">
+      <section aria-labelledby="contact-heading" className="home-close">
         <div className="home-close-inner">
           <h2 id="contact-heading" className="home-close-title">Bring a question</h2>
           <p className="home-close-lede">

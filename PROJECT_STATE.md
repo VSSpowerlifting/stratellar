@@ -1,3 +1,7 @@
+## 2026-12-02 — Independently framed Homepage Mockup C
+
+- The homepage uses separate full-bleed stills from Film 002, *Throw*. The masthead uses the Stone in the Hall frame at 00:15.84 and the capabilities use the malachite seam at 00:01.44. The shorter introduction, transparent outlined capability link, and three service panels carry through. The pre-compaction full-height masthead remains available at `033071da`.
+
 ## 2026-12-02 — Homepage Option C
 
 - The masthead pairs the existing Stone in the Hall artwork with the shorter introduction and one transparent outline link to the shared capability section. The introduction follows the rotating headline directly. “Materials. Policy. Capital.” still leads the three panels on the *Throw* seam.
