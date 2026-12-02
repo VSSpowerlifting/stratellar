@@ -1,3 +1,7 @@
+## 2026-12-02 — Compact Stone in the Hall masthead
+
+- The opening keeps the rotating headline, introduction, motion control and Stone in the Hall composition. The three service rows have been removed from the opening, so the existing malachite capability section is the next stop. The masthead uses a shorter artwork frame and fades into the existing capability overlay.
+
 ## 2026-12-02 — Homepage capability seam
 
 - The *Throw* malachite seam sits immediately below Stone in the Hall. “Materials. Policy. Capital.” leads into the three existing capability links on a shared ground. “One example from each” begins the light sheet.
