@@ -44,7 +44,7 @@ test("homepage photographs stay out of the research cover and firm-page registri
 test("the seam unites the tagline and linked capability panels between the masthead and the evidence", () => {
   const html = renderToStaticMarkup(createElement(Home));
   const masthead = html.indexOf('class="home-masthead"');
-  const start = html.indexOf('<section aria-label="Capabilities" data-zone="seam" class="home-band">');
+  const start = html.indexOf('<section id="home-capabilities" aria-label="Capabilities" data-zone="seam" class="home-band" tabindex="-1">');
   const end = html.indexOf('id="capabilities"');
   assert.ok(masthead >= 0 && masthead < start && start < end);
   assert.equal(html.split('data-zone="seam"').length - 1, 1);
@@ -70,11 +70,12 @@ test("the seam unites the tagline and linked capability panels between the masth
   assert.doesNotMatch(triptych, /<img|<figure/);
 });
 
-test("the masthead is type on the ground: one headline, the descriptor, and no photograph before the triptych", () => {
+test("the masthead has one headline, one introduction and a link to the capability band", () => {
   const html = renderToStaticMarkup(createElement(Home));
   const hero = html.slice(0, html.indexOf('aria-label="Capabilities"'));
   assert.match(hero, /<h1[^>]*id="home-heading"/);
-  assert.match(hero, /<p class="home-tagline">Strategic Materials Intelligence\.<\/p>/);
+  assert.doesNotMatch(hero, /class="home-tagline"/);
+  assert.match(hero, /<p class="home-lede">Independent analysis of the forces shaping global strategic materials markets and supply chains\.<\/p>/);
   // The only image before the triptych is the decorative ground still: hidden from assistive technology, empty alt.
   const ground = hero.slice(hero.indexOf('class="home-ground"'), hero.indexOf('class="home-masthead"'));
   assert.match(html.slice(0, html.indexOf('class="home-ground"')), /aria-hidden="true"[^>]*$/);
@@ -82,6 +83,8 @@ test("the masthead is type on the ground: one headline, the descriptor, and no p
   assert.match(ground, /<img[^>]*alt=""/);
   const masthead = hero.slice(hero.indexOf('class="home-masthead"'));
   assert.doesNotMatch(masthead, /<img|<figure|<nav/);
+  assert.equal(masthead.match(/<a /g)?.length, 1);
+  assert.match(masthead, /<a href="#home-capabilities" class="home-hero-cta">Explore our capabilities/);
   assert.match(masthead, /aria-label="Pause motion"/);
   assert.doesNotMatch(hero, /<figure/);
 });

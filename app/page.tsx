@@ -153,20 +153,24 @@ export default function Home() {
 
       <section aria-labelledby="home-heading" data-zone="settle" className="home-masthead">
         <div className="home-hero settle">
-          <p className="home-tagline">{site.descriptor}.</p>
           <h1 id="home-heading" className="home-display" aria-label="Intelligence for the world’s strategic materials.">
             <RotatingHeroWord />{" "}for the world’s <br className="hidden lg:inline" />
             strategic materials.
           </h1>
           <p className="home-lede">
-            Independent analysis of the markets, policies, financing, and industrial developments shaping critical
-            mineral and strategic material supply chains.
+            Independent analysis of the forces shaping global strategic materials markets and supply chains.
           </p>
+          <a href="#home-capabilities" className="home-hero-cta">
+            Explore our capabilities
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden>
+              <path d="M3 10h13m-5-5 5 5-5 5" />
+            </svg>
+          </a>
           <HomeMotionToggle variant="icon" />
         </div>
       </section>
 
-      <section aria-label="Capabilities" data-zone="seam" className="home-band">
+      <section id="home-capabilities" aria-label="Capabilities" data-zone="seam" className="home-band" tabIndex={-1}>
         <div className="home-wrap">
           <p className="home-band-tagline">{site.tagline}</p>
           <CapabilityTriptych />
