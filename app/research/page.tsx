@@ -30,7 +30,7 @@ export default function ResearchIndex() {
             <div className="lg:order-1 lg:col-span-5">
               <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>1 December 2026</p><p>Stratellar</p></div>
               <h2 className="display-2 mt-4 text-foreground"><Link href="/research/mp-materials-10x-financing" className={titleLink}>How MP Materials is financing America’s rare-earth magnet ambitions</Link></h2>
-              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">MP Materials expects to invest more than $1.25 billion in 10X, its second domestic rare-earth magnet plant. Stratellar examines how its July 2025 equity raise and revolving credit facility now shape the company’s cash, its access to credit, and the risks of completing construction.</p>
+              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">MP Materials expects to invest more than $1.25 billion in 10X, its second U.S. rare-earth magnet plant. After replacing its original construction financing commitment with a share offering and revolving credit facility in 2025, MP faces changing lending conditions as it works toward production.</p>
             </div>
           </article>
 
@@ -40,7 +40,7 @@ export default function ResearchIndex() {
               <div>
                 <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>30 November 2026</p><p>Stratellar</p></div>
                 <h2 className={cardTitle}><Link href="/research/second-source-traction-magnets" className={titleLink}>Preparing a second source of EV magnets: Narva and Sumter</Link></h2>
-                <p className={cardStandfirst}>New plants in Estonia and South Carolina could become second sources of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should keep its 2027 launch with the incumbent and decide by 31 March 2027 whether to fund qualification.</p>
+                <p className={cardStandfirst}>New plants in Estonia and South Carolina could provide a second source of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should retain its existing supplier for the 2027 launch and decide by 31 March 2027 whether to fund qualification of either new plant.</p>
               </div>
             </article>
 
@@ -58,7 +58,7 @@ export default function ResearchIndex() {
               <div>
                 <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>5 November 2026 cutoff</p><p>Stratellar</p></div>
                 <h2 className={cardTitle}><Link href="/research/escondida-copper" className={titleLink}>Goldman Sachs’ Copper Outlook and BHP’s $6 Billion Escondida Decision</Link></h2>
-                <p className={cardStandfirst}>How Goldman Sachs’ 2027 copper outlook compares with the economics of BHP’s planned $5.4–6.3 billion replacement concentrator.</p>
+                <p className={cardStandfirst}>How Goldman Sachs&apos; 2027 copper outlook could affect BHP&apos;s earnings, and how much value the company&apos;s planned $5.4–6.3 billion replacement processing plant at Escondida would need to deliver.</p>
               </div>
             </article>
 
@@ -76,7 +76,7 @@ export default function ResearchIndex() {
                   </Link>
                 </h2>
                 <p className={cardStandfirst}>
-                  The £71 million financing headline includes £10 million of uncommitted borrowing, while the core loan brings a repayment deadline to the mine restart.
+                  Of Tungsten West&apos;s £71 million financing package, £10 million represents potential borrowing that remains uncommitted. As Hemerdon returns to production, the core loan brings a deadline for repayment or refinancing.
                 </p>
               </div>
             </article>

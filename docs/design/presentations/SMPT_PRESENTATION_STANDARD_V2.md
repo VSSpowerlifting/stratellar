@@ -170,6 +170,14 @@ Presentation language is a compressed version of serious research writing, not a
 - Distinguish what management/government *says*, what records *establish* and what Stratellar's model *calculates*.
 - For publicly presented research, use "Independent Stratellar analysis" as attribution only where justified; never imply external investment-bank review.
 
+### Reader-first slide writing
+
+Apply the [canonical editorial accessibility requirement](../../research/SMPT_RESEARCH_PUBLICATION_HOUSE_STYLE.md#editorial-accessibility--required-at-every-reading-depth). An informed business reader outside the specific subsector should understand the opening, the executive answer and the sequence of slide headlines. Use a concrete actor, action, finding and commercial consequence; explain unfamiliar instruments or metrics by their function before introducing specialist shorthand.
+
+Use the headline and short interpretation to explain the finding, the exhibit to substantiate it, and notes or the technical appendix for supporting definitions, detailed calculations and contractual locators. Retain decision-critical conditions alongside the claim. Make units and scope intelligible without a live presenter. Do not simplify by replacing exact financial or legal statuses with misleading synonyms.
+
+During the existing editorial QA, read the headlines alone in order, then inspect the rendered slides as a first-time reader. Record a concrete example of a jargon, acronym, headline or exhibit-label improvement (or explain why the existing wording is appropriate), plus any unresolved comprehension issue, in the existing review handoff. This is a qualitative human check, not a new approval process or a numerical readability score.
+
 ## 8. Evidence, intellectual property and rights
 
 For every major quantitative exhibit, the footnote/caption must identify:

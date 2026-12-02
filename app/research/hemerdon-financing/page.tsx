@@ -112,7 +112,7 @@ export default function HemerdonFinancing() {
                   Hemerdon&rsquo;s financing brings new capital and a near-term repayment obligation
                 </h2>
                 <p className="mt-5 font-display text-lg leading-9">
-                  In August, the National Wealth Fund provided for £36 million in equity and a £25 million core loan to support Tungsten West&rsquo;s Hemerdon restart. Another £10 million could become available through an accordion facility, but that borrowing remains uncommitted. Tungsten West reported that the £25 million loan had been fully drawn by the time its annual accounts were approved on 2 September 2026. Unlike the equity, the loan carries a repayment or refinancing obligation as the company brings the mine back into production.
+                  In August, the National Wealth Fund provided for £36 million in equity and a £25 million core loan to support Tungsten West&apos;s restart of the Hemerdon mine. The package includes a further £10 million of potential borrowing under an accordion facility, subject to an additional commitment. Tungsten West reported that it had drawn the full £25 million by the time its annual accounts were approved on 2 September 2026. As the company brings the mine back into production, it must prepare to repay or refinance the loan when it falls due.
                 </p>
                 <p className="mt-5 font-display text-lg leading-9">
                   Tungsten West says it has a fully funded route to production and has reported progress on processing and commissioning. Even with that progress, the short loan maturity makes the timing of saleable output and customer payments important: the company will need cash from operations or replacement financing when the debt comes due.
@@ -133,14 +133,14 @@ export default function HemerdonFinancing() {
                     <p className="article-figure">£25m</p>
                     <p className="mt-2 font-display text-sm font-semibold">Core loan</p>
                     <p className="mt-2 font-display text-sm leading-6 text-paper-muted">
-                  Fully drawn by 2 September 2026; repayment required.
+                  Full £25m drawn by 2 September 2026; repayment required.
                 </p>
                   </div>
                   <div className="border-t-2 border-dashed border-paper-faint pt-4 pr-5">
                     <p className="article-figure">£10m</p>
-                    <p className="mt-2 font-display text-sm font-semibold">Uncommitted accordion</p>
+                    <p className="mt-2 font-display text-sm font-semibold">Potential additional borrowing</p>
                     <p className="mt-2 font-display text-sm leading-6 text-paper-muted">
-                  Additional borrowing subject to a further commitment.
+                  Subject to a further lending commitment.
                 </p>
                   </div>
                 </div>
@@ -154,10 +154,10 @@ export default function HemerdonFinancing() {
                   The restart still needs £40–45 million of project spending
                 </h2>
                 <p className="mt-5 font-display text-lg leading-9">
-                  Tungsten West&rsquo;s October guidance put remaining project expenditure at approximately £40–45 million, before operating costs. The model uses £42.5 million as a midpoint and tests an illustrative £5.75 million increase made up of the top end of that spending range, a delay sensitivity described by the company and a separately identified one-year interest proxy. These are scenario assumptions, rather than an updated company funding forecast.
+                  In October, Tungsten West estimated remaining project expenditure at approximately £40–45 million, before operating costs. Taking £42.5 million as the midpoint, Stratellar tests an illustrative £5.75 million increase, combining expenditure at the upper end of the company&apos;s range, a cost sensitivity for delays described by the company, and a separate estimate of one year&apos;s interest. Together, these assumptions form a hypothetical cost scenario rather than a revised company funding forecast.
                 </p>
                 <p className="mt-5 font-display text-lg leading-9">
-                  The original August financing plan also depended on £15 million in anticipated receipts. In a separate model exercise, delaying all those receipts while holding the other assumptions fixed leaves approximately £2 million of negative cash using the published aggregate figures, or £1 million using the separately rounded details. That result describes the August plan under a hypothetical delay; it is not a current cash balance or the same test as the October cost scenario.
+                  The original August financing plan also relied on £15 million of expected receipts. If all those receipts were delayed while the other assumptions remained fixed, the published totals would imply a cash shortfall of about £2 million, or £1 million using the separately rounded details. These figures measure the effect of a hypothetical delay on the August plan; the October cost scenario and the company&apos;s current cash position are separate questions.
                 </p>
               </section>
 

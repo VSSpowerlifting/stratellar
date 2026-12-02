@@ -1,25 +1,31 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
-  "contentSha256": "75beca1baa42e5976c74eb7602f84c8edfc1d6f493c19b7cbe59f387cb72fd88",
+  "contentSha256": "6f45c3755393f1f94aa48e18591174cafce0e600a5dc08d0bbb0dd22052a40a6",
   "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-12-01",
+  "reviewDate": "2026-12-02",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Founder approved the requested editorial review of the hemerdon-financing institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
+      "notes": "Benjamin confirmed reading the full candidate page, including its metadata and any tables. In the handoff he found the revised language more accessible and consistent with Stratellar's institutional voice."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "Founder approval covers the desktop preview review of hemerdon-financing requested in the same checklist; local 1440 px captures were reported clean in PR #312."
+      "notes": "Benjamin confirmed inspecting the full desktop render. His observation on the supplied review materials was that the revised copy fits within the existing editorial layouts."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "Founder approval covers the mobile preview review of hemerdon-financing requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
+      "notes": "Benjamin confirmed inspecting the full mobile render. His observation on the supplied captures and results was that the responsive layouts accommodate the longer headings, tables, and exhibits."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "Founder approval covers the requested facts and source-link review of hemerdon-financing; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
+      "notes": "Benjamin confirmed reviewing this candidate page's source links and facts. His handoff observation approved preservation of the existing analytical findings and qualifications."
     }
   },
-  "exceptions": []
+  "exceptions": [
+    {
+      "rule": "artificial-alternative",
+      "excerpt": "a hypothetical cost scenario rather than a revised company funding forecast.",
+      "reason": "The distinction identifies the £5.75 million stress case as Stratellar's assumption-based sensitivity and preserves Tungsten West's separate £40–45 million expenditure estimate without treating the sensitivity as issuer guidance."
+    }
+  ]
 }

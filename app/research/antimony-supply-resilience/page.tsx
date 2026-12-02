@@ -11,7 +11,7 @@ const evidence = "/research/applied-001/antimony-evidence-and-assumptions.md";
 export const metadata: Metadata = {
   title: "U.S. Antimony Supply Resilience — Strategy & Finance",
   description:
-    "A defense-manufacturing procurement strategy case comparing qualified supplier diversification, inventory and prospective domestic offtake, with a source-linked scenario model.",
+    "A procurement strategy case for a hypothetical defense manufacturer weighing alternative suppliers, inventory, and future domestic purchase agreements to protect antimony supplies. Includes a source-linked scenario model.",
   alternates: { canonical: "/research/antimony-supply-resilience" },
   authors: [{ name: site.name, url: site.url }],
   openGraph: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: site.url + "/research/antimony-supply-resilience",
     siteName: site.name,
     title: "U.S. Antimony Supply Resilience | Stratellar",
-    description: "Supply continuity, inventory working capital and conditional domestic sourcing under 2027–2031 antimony disruption scenarios.",
+    description: "How different sourcing and inventory strategies could protect a hypothetical defense manufacturer against antimony supply disruptions in 2027–2031, and how much cash each would require.",
   },
   twitter: {
     card: "summary_large_image",
@@ -104,7 +104,7 @@ export default function AntimonySupplyResilience() {
                   Qualify another supplier before committing to five months of stock
                 </h2>
                 <p className="mt-5 font-display text-lg leading-8">
-                  In the model&rsquo;s severe 2030 case, an eight-month supply interruption can be covered with five months of inventory and an initial stock purchase of about $2.30 million, provided the alternative supplier qualifies. A nine-month, inventory-led approach also covers the disruption, but would tie up about $4.13 million—above the hypothetical buyer&rsquo;s $3 million cash ceiling.
+                  In the model&apos;s severe 2030 scenario, a manufacturer could cover an eight-month supply interruption with five months of inventory, purchased initially for about $2.30 million, provided the alternative supplier qualifies. Holding nine months of stock would also cover the interruption, but at $4.13 million it would exceed the hypothetical buyer&apos;s $3 million cash ceiling.
                 </p>
                 <p className="mt-4 font-display text-lg leading-8">
                   That five-month plan assumes the manufacturer can qualify a separate supplier for 45% of its international sourcing, including checks on grade, refining origin, end-use eligibility and delivery terms. Without that channel, the same strategy would leave 16.5 metric tons of modeled demand unfilled during the severe 2027 interruption.
@@ -138,10 +138,10 @@ export default function AntimonySupplyResilience() {
                     <thead className="bg-elevated text-paper-foreground">
                       <tr>
                         <th scope="col" className="p-3 text-left font-semibold">Strategy</th>
-                        <th scope="col" className="p-3 text-right font-semibold">Stock buffer</th>
-                        <th scope="col" className="p-3 text-right font-semibold">Unfilled</th>
-                        <th scope="col" className="p-3 text-right font-semibold">Stock cash</th>
-                        <th scope="col" className="p-3 text-right font-semibold">Annual increment</th>
+                        <th scope="col" className="p-3 text-right font-semibold">Months of stock</th>
+                        <th scope="col" className="p-3 text-right font-semibold">Unfilled demand</th>
+                        <th scope="col" className="p-3 text-right font-semibold">Cash tied up in stock</th>
+                        <th scope="col" className="p-3 text-right font-semibold">Extra annual cost</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -158,7 +158,7 @@ export default function AntimonySupplyResilience() {
                   </table>
                 </div>
                 <p className="mt-4 font-display text-sm leading-7 text-paper-muted">
-                  Stock purchases remain inventory assets. The annual extra cost includes the model&rsquo;s sourcing premiums, holding costs and emergency purchase markups. Figures are rounded from the linked workbook.
+                  Purchased stock remains an inventory asset. The additional annual cost reflects premiums for alternative sourcing, the cost of holding inventory, and higher prices paid for emergency purchases. Figures are rounded from the linked workbook.
                 </p>
               </section>
 
@@ -174,7 +174,7 @@ export default function AntimonySupplyResilience() {
                   <strong>Inventory funding.</strong> Finance would check the actual purchase price, storage and replenishment costs against available cash. The case includes a sixth-month purchase option if five months of stock proves insufficient.
                 </li>
                   <li>
-                  <strong>Domestic offtake.</strong> Any future U.S. sourcing share would depend on documented financing and processing progress, tested product and enforceable delivery terms.
+                  <strong>Future domestic purchases.</strong> Any share sourced from U.S. suppliers would depend on documented financing and processing progress, successful product testing, and enforceable delivery terms.
                 </li>
                 </ol>
               </section>

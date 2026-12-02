@@ -45,6 +45,144 @@ Write with the cultivated, commercially literate precision of an experienced fin
 
 J.P. Morgan's account of its role in MP Materials' July 2025 Defense transaction (["MP Materials", J.P. Morgan Insights, 2 October 2025](https://www.jpmorgan.com/insights/banking/investment-banking/mp-materials)) is a reference for the first four principles. It opens with industrial stakes, keeps the government and the company in motion, and explains the price floor, offtake, and financing in plain professional language. It is a reference for structure only. As the bank's own marketing of a mandate, it omits risks and costs and is not internally consistent on every figure; Stratellar research must supply both the narrative clarity and the independence that piece lacks.
 
+### Founder-approved Stratellar editorial voice
+
+**Cultivated, commercially literate, analytically rigorous, intellectually independent, and accessible.** The founder approved this consolidated voice direction on 1 December 2026 (Eastern time). Apply it to new and substantially revised reader-facing work across research, presentations, advisory, intelligence documentation, and public communications. This section complements the existing evidence and release requirements and does not authorize replacement of frozen editions.
+
+Stratellar should read like an experienced financial journalist with a background in corporate strategy, industrial economics, and geopolitical analysis. The writer should possess considerable technical knowledge but exercise restraint in displaying it. Assume readers are intelligent, professionally accomplished, and curious, but may lack specialized knowledge of the particular industry being discussed.
+
+#### Institutional influences
+
+| Reference | What to learn |
+| --- | --- |
+| Financial Times — editorial sophistication | Cultivated prose, narrative momentum, historical context, intellectual curiosity, varied sentence construction, and the ability to make obscure commercial developments interesting. |
+| J.P. Morgan — commercial accessibility | Explain complex financial arrangements through their practical functions, the institutions involved, and the business objectives they serve. |
+| McKinsey — analytical structure | Clear governing arguments, disciplined reasoning, consequential findings, and evidence organized around business decisions. |
+| BCG — strategic interpretation | Explain why developments matter to companies, how competitive conditions are changing, and which strategic alternatives remain available. |
+| Bain — commercial pragmatism | Concentrate on economics, business outcomes, decisions, and what management actually needs to understand. |
+
+These institutions are influences, not affiliations or sources of authority for Stratellar's findings. Stratellar's identity combines their communicative strengths with original research, source-linked intelligence, and independent judgment. The J.P. Morgan article linked above is a structural reference, not independent evidence of the transaction.
+
+#### Characteristics to embody
+
+| Characteristic | Application |
+| --- | --- |
+| Cultivated | Elegant, mature prose with a strong command of English. |
+| Accessible | Complex subjects explained through familiar commercial concepts. |
+| Authoritative | Confidence earned through evidence and reasoning. |
+| Commercially oriented | Explain consequences for costs, revenue, financing, supply, and strategic decisions. |
+| Narrative-driven | Companies, governments, and individuals take actions that lead to consequences. |
+| Analytical | Examine mechanisms, alternatives, dependencies, and trade-offs. |
+| Independent | Maintain sufficient distance from corporate and government narratives. |
+| Precise | Use exact figures, dates, definitions, and qualifications where relevant. |
+| Understated | Allow the significance of the findings to emerge from the evidence. |
+| Intellectually engaging | Give readers something substantive to think about beyond the immediate facts. |
+
+#### Preferred prose mechanics
+
+- **Fronted adverbial and participial clauses.** Use them to establish context, timing, or analytical relationships before introducing the main proposition.
+- **Longer, carefully constructed sentences.** Embrace syntactic complexity when it allows an argument to develop naturally. A long sentence can be highly readable when its ideas follow logically.
+- **Varied sentence rhythm.** Longer analytical sentences should coexist with shorter, consequential statements. Avoid making every sentence the same length.
+- **Active institutional subjects.** Governments announce measures, banks extend credit, companies commit capital, manufacturers qualify suppliers, and customers purchase products. Abstract concepts should rarely displace actual actors.
+- **Connected paragraphs.** Each paragraph should develop an argument through evidence and interpretation, with natural transitions into the next.
+- **Cultivated vocabulary.** Consequently, notwithstanding, prevailing, underlying, prospective, and commensurate are appropriate when used naturally. Familiar expressions such as vis-à-vis, de facto, and du jour may occasionally add character, provided they serve the sentence. They are optional, never quotas.
+- **Oxford commas and restrained punctuation.** Prefer natural grammatical connections over an abundance of em dashes, colons, semicolons, and parenthetical interruptions.
+
+#### What to avoid
+
+| Avoid | Illustrative example or pattern |
+| --- | --- |
+| Artificial contrast | “This is not merely a financing decision; it is a strategic imperative.” |
+| Rhetorical negations | “This is not about building another mine.” |
+| Manufactured profundity | “Capital is only one piece of a much larger puzzle.” |
+| Generic AI vocabulary | Landscape, multifaceted, pivotal, transformative, underscores, paradigm shift. |
+| Excessive jargon | “Capital deployment conditionality creates execution-stage liquidity constraints.” |
+| Abstract noun stacking | “Industrial capacity realization dependency assessment.” |
+| Mechanical enumerations | Repeatedly structuring paragraphs around firstly, secondly, and finally. |
+| Excessive lists | Turning an interconnected analytical argument into a series of bullet points. |
+| Formulaic triplets | Forcing every conclusion into three neatly packaged concepts. |
+| Process narration | “This section examines the implications of these developments.” |
+| Empty significance | “This development has important implications for the industry.” |
+| Performative caveats | Repeatedly explaining what the analysis does not establish when one precise qualification would suffice. |
+| Excessive hedging | “This could potentially suggest that there may be…” |
+| Marketing language | Revolutionary, unparalleled, cutting-edge, actionable insights. |
+| Artificial dramatic rhythm | A succession of short sentences and isolated punchlines. |
+| Academic detachment | Writing about mechanisms without explaining their real-world consequences. |
+| Excessive simplification | Removing meaningful financial or legal distinctions merely to shorten the text. |
+| Forced sophistication | Using obscure vocabulary when an ordinary word communicates the same meaning. |
+
+None of these is an absolute word ban. A necessary legal negation must remain, and a genuine economic contrast deserves explanation. The objection is to unnecessary and formulaic use. Preserve material uncertainty; neither understatement nor fluent prose substitutes for evidence.
+
+#### Calibrating sophistication
+
+The following stylized examples illustrate register, not additional findings or approval to change issued FI003:
+
+**Overly simplistic:** MP Materials needs money to build a factory. It raised money by selling shares instead of borrowing from banks.
+
+**Overly technical:** MP Materials' equity issuance mitigated pre-commercial debt-service exposure while introducing shareholder dilution and altering the conditionality of corporate liquidity.
+
+**Desired Stratellar voice:** By raising $724.2 million through its July 2025 share offering, MP Materials secured capital for a period in which its new magnet plant would generate little or no operating income. For existing shareholders, the benefit of avoiding scheduled debt repayments during construction came at the cost of a smaller ownership stake.
+
+The third version retains the financial reasoning, introduces the transaction, and explains its consequences. In actual research, verify amounts, project scope, and any allocation claims against the original evidence. The equity proceeds carried no scheduled debt service; the example does not imply that MP had no other obligations or that all proceeds were earmarked for 10X.
+
+#### How the analysis should unfold
+
+Move from **context** (what is happening and why the reader should care) to **development** (what the institution actually did), **mechanism** (how the arrangement works and what the evidence establishes), **commercial consequence** (how it changes economics, risk, industrial capacity, or available decisions), and **independent judgment** (what can be concluded, under which conditions, and what remains unresolved). This guides the argument rather than imposing a mechanical template on every paragraph.
+
+#### Adapt the voice to the medium
+
+| Medium | Preferred register |
+| --- | --- |
+| Website research | Financial journalism with original analytical depth. |
+| Flagship reports | Institutional financial and industrial research. |
+| Executive summaries | Accessible, concise, and commercially consequential. |
+| Strategy presentations | Conclusion-led headlines and readable analytical exhibits. |
+| Advisory memoranda | Decision-oriented, pragmatic, and specific to the reader's circumstances. |
+| Technical appendices | Specialist terminology, precise definitions, contractual references, and reproducible calculations. |
+| LinkedIn publications | Engaging editorial storytelling with substantive findings. |
+| Intelligence documentation | Exact, consistent, functional, and technically unambiguous. |
+
+Maintain one institutional personality while adjusting density and presentation to the reader.
+
+#### Editorial acceptance criteria
+
+In the existing qualitative reread and review handoff, assess all ten questions. Record concrete observations and unresolved issues; do not create a parallel approval process or substitute a numerical score for human judgment.
+
+1. Does the prose sound like an experienced financial journalist or commercial analyst?
+2. Can an informed reader outside the industry follow the argument?
+3. Does technical vocabulary earn its place, and is it explained when necessary?
+4. Are sentence structures varied, cultivated, and natural?
+5. Do paragraphs develop connected arguments rather than enumerate observations?
+6. Are commercial stakes and consequences tangible?
+7. Are unnecessary negations, artificial contrasts, and generic AI constructions absent?
+8. Does every material figure, qualification, attribution, and evidence distinction remain intact?
+9. Do conclusions demonstrate independent analytical judgment?
+10. Is the publication genuinely interesting to read?
+
+Stratellar should be as enjoyable to read as it is useful to consult. Publications should reward both the executive who spends five minutes reading and the specialist who spends an hour examining the underlying research.
+
+### Editorial accessibility — required at every reading depth
+
+Write for an informed business reader who may know finance, policy or industry, but not all three. The opening must identify the actor, decision, stakes and supported answer in ordinary professional language. Introduce specialist vocabulary after the reader understands what the instrument, process or metric does. Use the exact term where precision requires it; define unfamiliar acronyms and material-specific terms on first use, and do not stack unexplained specialist terms. Familiar audience-specific terminology need not be laboriously defined.
+
+Organize the work by reading depth rather than by internal analytical workflow:
+
+- **Executive:** the decision, principal finding, commercial consequence and material conditions; understandable without consulting the model or glossary.
+- **Analytical:** evidence, mechanisms, alternatives, risks and scenarios; explain how each supports or qualifies the finding.
+- **Technical:** exact contractual wording, definitions, calculation basis, assumptions, source locators and reproducible methods; use notes, linked models or appendices where appropriate.
+
+Adapt these layers to the format; a short note need not have three separate sections. Keep decision-critical conditions in the main text rather than burying them in an appendix. Simplifying language must not change the evidence, financing status, units, uncertainty or scope.
+
+| Technical-first wording (illustrative) | Reader-first wording |
+| --- | --- |
+| Capital-recovery threshold | How much the investment must earn to recover its cost on the stated assumptions |
+| Undrawn financing commitment | Financing committed subject to its terms, but not yet borrowed |
+| Nameplate capacity | The plant's designed production capacity |
+| Offtake agreement | An agreement governing future purchases of output |
+| Issuer-reported qualification | The company reports that its product has passed qualification; identify the scope and evidence |
+
+Use these as examples, not automatic substitutions. Preserve the actual legal and economic meaning in context. The J.P. Morgan reference above is a useful model for explaining a complex deal through actors and consequences, not for adopting a transaction participant's conclusions.
+
 ### Language and evidence boundaries
 
 - Write descriptive headings that identify the company, jurisdiction, instrument, financing status, industrial project, or documented activity.
@@ -87,7 +225,7 @@ The following examples adapt the issued FI003 manuscript at its original evidenc
 | “A chief financial officer with the missing terms in hand would test four things: whether principal repayment begins …” | Develop the relationship between the timing of offtake receipts and principal repayments, then explain how draw conditions and lender recourse affect the comparison with equity dilution. Preserve all four tests without an artificial numbered sequence. |
 | “The joint commitment … never funded. It supported the closing.” | “Having supported the Defense transaction’s closing, the joint commitment was reduced dollar for dollar by the offering and subsequent revolver before expiring undrawn.” |
 
-**Required qualitative reread:** Before handoff, reread the complete candidate as a publication, not as a sequence of isolated paragraphs. Assess voice, opening, paragraph rhythm, argument continuity, headline accuracy, repetitive lists and negations, and whether qualifications remain intact. The actual human reviewer must describe the result of this reread in the existing copy-review notes (or the applicable formal-artifact review record). Include concrete examples of improvements or remaining issues. This applies to web editions, research reports, presentations, data notes, advisory deliverables, and public analytical copy. Zero automated findings cannot establish editorial quality. Use the existing review workflow for each format; do not create parallel approval systems.
+**Required qualitative reread:** Before handoff, reread the complete candidate as a publication, not as a sequence of isolated paragraphs. Assess voice, opening, paragraph rhythm, argument continuity, headline accuracy, repetitive lists and negations, and whether qualifications remain intact. Check whether an informed reader outside the subsector can understand the opening and commercial implications, whether jargon and acronyms are explained when needed, whether technical depth is placed appropriately, and whether a deck's headlines alone convey a coherent argument. Record specific readability observations in the same review notes. The actual human reviewer must describe the result of this reread in the existing copy-review notes (or the applicable formal-artifact review record). Include concrete examples of improvements or remaining issues. This applies to web editions, research reports, presentations, data notes, advisory deliverables, and public analytical copy. Zero automated findings cannot establish editorial quality. Use the existing review workflow for each format; do not create parallel approval systems.
 
 ## Editorial release gate for public research pages
 

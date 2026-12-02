@@ -147,7 +147,7 @@ export default function EscondidaCopper() {
                   Goldman&rsquo;s 2027 price outlook and Escondida&rsquo;s longer timetable
                 </h2>
                 <p className="fi-lead">
-                  Goldman Sachs&rsquo; higher copper-price outlook produces a large earnings sensitivity for BHP. The proposed Escondida concentrator, however, will be judged on how much mine output and cash flow it preserves over a much longer period.
+                  Goldman Sachs&apos; higher copper-price forecast illustrates how sensitive BHP&apos;s earnings are to the price of the metal. At Escondida, where BHP is considering spending nearly $6 billion to replace an ore-processing plant, the investment will be judged over a much longer period by the production and cash flow it can preserve.
                 </p>
                 <p>
                   Goldman&rsquo;s forecast refers to 2027, while BHP expects the replacement concentrator to begin producing in 2031–32. Stronger prices in the nearer term could leave BHP with more capacity to fund the project, but the construction decision turns on costs, continuity of production and the cash generated over the asset&rsquo;s life.
@@ -155,18 +155,18 @@ export default function EscondidaCopper() {
                 <div className="fi-findings">
                   <div>
                     <span className="fi-eyebrow">
-                      Illustrative earnings exposure
+                      Illustrative effect on earnings
                     </span>
                     <strong>$2.83bn</strong>
                     <p>
-                  Illustrative change in underlying EBITDA, holding BHP&rsquo;s FY2026 copper exposure constant and applying the reported Goldman forecast revision.
+                  Illustrative change in underlying EBITDA from the reported Goldman forecast revision, holding BHP&apos;s FY2026 copper exposure constant.
                 </p>
                   </div>
                   <div>
                     <span className="fi-eyebrow">Investment judgment</span>
                     <strong>Continue pre-construction work</strong>
                     <p>
-                  Advance engineering and permits while comparing costed options before committing construction capital.
+                  Continue engineering and permitting while comparing the costs of alternative plans before committing to construction.
                 </p>
                   </div>
                 </div>
@@ -174,7 +174,7 @@ export default function EscondidaCopper() {
               <section id="exposure" className="fi-section">
                 
                 <h2>
-                  A $1,600/t price revision implies $2.83bn of EBITDA sensitivity
+                  Goldman&apos;s $1,600/t forecast increase implies a $2.83bn EBITDA difference
                 </h2>
                 <p>
                   Public reporting puts Goldman&rsquo;s average copper-price forecast for 2027 at <strong>$15,400/t</strong>, up from $13,800/t. The World Bank&rsquo;s October forecast for the same year is $13,000/t. Applied to BHP&rsquo;s disclosed sensitivity of $39 million in underlying EBITDA for each US cent/lb movement in copper prices, the difference between Goldman&rsquo;s old and new forecasts corresponds to $2.83 billion; the difference between Goldman and the World Bank corresponds to $4.25 billion.
@@ -255,22 +255,21 @@ export default function EscondidaCopper() {
                   The concentrator&rsquo;s value depends on the production it preserves
                 </h2>
                 <p>
-                  The planned New Concentrator would replace Los Colorados. BHP estimates gross capital spending of $5.4–6.3 billion and a facility output of 230–270 ktpa. That production figure describes the proposed plant; it is not automatically a net increase in Escondida&rsquo;s output. The investment benefit depends on what the mine could produce without the replacement and how the build and no-build plans differ in cost.
+                  BHP plans to replace the Los Colorados concentrator, the plant that processes ore into copper concentrate. The company estimates total project capital expenditure of $5.4–6.3 billion, with annual output from the new plant of 230,000–270,000 tonnes. How much of that output represents additional or preserved production for Escondida as a whole depends on what the mine could produce without the replacement; the investment&apos;s value also depends on how the costs of the two plans compare.
                 </p>
                 <p>
-                  Using assumed prices, margins, spending and project timing, the model works backward from the capital cost to estimate how much annual production-equivalent benefit would be needed to recover it. Across four cases, the requirement ranges from 199 to 416 ktpa.
+                  Working backward from the capital cost, Stratellar&apos;s model estimates the annual economic benefit the new plant would need to recover the investment, given assumptions about copper prices, margins, spending, and timing. Across four scenarios, the required benefit is equivalent to the modeled after-tax cash contribution from 199,000–416,000 tonnes of copper a year. That value may come from production preserved or added, or equivalent economic benefits, relative to a mine plan without the new plant.
                 </p>
                 <figure className="fi-exhibit">
                   <figcaption>
                     <span className="fi-eyebrow">
-                      Exhibit 02 / Capital-recovery scenarios
+                      Exhibit 02 / Investment recovery
                     </span>
                     <h3>
-                      Required annual production-equivalent benefit
+                      Annual benefit needed to recover the investment
                     </h3>
                     <p>
-                      Estimated output preserved or added against a no-build
-                      mine plan
+                      Expressed in equivalent copper tonnes, relative to a mine plan without the new plant
                     </p>
                   </figcaption>
                   <Fi002Screen />
@@ -294,7 +293,7 @@ export default function EscondidaCopper() {
                   Keep engineering and permitting moving before construction approval
                 </h2>
                 <p>
-                  In its October operating review, BHP reported <strong>$0.8 billion in gross pre-commitment funding approved</strong> for engineering, permits and execution readiness. That approval is for preparatory work; it does not establish that the full amount has been spent or that construction has received final sanction. Continuing the work that resolves major uncertainties can protect the replacement schedule while BHP evaluates when to commit the larger investment.
+                  In its October operating review, BHP reported that <strong>$0.8 billion in gross project funding had been approved</strong> for engineering, permitting, and preparation for construction. With that approval confined to preparatory work, actual expenditure and final construction sanction remain separate questions. Continuing the work can protect the replacement schedule while BHP assesses when to commit the larger investment.
                 </p>
                 <div className="fi-decision-list">
                   <div>
@@ -310,9 +309,9 @@ export default function EscondidaCopper() {
                 </p>
                   </div>
                   <div>
-                    <h3>Evidence needed before sanction</h3>
+                    <h3>Evidence needed before construction approval</h3>
                     <p>
-                  Before sanction, BHP would need a costed mine plan without the replacement, annual production and tax schedules, feasible execution alternatives and the relevant permitting conditions.
+                  Before sanctioning construction, BHP would need a costed plan for operating the mine without the replacement plant, annual production and tax schedules, feasible alternatives for carrying out the work, and the relevant permitting conditions.
                 </p>
                   </div>
                 </div>
