@@ -107,7 +107,7 @@ const scope = [
     announcement: "No. 61 of 2025, item 1(3)",
     subject: "Chinese-origin Annex 1 items",
     original: "October 9, 2025 (on publication)",
-    position: "Operative before November 7, 2025; suspended from that date",
+    position: "In effect before November 7, 2025; suspended from that date",
   },
   {
     announcement: "No. 61 of 2025, items 1(1) and 1(2)",
@@ -127,7 +127,7 @@ const scope = [
     subject:
       "Rare-earth technologies and technical support, including transfer through licensing, investment, joint research, employment and consulting",
     original: "October 9, 2025 (on issue)",
-    position: "Operative for about 29 days before the suspension",
+    position: "In effect for about 29 days before the suspension",
   },
 ] as const;
 
@@ -202,7 +202,7 @@ export default function ChinaSuspensionExtensionPage() {
             <article className="min-w-0 max-w-4xl">
               <section aria-labelledby="operative-text" className={sectionClass}>
                 <h2 id="operative-text" className={h2}>
-                  China continues the six-announcement suspension through January 10
+                  China extends the suspension of six export-control announcements through January 10
                 </h2>
                 <p className={p}>
                   With the previous suspension due to expire on November 10, 2026, China&apos;s Ministry of
@@ -220,8 +220,8 @@ export default function ChinaSuspensionExtensionPage() {
                   between the two.
                 </p>
                 <p className={p}>
-                  In a single operative sentence, the notice uses the phrase{" "}
-                  <span lang="zh-Hans">继续暂停实施</span> to continue the suspension of implementation.
+                  In continuing the suspension of implementation, the notice uses the phrase{" "}
+                  <span lang="zh-Hans">继续暂停实施</span>.
                   The underlying announcements remain intact, with January 10, 2027 specified
                   as the final day of the extended period.
                 </p>
@@ -286,7 +286,7 @@ export default function ChinaSuspensionExtensionPage() {
                   saws and grinding wheels.
                 </p>
                 <p className={p}>
-                  Their original commencement dates vary. Announcements Nos. 55–58 of 2025 were
+                  The six announcements had different original effective dates. Announcements Nos. 55–58 of 2025 were
                   scheduled to take effect on November 8, 2025, but were suspended the day before.
                   Portions of Nos. 61 and 62 had already taken effect on October 9, while other
                   parts of No. 61 were scheduled to begin later. Those differences remain relevant
@@ -361,9 +361,9 @@ export default function ChinaSuspensionExtensionPage() {
                   negotiating technical assistance for installation and commissioning.
                   Announcements Nos. 56 and 62 of 2025 cover specified products and services in
                   those categories. For contracts extending beyond January 10, 2027, the company
-                  would need to identify the items and services involved, determine whether
-                  a licensing provision covers them, and account for the possibility that
-                  the suspension will have ended before delivery or technical work begins.
+                  would need to establish which of its equipment, materials, and services fall within
+                  the licensing provisions, allowing for the possibility that the suspension ends before
+                  delivery or technical work begins.
                 </p>
                 <p className={p}>
                   Announcement No. 61 of 2025 extends the potential compliance questions to some

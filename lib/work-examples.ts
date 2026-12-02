@@ -23,7 +23,7 @@ export const hemerdonFinding = {
     "The remaining £10 million is a financing option",
     "National Wealth Fund",
     "August 2026",
-    "fully drawn by the time its annual accounts were approved on 2 September 2026",
+    "had drawn the full £25 million by the time its annual accounts were approved on 2 September 2026",
     "£36m",
     "£25m",
     "£10m",
@@ -48,7 +48,7 @@ export const antimonyTradeoff = {
     "provided the alternative supplier qualifies",
     "100 metric tons of contained antimony each year, an eight-month severe interruption in 2030",
     "five months",
-    "A nine-month, inventory-led approach also covers the disruption",
+    "Holding nine months of stock would also cover the interruption",
   ],
 } as const;
 

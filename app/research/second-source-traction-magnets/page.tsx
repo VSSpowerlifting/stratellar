@@ -17,9 +17,9 @@ const IDENTIFIER = "AS001";
 const PUBLISHED = "2026-11-30";
 const pdf = "/research/as001/second-source-traction-magnets.pdf";
 const DESCRIPTION =
-  "A staged diligence memo for a hypothetical Tier 1 electric-drive supplier weighing Neo's Narva plant in Estonia and e-VAC's Sumter plant in South Carolina as second sources of sintered NdFeB traction-motor magnets.";
+  "A sourcing assessment for a hypothetical Tier 1 electric-drive supplier comparing Neo's Narva plant in Estonia and e-VAC's Sumter plant in South Carolina as alternative suppliers of sintered neodymium-iron-boron (NdFeB) magnets for traction motors.";
 const STANDFIRST =
-  "New magnet plants in Estonia and South Carolina are widening sourcing options for automotive manufacturers. For a hypothetical Tier 1 supplier launching a new electric-drive programme in 2027, the immediate question is when either plant could deliver qualified magnets at the volume it needs.";
+  "New magnet plants in Estonia and South Carolina are widening the sourcing options available to automotive suppliers. For a hypothetical Tier 1 supplier launching an electric-drive programme in 2027, the question is when either plant could deliver magnets approved for its programme in the volumes it needs.";
 
 export const metadata: Metadata = {
   title: `${HEADLINE} — Strategy & Finance`,
@@ -50,10 +50,10 @@ export const metadata: Metadata = {
 };
 
 const findings = [
-  { id: "window", title: "The qualification window is already narrowing", line: "Under an illustrative 18-month lead time, samples must start by 1 April 2027 for supply in October 2028." },
+  { id: "window", title: "An October 2028 supply target sets the timetable for qualification", line: "Assuming 18 months for qualification, samples to the buyer's specification must start by 1 April 2027 for deliveries in October 2028." },
   { id: "readiness", title: "Narva and Sumter are at different stages of commercial readiness", line: "Neo reports a qualified programme at Narva. Programme qualification at Sumter is unconfirmed." },
-  { id: "capacity", title: "Available capacity is a central commercial question", line: "Both plants report about 2,000 t a year of blocks. Neither has disclosed what a new buyer could obtain." },
-  { id: "materials", title: "Diversifying production also requires tracing upstream materials", line: "Heavy rare-earth sourcing and Chinese export controls follow the magnet to either plant." },
+  { id: "capacity", title: "Both plants have yet to disclose how much they can supply to a new customer", line: "Both plants report capacity of about 2,000 tonnes a year of sintered blocks before finishing. The volume available to a new buyer remains undisclosed." },
+  { id: "materials", title: "Buyers must also establish where the magnet materials originate", line: "At either plant, buyers need to establish where heavy rare-earth inputs come from and which Chinese export controls may apply." },
   { id: "prepare", title: "How buyers could prepare for a second source in 2028", line: "Send first requests in December 2026 and decide on qualification funding by 31 March 2027." },
 ] as const;
 
@@ -75,12 +75,12 @@ const readiness = [
     narva:
       "Neo reports commercial shipments to a Tier 1 traction-motor customer after “full automotive qualification” (14 September 2026, issuer release). Its CEO describes the first programme as large-volume and multiyear, and Neo expects two to three programmes in commercial production by the end of 2026.",
     sumter:
-      "VAC says the plant makes “mass-production-grade sintered magnets for automotive traction motors” and began production in 2025 (16 July 2026, issuer release). VAC’s group attributes kEUR 38,050 of H1 2026 permanent-magnet revenue to the commercial start, with no volume, customer, or product form stated.",
+      "VAC says the plant makes “mass-production-grade sintered magnets for automotive traction motors” and began production in 2025 (16 July 2026, issuer release). VAC's group attributes €38.05 million of first-half 2026 permanent-magnet revenue to the commercial start; the volumes, customers, and product form are unspecified.",
   },
   {
-    row: "Programme approval on record",
+    row: "Evidence of customer programme approval",
     narva:
-      "Qualification is issuer-asserted. The Neo documents reviewed contain no IATF 16949 certificate, PPAP record, or customer confirmation, and Neo has reported no yield figure since commercial start.",
+      "Neo reports that its initial programme has passed automotive qualification. The Neo documents reviewed contain no IATF 16949 certificate, PPAP record, or customer confirmation, and Neo has reported no yield figure since commercial start.",
     sumter:
       "No reviewed source confirms completed qualification for a specific customer programme. VAC’s FY2025 statements, authorised on 19 June 2026, still described e-VAC as in pre-production.",
   },
@@ -107,7 +107,7 @@ const capacityLadder: readonly {
   sumter: { status: Status; text: string };
 }[] = [
   {
-    measure: "Block nameplate",
+    measure: "Designed capacity for sintered blocks",
     hint: "Rated output of sintered blocks before machining",
     narva: { status: "Issuer-reported", text: "About 2,000 t a year (Phase 1A). Phase 1B would raise this to about 5,000 t; it is undated." },
     sumter: { status: "Issuer-reported", text: "About 2,000 t a year (Energy Fuels investor decks; slide data from VAC management)." },
@@ -120,9 +120,9 @@ const capacityLadder: readonly {
   },
   {
     measure: "Committed to existing customers",
-    hint: "Awards, offtakes, and reservations",
+    hint: "Customer awards, purchase agreements, and reservations",
     narva: { status: "Issuer-reported", text: "Awards from three Tier 1 motor manufacturers; one reaches about 35% of finished-magnet capacity in its 2029 peak year, subject to finalising contracts. Bosch reservation uncontracted. Total committed share undisclosed." },
-    sumter: { status: "Disputed", text: "Anchor customer offtake in arbitration. Committed volume undisclosed." },
+    sumter: { status: "Disputed", text: "The anchor customer's purchase agreement is in arbitration. Committed volume remains undisclosed." },
   },
   {
     measure: "Open to a new buyer",
@@ -137,8 +137,8 @@ const capacityLadder: readonly {
     sumter: { status: "Buyer step", text: "Starts with samples to the buyer’s specification, by 1 April 2027 under the base assumption." },
   },
   {
-    measure: "Approved serial supply to this buyer",
-    hint: "PPAP approval and a firm allocation",
+    measure: "Approved supply for this buyer's series production",
+    hint: "Production Part Approval Process (PPAP) approval and a firm volume allocation",
     narva: { status: "Buyer step", text: "Requires PPAP approval of the buyer’s own part and a firm tonnage allocation." },
     sumter: { status: "Buyer step", text: "Requires PPAP approval of the buyer’s own part, a firm tonnage allocation, and a continuity route that still holds at award." },
   },
@@ -172,7 +172,7 @@ const plants = [
     name: "Sumter",
     operator: "e-VAC Magnetics and VAC · South Carolina",
     request:
-      "Start with continuity: the terms and any end date of the 24 September 2026 forbearance, the approvals that remain before closing, and how the plant would fund operations through the buyer’s qualification period. In parallel, ask Sumter to confirm a sample start by 1 April 2027 and to state in writing the tonnage it can offer for 2028 and 2029 under its existing contracts and financing, including how that would change under a settlement or a termination.",
+      "Establish how Sumter would finance operations throughout the buyer's qualification period, beginning with the terms and any end date of the lenders' 24 September 2026 forbearance agreement and the approvals still needed for the acquisition to close. In parallel, ask Sumter to confirm a sample start by 1 April 2027 and to state in writing the tonnage it can offer for 2028 and 2029 under its existing contracts and financing, including how that would change under a settlement or a termination.",
     conditions:
       "A continuity route through qualification: an arbitration outcome that specifies the capacity retained or released and leaves the plant adequately funded, closing of the acquisition with the US credit facility repaid, or credible alternative financing. Settling the dispute or confirming capacity alone leaves financial continuity open. Also a sample start by 1 April 2027, written capacity evidence, the same trade review as for Narva, agreed changes to the finishing line and their cost, and named alloy and heavy rare-earth sources.",
   },
@@ -374,7 +374,7 @@ export default function SecondSourceTractionMagnets() {
               <section className="border-b border-paper-border pb-10" aria-labelledby="summary-heading">
                 <h2 id="summary-heading" className="article-h2 mt-3">Supply for 2028 is decided by 31 March 2027</h2>
                 <p className="mt-5 font-display text-lg leading-8">
-                  Consider a hypothetical Tier 1 electric-drive supplier with a traction-motor programme launching in 2027. Its incumbent magnet supplier will carry that launch. The sourcing team now wants a second source of finished sintered neodymium-iron-boron (NdFeB) magnets, the high-strength permanent magnets fitted to the rotor of a permanent-magnet traction motor.
+                  Consider a hypothetical Tier 1 supplier of electric-drive systems preparing to launch a traction-motor programme in 2027. With its existing magnet supplier supporting the launch, the sourcing team is looking ahead to subsequent years and seeking a second source of finished sintered neodymium-iron-boron (NdFeB) magnets, the high-strength permanent magnets fitted to the rotor of a permanent-magnet traction motor.
                 </p>
                 <p className={body}>
                   Two new plants are the practical candidates: Neo Performance Materials&rsquo; Narva plant in Estonia and e-VAC Magnetics&rsquo; Sumter plant in South Carolina. Neither has disclosed how much of its 2027 capacity remains uncommitted. With sampling beginning in 2027, approved serial supply from either plant is unlikely by launch, so the decision that matters concerns supply for 2028 and 2029.
@@ -400,7 +400,7 @@ export default function SecondSourceTractionMagnets() {
 
               <section id="window" className="scroll-mt-28 border-b border-paper-border py-10">
                 <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 1</p>
-                <h2 className="article-h2 mt-2">The qualification window is already narrowing</h2>
+                <h2 className="article-h2 mt-2">An October 2028 supply target sets the timetable for qualification</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   Qualification is the period in which a buyer tests a new supplier&rsquo;s magnets and production line until it can approve the part for series production. In automotive supply, that approval runs through the Production Part Approval Process (PPAP): the supplier submits measurements, trial-run results, and process documents, and the buyer signs off before serial deliveries begin. The buyer will also want the plant&rsquo;s IATF 16949 certificate, the automotive industry&rsquo;s quality-management standard.
                 </p>
@@ -428,7 +428,7 @@ export default function SecondSourceTractionMagnets() {
                   Neo says Narva has crossed the first commercial threshold. On 14 September 2026 it reported that the plant&rsquo;s initial programmes had moved &ldquo;through full automotive qualification&rdquo; into commercial production and that Narva was shipping sintered magnets to a Tier 1 traction-motor customer. In November its chief executive described that first programme as a large-volume, multiyear programme for a European Tier 1. These are the company&rsquo;s own statements. The Neo documents Stratellar reviewed contain no IATF 16949 certificate, PPAP record, or customer confirmation, and Neo has reported no yield figure since the commercial start.
                 </p>
                 <p className={body}>
-                  Sumter&rsquo;s public record is less consistent. Energy Fuels, which agreed to acquire VAC, says initial production began in the fourth quarter of 2025. VAC&rsquo;s release of 16 July 2026 says the plant makes &ldquo;mass-production-grade sintered magnets for automotive traction motors&rdquo; and names no customer or programme. VAC&rsquo;s FY2025 statements, authorised a month earlier, still described e-VAC as in pre-production. The group attributes kEUR 38,050 of additional first-half 2026 revenue, mainly in North America, to Sumter&rsquo;s commercial start, without volumes, customers, or product form. Whether Sumter has delivered magnets to customers, and in what volume, remains unconfirmed, as does qualification for a specific customer programme. The buyer&rsquo;s own samples will have to test the grade.
+                  Sumter&rsquo;s public record is less consistent. Energy Fuels, which agreed to acquire VAC, says initial production began in the fourth quarter of 2025. VAC&rsquo;s release of 16 July 2026 says the plant makes &ldquo;mass-production-grade sintered magnets for automotive traction motors&rdquo; and names no customer or programme. VAC&rsquo;s FY2025 statements, authorised a month earlier, still described e-VAC as in pre-production. The group attributes €38.05 million of additional revenue in the first half of 2026, mainly in North America, to Sumter&apos;s commercial start, without identifying volumes, customers, or product form. Whether Sumter has delivered magnets to customers, and in what volume, remains unconfirmed, as does qualification for a specific customer programme. The buyer&rsquo;s own samples will have to test the grade.
                 </p>
                 <Exhibit
                   n="02"
@@ -446,7 +446,7 @@ export default function SecondSourceTractionMagnets() {
 
               <section id="capacity" className="scroll-mt-28 border-b border-paper-border py-10">
                 <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 3</p>
-                <h2 className="article-h2 mt-2">Available capacity is a central commercial question</h2>
+                <h2 className="article-h2 mt-2">Both plants have yet to disclose how much they can supply to a new customer</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   Rated capacity describes what a plant can make. A new buyer needs the share that existing customers have left open. Both plants state nameplate capacity in sintered blocks, the pressed and fired material that is then cut, ground, and coated into finished magnets, and both quote about 2,000 t a year. At Sumter, figures from VAC management put that at about 1,600 t of finished magnets. Neither plant has disclosed how much a new buyer could obtain.
                 </p>
@@ -458,13 +458,13 @@ export default function SecondSourceTractionMagnets() {
                 </p>
                 <Exhibit
                   n="03"
-                  kicker="From nameplate to supply"
-                  title="Both plants report block nameplate; neither discloses the capacity open to a new buyer"
-                  units="Tonnes a year as stated by each source; block and finished-magnet tonnes are different measures and are not converted"
+                  kicker="From plant capacity to customer deliveries"
+                  title="Both plants report capacity for sintered blocks, but the volume available to new buyers remains undisclosed"
+                  units="Annual tonnes as reported. Sintered blocks and finished magnets are separate measures, with no conversion applied."
                   note={<>Each step down the ladder is a narrower measure, and rated capacity at the top does not indicate tonnage available to a new buyer. &ldquo;Buyer step&rdquo; marks work the hypothetical buyer would still have to complete. Sources: Neo award releases (6 August 2024 and July 2025); Neo&ndash;Bosch release (19 September 2025); Neo Q1&ndash;Q3 2026 call transcripts; Energy Fuels investor decks (July and November 2026; furnished, slide data sourced to VAC management); Energy Fuels 8-K (13 October 2026); VAC FY2025 audited statements.</>}
                 >
                   <ComparisonTable
-                    caption="Capacity measures for Narva Phase 1A and Sumter, from block nameplate to approved serial supply"
+                    caption="Capacity at Narva Phase 1A and Sumter, from designed block output to approved series deliveries"
                     rows={capacityLadder.map((c) => ({
                       row: c.measure,
                       hint: c.hint,
@@ -477,7 +477,7 @@ export default function SecondSourceTractionMagnets() {
 
               <section id="materials" className="scroll-mt-28 border-b border-paper-border py-10">
                 <p className="font-display text-[0.8125rem] font-medium text-paper-muted">Finding 4</p>
-                <h2 className="article-h2 mt-2">Diversifying production also requires tracing upstream materials</h2>
+                <h2 className="article-h2 mt-2">Buyers must also establish where the magnet materials originate</h2>
                 <p className="mt-5 font-display text-base leading-8">
                   A magnet made outside China can still depend on Chinese inputs. The questions concern dysprosium and terbium, heavy rare earths added to some magnet grades, and the origin of the equipment and process technology used to make them. Neither plant discloses where its heavy rare earths come from.
                 </p>
@@ -485,7 +485,7 @@ export default function SecondSourceTractionMagnets() {
                   Neo rates access to heavy rare earths from outside China as a moderate long-term risk for Narva. Its August 2026 term sheet with Carester, whose Caremag plant in Lacq was under construction at the time, gives no volume or start date. Energy Fuels reports initial terbium and dysprosium shipments to Narva from ASM&rsquo;s Korean Metals Plant, without volumes. ASM is now an Energy Fuels subsidiary, so the only heavy rare-earth deliveries to Narva that a named supplier has disclosed came from a company owned by the acquirer of Narva&rsquo;s competitor. At Sumter, the Department of Energy&rsquo;s 2024 assessment describes a process that starts from alloy flakes of undisclosed source. Energy Fuels says export restrictions led VAC&rsquo;s group to buy oxides from US and European suppliers. Captive supply after the acquisition, from the Korean plant from 2027 and White Mesa oxide as early as the first quarter of 2028, depends on the deal closing.
                 </p>
                 <p className={body}>
-                  China&rsquo;s export controls apply in two layers. Announcement No. 18 of 2025 has required licences since 4 April 2025 for terbium- and dysprosium-containing NdFeB magnets and magnetic powders, for those elements&rsquo; metals, oxides, and compounds, and for four named alloys. Announcement No. 61 of 2025 adds three licensing limbs: a 0.1% value test for listed items made abroad that contain Chinese-origin listed materials, a limb on listed items made abroad with Chinese rare-earth technologies, including magnet manufacturing, and a limb on Chinese-origin listed items. All three are suspended, and Announcement No. 58 of 2026 extended the suspension through 10 January 2027. Absent a further extension, Stratellar reads the texts as bringing all three into effect on 11 January 2027.
+                  China&rsquo;s export controls apply in two layers. Announcement No. 18 of 2025 has required licences since 4 April 2025 for terbium- and dysprosium-containing NdFeB magnets and magnetic powders, for those elements&rsquo; metals, oxides, and compounds, and for four named alloys. Announcement No. 61 of 2025 adds three licensing provisions, covering listed items made abroad that meet a 0.1% value test for listed materials of Chinese origin, listed items made abroad using specified Chinese rare-earth technologies (including magnet manufacturing), and Chinese-origin listed items. All three are suspended, and Announcement No. 58 of 2026 extended the suspension through 10 January 2027. Absent a further extension, Stratellar reads the texts as bringing all three into effect on 11 January 2027.
                 </p>
                 <p className={body}>
                   On Stratellar&rsquo;s reading, a magnet free of both elements falls outside Annex 1 of No. 61, and a motor containing either may fall within its provision on parts, components, and assemblies. Both points are legal questions for counsel, as is how the limbs apply to a sale from a plant outside China to a buyer outside China. The review should cover the actual grade, including any grain-boundary diffusion, a process that concentrates heavy rare earths at the boundaries between the magnet&rsquo;s grains, together with the origin of equipment and process technology and the shipment route.
@@ -505,7 +505,7 @@ export default function SecondSourceTractionMagnets() {
                   At Narva, the question is how far a reservation depends on expansion. Phase 1B would take the plant from about 2,000 t to about 5,000 t a year of block nameplate. Proceeds from Neo&rsquo;s May 2026 equity offering already fund long-lead equipment, but the phase is undated, its investment decision is pending, and the EU Innovation Fund grant of up to &euro;126 million selected in October awaits signature, due by 23 March 2027. Stratellar infers that Phase 1B bears on the programme&rsquo;s later years more than on 2028 supply, so the Narva request rests on Phase 1A.
                 </p>
                 <p className={body}>
-                  At Sumter, the first question is financial continuity. On 24 September 2026, e-VAC&rsquo;s full lender syndicate agreed to forbear, holding off on enforcing events of default that include matters arising from the customer&rsquo;s purported termination. The USD 300.0 million term loan&rsquo;s principal and maturity are unchanged, and the note describing the agreement gives no end date. The Ara Funds, which indirectly own VAC, have issued comfort letters, undertakings to provide financial support, that run to 30 September 2027. No source reviewed reports an amount provided under them. Energy Fuels expects to close its acquisition of VAC as early as the first quarter of 2027 and to repay e-VAC&rsquo;s US credit facility at closing, subject to foreign direct investment and other approvals.
+                  At Sumter, the buyer&apos;s first question is how the plant will remain financed throughout qualification. On 24 September 2026, all of e-VAC&apos;s lenders agreed to forbear, holding off on enforcing events of default that include matters arising from the customer&apos;s purported termination. The US$300.0 million term loan retains its principal and maturity, and the note describing the forbearance agreement specifies no end date. The Ara Funds, which indirectly own VAC, have issued comfort letters undertaking to provide financial support through 30 September 2027; the reviewed sources disclose no amount provided under them. Energy Fuels expects to close its acquisition of VAC as early as the first quarter of 2027 and repay e-VAC&apos;s U.S. credit facility at closing, subject to foreign direct investment and other approvals.
                 </p>
                 <div className="mt-8 grid gap-10 md:grid-cols-2">
                   {plants.map((p) => (

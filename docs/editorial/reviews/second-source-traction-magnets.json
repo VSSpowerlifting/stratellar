@@ -1,24 +1,24 @@
 {
   "article": "app/research/second-source-traction-magnets/page.tsx",
-  "contentSha256": "8265daa22573f231ec45b0fb1c68df13fb8453ceeb37c5a89fc0f0240fd4e969",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-12-01",
+  "contentSha256": "64e636e28d77ce432db8e8a5839362a9e7fceb6cdd964b3723524149a070b085",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Founder approved the requested editorial review of the second-source-traction-magnets institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
+      "verified": false,
+      "notes": ""
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Founder approval covers the desktop preview review of second-source-traction-magnets requested in the same checklist; local 1440 px captures were reported clean in PR #312."
+      "verified": false,
+      "notes": ""
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Founder approval covers the mobile preview review of second-source-traction-magnets requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
+      "verified": false,
+      "notes": ""
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "Founder approval covers the requested facts and source-link review of second-source-traction-magnets; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
+      "verified": false,
+      "notes": ""
     }
   },
   "exceptions": []

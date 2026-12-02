@@ -1,25 +1,31 @@
 {
   "article": "app/research/hemerdon-financing/page.tsx",
-  "contentSha256": "75beca1baa42e5976c74eb7602f84c8edfc1d6f493c19b7cbe59f387cb72fd88",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-12-01",
+  "contentSha256": "6f45c3755393f1f94aa48e18591174cafce0e600a5dc08d0bbb0dd22052a40a6",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Founder approved the requested editorial review of the hemerdon-financing institutional web edition at acef4a2b on 1 December 2026, in response to the explicit full-copy, desktop, mobile, facts and source-links review request."
+      "verified": false,
+      "notes": ""
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Founder approval covers the desktop preview review of hemerdon-financing requested in the same checklist; local 1440 px captures were reported clean in PR #312."
+      "verified": false,
+      "notes": ""
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Founder approval covers the mobile preview review of hemerdon-financing requested in the same checklist; local 390 px captures were reported without horizontal overflow in PR #312."
+      "verified": false,
+      "notes": ""
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "Founder approval covers the requested facts and source-link review of hemerdon-financing; PR #312 reports preservation of source attribution and original issued artifacts. This records founder approval, not independent assistant verification."
+      "verified": false,
+      "notes": ""
     }
   },
-  "exceptions": []
+  "exceptions": [
+    {
+      "rule": "artificial-alternative",
+      "excerpt": "a hypothetical cost scenario rather than a revised company funding forecast.",
+      "reason": "The distinction identifies the £5.75 million stress case as Stratellar's assumption-based sensitivity and preserves Tungsten West's separate £40–45 million expenditure estimate without treating the sensitivity as issuer guidance."
+    }
+  ]
 }

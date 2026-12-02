@@ -6,7 +6,7 @@ export const fi002 = {
   cutoff: "2026-11-05",
   contributors: ["William Pereira"],
   description:
-    "A look at what Goldman Sachs’ 2027 copper forecast means for BHP’s earnings sensitivity and the proposed Escondida replacement concentrator.",
+    "What Goldman Sachs' 2027 copper forecast could mean for BHP's earnings and how much value the proposed replacement plant at Escondida would need to deliver.",
   assets: "/research/fi002",
   checksums: "publication-manifest-v2.json",
 } as const;

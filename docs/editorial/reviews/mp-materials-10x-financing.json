@@ -1,24 +1,24 @@
 {
   "article": "app/research/mp-materials-10x-financing/page.tsx",
-  "contentSha256": "134e54b17a262dfe028f87f477ea7b82542fb4c543e366b94e7a8af3843549bc",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-12-01",
+  "contentSha256": "9a18e1988eb9b583b9e72d443e7df86b996eb890a46c30ca41d794d7763500e8",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "Founder statement, 1 December 2026: completed the human editorial review of the revised FI003 version 1.1 article copy, including the new headline and standfirst."
+      "verified": false,
+      "notes": ""
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Founder statement, 1 December 2026: reviewed desktop rendering of the revised FI003 article (agent render at 1440 px showed no overflow or console errors)."
+      "verified": false,
+      "notes": ""
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Founder statement, 1 December 2026: reviewed mobile rendering of the revised FI003 article (agent render at 390 px showed no overflow or console errors)."
+      "verified": false,
+      "notes": ""
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "Founder statement, 1 December 2026: reviewed source attribution and factual consistency, including the adviser passage attributed to MP's 8-K Exhibit 99.1 announcement."
+      "verified": false,
+      "notes": ""
     }
   },
   "exceptions": []

@@ -68,7 +68,7 @@ export function Fi002Screen() {
       >
         {note ? <p className="sr-only">{note}</p> : null}
         <div>
-          <p className="fi-eyebrow">Required production-equivalent benefit</p>
+          <p className="fi-eyebrow">Required annual benefit in equivalent copper tonnes</p>
           {/* Keyed so the new figure settles in once. The value is replaced, never counted between screens. */}
           <p className="fi-result" key={`result-${count}`} data-settle={count > 0 ? "" : undefined}>
             {screen.ktpa}
@@ -106,7 +106,7 @@ export function Fi002Screen() {
               <tr>
                 <th scope="col">Scenario</th>
                 <th scope="col">Benefit period</th>
-                <th scope="col">Required ktpa</th>
+                <th scope="col">Required equivalent ktpa</th>
               </tr>
             </thead>
             <tbody>

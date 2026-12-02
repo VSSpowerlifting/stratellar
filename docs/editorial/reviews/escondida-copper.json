@@ -1,24 +1,24 @@
 {
   "article": "app/research/escondida-copper/page.tsx",
-  "contentSha256": "f1613d5d6c44da8b9bbf73348bf1f5a1315385f7a2ffa52de2a51015718627bd",
-  "reviewer": "Benjamin Yang",
-  "reviewDate": "2026-12-02",
+  "contentSha256": "b63ccb538f414e3a9057719b7358973cdb52b21a838d4abc839884408c4d71aa",
+  "reviewer": "",
+  "reviewDate": "",
   "checks": {
     "readAllCopy": {
-      "verified": true,
-      "notes": "On 2 December 2026 Benjamin Yang approved the exact FI002 executive presentation release and revised download section for publication. The 1 December founder record applies to the unchanged article and findings."
+      "verified": false,
+      "notes": ""
     },
     "desktopPreview": {
-      "verified": true,
-      "notes": "Founder approval covers the supplied 1440 px preview of the revised download section. Local Chromium confirmed the new edition and the previous-edition links."
+      "verified": false,
+      "notes": ""
     },
     "mobilePreview": {
-      "verified": true,
-      "notes": "Founder approval covers the supplied 390 px preview. Local Chromium checked the section at 320 px and 390 px with no horizontal overflow."
+      "verified": false,
+      "notes": ""
     },
     "sourceLinksAndFacts": {
-      "verified": true,
-      "notes": "The founder approved the exact candidate after the local release checks. The checks verified all six destinations, the 48 deck citations, the frozen research inputs and the matching ZIP and checksum manifest."
+      "verified": false,
+      "notes": ""
     }
   },
   "exceptions": []

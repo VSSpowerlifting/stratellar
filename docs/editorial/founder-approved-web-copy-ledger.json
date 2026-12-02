@@ -1,0 +1,2011 @@
+{
+  "manifestSha256": "3dcdcd31705f7064d7f78282f4f4d6fd559c088a45d34d4297f36e0aaa109f28",
+  "reviewedMain": "4411f9d3e156fa03343d6b89bccdc5be72769221",
+  "integrationMain": "a4311caa24a46ee0d14fe6bfdfa42df4f02e122e",
+  "editorialStandard": "cf283fa177e9a17ee4c234e3e4b244b92ab087b3",
+  "counts": {
+    "entries": 93,
+    "applied": 91,
+    "appliedSourceOccurrences": 97,
+    "verifiedUnchanged": 1,
+    "held": 1
+  },
+  "previewViewports": [
+    "1440×900",
+    "390×844"
+  ],
+  "baselineLineReference": "5448e0f5 (integrated tree before copy changes)",
+  "escondidaCompanionSourceSha256": {
+    "components/research/fi002-screen.tsx": "3806405e8260f3e2a9fe5954f006e88347df39576c33d5a43b5b2d968bd993aa",
+    "lib/fi002.ts": "30a5f98d736acda9c87821634b19926e60608edb368f47709a050cfd2499eb5a"
+  },
+  "entries": [
+    {
+      "id": "MP-01.01",
+      "group": "MP-01",
+      "group_title": "Metadata description",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Metadata description",
+      "before": "A financing analysis of how MP Materials is funding 10X, its second rare-earth magnet plant: the July 2025 equity offering, the expired JPMorgan and Goldman Sachs construction commitment, the $275 million revolver and its covenant tests, from public filings through 6 November 2026, with SEC filings reviewed through 30 November 2026.",
+      "after": "How MP Materials is financing 10X, its second U.S. rare-earth magnet plant, from its July 2025 share offering and original bank commitment to its $275 million credit facility and the financial conditions governing future borrowing. Evidence through 6 November 2026, with SEC filings reviewed through 30 November 2026.",
+      "action": "replace",
+      "review_condition": "Retains cutoff and subject; the exact banks and credit amount remain prominent in the article.",
+      "baselineLines": [
+        22
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "exactMetadataFields": [
+        "description"
+      ],
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-02.01",
+      "group": "MP-02",
+      "group_title": "Standfirst",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Standfirst",
+      "before": "MP Materials expects to invest more than $1.25 billion in 10X, its second domestic rare-earth magnet plant. A $724.2 million equity raise and a $275 million revolver replaced its bank construction commitment in 2025; MP’s cash, the revolver’s draw conditions, and the facility’s move from a cash floor to earnings-based covenants now shape how it funds the rest of the build.",
+      "after": "MP Materials expects to spend more than $1.25 billion on 10X, its second U.S. rare-earth magnet plant. In 2025, a share offering that raised $724.2 million after costs and a $275 million revolving credit facility replaced the original bank construction commitment. How MP finances the remaining work will depend on its cash reserves and access to credit, as the facility's financial requirements shift from a minimum cash balance to earnings-based tests.",
+      "action": "replace",
+      "review_condition": "Makes net equity proceeds and facility distinct; does not imply the entire offering was allocated to 10X or the facility was drawn.",
+      "baselineLines": [
+        24
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-03.01",
+      "group": "MP-03",
+      "group_title": "Executive summary, second paragraph",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Executive summary, second paragraph",
+      "before": "For a chief financial officer or credit committee financing a plant whose operating receipts begin only after commercial operation, the timing of debt service is particularly consequential. During the years preceding 10X’s first receipts, equity offered MP the advantage of capital without scheduled debt service. A comparison of financing costs would require the terms of the alternative facility, which remain undisclosed. Filings through 6 November 2026 provide evidence of how the decision has performed.",
+      "after": "For a company financing a plant several years ahead of its first operating receipts, the timing of debt service can matter as much as the cost of borrowing. By raising equity, MP obtained capital without scheduled repayments on that financing, at the cost of diluting existing shareholders' ownership. Whether construction debt would have been cheaper depends on the terms the banks offered, which remain undisclosed. Filings through 6 November 2026 show how MP's financial position has evolved since the offering.",
+      "action": "replace",
+      "review_condition": "The ownership cost is already quantified in the article. Avoids claiming equity was definitively cheaper or that later results were caused solely by the financing choice.",
+      "baselineLines": [
+        386
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-04.01",
+      "group": "MP-04",
+      "group_title": "Key findings/section titles (synchronize repeats)",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Key findings/section titles (synchronize repeats)",
+      "before": "Equity and the revolver displaced the construction commitment",
+      "after": "The share offering and credit facility replaced the original construction commitment",
+      "action": "replace",
+      "review_condition": "A committed facility is conditional borrowing capacity, not cash received. The funding heading refers to scheduled contractual tests, not a discretionary decision by lenders.",
+      "baselineLines": [
+        56,
+        432
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 2,
+        "1440": 2
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-04.02",
+      "group": "MP-04",
+      "group_title": "Key findings/section titles (synchronize repeats)",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Key findings/section titles (synchronize repeats)",
+      "before": "The revolver supplies liquidity subject to its draw conditions",
+      "after": "MP's access to bank credit depends on its lending conditions",
+      "action": "replace",
+      "review_condition": "A committed facility is conditional borrowing capacity, not cash received. The funding heading refers to scheduled contractual tests, not a discretionary decision by lenders.",
+      "baselineLines": [
+        57,
+        462
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 2,
+        "1440": 2
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-04.03",
+      "group": "MP-04",
+      "group_title": "Key findings/section titles (synchronize repeats)",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Key findings/section titles (synchronize repeats)",
+      "before": "MP’s construction funding faces a transition in covenant tests",
+      "after": "MP’s lenders will shift from a cash requirement to earnings-based tests",
+      "action": "replace",
+      "review_condition": "A committed facility is conditional borrowing capacity, not cash received. The funding heading refers to scheduled contractual tests, not a discretionary decision by lenders.",
+      "baselineLines": [
+        59,
+        507
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 2,
+        "1440": 2
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-04.04",
+      "group": "MP-04",
+      "group_title": "Key findings/section titles (synchronize repeats)",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Key findings/section titles (synchronize repeats)",
+      "before": "Funding adequacy",
+      "after": "Funding the rest of construction",
+      "action": "replace",
+      "review_condition": "A committed facility is conditional borrowing capacity, not cash received. The funding heading refers to scheduled contractual tests, not a discretionary decision by lenders.",
+      "baselineLines": [
+        59
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-05.01",
+      "group": "MP-05",
+      "group_title": "Findings, revolving credit and funding",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Findings, revolving credit and funding",
+      "before": "At 30 September 2026 it had no loans outstanding, $203 million of remaining capacity, and about $72 million of letters of credit (implied).",
+      "after": "At 30 September 2026, MP had no loans outstanding under the facility and $203 million of remaining borrowing capacity, subject to its lending conditions. The figures imply that about $72 million was in use for letters of credit.",
+      "action": "replace",
+      "review_condition": "Retains timing qualification and eligible cash basis. Earlier trigger and precise defined terms remain in the detailed contract section.",
+      "baselineLines": [
+        57
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-05.02",
+      "group": "MP-05",
+      "group_title": "Findings, revolving credit and funding",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Findings, revolving credit and funding",
+      "before": "A $500 million quarter-end cash floor applies until a trigger that, on ordinary filing timing, falls by mid-August 2027. On that timing, the first leverage test falls at 30 September 2027.",
+      "after": "MP must hold at least $500 million in unrestricted cash and cash equivalents at each quarter-end until the agreement switches to earnings-based financial tests. On the ordinary filing timetable, that change comes by mid-August 2027, with the first leverage test at 30 September 2027.",
+      "action": "replace",
+      "review_condition": "Retains timing qualification and eligible cash basis. Earlier trigger and precise defined terms remain in the detailed contract section.",
+      "baselineLines": [
+        59
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-06.01",
+      "group": "MP-06",
+      "group_title": "Equity offering exhibit label and timeline",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Equity offering exhibit label and timeline",
+      "before": "Minimum incremental net financing sought",
+      "after": "Minimum additional financing sought, net of costs",
+      "action": "replace",
+      "review_condition": "Keep the $350 million obligation to seek financing, not an obligation to raise exactly that amount. Retain basic-share calculation basis and date labels.",
+      "baselineLines": [
+        421
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-06.02",
+      "group": "MP-06",
+      "group_title": "Equity offering exhibit label and timeline",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Equity offering exhibit label and timeline",
+      "before": "Net common equity proceeds",
+      "after": "Net proceeds from the common stock offering",
+      "action": "replace",
+      "review_condition": "Keep the $350 million obligation to seek financing, not an obligation to raise exactly that amount. Retain basic-share calculation basis and date labels.",
+      "baselineLines": [
+        422
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after",
+      "verificationNote": "The equity comparison bar is the exhibit target. The headline metric and the longer key-figures ledger label remain as issued."
+    },
+    {
+      "id": "MP-06.03",
+      "group": "MP-06",
+      "group_title": "Equity offering exhibit label and timeline",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Equity offering exhibit label and timeline",
+      "before": "Isolated ownership dilution",
+      "after": "Ownership dilution from the offering alone",
+      "action": "replace",
+      "review_condition": "Keep the $350 million obligation to seek financing, not an obligation to raise exactly that amount. Retain basic-share calculation basis and date labels.",
+      "baselineLines": [
+        128
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-06.04",
+      "group": "MP-06",
+      "group_title": "Equity offering exhibit label and timeline",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Equity offering exhibit label and timeline",
+      "before": "Equity pricing and revolver signing preceded the undrawn expiry",
+      "after": "MP priced its share offering and signed a credit facility before the construction commitment expired undrawn",
+      "action": "replace",
+      "review_condition": "Keep the $350 million obligation to seek financing, not an obligation to raise exactly that amount. Retain basic-share calculation basis and date labels.",
+      "baselineLines": [
+        437
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-07.01",
+      "group": "MP-07",
+      "group_title": "Construction commitment paragraph",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Construction commitment paragraph",
+      "before": "Having supported the Defense transaction’s closing, the joint commitment of at least $1 billion was reduced dollar for dollar by the offering and subsequent revolver, as the transaction agreement permitted. MP disclosed that the commitment expired undrawn on its own terms on 26 August 2025. MP incurred and expensed $7.4 million of nonrefundable commitment and structuring fees, the price of an unexercised closing-date option on construction finance.",
+      "after": "Having helped MP close its agreement with Defense, the joint bank commitment of at least $1 billion was subsequently reduced dollar for dollar by the share offering and revolving credit facility, as the agreement permitted. MP reported that the commitment expired undrawn on 26 August 2025. The $7.4 million in nonrefundable commitment and structuring fees, which MP incurred and expensed, was the cost of arranging that financing option for closing.",
+      "action": "replace",
+      "review_condition": "No implication that banks refused to fund. Preserves fees as incurred and expensed rather than assigning them to a specific bank.",
+      "baselineLines": [
+        434
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-08.01",
+      "group": "MP-08",
+      "group_title": "Comparison of financing sources",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Comparison of financing sources",
+      "before": "Common equity provides permanent capital without a repayment date, while the Defense preferred stock carries a compounding dividend in its liquidation preference. The samarium loan finances a separate project, and the revolver provides contingent corporate liquidity subject to draw conditions. The transaction agreement directs up to $600 million of existing cash, and incremental proceeds up to $350 million, to specified uses, while the allocation among those uses and the amount of any cash segregated for 10X remain undisclosed.",
+      "after": "Common equity gives MP permanent capital without a repayment date, while the preferred stock issued to Defense carries a dividend that compounds into its liquidation preference, the amount accorded priority under the preferred shares’ liquidation terms. The samarium loan finances a separate project; the revolving credit facility offers additional borrowing capacity for the business, subject to its lending conditions. Under the transaction agreement, up to $600 million of existing cash and up to $350 million of additional proceeds are directed toward specified uses. The allocation among those uses, including any cash set aside specifically for 10X, remains undisclosed.",
+      "action": "replace",
+      "review_condition": "Keeps the compounding preferred-stock term and restriction of funds. No invented cash allocation.",
+      "baselineLines": [
+        456
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-09.01",
+      "group": "MP-09",
+      "group_title": "Credit facility opening paragraph",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Credit facility opening paragraph",
+      "before": "MP signed the $275 million general corporate facility, with a $200 million letter-of-credit sublimit, on 25 August 2025. Available for general corporate purposes, the facility matures on the fifth anniversary of its effective date, which MP reported as 25 August 2030. Through 2026, its use shifted toward letters of credit. At 31 December 2025, MP had $235 million available, implying about $40 million of letters of credit. At 30 September 2026, it had no loans outstanding and $203 million of remaining borrowing capacity, implying about $72 million of letters of credit, and it reported compliance with the applicable financial covenant.",
+      "after": "On 25 August 2025, MP signed a $275 million revolving credit facility for general corporate purposes, of which up to $200 million could be used for letters of credit. These are bank undertakings to pay a beneficiary under specified conditions. MP reported that the facility matures on 25 August 2030, five years after it took effect. Through 2026, a growing share of the facility was used for letters of credit: the $235 million of capacity remaining at 31 December 2025 implies about $40 million in outstanding letters of credit. By 30 September 2026, the corresponding figures were $203 million and about $72 million. MP had no loans outstanding at the latter date and reported compliance with the applicable financial covenant.",
+      "action": "replace",
+      "review_condition": "Letters of credit remain inside the total facility and are not counted as borrowed cash. The maturity acceleration condition remains in the calendar.",
+      "baselineLines": [
+        464
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-10.01",
+      "group": "MP-10",
+      "group_title": "Contractual access to borrowing, opening sentence only",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Contractual access to borrowing, opening sentence only",
+      "before": "Every new loan, and every new, renewed, or increased letter of credit, requires that no Default exist and that MP’s representations remain true, including the representation that no material adverse effect has occurred (§4.02).",
+      "after": "To obtain a new loan or a new, renewed, or increased letter of credit, MP must meet the conditions in §4.02 of the agreement, including the absence of a Default and the continued accuracy of its representations, among them the representation that no material adverse effect has occurred.",
+      "action": "replace",
+      "review_condition": "Defined Default retained exactly. The remainder of the paragraph and subsequent Event of Default analysis contain material legal distinctions and should remain unchanged pending counsel review.",
+      "baselineLines": [
+        474
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-11.01",
+      "group": "MP-11",
+      "group_title": "Construction debt comparison, timing paragraph",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Construction debt comparison, timing paragraph",
+      "before": "The decisive term is the first principal payment. Under the offtake, the first facilitation payment falls in the quarter after commercial operation. A facility whose amortization began a year before commercial operation would have turned a construction delay into a refinancing problem. A facility whose amortization waited for the first full year of offtake receipts, with draw conditions that tolerated a slipped commissioning date, would have let MP fund construction without issuing new shares. Which structure MP was offered remains undisclosed, as does the availability on acceptable terms of a smaller equity offering combined with part of the commitment.",
+      "after": "Much would depend on when MP had to begin repaying principal. Under the 10X offtake agreement, the first facilitation payment falls in the quarter after commercial operation begins. Had principal repayments started a year before commercial operation, a construction delay would have turned into a refinancing problem. By deferring repayments until the first full year of offtake receipts and allowing borrowing despite a delay in commissioning, a construction loan could have financed the build without a new share offering. The terms MP was offered remain undisclosed, as does the availability on acceptable terms of a smaller offering alongside part of the bank commitment.",
+      "action": "replace",
+      "review_condition": "Retains hypothetical scenarios and uncertainty; does not imply the real bank facility had either structure.",
+      "baselineLines": [
+        498
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-12.01",
+      "group": "MP-12",
+      "group_title": "Covenant transition, first paragraph",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Covenant transition, first paragraph",
+      "before": "Until the covenant trigger, MP must hold at least $500 million of unrestricted cash and Cash Equivalents at each quarter-end, and a shortfall is an immediate Event of Default with no grace period or equity cure in the filed text. The trigger falls at the earlier of a compliance certificate showing at least $400 million of Consolidated EBITDA and delivery of the financial statements for the quarter ending 30 June 2027, which on ordinary filing timing places it by 14 August 2027 or, because that date is a Saturday, the next Business Day (§1.07). The first leverage test, at 4.00 times, then applies at the 30 September 2027 quarter-end, with a coverage test at 3.00 times.",
+      "after": "Until the financial covenant changes, MP must hold at least $500 million in unrestricted cash and Cash Equivalents, as defined in the credit agreement, at each quarter-end. A shortfall constitutes an immediate Event of Default, with no grace period or equity cure in the filed text. Earnings-based tests replace the cash requirement when MP first delivers either a compliance certificate showing at least $400 million in Consolidated EBITDA or its financial statements for the quarter ending 30 June 2027. On the ordinary filing timetable, the change occurs by 14 August 2027 or, because that date falls on a Saturday, the next Business Day (§1.07). On that timetable, the first leverage and coverage tests, at 4.00 times and 3.00 times respectively, apply at the 30 September 2027 quarter-end.",
+      "action": "replace",
+      "review_condition": "All defined terms, thresholds, date logic, and immediate default consequence remain. Do not substitute ordinary accounting EBITDA for the contractual definition.",
+      "baselineLines": [
+        522
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-13.01",
+      "group": "MP-13",
+      "group_title": "Cash deduction calculation, final sentences",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Cash deduction calculation, final sentences",
+      "before": "Both express illustrative break-even levels; actual covenant headroom remains outside the calculation. Which provision governs is a question for counsel; Stratellar uses the higher figure as the more cautious screen.",
+      "after": "Both figures estimate the minimum EBITDA, as defined in the credit agreement, needed to meet the leverage test under the stated assumptions. The company's actual margin of compliance, known as covenant headroom, remains unquantified. Pending legal clarification of which provision governs, Stratellar uses the higher threshold for its more cautious assessment.",
+      "action": "replace",
+      "review_condition": "Keeps the legal ambiguity and illustrative calculation boundary.",
+      "baselineLines": [
+        525
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "MP-14.01",
+      "group": "MP-14",
+      "group_title": "Final funding paragraph",
+      "path": "app/research/mp-materials-10x-financing/page.tsx",
+      "reviewed_blob": "73b060f3763656e76ea3ecd3829317067b128728",
+      "location": "Final funding paragraph",
+      "before": "A reliable assessment of completion funding would require a dated 10X cost-to-complete schedule matched to available cash. While the transaction agreement requires MP to send Defense quarterly progress and cost-to-complete reports, such a schedule remains outside the public record. The public proxies are MP’s capital-expenditure guidance, its quarterly cash and short-term investments, its statement of covenant compliance, and its expected commissioning date. A published cost above the July 2025 estimate of $1.25 billion, or a move in expected commissioning beyond 2028, would signal a later or deeper cash trough.",
+      "after": "Assessing whether MP can fund 10X through completion would require a dated schedule of remaining construction costs, alongside the cash available to meet them. Although the transaction agreement requires MP to provide Defense with quarterly progress and cost-to-complete reports, that schedule remains outside the public record. For now, the relevant indicators are MP's capital expenditure guidance, quarterly cash and short-term investments, reported compliance with its financial covenants, and expected commissioning date. A published project cost above the July 2025 estimate of $1.25 billion or a commissioning date beyond 2028 would point to a later or deeper low in cash balances.",
+      "action": "replace",
+      "review_condition": "Preserves missing project-specific funding schedule and observable indicators; avoids predicting a funding shortfall.",
+      "baselineLines": [
+        548
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-01.01",
+      "group": "ES-01",
+      "group_title": "Opening paragraph",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Opening paragraph",
+      "before": "Goldman Sachs’ higher copper-price outlook produces a large earnings sensitivity for BHP. The proposed Escondida concentrator, however, will be judged on how much mine output and cash flow it preserves over a much longer period.",
+      "after": "Goldman Sachs' higher copper-price forecast illustrates how sensitive BHP's earnings are to the price of the metal. At Escondida, where BHP is considering spending nearly $6 billion to replace an ore-processing plant, the investment will be judged over a much longer period by the production and cash flow it can preserve.",
+      "action": "replace",
+      "review_condition": "Forecast sensitivity is illustrative; capital cost remains the published midpoint/range context.",
+      "baselineLines": [
+        150
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-02.01",
+      "group": "ES-02",
+      "group_title": "Earnings exhibit and heading",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Earnings exhibit and heading",
+      "before": "Illustrative earnings exposure",
+      "after": "Illustrative effect on earnings",
+      "action": "replace",
+      "review_condition": "Keep the model basis, illustrative nature and exact figure; the revised heading is not a forecast of earnings.",
+      "baselineLines": [
+        158
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-02.02",
+      "group": "ES-02",
+      "group_title": "Earnings exhibit and heading",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Earnings exhibit and heading",
+      "before": "Illustrative change in underlying EBITDA, holding BHP’s FY2026 copper exposure constant and applying the reported Goldman forecast revision.",
+      "after": "Illustrative change in underlying EBITDA from the reported Goldman forecast revision, holding BHP's FY2026 copper exposure constant.",
+      "action": "replace",
+      "review_condition": "Keep the model basis, illustrative nature and exact figure; the revised heading is not a forecast of earnings.",
+      "baselineLines": [
+        162
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-02.03",
+      "group": "ES-02",
+      "group_title": "Earnings exhibit and heading",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Earnings exhibit and heading",
+      "before": "A $1,600/t price revision implies $2.83bn of EBITDA sensitivity",
+      "after": "Goldman's $1,600/t forecast increase implies a $2.83bn EBITDA difference",
+      "action": "replace",
+      "review_condition": "Keep the model basis, illustrative nature and exact figure; the revised heading is not a forecast of earnings.",
+      "baselineLines": [
+        177
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-02.04",
+      "group": "ES-02",
+      "group_title": "Earnings exhibit and heading",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Earnings exhibit and heading",
+      "before": "Advance engineering and permits while comparing costed options before committing construction capital.",
+      "after": "Continue engineering and permitting while comparing the costs of alternative plans before committing to construction.",
+      "action": "replace",
+      "review_condition": "Keep the model basis, illustrative nature and exact figure; the revised heading is not a forecast of earnings.",
+      "baselineLines": [
+        169
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-03.01",
+      "group": "ES-03",
+      "group_title": "Replacement plant economics",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Replacement plant economics",
+      "before": "The planned New Concentrator would replace Los Colorados. BHP estimates gross capital spending of $5.4–6.3 billion and a facility output of 230–270 ktpa. That production figure describes the proposed plant; it is not automatically a net increase in Escondida’s output. The investment benefit depends on what the mine could produce without the replacement and how the build and no-build plans differ in cost.",
+      "after": "BHP plans to replace the Los Colorados concentrator, the plant that processes ore into copper concentrate. The company estimates total project capital expenditure of $5.4–6.3 billion, with annual output from the new plant of 230,000–270,000 tonnes. How much of that output represents additional or preserved production for Escondida as a whole depends on what the mine could produce without the replacement; the investment's value also depends on how the costs of the two plans compare.",
+      "action": "replace",
+      "review_condition": "The cost is gross, project-wide; proposed plant output is distinguished from mine-wide incremental output. Confirm technical description of the concentrator against the report during implementation.",
+      "baselineLines": [
+        258
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after",
+      "verificationNote": "BHP identifies Los Colorados as a concentrator processing ore to produce concentrate and states 230–270 ktpa on a copper production capacity basis."
+    },
+    {
+      "id": "ES-04.01",
+      "group": "ES-04",
+      "group_title": "Model explanation",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Model explanation",
+      "before": "Using assumed prices, margins, spending and project timing, the model works backward from the capital cost to estimate how much annual production-equivalent benefit would be needed to recover it. Across four cases, the requirement ranges from 199 to 416 ktpa.",
+      "after": "Working backward from the capital cost, Stratellar's model estimates the annual economic benefit the new plant would need to recover the investment, given assumptions about copper prices, margins, spending, and timing. Across four scenarios, the required benefit is equivalent to the modeled after-tax cash contribution from 199,000–416,000 tonnes of copper a year. That value may come from production preserved or added, or equivalent economic benefits, relative to a mine plan without the new plant.",
+      "action": "replace",
+      "review_condition": "The figure is an economic equivalent, not physical incremental production. Retains model scenario framing.",
+      "baselineLines": [
+        261
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-05.01",
+      "group": "ES-05",
+      "group_title": "Model exhibit and interactive labels",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Page, exhibit kicker",
+      "before": "Exhibit 02 / Capital-recovery scenarios",
+      "after": "Exhibit 02 / Investment recovery",
+      "action": "replace",
+      "review_condition": "Keep numerical data, ktpa unit and its definition, discount rate, gross ownership basis, and workbook untouched. Check mobile fit for the longer result label.",
+      "baselineLines": [
+        266
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-05.02",
+      "group": "ES-05",
+      "group_title": "Model exhibit and interactive labels",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Page, exhibit title",
+      "before": "Required annual production-equivalent benefit",
+      "after": "Annual benefit needed to recover the investment",
+      "action": "replace",
+      "review_condition": "Keep numerical data, ktpa unit and its definition, discount rate, gross ownership basis, and workbook untouched. Check mobile fit for the longer result label.",
+      "baselineLines": [
+        269
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-05.03",
+      "group": "ES-05",
+      "group_title": "Model exhibit and interactive labels",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Page, exhibit subtitle",
+      "before": "Estimated output preserved or added against a no-build mine plan",
+      "after": "Expressed in equivalent copper tonnes, relative to a mine plan without the new plant",
+      "action": "replace",
+      "review_condition": "Keep numerical data, ktpa unit and its definition, discount rate, gross ownership basis, and workbook untouched. Check mobile fit for the longer result label.",
+      "baselineLines": [
+        272
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-05.04",
+      "group": "ES-05",
+      "group_title": "Model exhibit and interactive labels",
+      "path": "components/research/fi002-screen.tsx",
+      "reviewed_blob": "6e937126fefce60a203b747df6e7a67f86c6e1e0",
+      "location": "Component, legend",
+      "before": "Compare capital-recovery scenarios",
+      "after": "Compare capital-recovery scenarios",
+      "action": "verify_noop",
+      "review_condition": "Keep numerical data, ktpa unit and its definition, discount rate, gross ownership basis, and workbook untouched. Check mobile fit for the longer result label.",
+      "baselineLines": [
+        36
+      ],
+      "status": "verified-unchanged",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-05.05",
+      "group": "ES-05",
+      "group_title": "Model exhibit and interactive labels",
+      "path": "components/research/fi002-screen.tsx",
+      "reviewed_blob": "6e937126fefce60a203b747df6e7a67f86c6e1e0",
+      "location": "Component, result label",
+      "before": "Required production-equivalent benefit",
+      "after": "Required annual benefit in equivalent copper tonnes",
+      "action": "replace",
+      "review_condition": "Keep numerical data, ktpa unit and its definition, discount rate, gross ownership basis, and workbook untouched. Check mobile fit for the longer result label.",
+      "baselineLines": [
+        71
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after",
+      "verificationNote": "Only the interactive result label is the target. The table caption retains its separate approved scope and unit definition."
+    },
+    {
+      "id": "ES-05.06",
+      "group": "ES-05",
+      "group_title": "Model exhibit and interactive labels",
+      "path": "components/research/fi002-screen.tsx",
+      "reviewed_blob": "6e937126fefce60a203b747df6e7a67f86c6e1e0",
+      "location": "Component, table heading",
+      "before": "Required ktpa",
+      "after": "Required equivalent ktpa",
+      "action": "replace",
+      "review_condition": "Keep numerical data, ktpa unit and its definition, discount rate, gross ownership basis, and workbook untouched. Check mobile fit for the longer result label.",
+      "baselineLines": [
+        109
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-05.07",
+      "group": "ES-05",
+      "group_title": "Model exhibit and interactive labels",
+      "path": "lib/fi002.ts",
+      "reviewed_blob": "9e954692d1a4b51c18911249de6e25acddd6085a",
+      "location": "Metadata (`lib/fi002.ts`)",
+      "before": "A look at what Goldman Sachs’ 2027 copper forecast means for BHP’s earnings sensitivity and the proposed Escondida replacement concentrator.",
+      "after": "What Goldman Sachs' 2027 copper forecast could mean for BHP's earnings and how much value the proposed replacement plant at Escondida would need to deliver.",
+      "action": "replace",
+      "review_condition": "Keep numerical data, ktpa unit and its definition, discount rate, gross ownership basis, and workbook untouched. Check mobile fit for the longer result label.",
+      "baselineLines": [
+        9
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "exactMetadataFields": [
+        "description",
+        "og:description",
+        "twitter:description"
+      ],
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-06.01",
+      "group": "ES-06",
+      "group_title": "Preparatory funding paragraph",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Preparatory funding paragraph",
+      "before": "In its October operating review, BHP reported $0.8 billion in gross pre-commitment funding approved for engineering, permits and execution readiness. That approval is for preparatory work; it does not establish that the full amount has been spent or that construction has received final sanction. Continuing the work that resolves major uncertainties can protect the replacement schedule while BHP evaluates when to commit the larger investment.",
+      "after": "In its October operating review, BHP reported that $0.8 billion in gross project funding had been approved for engineering, permitting, and preparation for construction. With that approval confined to preparatory work, actual expenditure and final construction sanction remain separate questions. Continuing the work can protect the replacement schedule while BHP assesses when to commit the larger investment.",
+      "action": "replace",
+      "review_condition": "Approved gross funding is neither spend nor final sanction. Keep original source link and emphasis on amount and funding status.",
+      "baselineLines": [
+        297
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-07.01",
+      "group": "ES-07",
+      "group_title": "Decision labels and paragraph",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Decision labels and paragraph",
+      "before": "Evidence needed before sanction",
+      "after": "Evidence needed before construction approval",
+      "action": "replace",
+      "review_condition": "Preserves the decision evidence requirements.",
+      "baselineLines": [
+        313
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "ES-07.02",
+      "group": "ES-07",
+      "group_title": "Decision labels and paragraph",
+      "path": "app/research/escondida-copper/page.tsx",
+      "reviewed_blob": "011928295d2a6a04bca2e3d954f4b9dafc06c164",
+      "location": "Decision labels and paragraph",
+      "before": "Before sanction, BHP would need a costed mine plan without the replacement, annual production and tax schedules, feasible execution alternatives and the relevant permitting conditions.",
+      "after": "Before sanctioning construction, BHP would need a costed plan for operating the mine without the replacement plant, annual production and tax schedules, feasible alternatives for carrying out the work, and the relevant permitting conditions.",
+      "action": "replace",
+      "review_condition": "Preserves the decision evidence requirements.",
+      "baselineLines": [
+        315
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "HE-01.01",
+      "group": "HE-01",
+      "group_title": "Financing paragraph",
+      "path": "app/research/hemerdon-financing/page.tsx",
+      "reviewed_blob": "ad55b6c4e2be63fd8527f37fef35d7f6aca8f9a7",
+      "location": "Financing paragraph",
+      "before": "In August, the National Wealth Fund provided for £36 million in equity and a £25 million core loan to support Tungsten West’s Hemerdon restart. Another £10 million could become available through an accordion facility, but that borrowing remains uncommitted. Tungsten West reported that the £25 million loan had been fully drawn by the time its annual accounts were approved on 2 September 2026. Unlike the equity, the loan carries a repayment or refinancing obligation as the company brings the mine back into production.",
+      "after": "In August, the National Wealth Fund provided for £36 million in equity and a £25 million core loan to support Tungsten West's restart of the Hemerdon mine. The package includes a further £10 million of potential borrowing under an accordion facility, subject to an additional commitment. Tungsten West reported that it had drawn the full £25 million by the time its annual accounts were approved on 2 September 2026. As the company brings the mine back into production, it must prepare to repay or refinance the loan when it falls due.",
+      "action": "replace",
+      "review_condition": "Preserves actual draw date boundary and uncommitted facility. The narrower original verb “provided for” is retained.",
+      "baselineLines": [
+        115
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "HE-02.01",
+      "group": "HE-02",
+      "group_title": "Funding exhibit",
+      "path": "app/research/hemerdon-financing/page.tsx",
+      "reviewed_blob": "ad55b6c4e2be63fd8527f37fef35d7f6aca8f9a7",
+      "location": "Funding exhibit",
+      "before": "Uncommitted accordion",
+      "after": "Potential additional borrowing",
+      "action": "replace",
+      "review_condition": "The precise accordion term appears in the prose. No suggestion of guaranteed further funds.",
+      "baselineLines": [
+        141
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "HE-02.02",
+      "group": "HE-02",
+      "group_title": "Funding exhibit",
+      "path": "app/research/hemerdon-financing/page.tsx",
+      "reviewed_blob": "ad55b6c4e2be63fd8527f37fef35d7f6aca8f9a7",
+      "location": "Funding exhibit",
+      "before": "Fully drawn by 2 September 2026; repayment required.",
+      "after": "Full £25m drawn by 2 September 2026; repayment required.",
+      "action": "replace",
+      "review_condition": "The precise accordion term appears in the prose. No suggestion of guaranteed further funds.",
+      "baselineLines": [
+        136
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "HE-02.03",
+      "group": "HE-02",
+      "group_title": "Funding exhibit",
+      "path": "app/research/hemerdon-financing/page.tsx",
+      "reviewed_blob": "ad55b6c4e2be63fd8527f37fef35d7f6aca8f9a7",
+      "location": "Funding exhibit",
+      "before": "Additional borrowing subject to a further commitment.",
+      "after": "Subject to a further lending commitment.",
+      "action": "replace",
+      "review_condition": "The precise accordion term appears in the prose. No suggestion of guaranteed further funds.",
+      "baselineLines": [
+        143
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "HE-03.01",
+      "group": "HE-03",
+      "group_title": "Remaining costs and hypothetical stress",
+      "path": "app/research/hemerdon-financing/page.tsx",
+      "reviewed_blob": "ad55b6c4e2be63fd8527f37fef35d7f6aca8f9a7",
+      "location": "Remaining costs and hypothetical stress",
+      "before": "Tungsten West’s October guidance put remaining project expenditure at approximately £40–45 million, before operating costs. The model uses £42.5 million as a midpoint and tests an illustrative £5.75 million increase made up of the top end of that spending range, a delay sensitivity described by the company and a separately identified one-year interest proxy. These are scenario assumptions, rather than an updated company funding forecast.",
+      "after": "In October, Tungsten West estimated remaining project expenditure at approximately £40–45 million, before operating costs. Taking £42.5 million as the midpoint, Stratellar tests an illustrative £5.75 million increase, combining expenditure at the upper end of the company's range, a cost sensitivity for delays described by the company, and a separate estimate of one year's interest. Together, these assumptions form a hypothetical cost scenario rather than a revised company funding forecast.",
+      "action": "replace",
+      "review_condition": "Keeps the three cost drivers and distinguishes assumptions from company forecast.",
+      "baselineLines": [
+        157
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "HE-04.01",
+      "group": "HE-04",
+      "group_title": "August plan delay scenario",
+      "path": "app/research/hemerdon-financing/page.tsx",
+      "reviewed_blob": "ad55b6c4e2be63fd8527f37fef35d7f6aca8f9a7",
+      "location": "August plan delay scenario",
+      "before": "The original August financing plan also depended on £15 million in anticipated receipts. In a separate model exercise, delaying all those receipts while holding the other assumptions fixed leaves approximately £2 million of negative cash using the published aggregate figures, or £1 million using the separately rounded details. That result describes the August plan under a hypothetical delay; it is not a current cash balance or the same test as the October cost scenario.",
+      "after": "The original August financing plan also relied on £15 million of expected receipts. If all those receipts were delayed while the other assumptions remained fixed, the published totals would imply a cash shortfall of about £2 million, or £1 million using the separately rounded details. These figures measure the effect of a hypothetical delay on the August plan; the October cost scenario and the company's current cash position are separate questions.",
+      "action": "replace",
+      "review_condition": "Preserves both rounded outcomes and separates the two analyses; no current funding gap implied.",
+      "baselineLines": [
+        160
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-01.01",
+      "group": "NS-01",
+      "group_title": "Metadata and standfirst",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "description",
+      "before": "A staged diligence memo for a hypothetical Tier 1 electric-drive supplier weighing Neo's Narva plant in Estonia and e-VAC's Sumter plant in South Carolina as second sources of sintered NdFeB traction-motor magnets.",
+      "after": "A sourcing assessment for a hypothetical Tier 1 electric-drive supplier comparing Neo's Narva plant in Estonia and e-VAC's Sumter plant in South Carolina as alternative suppliers of sintered neodymium-iron-boron (NdFeB) magnets for traction motors.",
+      "action": "replace",
+      "review_condition": "The full body retains the Tier 1 and automotive approval context. Meeting specifications alone is not formal qualification; the revision retains the requirement for programme approval.",
+      "baselineLines": [
+        20
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "exactMetadataFields": [
+        "description"
+      ],
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-01.02",
+      "group": "NS-01",
+      "group_title": "Metadata and standfirst",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "standfirst",
+      "before": "New magnet plants in Estonia and South Carolina are widening sourcing options for automotive manufacturers. For a hypothetical Tier 1 supplier launching a new electric-drive programme in 2027, the immediate question is when either plant could deliver qualified magnets at the volume it needs.",
+      "after": "New magnet plants in Estonia and South Carolina are widening the sourcing options available to automotive suppliers. For a hypothetical Tier 1 supplier launching an electric-drive programme in 2027, the question is when either plant could deliver magnets approved for its programme in the volumes it needs.",
+      "action": "replace",
+      "review_condition": "The full body retains the Tier 1 and automotive approval context. Meeting specifications alone is not formal qualification; the revision retains the requirement for programme approval.",
+      "baselineLines": [
+        22
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-02.01",
+      "group": "NS-02",
+      "group_title": "Executive introduction",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Executive introduction",
+      "before": "Consider a hypothetical Tier 1 electric-drive supplier with a traction-motor programme launching in 2027. Its incumbent magnet supplier will carry that launch. The sourcing team now wants a second source of finished sintered neodymium-iron-boron (NdFeB) magnets, the high-strength permanent magnets fitted to the rotor of a permanent-magnet traction motor.",
+      "after": "Consider a hypothetical Tier 1 supplier of electric-drive systems preparing to launch a traction-motor programme in 2027. With its existing magnet supplier supporting the launch, the sourcing team is looking ahead to subsequent years and seeking a second source of finished sintered neodymium-iron-boron (NdFeB) magnets, the high-strength permanent magnets fitted to the rotor of a permanent-magnet traction motor.",
+      "action": "replace",
+      "review_condition": "Keeps hypothetical programme, existing supplier, precise magnet class, and end use. No actual buyer represented.",
+      "baselineLines": [
+        377
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-03.01",
+      "group": "NS-03",
+      "group_title": "Executive findings (synchronize repeated headings)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Executive findings (synchronize repeated headings)",
+      "before": "The qualification window is already narrowing",
+      "after": "An October 2028 supply target sets the timetable for qualification",
+      "action": "replace",
+      "review_condition": "The 18-month timeline is illustrative, not actual supplier lead time. The revised headline establishes timing without exaggerated urgency. Preserve the exact 1 October need date in the detailed section.",
+      "baselineLines": [
+        53,
+        403
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 2,
+        "1440": 2
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-03.02",
+      "group": "NS-03",
+      "group_title": "Executive findings (synchronize repeated headings)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Executive findings (synchronize repeated headings)",
+      "before": "Under an illustrative 18-month lead time, samples must start by 1 April 2027 for supply in October 2028.",
+      "after": "Assuming 18 months for qualification, samples to the buyer's specification must start by 1 April 2027 for deliveries in October 2028.",
+      "action": "replace",
+      "review_condition": "The 18-month timeline is illustrative, not actual supplier lead time. The revised headline establishes timing without exaggerated urgency. Preserve the exact 1 October need date in the detailed section.",
+      "baselineLines": [
+        53
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-03.03",
+      "group": "NS-03",
+      "group_title": "Executive findings (synchronize repeated headings)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Executive findings (synchronize repeated headings)",
+      "before": "Available capacity is a central commercial question",
+      "after": "Both plants have yet to disclose how much they can supply to a new customer",
+      "action": "replace",
+      "review_condition": "The 18-month timeline is illustrative, not actual supplier lead time. The revised headline establishes timing without exaggerated urgency. Preserve the exact 1 October need date in the detailed section.",
+      "baselineLines": [
+        55,
+        449
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 2,
+        "1440": 2
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-03.04",
+      "group": "NS-03",
+      "group_title": "Executive findings (synchronize repeated headings)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Executive findings (synchronize repeated headings)",
+      "before": "Both plants report about 2,000 t a year of blocks. Neither has disclosed what a new buyer could obtain.",
+      "after": "Both plants report capacity of about 2,000 tonnes a year of sintered blocks before finishing. The volume available to a new buyer remains undisclosed.",
+      "action": "replace",
+      "review_condition": "The 18-month timeline is illustrative, not actual supplier lead time. The revised headline establishes timing without exaggerated urgency. Preserve the exact 1 October need date in the detailed section.",
+      "baselineLines": [
+        55
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-03.05",
+      "group": "NS-03",
+      "group_title": "Executive findings (synchronize repeated headings)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Executive findings (synchronize repeated headings)",
+      "before": "Diversifying production also requires tracing upstream materials",
+      "after": "Buyers must also establish where the magnet materials originate",
+      "action": "replace",
+      "review_condition": "The 18-month timeline is illustrative, not actual supplier lead time. The revised headline establishes timing without exaggerated urgency. Preserve the exact 1 October need date in the detailed section.",
+      "baselineLines": [
+        56,
+        480
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 2,
+        "1440": 2
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-03.06",
+      "group": "NS-03",
+      "group_title": "Executive findings (synchronize repeated headings)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Executive findings (synchronize repeated headings)",
+      "before": "Heavy rare-earth sourcing and Chinese export controls follow the magnet to either plant.",
+      "after": "At either plant, buyers need to establish where heavy rare-earth inputs come from and which Chinese export controls may apply.",
+      "action": "replace",
+      "review_condition": "The 18-month timeline is illustrative, not actual supplier lead time. The revised headline establishes timing without exaggerated urgency. Preserve the exact 1 October need date in the detailed section.",
+      "baselineLines": [
+        56
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-04.01",
+      "group": "NS-04",
+      "group_title": "Readiness and capacity table",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Readiness and capacity table",
+      "before": "Programme approval on record",
+      "after": "Evidence of customer programme approval",
+      "action": "replace",
+      "review_condition": "Keep the following sentence listing missing certificate, PPAP record, customer confirmation and yield information; reported qualification does not establish independent verification or approval of the hypothetical buyer's part. Keep evidence-status labels intact.",
+      "baselineLines": [
+        81
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-04.02",
+      "group": "NS-04",
+      "group_title": "Readiness and capacity table",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Readiness and capacity table",
+      "before": "Qualification is issuer-asserted.",
+      "after": "Neo reports that its initial programme has passed automotive qualification.",
+      "action": "replace",
+      "review_condition": "Keep the following sentence listing missing certificate, PPAP record, customer confirmation and yield information; reported qualification does not establish independent verification or approval of the hypothetical buyer's part. Keep evidence-status labels intact.",
+      "baselineLines": [
+        83
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-04.03",
+      "group": "NS-04",
+      "group_title": "Readiness and capacity table",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Readiness and capacity table",
+      "before": "Block nameplate",
+      "after": "Designed capacity for sintered blocks",
+      "action": "replace",
+      "review_condition": "Keep the following sentence listing missing certificate, PPAP record, customer confirmation and yield information; reported qualification does not establish independent verification or approval of the hypothetical buyer's part. Keep evidence-status labels intact.",
+      "baselineLines": [
+        110
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-04.04",
+      "group": "NS-04",
+      "group_title": "Readiness and capacity table",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Readiness and capacity table",
+      "before": "Awards, offtakes, and reservations",
+      "after": "Customer awards, purchase agreements, and reservations",
+      "action": "replace",
+      "review_condition": "Keep the following sentence listing missing certificate, PPAP record, customer confirmation and yield information; reported qualification does not establish independent verification or approval of the hypothetical buyer's part. Keep evidence-status labels intact.",
+      "baselineLines": [
+        123
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-04.05",
+      "group": "NS-04",
+      "group_title": "Readiness and capacity table",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Readiness and capacity table",
+      "before": "Anchor customer offtake in arbitration. Committed volume undisclosed.",
+      "after": "The anchor customer's purchase agreement is in arbitration. Committed volume remains undisclosed.",
+      "action": "replace",
+      "review_condition": "Keep the following sentence listing missing certificate, PPAP record, customer confirmation and yield information; reported qualification does not establish independent verification or approval of the hypothetical buyer's part. Keep evidence-status labels intact.",
+      "baselineLines": [
+        125
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-04.06",
+      "group": "NS-04",
+      "group_title": "Readiness and capacity table",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Readiness and capacity table",
+      "before": "Approved serial supply to this buyer",
+      "after": "Approved supply for this buyer's series production",
+      "action": "replace",
+      "review_condition": "Keep the following sentence listing missing certificate, PPAP record, customer confirmation and yield information; reported qualification does not establish independent verification or approval of the hypothetical buyer's part. Keep evidence-status labels intact.",
+      "baselineLines": [
+        140
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-04.07",
+      "group": "NS-04",
+      "group_title": "Readiness and capacity table",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Readiness and capacity table",
+      "before": "PPAP approval and a firm allocation",
+      "after": "Production Part Approval Process (PPAP) approval and a firm volume allocation",
+      "action": "replace",
+      "review_condition": "Keep the following sentence listing missing certificate, PPAP record, customer confirmation and yield information; reported qualification does not establish independent verification or approval of the hypothetical buyer's part. Keep evidence-status labels intact.",
+      "baselineLines": [
+        141
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-05.01",
+      "group": "NS-05",
+      "group_title": "Sumter revenue terminology (table and body)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "table",
+      "before": "VAC’s group attributes kEUR 38,050 of H1 2026 permanent-magnet revenue to the commercial start, with no volume, customer, or product form stated.",
+      "after": "VAC's group attributes €38.05 million of first-half 2026 permanent-magnet revenue to the commercial start; the volumes, customers, and product form are unspecified.",
+      "action": "replace",
+      "review_condition": "€38,050 thousand = €38.05 million; currency and period preserved. Do not infer sales of finished traction magnets.",
+      "baselineLines": [
+        78
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-05.02",
+      "group": "NS-05",
+      "group_title": "Sumter revenue terminology (table and body)",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "body",
+      "before": "The group attributes kEUR 38,050 of additional first-half 2026 revenue, mainly in North America, to Sumter’s commercial start, without volumes, customers, or product form.",
+      "after": "The group attributes €38.05 million of additional revenue in the first half of 2026, mainly in North America, to Sumter's commercial start, without identifying volumes, customers, or product form.",
+      "action": "replace",
+      "review_condition": "€38,050 thousand = €38.05 million; currency and period preserved. Do not infer sales of finished traction magnets.",
+      "baselineLines": [
+        431
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-06.01",
+      "group": "NS-06",
+      "group_title": "Capacity exhibit",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Capacity exhibit",
+      "before": "From nameplate to supply",
+      "after": "From plant capacity to customer deliveries",
+      "action": "replace",
+      "review_condition": "Preserves physical product basis and lack of conversion.",
+      "baselineLines": [
+        461
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-06.02",
+      "group": "NS-06",
+      "group_title": "Capacity exhibit",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Capacity exhibit",
+      "before": "Both plants report block nameplate; neither discloses the capacity open to a new buyer",
+      "after": "Both plants report capacity for sintered blocks, but the volume available to new buyers remains undisclosed",
+      "action": "replace",
+      "review_condition": "Preserves physical product basis and lack of conversion.",
+      "baselineLines": [
+        462
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-06.03",
+      "group": "NS-06",
+      "group_title": "Capacity exhibit",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Capacity exhibit",
+      "before": "Tonnes a year as stated by each source; block and finished-magnet tonnes are different measures and are not converted",
+      "after": "Annual tonnes as reported. Sintered blocks and finished magnets are separate measures, with no conversion applied.",
+      "action": "replace",
+      "review_condition": "Preserves physical product basis and lack of conversion.",
+      "baselineLines": [
+        463
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-06.04",
+      "group": "NS-06",
+      "group_title": "Capacity exhibit",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Capacity exhibit",
+      "before": "Capacity measures for Narva Phase 1A and Sumter, from block nameplate to approved serial supply",
+      "after": "Capacity at Narva Phase 1A and Sumter, from designed block output to approved series deliveries",
+      "action": "replace",
+      "review_condition": "Preserves physical product basis and lack of conversion.",
+      "baselineLines": [
+        467
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-07.01",
+      "group": "NS-07",
+      "group_title": "Trade policy terminology",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Trade policy terminology",
+      "before": "Announcement No. 61 of 2025 adds three licensing limbs: a 0.1% value test for listed items made abroad that contain Chinese-origin listed materials, a limb on listed items made abroad with Chinese rare-earth technologies, including magnet manufacturing, and a limb on Chinese-origin listed items.",
+      "after": "Announcement No. 61 of 2025 adds three licensing provisions, covering listed items made abroad that meet a 0.1% value test for listed materials of Chinese origin, listed items made abroad using specified Chinese rare-earth technologies (including magnet manufacturing), and Chinese-origin listed items.",
+      "action": "replace",
+      "review_condition": "Preserves all three provisions and the listed-item scope; surrounding suspension and counsel caveats remain. Keep the 0.1% rule's exact legal formulation subject to the underlying annex and source.",
+      "baselineLines": [
+        488
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after",
+      "verificationNote": "MOFCOM Announcement No. 61, section I, establishes the three provisions. Its Annex 1 distinctions and the suspension/counsel language stay in the surrounding source-linked analysis."
+    },
+    {
+      "id": "NS-08.01",
+      "group": "NS-08",
+      "group_title": "Sumter financing narrative",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Sumter financing narrative",
+      "before": "At Sumter, the first question is financial continuity. On 24 September 2026, e-VAC’s full lender syndicate agreed to forbear, holding off on enforcing events of default that include matters arising from the customer’s purported termination. The USD 300.0 million term loan’s principal and maturity are unchanged, and the note describing the agreement gives no end date. The Ara Funds, which indirectly own VAC, have issued comfort letters, undertakings to provide financial support, that run to 30 September 2027. No source reviewed reports an amount provided under them. Energy Fuels expects to close its acquisition of VAC as early as the first quarter of 2027 and to repay e-VAC’s US credit facility at closing, subject to foreign direct investment and other approvals.",
+      "after": "At Sumter, the buyer's first question is how the plant will remain financed throughout qualification. On 24 September 2026, all of e-VAC's lenders agreed to forbear, holding off on enforcing events of default that include matters arising from the customer's purported termination. The US$300.0 million term loan retains its principal and maturity, and the note describing the forbearance agreement specifies no end date. The Ara Funds, which indirectly own VAC, have issued comfort letters undertaking to provide financial support through 30 September 2027; the reviewed sources disclose no amount provided under them. Energy Fuels expects to close its acquisition of VAC as early as the first quarter of 2027 and repay e-VAC's U.S. credit facility at closing, subject to foreign direct investment and other approvals.",
+      "action": "replace",
+      "review_condition": "No claim debt was forgiven, defaults cured, acquisition closed, or funding received. “Purported” remains essential given the dispute.",
+      "baselineLines": [
+        508
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "NS-09.01",
+      "group": "NS-09",
+      "group_title": "Sumter request, opening only",
+      "path": "app/research/second-source-traction-magnets/page.tsx",
+      "reviewed_blob": "3deb2fd8e3012249ec98303f29ce29d19fdd5ad4",
+      "location": "Sumter request, opening only",
+      "before": "Start with continuity: the terms and any end date of the 24 September 2026 forbearance, the approvals that remain before closing, and how the plant would fund operations through the buyer’s qualification period.",
+      "after": "Establish how Sumter would finance operations throughout the buyer's qualification period, beginning with the terms and any end date of the lenders' 24 September 2026 forbearance agreement and the approvals still needed for the acquisition to close.",
+      "action": "replace",
+      "review_condition": "Same diligence requests; keep all three alternative routes in the conditions paragraph and keep the decision criteria intact.",
+      "baselineLines": [
+        175
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "TU-01.01",
+      "group": "TU-01",
+      "group_title": "Hemerdon financing opening",
+      "path": "app/research/tungsten-supply-security/page.tsx",
+      "reviewed_blob": "02efac2c24d2a85c21800d0d17f3f134f0507bbb",
+      "location": "Hemerdon financing opening",
+      "before": "In August 2026, the UK's National Wealth Fund announced up to £71 million for Tungsten West's Hemerdon restart: £36 million in equity, a £25 million core loan and another £10 million of potential lending under an accordion facility. The final £10 million depends on a further commitment, so the headline package is larger than the financing already arranged. The company's accounts provide a separate check on how much of the core loan was drawn.",
+      "after": "In August 2026, the UK's National Wealth Fund announced up to £71 million to support Tungsten West's restart of the Hemerdon mine: £36 million in equity, a £25 million core loan, and a further £10 million of potential borrowing under an accordion facility. As the additional lending requires a further commitment, the headline figure exceeds the financing already arranged. The company's accounts provide a separate check on the amount borrowed under the core loan.",
+      "action": "replace",
+      "review_condition": "Align with FI001; retain the exact accordion concept and the commitment distinction.",
+      "baselineLines": [
+        36
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "TU-02.01",
+      "group": "TU-02",
+      "group_title": "Elmet purchase agreement",
+      "path": "app/research/tungsten-supply-security/page.tsx",
+      "reviewed_blob": "02efac2c24d2a85c21800d0d17f3f134f0507bbb",
+      "location": "Elmet purchase agreement",
+      "before": "In September, Tungsten West announced a binding eight-year tungsten offtake agreement with Elmet, with variable pricing linked to APT benchmarks. Elmet furnished its 22 September release as Exhibit 99.1 under Item 7.01 of an SEC Form 8-K. The deal gives the mine a contracted route to an allied conversion partner. Its commercial value will become clearer once concentrate is delivered, processed and paid for.",
+      "after": "In September, Tungsten West announced a binding eight-year offtake agreement under which Elmet would purchase tungsten at prices linked to benchmarks for ammonium paratungstate (APT). Elmet furnished its 22 September release as Exhibit 99.1 under Item 7.01 of an SEC Form 8-K. For the mine, the deal establishes a contracted route to an allied conversion partner, with its commercial value becoming clearer as concentrate is delivered, processed, and paid for.",
+      "action": "replace",
+      "review_condition": "Defines APT before later use; preserve SEC filing status (“furnished”). Verify exact purchase scope against original release before signoff.",
+      "baselineLines": [
+        52
+      ],
+      "status": "held",
+      "reason": "The approved purchase description says tungsten. Elmet's furnished release and Form 8-K identify the contracted product as tungsten concentrate, with APT as the pricing benchmark and downstream conversion product. The manifest requires the exact purchase scope. Existing text is retained pending founder disposition.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/2101698/000121390026102242/ea030607301ex99-1.htm",
+        "https://www.sec.gov/Archives/edgar/data/2101698/000121390026102242/ea0306073-8k_elmet.htm",
+        "https://www.investegate.co.uk/announcement/rns/tungsten-west--tun/strategic-tungsten-supply-and-offtake-agreement/9785605"
+      ],
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "before"
+    },
+    {
+      "id": "TU-03.01",
+      "group": "TU-03",
+      "group_title": "European project designation",
+      "path": "app/research/tungsten-supply-security/page.tsx",
+      "reviewed_blob": "02efac2c24d2a85c21800d0d17f3f134f0507bbb",
+      "location": "European project designation",
+      "before": "Under the EU Critical Raw Materials Act, Strategic Project designation can help qualifying projects navigate permitting and financing channels. The selected tungsten projects span extraction, processing and recycling, but receiving the same designation does not mean they are equally close to production.",
+      "after": "Under the EU Critical Raw Materials Act, Strategic Project designation can help qualifying projects through permitting and financing processes. The selected tungsten projects span mining, processing, and recycling, with substantial differences in how close each is to production.",
+      "action": "replace",
+      "review_condition": "Designation is not a financing award, permit, or production guarantee.",
+      "baselineLines": [
+        64
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "TU-04.01",
+      "group": "TU-04",
+      "group_title": "Japan funding status",
+      "path": "app/research/tungsten-supply-security/page.tsx",
+      "reviewed_blob": "02efac2c24d2a85c21800d0d17f3f134f0507bbb",
+      "location": "Japan funding status",
+      "before": "JOGMEC lists grant decisions of approximately ¥7.5 billion for Allied Material and ¥2 billion for Japan New Metals. The latter is a more advanced funding status than the earlier announcement captured in SMPT's frozen project data. Still, an award decision and a paid grant are different events; neither by itself establishes that equipment has been installed or additional tungsten has been produced.",
+      "after": "JOGMEC lists grant decisions of approximately ¥7.5 billion for Allied Material and ¥2 billion for Japan New Metals. For the latter, the decision marks a further step beyond the funding announcement recorded in SMPT's frozen project data. Whether the awards translate into additional tungsten production will depend on subsequent project developments, including the payment of grants and installation of equipment. Each requires its own evidence.",
+      "action": "replace",
+      "review_condition": "Retains earlier tracker state and award versus payment distinction.",
+      "baselineLines": [
+        80
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "TU-05.01",
+      "group": "TU-05",
+      "group_title": "Capacity basis",
+      "path": "app/research/tungsten-supply-security/page.tsx",
+      "reviewed_blob": "02efac2c24d2a85c21800d0d17f3f134f0507bbb",
+      "location": "Capacity basis",
+      "before": "The figure is planned total capacity in a specified chemical equivalent, which matters when comparing it with production targets for other tungsten products.",
+      "after": "The target measures total planned capacity on a tungsten trioxide (WO3) equivalent basis, a distinction that matters when comparing production targets for different tungsten products.",
+      "action": "replace",
+      "review_condition": "Preserve chemical-equivalent basis; no conversion into pure tungsten or actual output.",
+      "baselineLines": [
+        81
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-01.01",
+      "group": "AN-01",
+      "group_title": "Metadata descriptions",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Metadata descriptions",
+      "before": "A defense-manufacturing procurement strategy case comparing qualified supplier diversification, inventory and prospective domestic offtake, with a source-linked scenario model.",
+      "after": "A procurement strategy case for a hypothetical defense manufacturer weighing alternative suppliers, inventory, and future domestic purchase agreements to protect antimony supplies. Includes a source-linked scenario model.",
+      "action": "replace",
+      "review_condition": "Explicitly hypothetical and conditional; not a buyer forecast.",
+      "baselineLines": [
+        14
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "exactMetadataFields": [
+        "description"
+      ],
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-01.02",
+      "group": "AN-01",
+      "group_title": "Metadata descriptions",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "social description",
+      "before": "Supply continuity, inventory working capital and conditional domestic sourcing under 2027–2031 antimony disruption scenarios.",
+      "after": "How different sourcing and inventory strategies could protect a hypothetical defense manufacturer against antimony supply disruptions in 2027–2031, and how much cash each would require.",
+      "action": "replace",
+      "review_condition": "Explicitly hypothetical and conditional; not a buyer forecast.",
+      "baselineLines": [
+        24
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "exactMetadataFields": [
+        "og:description",
+        "twitter:description"
+      ],
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-02.01",
+      "group": "AN-02",
+      "group_title": "Executive finding",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Executive finding",
+      "before": "In the model’s severe 2030 case, an eight-month supply interruption can be covered with five months of inventory and an initial stock purchase of about $2.30 million, provided the alternative supplier qualifies. A nine-month, inventory-led approach also covers the disruption, but would tie up about $4.13 million—above the hypothetical buyer’s $3 million cash ceiling.",
+      "after": "In the model's severe 2030 scenario, a manufacturer could cover an eight-month supply interruption with five months of inventory, purchased initially for about $2.30 million, provided the alternative supplier qualifies. Holding nine months of stock would also cover the interruption, but at $4.13 million it would exceed the hypothetical buyer's $3 million cash ceiling.",
+      "action": "replace",
+      "review_condition": "Retains the supplier approval condition and all financial assumptions.",
+      "baselineLines": [
+        107
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-03.01",
+      "group": "AN-03",
+      "group_title": "Exhibit headings and note",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Exhibit headings and note",
+      "before": "Stock buffer",
+      "after": "Months of stock",
+      "action": "replace",
+      "review_condition": "Stock investment remains separate from the annual incremental expense. Check table width on mobile.",
+      "baselineLines": [
+        141
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-03.02",
+      "group": "AN-03",
+      "group_title": "Exhibit headings and note",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Exhibit headings and note",
+      "before": "Unfilled",
+      "after": "Unfilled demand",
+      "action": "replace",
+      "review_condition": "Stock investment remains separate from the annual incremental expense. Check table width on mobile.",
+      "baselineLines": [
+        142
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-03.03",
+      "group": "AN-03",
+      "group_title": "Exhibit headings and note",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Exhibit headings and note",
+      "before": "Stock cash",
+      "after": "Cash tied up in stock",
+      "action": "replace",
+      "review_condition": "Stock investment remains separate from the annual incremental expense. Check table width on mobile.",
+      "baselineLines": [
+        143
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-03.04",
+      "group": "AN-03",
+      "group_title": "Exhibit headings and note",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Exhibit headings and note",
+      "before": "Annual increment",
+      "after": "Extra annual cost",
+      "action": "replace",
+      "review_condition": "Stock investment remains separate from the annual incremental expense. Check table width on mobile.",
+      "baselineLines": [
+        144
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-03.05",
+      "group": "AN-03",
+      "group_title": "Exhibit headings and note",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Exhibit headings and note",
+      "before": "Stock purchases remain inventory assets. The annual extra cost includes the model’s sourcing premiums, holding costs and emergency purchase markups. Figures are rounded from the linked workbook.",
+      "after": "Purchased stock remains an inventory asset. The additional annual cost reflects premiums for alternative sourcing, the cost of holding inventory, and higher prices paid for emergency purchases. Figures are rounded from the linked workbook.",
+      "action": "replace",
+      "review_condition": "Stock investment remains separate from the annual incremental expense. Check table width on mobile.",
+      "baselineLines": [
+        161
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "AN-04.01",
+      "group": "AN-04",
+      "group_title": "Domestic procurement diligence",
+      "path": "app/research/antimony-supply-resilience/page.tsx",
+      "reviewed_blob": "f6a670d06ada6f503aee29d66d726a6cbe053da0",
+      "location": "Domestic procurement diligence",
+      "before": "Domestic offtake. Any future U.S. sourcing share would depend on documented financing and processing progress, tested product and enforceable delivery terms.",
+      "after": "Future domestic purchases. Any share sourced from U.S. suppliers would depend on documented financing and processing progress, successful product testing, and enforceable delivery terms.",
+      "action": "replace",
+      "review_condition": "Preserves dependency on future supply and enforceable terms. Existing EXIM authorization and pilot qualification distinction remains unchanged.",
+      "baselineLines": [
+        177
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "CN-01.01",
+      "group": "CN-01",
+      "group_title": "Heading",
+      "path": "app/research/china-export-control-suspension-extension/page.tsx",
+      "reviewed_blob": "38036b93fdb6178ebad4bf400690e9876b306ba4",
+      "location": "Heading",
+      "before": "China continues the six-announcement suspension through January 10",
+      "after": "China extends the suspension of six export-control announcements through January 10",
+      "action": "replace",
+      "review_condition": "The precise legal term “suspension” remains in the heading and body; this is an extension, not repeal or easing of all controls.",
+      "baselineLines": [
+        205
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "CN-02.01",
+      "group": "CN-02",
+      "group_title": "Operative sentence explanation",
+      "path": "app/research/china-export-control-suspension-extension/page.tsx",
+      "reviewed_blob": "38036b93fdb6178ebad4bf400690e9876b306ba4",
+      "location": "Operative sentence explanation",
+      "before": "In a single operative sentence, the notice uses the phrase 继续暂停实施 to continue the suspension of implementation. The underlying announcements remain intact, with January 10, 2027 specified as the final day of the extended period.",
+      "after": "In continuing the suspension of implementation, the notice uses the phrase 继续暂停实施. The underlying announcements remain intact, with January 10, 2027 specified as the final day of the extended period.",
+      "action": "replace",
+      "review_condition": "Retain Chinese-language span, literal operative meaning, and end date.",
+      "baselineLines": [
+        223
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "CN-03.01",
+      "group": "CN-03",
+      "group_title": "Effective dates",
+      "path": "app/research/china-export-control-suspension-extension/page.tsx",
+      "reviewed_blob": "38036b93fdb6178ebad4bf400690e9876b306ba4",
+      "location": "Effective dates",
+      "before": "Their original commencement dates vary.",
+      "after": "The six announcements had different original effective dates.",
+      "action": "replace",
+      "review_condition": "Keep the following exact instrument dates and status differences.",
+      "baselineLines": [
+        289
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "CN-04.01",
+      "group": "CN-04",
+      "group_title": "Scope table terminology (only repeated status strings)",
+      "path": "app/research/china-export-control-suspension-extension/page.tsx",
+      "reviewed_blob": "38036b93fdb6178ebad4bf400690e9876b306ba4",
+      "location": "Scope table terminology (only repeated status strings)",
+      "before": "Operative before November 7, 2025; suspended from that date",
+      "after": "In effect before November 7, 2025; suspended from that date",
+      "action": "replace",
+      "review_condition": "Retains precise legal states. Product specifications, thresholds, military end-use language, and annex references remain as written.",
+      "baselineLines": [
+        110
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "CN-04.02",
+      "group": "CN-04",
+      "group_title": "Scope table terminology (only repeated status strings)",
+      "path": "app/research/china-export-control-suspension-extension/page.tsx",
+      "reviewed_blob": "38036b93fdb6178ebad4bf400690e9876b306ba4",
+      "location": "Scope table terminology (only repeated status strings)",
+      "before": "Operative for about 29 days before the suspension",
+      "after": "In effect for about 29 days before the suspension",
+      "action": "replace",
+      "review_condition": "Retains precise legal states. Product specifications, thresholds, military end-use language, and annex references remain as written.",
+      "baselineLines": [
+        130
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "CN-05.01",
+      "group": "CN-05",
+      "group_title": "Procurement implications paragraph, final sentence",
+      "path": "app/research/china-export-control-suspension-extension/page.tsx",
+      "reviewed_blob": "38036b93fdb6178ebad4bf400690e9876b306ba4",
+      "location": "Procurement implications paragraph, final sentence",
+      "before": "For contracts extending beyond January 10, 2027, the company would need to identify the items and services involved, determine whether a licensing provision covers them, and account for the possibility that the suspension will have ended before delivery or technical work begins.",
+      "after": "For contracts extending beyond January 10, 2027, the company would need to establish which of its equipment, materials, and services fall within the licensing provisions, allowing for the possibility that the suspension ends before delivery or technical work begins.",
+      "action": "replace",
+      "review_condition": "Preserves hypothetical buyer, contract deadline, and need to establish legal coverage. Do not imply all equipment or services are controlled.",
+      "baselineLines": [
+        363
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "IX-01.01",
+      "group": "IX-01",
+      "group_title": "FI003 summary",
+      "path": "app/research/page.tsx",
+      "reviewed_blob": "6ecba921b3a94e5f0bf61cca053e21ef412c97ed",
+      "location": "FI003 summary",
+      "before": "MP Materials expects to invest more than $1.25 billion in 10X, its second domestic rare-earth magnet plant. Stratellar examines how its July 2025 equity raise and revolving credit facility now shape the company’s cash, its access to credit, and the risks of completing construction.",
+      "after": "MP Materials expects to invest more than $1.25 billion in 10X, its second U.S. rare-earth magnet plant. After replacing its original construction financing commitment with a share offering and revolving credit facility in 2025, MP faces changing lending conditions as it works toward production.",
+      "action": "replace",
+      "review_condition": "No assertion of actual completion or project-specific funding balance.",
+      "baselineLines": [
+        33
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "IX-02.01",
+      "group": "IX-02",
+      "group_title": "AS001 summary",
+      "path": "app/research/page.tsx",
+      "reviewed_blob": "6ecba921b3a94e5f0bf61cca053e21ef412c97ed",
+      "location": "AS001 summary",
+      "before": "New plants in Estonia and South Carolina could become second sources of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should keep its 2027 launch with the incumbent and decide by 31 March 2027 whether to fund qualification.",
+      "after": "New plants in Estonia and South Carolina could provide a second source of traction-motor magnets for 2028. A hypothetical Tier 1 supplier should retain its existing supplier for the 2027 launch and decide by 31 March 2027 whether to fund qualification of either new plant.",
+      "action": "replace",
+      "review_condition": "Retains the specific traction-motor scope; the phrase is explained in the article.",
+      "baselineLines": [
+        43
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "IX-03.01",
+      "group": "IX-03",
+      "group_title": "Escondida summary",
+      "path": "app/research/page.tsx",
+      "reviewed_blob": "6ecba921b3a94e5f0bf61cca053e21ef412c97ed",
+      "location": "Escondida summary",
+      "before": "How Goldman Sachs’ 2027 copper outlook compares with the economics of BHP’s planned $5.4–6.3 billion replacement concentrator.",
+      "after": "How Goldman Sachs' 2027 copper outlook could affect BHP's earnings, and how much value the company's planned $5.4–6.3 billion replacement processing plant at Escondida would need to deliver.",
+      "action": "replace",
+      "review_condition": "Keep the separate near-term price and long-term investment questions.",
+      "baselineLines": [
+        61
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    },
+    {
+      "id": "IX-04.01",
+      "group": "IX-04",
+      "group_title": "Hemerdon summary",
+      "path": "app/research/page.tsx",
+      "reviewed_blob": "6ecba921b3a94e5f0bf61cca053e21ef412c97ed",
+      "location": "Hemerdon summary",
+      "before": "The £71 million financing headline includes £10 million of uncommitted borrowing, while the core loan brings a repayment deadline to the mine restart.",
+      "after": "Of Tungsten West's £71 million financing package, £10 million represents potential borrowing that remains uncommitted. As Hemerdon returns to production, the core loan brings a deadline for repayment or refinancing.",
+      "action": "replace",
+      "review_condition": "No implied commitment or new financing status.",
+      "baselineLines": [
+        79
+      ],
+      "status": "applied",
+      "renderedMatches": {
+        "390": 1,
+        "1440": 1
+      },
+      "renderedText": "after"
+    }
+  ]
+}
