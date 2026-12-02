@@ -6,7 +6,7 @@ import { headerNav, isNavCurrent, journeys, secondaryNav } from "../lib/site";
 const homepage = () => readFileSync("app/page.tsx", "utf8");
 const header = () => readFileSync("components/site-header.tsx", "utf8");
 
-test("Research is promoted on the homepage without crowding desktop navigation", () => {
+test("Selected work and research are promoted without crowding desktop navigation", () => {
   assert.equal(journeys.length, 5);
   assert.equal(headerNav.length, 5);
   assert.ok(headerNav.every((item) => item.href !== "/research"));
@@ -21,7 +21,10 @@ test("Research is promoted on the homepage without crowding desktop navigation",
   assert.ok(triptych >= 0 && triptych < capabilities && capabilities < featured);
   assert.ok(!source.includes("<PhotoPlate"));
   assert.ok(featured < research && research < explore);
-  assert.match(source.slice(research, explore), /href="\/research"[^>]*>\s*Explore research/);
+  assert.match(source.slice(research, explore), /href="\/work"[^>]*>\s*Explore selected work/);
+  assert.match(source.slice(research, explore), /href="\/work\/interzona"/);
+  assert.match(readFileSync("app/work/page.tsx", "utf8"), /href="\/research"[^>]*>Explore all research/);
+  assert.match(source, /href="\/research"/);
   assert.match(source.slice(explore), /href="\/explore"[^>]*>Explore the data/);
   assert.ok(readFileSync("lib/fi002.ts", "utf8").includes('"/research/escondida-copper"'));
 });

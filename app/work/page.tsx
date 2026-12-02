@@ -37,7 +37,7 @@ export default function WorkPage() {
             </article>
           ))}
         </div>
-        <p className="mt-8 font-display text-sm"><Link href="/contact" className="link-quiet">Discuss a research or intelligence requirement</Link></p>
+        <p className="mt-8 flex flex-wrap gap-x-6 font-display text-sm"><Link href="/research" className="link-quiet">Explore all research</Link><Link href="/contact" className="link-quiet">Discuss a research or intelligence requirement</Link></p>
       </Container>
     </div>
   );
