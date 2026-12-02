@@ -5,7 +5,7 @@
   "category": "Strategy & Finance",
   "author": "Stratellar",
   "publisher": "Stratellar LLC",
-  "version": "1.0",
+  "version": "1.1",
   "published": "2026-12-01",
   "publicationStatus": "release-dated; public on the maintainer's merge",
   "candidateDate": "2026-12-01",
@@ -19,5 +19,21 @@
     "presentationPdf": "/research/fi003/presentation.pdf",
     "citation": "/research/fi003/citation.bib",
     "evidence": "/research/fi003/evidence-register.csv"
-  }
+  },
+  "revised": "2026-12-01",
+  "editions": [
+    {
+      "version": "1.0",
+      "published": "2026-12-01",
+      "report": "/research/fi003/report-v1.0.pdf",
+      "reportSha256": "215235f2a7f7ba7f108ac786a07a25fb3afcfdb11077c721bf7557fec02383ca",
+      "note": "Original issued edition, preserved unchanged."
+    },
+    {
+      "version": "1.1",
+      "published": "2026-12-01",
+      "report": "/research/fi003/report.pdf",
+      "note": "Editorial revision of the report text (PR #315 manuscript revisions and final integration); adds MP's 10 July 2025 announcement, furnished as Exhibit 99.1 to the July 2025 Form 8-K, as issuer corroboration of J.P. Morgan Securities LLC's exclusive financial-adviser role. Financial model, calculations, exhibits, evidence cutoff and conclusions unchanged. The presentation deck remains the version 1.0 edition."
+    }
+  ]
 }

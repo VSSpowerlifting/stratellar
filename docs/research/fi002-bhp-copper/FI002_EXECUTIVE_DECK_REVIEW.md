@@ -73,10 +73,27 @@ PPTX SHA-256 `988e06bf27affc052555a2f5d4664b9a8ebd62301c2f459a7ed4506896f288e6`.
 
 | Gate | Implementation check | Human editorial disposition |
 | --- | --- | --- |
-| A. Analytical substance | Opening, economics and decision conditions trace to the issued report and cutoff. | Pending |
-| B. Prose authenticity | Read the rendered copy and shortened early captions and earnings labels. The uncertain permit stage, case assumptions, and missing operating comparison remain in context. | Pending |
-| C. Visual integrity | Checked all 14 pages and the contact sheet. Replaced the progress count with dated milestones and separated the price reference dots from the exposure bars. | Pending |
-| D. Quantitative/source fidelity | Recomputed the eight hurdle cases, price sensitivities, proxy, and cash reconciliation. Matched display precision and source links. | Pending |
-| E. Publication coherence | Read the title sequence and compared it with the issued deck. The decision and diligence close the main argument before the appendix. | Pending |
+| A. Analytical substance | Opening, economics and decision conditions trace to the issued report and cutoff. | Covered by founder release approval |
+| B. Prose authenticity | Read the rendered copy and shortened early captions and earnings labels. The uncertain permit stage, case assumptions, and missing operating comparison remain in context. | Covered by founder release approval |
+| C. Visual integrity | Checked all 14 pages and the contact sheet. Replaced the progress count with dated milestones and separated the price reference dots from the exposure bars. | Covered by founder release approval |
+| D. Quantitative/source fidelity | Recomputed the eight hurdle cases, price sensitivities, proxy, and cash reconciliation. Matched display precision and source links. | Covered by founder release approval |
+| E. Publication coherence | Read the title sequence and compared it with the issued deck. The decision and diligence close the main argument before the appendix. | Covered by founder release approval |
 
-The deck and evidence packet are ready for human editorial review. The actual release decision must be recorded through the existing workflow.
+## Approved public release
+
+The 14-slide candidate is a presentation revision using the 5 November 2026 research cutoff and the issued study. The production conversion removes the review badge on each slide and internal review text from the PowerPoint notes. A comparison of the two PDF renders found identical extracted content and no pixel differences outside the badge areas. All 48 source links match by slide across the review PDF, the candidate PDF and the editable PowerPoint. PDF links have descriptions, the PDF is tagged with Archivo and Spectral embedded, and the four native PowerPoint charts and embedded workbooks are unchanged. Native Microsoft PowerPoint rendering and a full assistive-technology navigation check remain unverified.
+
+| Approved public download | SHA-256 |
+| --- | --- |
+| `executive-slides-v2.pdf` | `b220ffd7f1c02d1e8a45b89a185ffbdc0b8944295b20aeb4b6673afae58e1db6` |
+| `executive-slides-v2.pptx` | `641e65f5b250fc4e7f43cbfb32ed9f0bed47214b4b4594f3145a795ced56e3fe` |
+| `research-package-v2.zip` | `8a27b34bd8d429e79c9b20f1e22f3a1dc366b377e457d8f314aa90a22222cb74` |
+| `publication-manifest-v2.json` | `5510099a665d996a509b33016c8ffe976256fa99038033ee187123529fae1500` |
+
+The downloads section makes the new deck the default presentation and links both formats of the previous 11-slide edition. The new bundle contains the two v2 presentation files, the unchanged report, model and supporting files from the issued manifest, and the v2 checksum manifest. Its 25 entries match the individual files byte for byte. All 24 issued files still verify against the original manifest. The 11-slide files retain their public URLs.
+
+The opening states the industrial decision before introducing the earnings analysis. Slides 2 and 3 distinguish the preparatory funding, estimated budget and model output. The notes and later exhibits carry the assumptions and source limits that qualify the figures. The original report and model supply the longer treatment for readers who need it.
+
+The local production build passed. Chromium checks at 320, 390 and 1440 px showed the correct destinations with no page errors or horizontal overflow. All six download and checksum links returned the exact local files. Data validation, strict deck checks, changed-file lint, and all 1,445 tests passed. The local test run used the TypeScript loader directly for CLI subprocesses because this environment denies the CLI's Unix socket.
+
+The website candidate's editorial fingerprint is `f1613d5d6c44da8b9bbf73348bf1f5a1315385f7a2ffa52de2a51015718627bd`. Benjamin Yang gave editorial approval on 2 December 2026 to publish the exact PDF and PowerPoint identified above and make them the default downloads on the reviewed page. The revised bundle and checksum manifest are included in that release. The approval covers this presentation edition and its delivery.

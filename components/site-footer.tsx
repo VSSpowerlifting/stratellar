@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Wordmark } from "@/components/ui/brand";
+import { HomeFooterCredits } from "@/components/home/home-footer-credits";
 import { site } from "@/lib/site";
 import { formatDateLongUS } from "@/lib/format";
 
@@ -83,6 +84,7 @@ export function SiteFooter() {
           </p>
           <p className="max-w-xl sm:text-right">{site.boundary}</p>
         </div>
+        <HomeFooterCredits />
       </Container>
     </footer>
   );
