@@ -95,6 +95,8 @@ export interface HeroCover {
   thesisSource: string;
   /** `label` may hold one measured line break ("\n"). */
   callout?: { value: string; label: string; evidenceRefs: string[]; basis: string };
+  /** Documentary image at full strength, with the official Stratellar lockup. */
+  style?: "stratellar";
   footer: string;
   hero: {
     /** Image bytes as a data URI (`image/png;base64,...`), already hash-checked. */
@@ -204,19 +206,33 @@ function heroCoverSlide(pptx: Pptx, title: string, cover: HeroCover, records: El
   const h = makeHelpers(slide, { x: 0, y: 0, w: SLIDE_W, h: SLIDE_H }, records, pptx.ShapeType, pptx.ChartType);
   const { textX: x, textW: w, imageX } = HERO_SPLIT;
   const imageW = SLIDE_W - imageX;
+  const branded = cover.style === "stratellar";
   h.image("cover-hero", "frame", { data: cover.hero.data, x: imageX, y: 0, w: imageW, h: SLIDE_H, altText: cover.hero.alt });
   h.shape("cover-hero-overlay", "frame", pptx.ShapeType.rect, {
     x: imageX, y: 0, w: imageW, h: SLIDE_H,
-    fill: { color: C.ink, transparency: HERO_SPLIT.overlayTransparency }, line: { color: C.ink, width: 0, transparency: 100 },
+    fill: { color: C.ink, transparency: branded ? 100 : HERO_SPLIT.overlayTransparency }, line: { color: C.ink, width: 0, transparency: 100 },
   });
   if (cover.hero.caption) {
+    if (branded) {
+      h.shape("cover-caption-ground", "frame", pptx.ShapeType.rect, {
+        x: imageX, y: 6.85, w: imageW, h: 0.65, fill: { color: C.ink }, line: { color: C.ink, width: 0 },
+      });
+    }
     h.text("cover-hero-caption", "frame", cover.hero.caption, {
       x: imageX + 0.35, y: 6.95, w: imageW - 0.7, h: 0.3, fontSize: TYPE.footnote, color: C.plate, align: "right", valign: "bottom",
     });
   }
+  if (branded) {
+    const lockup = path.join(REPO, "brand/logo/png/stratellar-lockup-horizontal-descriptor-colour.png");
+    h.image("cover-brand-lockup", "frame", {
+      data: `image/png;base64,${fs.readFileSync(lockup).toString("base64")}`,
+      x, y: 0.65, w: 2.65, h: 2.65 * 329 / 1600, altText: "Stratellar, Strategic Materials Intelligence",
+    });
+  }
   const breakRuns = (lines: string[]) => lines.map((s, i) => ({ text: s, options: { breakLine: i < lines.length - 1 } }));
   h.text("cover-title", "frame", breakRuns(cover.titleLines), {
-    x, y: 0.75, w, h: 2.6, fontSize: 40, fontFace: FONT_SERIF, color: C.ink, valign: "top", lineSpacingMultiple: 0.95,
+    x, y: branded ? 1.55 : 0.75, w, h: branded ? 1.86 : 2.6, fontSize: 40,
+    fontFace: FONT_SERIF, color: C.ink, valign: "top", lineSpacingMultiple: 0.95,
   });
   h.text("cover-subtitle", "frame", breakRuns(cover.subtitleLines), {
     x, y: 3.5, w, h: 0.8, fontSize: 20, color: C.muted, valign: "top",

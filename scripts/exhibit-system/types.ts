@@ -92,6 +92,8 @@ export interface Fixture {
   subtitle: string;
   annotation: string;
   source: string;
+  /** Research footer labels resolved against this slide's evidence references. */
+  sourceLinks?: { label: string; url: string }[];
   /** Strings that must appear verbatim in the rendered slide XML. */
   visual_text: string[];
   /** "split" (default): exhibit left, interpretation panel right. "wide": full-width exhibit, interpretation strip below. */

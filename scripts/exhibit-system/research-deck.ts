@@ -98,6 +98,14 @@ export function parseResearchDeck(raw: unknown, file: string, baseDir = REPO): R
     const title = str(ex.title, `${p}.exhibit.title`);
     const refs = strList(ex.evidence_refs, `${p}.exhibit.evidence_refs`);
     for (const ref of refs) if (!evidence.some((e) => e.id === ref)) throw new ContractError(`${p}: unresolved evidence reference ${ref}`);
+    const sourceLinks = ex.source_links === undefined ? undefined : arr(ex.source_links, `${p}.exhibit.source_links`).map((raw, i) => {
+      const linkPath = `${p}.exhibit.source_links[${i}]`;
+      const link = obj(raw, linkPath);
+      const ref = str(link.id, `${linkPath}.id`);
+      const entry = evidence.find((item) => item.id === ref && refs.includes(ref));
+      if (!entry) throw new ContractError(`${linkPath}: source link must cite slide evidence (${ref})`);
+      return { label: str(link.label, `${linkPath}.label`), url: entry.url };
+    });
     const renderer = RENDERERS.get(pattern)!;
     const data = renderer.parse(ex.data);
     const issues = renderer.check(data);
@@ -112,6 +120,7 @@ export function parseResearchDeck(raw: unknown, file: string, baseDir = REPO): R
         subtitle: str(ex.subtitle, `${p}.exhibit.subtitle`),
         annotation: str(ex.annotation, `${p}.exhibit.annotation`),
         source: str(ex.source, `${p}.exhibit.source`),
+        sourceLinks,
         evidence_refs: refs,
         visual_text: ex.visual_text === undefined ? [title] : strList(ex.visual_text, `${p}.exhibit.visual_text`),
         layout: ex.layout === undefined ? undefined : oneOf(ex.layout, ["split", "wide"] as const, `${p}.exhibit.layout`),
@@ -166,6 +175,7 @@ export function parseHeroCover(raw: unknown, p: string, title: string, evidence:
   const sha256 = str(h.sha256, `${p}.hero.sha256`);
   const actual = createHash("sha256").update(bytes).digest("hex");
   if (actual !== sha256) throw new ContractError(`${p}.hero.sha256: ${image} hashes to ${actual}, not the pinned value`);
+  const style = c.style === undefined ? undefined : oneOf(c.style, ["stratellar"] as const, `${p}.style`);
   let callout: HeroCover["callout"];
   if (c.callout !== undefined) {
     const k = obj(c.callout, `${p}.callout`);
@@ -179,6 +189,7 @@ export function parseHeroCover(raw: unknown, p: string, title: string, evidence:
     thesis: str(c.thesis, `${p}.thesis`),
     thesisSource: str(c.thesis_source, `${p}.thesis_source`),
     callout,
+    style,
     footer: str(c.footer, `${p}.footer`),
     hero: {
       data: `${type};base64,${bytes.toString("base64")}`,
