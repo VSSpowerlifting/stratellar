@@ -4,8 +4,27 @@ import { useEffect, useRef } from "react";
 import { homeMotion, subscribeHomeMotion } from "@/lib/home-motion";
 
 const BASE = "/home";
+const mastheads = {
+  hall: {
+    className: " home-ground-hall",
+    still: "hall-wide.webp",
+    portraitStill: "hall-portrait.webp",
+    portraitWidth: 800,
+    wide: "",
+    portrait: "",
+  },
+  settle: {
+    className: "",
+    still: "poster-settle.jpg",
+    portraitStill: "poster-settle-4x5.jpg",
+    portraitWidth: 720,
+    wide: "settle-loop",
+    portrait: "settle-loop-4x5",
+  },
+};
+const masthead = mastheads.hall;
 const layers = [
-  { name: "settle", wide: "settle-loop", portrait: "settle-loop-4x5", still: "" },
+  { name: "settle", wide: masthead.wide, portrait: masthead.portrait, still: "" },
   { name: "seam", wide: "seam-loop", portrait: "", still: "poster-seam.jpg" },
   { name: "fault", wide: "fault-loop", portrait: "", still: "poster-fault.jpg" },
 ] as const;
@@ -13,9 +32,9 @@ const layers = [
 type Layer = { el: HTMLElement; frame: HTMLElement; video: HTMLVideoElement; wide: string; portrait: string; still: string; key: string; want: string };
 
 /**
- * The homepage ground: three slow loops of illustrative CGI on one fixed layer behind the page. The zone most in
- * view (`data-zone`, plus the site footer) chooses the layer; only that layer's loop runs, and only while a zone is
- * on screen. Stills stand in when motion is paused, reduced or unavailable. Decorative: hidden from assistive tech.
+ * The homepage ground holds the hall still and the below-masthead loops on one fixed backdrop. The most visible
+ * zone (`data-zone`, plus the site footer) chooses the layer. The active loop plays while in view. Stills stand
+ * in when motion is paused, reduced or unavailable. This illustrative CGI is decorative.
  */
 export function HomeGround() {
   const ref = useRef<HTMLDivElement>(null);
@@ -66,7 +85,7 @@ export function HomeGround() {
       const run = anyVisible && !still && !document.hidden;
       G.forEach((g, name) => {
         if (still) g.el.classList.remove("is-live");
-        if (run && name === active) {
+        if (run && g.wide && name === active) {
           if (!g.want) g.want = sourceFor(g);
           if (g.key !== g.want) {
             g.el.classList.remove("is-live");
@@ -164,14 +183,18 @@ export function HomeGround() {
           data-wide={layer.wide}
           data-portrait={layer.portrait || undefined}
           data-still={layer.still || undefined}
-          className={`home-ground-layer home-ground-${layer.name}${i === 0 ? " is-active" : ""}`}
+          className={`home-ground-layer home-ground-${layer.name}${i === 0 ? ` is-active${masthead.className}` : ""}`}
         >
           <div className="home-ground-frame">
             {i === 0 && (
               <picture>
-                <source media="not all and (min-width: 64rem) and (min-aspect-ratio: 5/4)" srcSet={`${BASE}/poster-settle-4x5.jpg`} width={720} height={900} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${BASE}/poster-settle.jpg`} width={1920} height={1080} alt="" decoding="async" fetchPriority="high" />
+                <source
+                  media="not all and (min-width: 64rem) and (min-aspect-ratio: 5/4)"
+                  srcSet={`${BASE}/${masthead.portraitStill}`}
+                  width={masthead.portraitWidth}
+                  height={900}
+                />
+                <img src={`${BASE}/${masthead.still}`} width={1920} height={1080} alt="" decoding="async" fetchPriority="high" />
               </picture>
             )}
             <video muted loop playsInline preload="none" tabIndex={-1} />
