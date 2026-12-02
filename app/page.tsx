@@ -69,7 +69,7 @@ const featured = [
 
 /**
  * The three capabilities, each with the same anatomy: what it is, what an organization can engage it for, and
- * where to go. Record counts are computed at build; no clients, prices, or license terms belong here.
+ * where to go. Record counts are computed at build; customer references require explicit public clearance.
  */
 const capabilities = [
   {
@@ -91,7 +91,7 @@ const capabilities = [
   {
     href: "/advisory",
     name: "Advisory",
-    lead: "Founder-led research on one question your organization needs answered.",
+    lead: "Independent strategic research on one question your organization needs answered.",
     engage:
       "A sourced answer on regulatory exposure, project finance, a competitor, or a supply disruption, scoped to your decision.",
     action: "Explore advisory",
@@ -323,14 +323,19 @@ export default function Home() {
       <section aria-labelledby="latest-heading" className="home-sheet home-research">
         <div className="home-wrap">
           <div className="home-tab">
-            <h2 id="latest-heading" className="home-h2">Selected research</h2>
-            <Link href="/research" className="home-text-link">
-              Explore research
+            <h2 id="latest-heading" className="home-h2">Selected work</h2>
+            <Link href="/work" className="home-text-link">
+              Explore selected work
               <ArrowUpRight />
             </Link>
           </div>
           <ScrollReveal kind="cards">
             <ol className="home-studies">
+              <li data-motion-item style={{ "--reveal-order": 0 } as React.CSSProperties}>
+                <p className="home-study-meta"><span>November 2026</span><span>Commercial data licensing</span></p>
+                <h3 className="home-study-title"><Link href="/work/interzona">Export-control intelligence for Interzona.ai</Link></h3>
+                <RowArrow />
+              </li>
               {featured.map((item, i) => (
                 <li key={item.href} data-motion-item style={{ "--reveal-order": i } as React.CSSProperties}>
                   <p className="home-study-meta">
@@ -512,8 +517,7 @@ export default function Home() {
         <div className="home-close-inner">
           <h2 id="contact-heading" className="home-close-title">Bring a question</h2>
           <p className="home-close-lede">
-            Every inquiry goes to the founder by email: a data license, an advisory brief, or a research question
-            or correction.
+            Contact Stratellar about a data license, an advisory brief, a research question, or a correction.
           </p>
           <Link href="/contact" className="home-close-button">
             Contact Stratellar

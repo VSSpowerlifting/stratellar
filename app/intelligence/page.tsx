@@ -305,6 +305,17 @@ export default function IntelligencePage() {
         </Container>
       </section>
 
+      <section aria-labelledby="commercial-work-heading" className="border-t border-border bg-background">
+        <Container width="wide" className="py-14 sm:py-20">
+          <p className="label">Selected work · Commercial data licensing</p>
+          <h2 id="commercial-work-heading" className="display-2 mt-3">Export-control intelligence for Interzona.ai</h2>
+          <p className="mt-4 max-w-[40rem] font-display text-[1.0625rem] leading-8 text-foreground">
+            Stratellar supplied a versioned dataset of control clauses, policy events, historical legal statuses, and source metadata for use in a commercial research platform.
+          </p>
+          <Link href="/work/interzona" className="link-quiet mt-5 inline-flex min-h-11 items-center">Read the commercial case study</Link>
+        </Container>
+      </section>
+
       <section id="records" aria-labelledby="records-heading" className="scroll-mt-24 border-t border-border bg-card">
         <Container width="wide" className="py-14 sm:py-20">
           <h2 id="records-heading" className="display-2">Also in the public record</h2>

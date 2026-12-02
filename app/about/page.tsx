@@ -12,7 +12,7 @@ import { jsonLdScript, organizationJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Stratellar LLC is an independent strategic-materials intelligence and advisory firm, founded in 2026 and led by Benjamin Yang.",
+    "Stratellar LLC is an independent strategic-materials intelligence and advisory firm. Explore its research, evidence standards, commercial work, and leadership.",
   alternates: { canonical: "/about" },
 };
 
@@ -24,7 +24,7 @@ const capabilities = [
     note: "Source-linked records of control clauses, policy actions, financial commitments, and industrial projects. Free to use under CC BY 4.0; Controls is also available under a commercial license.",
   },
   { href: "/research", label: "Research", note: "Published studies, free to read, each with its sources and method." },
-  { href: "/advisory", label: "Advisory", note: "Scoped research for one decision, led by the founder and accepted selectively." },
+  { href: "/advisory", label: "Advisory", note: "Selectively commissioned research and advisory engagements, scoped to one decision." },
 ] as const;
 
 /** The four questions every record and study follows. */
@@ -53,7 +53,7 @@ export default function AboutPage() {
       <FirmHead
         kicker="About"
         title="An independent firm for strategic-materials decisions."
-        standfirst={`${site.legalName} tracks how governments control, finance, and build strategic-material supply chains.`}
+        standfirst={`${site.legalName} examines how policy and capital shape strategic-material supply chains and the commercial decisions surrounding them.`}
         aside={
           <dl className="fact-grid">
             <div>
@@ -65,8 +65,8 @@ export default function AboutPage() {
               <dd className="tnum">2026</dd>
             </div>
             <div className="col-span-full">
-              <dt>Founder &amp; CEO</dt>
-              <dd>{site.founder}</dd>
+              <dt>Specialism</dt>
+              <dd>{site.descriptor}</dd>
             </div>
           </dl>
         }
@@ -132,12 +132,8 @@ export default function AboutPage() {
             </span>
           </p>
           <div className="min-w-0">
-            <h2 id="independence-heading" className="display-2 text-foreground">Founder-led and independent</h2>
+            <h2 id="independence-heading" className="display-2 text-foreground">Research independence and governance</h2>
             <div className="mt-6 max-w-[38rem] space-y-6 font-display text-[1.0625rem] leading-8">
-              <p>
-                {site.founder} founded Stratellar and leads it as Founder &amp; CEO. He maintains the records,
-                leads the research, and conducts the advisory work personally.
-              </p>
               <p>
                 Stratellar retains editorial control over its public records and research. Licensing and advisory
                 clients have no approval rights over public coverage, classifications, corrections, or conclusions.
@@ -181,11 +177,27 @@ export default function AboutPage() {
         </Container>
       </section>
 
+      <section aria-labelledby="experience-heading" className="border-t border-border bg-card">
+        <Container width="wide" className="py-14 sm:py-20">
+          <h2 id="experience-heading" className="display-2 text-foreground">Selected work</h2>
+          <p className="mt-4 max-w-[38rem] font-display text-[1.0625rem] leading-8 text-foreground">
+            Stratellar has supplied structured export-control intelligence under a commercial data license with Interzona.ai. Our independent studies demonstrate related financial and industrial analysis methods.
+          </p>
+          <Link href="/work" className="link-quiet mt-5 inline-flex min-h-11 items-center">Explore selected work</Link>
+        </Container>
+      </section>
+      <section aria-labelledby="leadership-heading" className="border-t border-border bg-background">
+        <Container width="wide" className="py-14 sm:py-20">
+          <h2 id="leadership-heading" className="display-2 text-foreground">Leadership</h2>
+          <h3 className="display-3 mt-6 text-foreground">{site.founder}</h3>
+          <p className="mt-2 font-display text-sm text-muted">Founder &amp; Chief Executive Officer</p>
+        </Container>
+      </section>
       <CallBand
         id="contact-heading"
         kicker="Contact"
-        title="Write to the founder"
-        body={`License inquiries, advisory briefs, research questions, and corrections all reach ${site.founder} directly.`}
+        title="Contact Stratellar"
+        body="For data licensing, commissioned research, advisory briefs, research questions, or corrections."
         kind="advisory"
         label="Email Stratellar"
       >

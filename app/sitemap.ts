@@ -32,7 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // `nav` already lists every top-level page (including /search and
     // /coverage), so listing them again here would duplicate sitemap
     // entries — a crawler-facing correctness bug, not a cosmetic one.
-    ...[...nav, ...secondaryNav].map((n) => entry(n.href, 0.8)),
+    ...[...nav, ...secondaryNav].map((n) => n.href === "/work"
+      ? { ...entry(n.href, 0.8), lastModified: new Date("2026-12-02") }
+      : entry(n.href, 0.8)),
+    { ...entry("/work/interzona", 0.8), lastModified: new Date("2026-12-02") },
     entry("/explore", 0.8),
     entry("/data/guide", 0.6),
     { url: `${site.url}/research/mp-materials-10x-financing`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 },

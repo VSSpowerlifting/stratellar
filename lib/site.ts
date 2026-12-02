@@ -4,8 +4,9 @@
  *
  * Stratellar is the name used in public copy; Stratellar LLC is the company
  * behind it. Site copy may name the company and describe its three
- * capabilities (Intelligence, Research, Advisory). It must not name or imply
- * clients, describe staff the company does not have, or present Stratellar as
+ * capabilities (Intelligence, Research, Advisory). Public customer references
+ * require founder clearance and applicable permission; independent studies are
+ * not client engagements. Do not describe staff the company does not have or present Stratellar as
  * a licensed or regulated adviser: no legal, investment, engineering, lobbying
  * or transaction services.
  */
@@ -216,11 +217,11 @@ export const toolsNav = [
 ] as const;
 
 /**
- * Where commercial and research correspondence goes. One mailbox, the founder's; each pathway sets its own
- * subject line so a message arrives sorted. There is no form, portal or sales system behind these links.
+ * Company mailbox for commercial and research correspondence. Each pathway sets its own subject line.
+ * Release gate: verify inbound and outbound delivery before deploying a mailbox change.
  */
 export const contact = {
-  email: "ben.yang@gwmail.gwu.edu",
+  email: "benjaminyang@stratellar.com",
   subjects: {
     licence: "Stratellar license inquiry",
     advisory: "Stratellar advisory brief",
@@ -265,6 +266,7 @@ export const secondaryNav = [
   { href: "/research", label: "Research" },
   { href: "/advisory", label: "Advisory" },
   { href: "/saved", label: "Saved" },
+  { href: "/work", label: "Selected work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;

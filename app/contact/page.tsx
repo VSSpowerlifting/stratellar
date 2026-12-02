@@ -4,7 +4,6 @@ import { Container } from "@/components/ui/container";
 import { FirmHead } from "@/components/firm/firm-head";
 import { StrataBand } from "@/components/ui/brand";
 import { InquiryLink } from "@/components/inquiry-link";
-import { site } from "@/lib/site";
 import { jsonLdScript, organizationJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -47,7 +46,7 @@ export default function ContactPage() {
       <FirmHead
         kicker="Contact"
         title="License data, commission research, or correct the record."
-        standfirst={`Every message is read by the founder, ${site.founder}.`}
+        standfirst="Contact Stratellar about the dataset, decision, or research question you are working on."
       />
 
       <Container width="wide" className="py-14 sm:py-20">
