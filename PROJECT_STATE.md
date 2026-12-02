@@ -1,3 +1,8 @@
+## 2026-12-02 — Stone in the Hall homepage hero
+
+- The founder selected Option 04 from *Throw*. The homepage masthead uses the 00:15.84 master frame in 1920 × 1080 and 800 × 900 WebP crops. The masthead typography, rotating headline, navigation, service links and copy follow the existing homepage. Below the masthead, the ground continues to use its existing seam and fault loops and motion control.
+- The [brand library](brand/web/homepage-throw/README.md) holds all five compositions, responsive media, frame extracts, provenance, browser review captures and motion code for the Fable reconstruction. The previous settle posters and loops remain in `public/home/`; selecting `mastheads.settle` restores their presentation.
+
 ## 2026-12-01 — Homepage on the stone ground and site-wide ivory header (founder-approved 4A)
 
 - Homepage (`app/page.tsx`, `components/home/home-ground.tsx`): a fixed layer of slow illustrative-CGI stone sits behind the page; the masthead (rotating malachite-light headline, lede, three capability rows) rests on it, the light sheet scrolls over it and is cut away at the tagline band, the research tab notch and the closing band; the homepage footer returns to the stone. Capability triptych and all sections below are unchanged in content.

@@ -1,0 +1,133 @@
+diff --git a/app/globals.css b/app/globals.css
+index 9332f4ed..a80831a9 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -948,0 +949,55 @@ html:has(.home) body { background: rgb(var(--hall)); overflow-x: clip; }
++/* Local founder review. Every composition uses the same masthead and the same lower-page ground. */
++.home-ground-settle[data-hero-review] .home-ground-frame {
++  inset: var(--hpad) 0 auto;
++  width: 100%;
++  height: calc(var(--mast-top) - var(--hpad) + 1rem);
++  aspect-ratio: auto;
++  transform: none;
++  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
++  mask-composite: add;
++}
++.home-ground-settle[data-hero-review] :is(img, video) {
++  filter: none;
++}
++.home-ground-settle[data-hero-review="hall"] .home-ground-frame {
++  mask-image: linear-gradient(to bottom, #000 82%, transparent);
++}
++@media (min-width: 35rem) and (max-width: 63.99rem) and (max-height: 30rem) and (min-aspect-ratio: 5/4) {
++  .home-ground-settle[data-hero-review] .home-ground-frame {
++    inset: var(--hpad) 0 0 auto;
++    width: calc(var(--fw) + var(--gutter));
++    height: auto;
++    mask-image: linear-gradient(to right, transparent, #000 25%);
++  }
++}
++@media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
++  .home-ground-settle[data-hero-review] .home-ground-frame {
++    inset: 0 0 0 24%;
++    width: auto;
++    height: auto;
++    mask-image: linear-gradient(to right, transparent, #000 80%),
++      linear-gradient(to bottom, transparent 7%, #000 64%);
++    mask-composite: intersect;
++  }
++  .home-ground-settle[data-hero-review] .home-ground-frame::after {
++    content: "";
++    position: absolute;
++    inset: 0;
++    background: linear-gradient(to bottom, rgba(var(--hall), .65), rgba(var(--hall), .76) 26%, rgba(var(--hall), 0) 60%),
++      linear-gradient(to right, rgba(var(--hall), .75), rgba(var(--hall), 0) 72%);
++  }
++  .home-ground-settle[data-hero-review="seam"] .home-ground-frame {
++    inset: 0 0 0 13%;
++  }
++  .home-ground-settle[data-hero-review="hall"] .home-ground-frame {
++    inset: 27% 0 0 34%;
++    mask-image: linear-gradient(to right, transparent, #000 66%), linear-gradient(to bottom, transparent, #000 24%);
++  }
++  .home-ground-settle[data-hero-review="hall"] .home-ground-frame::after {
++    background: linear-gradient(to bottom, rgba(var(--hall), .52), transparent 55%);
++  }
++  .home-ground-settle[data-hero-review="hall"] img {
++    object-position: 10% center;
++  }
++}
++
+diff --git a/app/page.tsx b/app/page.tsx
+index ecd3d23a..a6a7be3a 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -132 +132,8 @@ function RowArrow() {
+-export default function Home() {
++type HeroReviewSearch = Promise<{ hero?: string | string[] }>;
++
++async function HeroReviewGround({ searchParams }: { searchParams: HeroReviewSearch }) {
++  const { hero } = await searchParams;
++  return <HomeGround review={typeof hero === "string" ? hero : undefined} />;
++}
++
++export default function Home({ searchParams }: { searchParams?: HeroReviewSearch } = {}) {
+@@ -150 +157,3 @@ export default function Home() {
+-      <HomeGround />
++      {process.env.STRATELLAR_HERO_REVIEW === "1" && searchParams
++        ? <HeroReviewGround searchParams={searchParams} />
++        : <HomeGround />}
+diff --git a/components/home/home-ground.tsx b/components/home/home-ground.tsx
+index f4498fc9..136ba6e1 100644
+--- a/components/home/home-ground.tsx
++++ b/components/home/home-ground.tsx
+@@ -6,0 +7,2 @@ const BASE = "/home";
++const PORTRAIT = "not all and (min-width: 64rem) and (min-aspect-ratio: 5/4)";
++const reviewVariants = ["fault", "inlay", "seam", "hall", "drift"] as const;
+@@ -20 +22,3 @@ type Layer = { el: HTMLElement; frame: HTMLElement; video: HTMLVideoElement; wid
+-export function HomeGround() {
++export function HomeGround({ review }: { review?: string }) {
++  const variant = reviewVariants.find((name) => name === review);
++  const poster = variant === "drift" ? "fault" : variant;
+@@ -70 +74,6 @@ export function HomeGround() {
+-          if (!g.want) g.want = sourceFor(g);
++          if (name === "settle" && variant) {
++            if (variant !== "drift" || document.readyState !== "complete") return;
++            g.want = `${BASE}/hero-review/drift-${wideMq.matches ? "wide" : "portrait"}.mp4`;
++          } else if (!g.want) {
++            g.want = sourceFor(g);
++          }
+@@ -98,0 +108,3 @@ export function HomeGround() {
++    if (variant === "drift" && document.readyState !== "complete") {
++      window.addEventListener("load", sync, { once: true, signal });
++    }
+@@ -153 +165,5 @@ export function HomeGround() {
+-      G.forEach((g) => { g.video.pause(); g.el.classList.remove("is-live"); });
++      G.forEach((g) => {
++        g.video.pause();
++        g.video.removeAttribute("src");
++        g.el.classList.remove("is-live");
++      });
+@@ -156 +172 @@ export function HomeGround() {
+-  }, []);
++  }, [variant]);
+@@ -163,0 +180 @@ export function HomeGround() {
++          data-hero-review={i === 0 ? variant : undefined}
+@@ -172,3 +189,14 @@ export function HomeGround() {
+-                <source media="not all and (min-width: 64rem) and (min-aspect-ratio: 5/4)" srcSet={`${BASE}/poster-settle-4x5.jpg`} width={720} height={900} />
+-                {/* eslint-disable-next-line @next/next/no-img-element */}
+-                <img src={`${BASE}/poster-settle.jpg`} width={1920} height={1080} alt="" decoding="async" fetchPriority="high" />
++                <source
++                  media={PORTRAIT}
++                  srcSet={poster ? `${BASE}/hero-review/${poster}-portrait.webp` : `${BASE}/poster-settle-4x5.jpg`}
++                  width={poster ? 800 : 720}
++                  height={900}
++                />
++                <img
++                  src={poster ? `${BASE}/hero-review/${poster}-wide.webp` : `${BASE}/poster-settle.jpg`}
++                  width={1920}
++                  height={1080}
++                  alt=""
++                  decoding="async"
++                  fetchPriority="high"
++                />

@@ -818,7 +818,7 @@ html:has(.home) .site-header { --site-max: 90rem; --site-pad: var(--home-gutter)
 }
 @media print { .site-seam, .site-nav { display: none; } }
 
-/* Homepage ground. One fixed layer of slow stone sits behind the homepage; the light sheet scrolls over it and is
+/* Homepage ground. One fixed backdrop of still and moving stone sits behind the homepage; the light sheet scrolls over it and is
    cut away twice (the tagline band, and the closing band and footer). Illustrative CGI, used on this page only.
    The geometry is measured from the viewport, so it includes the sticky header and seam above the masthead. */
 html:has(.home) body { background: rgb(var(--hall)); overflow-x: clip; }
@@ -944,6 +944,46 @@ html:has(.home) body { background: rgb(var(--hall)); overflow-x: clip; }
   .home-caps-name { font-size: clamp(3rem, calc(var(--u) * 6), 3.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
   .home-caps-arrow { width: 1rem; height: 1rem; }
   .home-motion-icon { position: static; grid-area: 5 / 2; align-self: end; justify-self: end; margin: 0 -1rem .5rem 0; }
+}
+
+/* The hall still sits below the display type on wide screens and above it on tall screens. */
+.home-ground-settle.home-ground-hall .home-ground-frame {
+  inset: var(--hpad) 0 auto;
+  width: 100%;
+  height: calc(var(--mast-top) - var(--hpad) + 1rem);
+  aspect-ratio: auto;
+  transform: none;
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-composite: add;
+}
+.home-ground-settle.home-ground-hall img {
+  filter: none;
+}
+@media (min-width: 35rem) and (max-width: 63.99rem) and (max-height: 30rem) and (min-aspect-ratio: 5/4) {
+  .home-ground-settle.home-ground-hall .home-ground-frame {
+    inset: var(--hpad) 0 0 auto;
+    width: calc(var(--fw) + var(--gutter));
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 25%);
+  }
+}
+@media (min-width: 64rem) and (min-aspect-ratio: 5/4) {
+  .home-ground-settle.home-ground-hall .home-ground-frame {
+    inset: 27% 0 0 34%;
+    width: auto;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, #000 66%), linear-gradient(to bottom, transparent, #000 24%);
+    mask-composite: intersect;
+  }
+  .home-ground-hall .home-ground-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(var(--hall), .52), transparent 55%);
+  }
+  .home-ground-hall img {
+    object-position: 10% center;
+  }
 }
 
 /* The sheet: opaque paper in normal flow, arriving over the ground. */
