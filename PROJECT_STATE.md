@@ -1,3 +1,7 @@
+## 2026-12-02 — Restored Stone in the Hall masthead
+
+- Restored the homepage presentation from `033071da`, the last release with the three original hero service links. The full-size Stone in the Hall framing and original malachite seam treatment come from that revision.
+
 ## 2026-12-02 — Homepage Option C
 
 - The masthead pairs the existing Stone in the Hall artwork with the shorter introduction and one transparent outline link to the shared capability section. The introduction follows the rotating headline directly. “Materials. Policy. Capital.” still leads the three panels on the *Throw* seam.
