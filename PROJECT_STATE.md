@@ -1,3 +1,12 @@
+## 2026-12-01 — Homepage on the stone ground and site-wide ivory header (founder-approved 4A)
+
+- Homepage (`app/page.tsx`, `components/home/home-ground.tsx`): a fixed layer of slow illustrative-CGI stone sits behind the page; the masthead (rotating malachite-light headline, lede, three capability rows) rests on it, the light sheet scrolls over it and is cut away at the tagline band, the research tab notch and the closing band; the homepage footer returns to the stone. Capability triptych and all sections below are unchanged in content.
+- Header (`components/site-header.tsx`, every page): ivory bar, larger lockup, Intelligence / Research / Advisory, outlined Contact, Menu button (About, Explore, Markets, Search; capabilities join it below 48rem; Escape, outside click and link close it; all links shown without JavaScript), static malachite seam strip beneath.
+- Motion: `lib/home-motion.ts` store; icon control in the masthead and text control in the footer credits; reduced motion and Save-Data show stills. Videos are `preload="none"`, one plays at a time. Media in `public/home/` (7 loops, 4 posters, 9.9 MB total; first paint loads one poster).
+- Cinematic imagery is homepage-only; inner pages keep the light ground and footer. Footer credits carry "Moving imagery: illustrative CGI. Not footage of a real site or event."
+- Rights: generator terms permit commercial use of outputs on a paid plan; Remotion's free licence covers companies of up to three people (confirm this still holds if headcount changes); fonts under the ITF Free Font License.
+- Checks: validate, lint (0 errors), typecheck, 1444 tests, build; browser at 1440×900 and 375×812 (home, menu, motion control, `/research`, `/intelligence`): no overflow, no console errors. Not checked: Safari/Firefox, real phones, screen reader, system reduced-motion setting itself.
+
 ## 2026-12-01 — FI003 version 1.1: editorial integration (PR #314, consolidating #315)
 
 - Branch `codex/fi003-web-edition` (local `fi003-integration`), from `main` at `01ee3be8`, with PR #315's 71 manuscript revisions merged in. Report reissued as version 1.1 (`release.json` `version: "1.1"`, `revised: "2026-12-01"`, and an `editions` list). The v1.1 PDF has SHA-256 `3afc6a049c087615945462beb9c1441e61de5e5bdeab2b3d884c2dec88968df2` (19 pages, tagged, fonts embedded); the report contact sheet and page renders are regenerated. Version 1.0 is preserved byte for byte at `public/research/fi003/report-v1.0.pdf` (`215235f2…`) and linked from the page. The fingerprints in the entry below describe version 1.0.

@@ -135,7 +135,7 @@ export function RotatingHeroWord() {
 
   return (
     <span ref={wrapperRef} className="inline-block whitespace-nowrap" aria-hidden="true">
-      <span ref={wordRef} className="inline-block">{defaultWord}</span>
+      <span ref={wordRef} className="home-hero-word inline-block">{defaultWord}</span>
     </span>
   );
 }

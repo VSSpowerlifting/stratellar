@@ -5,9 +5,10 @@ import { Container } from "@/components/ui/container";
 import { getAllMaterials, getDatasetSummary } from "@/lib/data";
 import { CapitalFlowExhibit } from "@/components/exhibits/capital-flow";
 import { AntimonyCard, EvidenceCard, Figure, HemerdonCard, RecordFields, StatusValue } from "@/components/editorial/evidence-card";
-import { ResearchCover } from "@/components/editorial/research-cover";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { CapabilityTriptych } from "@/components/home/capability-triptych";
+import { HomeGround } from "@/components/home/home-ground";
+import { HomeMotionToggle } from "@/components/home/home-motion-toggle";
 import { RotatingHeroWord } from "@/components/home/rotating-hero-word";
 import { FeaturedCase } from "@/components/home/featured-case";
 import { HomeMarketPreview } from "@/components/home/home-market-preview";
@@ -65,7 +66,6 @@ const featured = [
 ] as const;
 
 /** Column spans of the selected-research grid at desktop widths: two uneven rows, the second mirrored. */
-const portfolioSpans = ["lg:col-span-7", "lg:col-span-5 lg:pt-24", "lg:col-span-5", "lg:col-span-7 lg:pt-16"] as const;
 
 /**
  * The three capabilities, each with the same anatomy: what it is, what an organization can engage it for, and
@@ -115,6 +115,20 @@ const framework = [
   ["Commercial outcomes", "What changed for supply, cost, and access, with anticipated implications kept apart from observed results."],
 ] as const;
 
+const mastheadRows = [
+  ["Intelligence", "Records and licensing", "/intelligence"],
+  ["Research", "Published studies", "/research"],
+  ["Advisory", "Scoped work", "/advisory"],
+] as const;
+
+function RowArrow() {
+  return (
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden className="home-caps-arrow">
+      <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const materials = getAllMaterials();
   const legal = getLegalControlCase();
@@ -133,22 +147,47 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }}
       />
 
-      {/* The opening is type alone: the descriptor, the headline and one sentence. The photographs follow at once. */}
-      <section aria-labelledby="home-heading">
-        <Container width="wide" className="home-hero settle">
+      <HomeGround />
+      <noscript>
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              ".home-band{background-image:linear-gradient(to top,rgba(10,28,26,.62),rgba(10,28,26,.62) 34%,rgba(10,28,26,0) 88%),url(/home/poster-seam.jpg);background-size:cover;background-position:42% 50%}.home-close{background-image:linear-gradient(rgba(10,28,26,.84),rgba(10,28,26,.84)),url(/home/poster-fault.jpg);background-size:cover;background-position:50% 50%}",
+          }}
+        />
+      </noscript>
+
+      {/* The masthead sits on the ground: descriptor, headline, one sentence, and the three capabilities as rows. */}
+      <section aria-labelledby="home-heading" data-zone="settle" className="home-masthead">
+        <div className="home-hero settle">
           <p className="home-tagline">{site.descriptor}.</p>
-          <h1 id="home-heading" className="home-display" aria-label="Intelligence for a changing industrial world.">
-            <RotatingHeroWord />{" "}for a changing <br className="hidden lg:inline" />
-            industrial world.
+          <h1 id="home-heading" className="home-display" aria-label="Intelligence for the world’s strategic materials.">
+            <RotatingHeroWord />{" "}for the world’s <br className="hidden lg:inline" />
+            strategic materials.
           </h1>
-          <p className="home-lede" style={{ color: "var(--muted)" }}>
-            Independent <strong className="font-semibold text-accent">intelligence</strong>,{" "}
-            <strong className="font-semibold text-accent">research</strong>, and{" "}
-            <strong className="font-semibold text-accent">advisory</strong> across critical minerals and strategic materials supply chains.
+          <p className="home-lede">
+            Independent analysis of the markets, policies, financing, and industrial developments shaping critical
+            mineral and strategic material supply chains.
           </p>
-        </Container>
+          <nav aria-label="Capability links" className="home-caps">
+            <ul>
+              {mastheadRows.map(([name, cue, href]) => (
+                <li key={href}>
+                  <Link href={href}>
+                    <span className="home-caps-name">{name}</span>
+                    <span className="home-caps-cue">{cue}</span>
+                    <RowArrow />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <HomeMotionToggle variant="icon" />
+        </div>
       </section>
 
+      {/* The light sheet arrives over the ground and carries the photographs, the evidence and the featured study. */}
+      <div className="home-sheet home-sheet-a">
       <CapabilityTriptych />
 
       {/* One piece of evidence per capability: a record, a published finding, an illustrative decision analysis. */}
@@ -246,66 +285,79 @@ export default function Home() {
               ))}
             </ul>
           </ScrollReveal>
-          {/* Record-wide coverage, computed at build: one ruled strip under all three columns. */}
-          <div className="home-counts mt-14 sm:mt-20">
-            <p className="font-display text-sm text-muted">Across the record</p>
-            <ul className="tnum m-0 list-none p-0">
-              {[
-                [summary.controlMeasures, "control clauses"],
-                [summary.events, "policy actions"],
-                [summary.financialCommitments, "financial commitments"],
-                [summary.projects, "projects"],
-              ].map(([n, label]) => (
-                <li key={label}>
-                  <span className="home-count">{n}</span> <span className="font-display text-sm text-muted">{label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </Container>
       </section>
 
       <FeaturedCase />
 
-      {/* Selected publications other than the flagship, set as an uneven two-row grid. */}
-      <section aria-labelledby="latest-heading" className="border-t border-border-strong">
-        <Container width="wide" className="py-16 sm:py-24">
-          <div className="home-head">
+      {/* Record-wide coverage, computed at build: a slab that hangs past the sheet's lower edge. */}
+      <div className="home-wrap">
+        <div className="home-counts">
+          <p className="home-counts-head">
+            <span>Across the record</span>
+            <span>As of <time dateTime={site.lastUpdated}>{formatDateLongUS(site.lastUpdated)}</time></span>
+          </p>
+          <ul className="tnum">
+            {[
+              [summary.controlMeasures, "control clauses"],
+              [summary.events, "policy actions"],
+              [summary.financialCommitments, "financial commitments"],
+              [summary.projects, "projects"],
+            ].map(([n, label]) => (
+              <li key={label}>
+                <span className="home-count">{n}</span>
+                <span className="home-count-label">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      </div>
+
+      {/* First cut-out: the tagline on the ground. */}
+      <div data-zone="seam" className="home-band">
+        <p className="home-band-tagline">
+          {site.tagline.split(" ").map((word) => (
+            <Fragment key={word}><span>{word}</span>{" "}</Fragment>
+          ))}
+        </p>
+      </div>
+
+      {/* Selected publications other than the flagship, as a ruled list under a raised tab. */}
+      <section aria-labelledby="latest-heading" className="home-research">
+        <div className="home-tabrow">
+          <div className="home-tab">
             <h2 id="latest-heading" className="home-h2">Selected research</h2>
-            <p className="home-intro">
-              <Link href="/research" className="home-text-link">
-                Explore research
-                <ArrowUpRight />
-              </Link>
-            </p>
+            <Link href="/research" className="home-text-link">
+              Explore research
+              <ArrowUpRight />
+            </Link>
           </div>
-          <ScrollReveal kind="cards" className="mt-10 sm:mt-14">
-            <ol className="m-0 grid list-none gap-x-8 gap-y-12 p-0 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16">
-              {featured.map((item, i) => (
-                <li
-                  key={item.href}
-                  data-motion-item
-                  style={{ "--reveal-order": i } as React.CSSProperties}
-                  className={`home-work relative flex min-w-0 flex-col ${portfolioSpans[i]}`}
-                >
-                  <ResearchCover
-                    data-cover={item.href.split("/").pop()!}
-                    sizes="(min-width: 1024px) 56vw, (min-width: 640px) 46vw, 100vw"
-                  />
-                  <p className="mt-4 flex items-baseline justify-between gap-4 border-t border-border-strong pt-3 font-display text-[0.8125rem] text-muted">
-                    <span>{item.category}</span>
-                    <time dateTime={item.date} className="tnum text-faint">{formatDateLongUS(item.date)}</time>
-                  </p>
-                  <h3 className="home-work-title mt-3">
-                    <Link href={item.href} className="after:absolute after:inset-0">{item.title}</Link>
-                  </h3>
-                </li>
-              ))}
-            </ol>
-          </ScrollReveal>
-        </Container>
+          <div data-zone="seam" aria-hidden className="home-notch" />
+        </div>
+        <div className="home-sheet">
+          <div className="home-wrap">
+            <ScrollReveal kind="cards">
+              <ol className="home-studies">
+                {featured.map((item, i) => (
+                  <li key={item.href} data-motion-item style={{ "--reveal-order": i } as React.CSSProperties}>
+                    <p className="home-study-meta">
+                      <time dateTime={item.date}>{formatDateLongUS(item.date)}</time>
+                      <span>{item.category}</span>
+                    </p>
+                    <h3 className="home-study-title">
+                      <Link href={item.href}>{item.title}</Link>
+                    </h3>
+                    <RowArrow />
+                  </li>
+                ))}
+              </ol>
+            </ScrollReveal>
+          </div>
+        </div>
       </section>
 
+      <div className="home-sheet">
       {/* Signature exhibit: one event's financing, drawn by what has been paid, promised or made conditional. */}
       <section aria-label="Capital-flow exhibit" className="border-t border-border-strong bg-card [--capflow-surface:var(--surface)]">
         <Container width="wide" className="py-16 sm:py-24">
@@ -462,28 +514,26 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* The closing band: one invitation and the three reasons people write. It meets the footer directly. */}
-      <section aria-labelledby="contact-heading" className="home-close">
-        <Container width="wide" className="grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-x-10">
-          <h2 id="contact-heading" className="home-close-title lg:col-span-7">Bring a question</h2>
-          <div className="min-w-0 lg:col-span-5 lg:self-end">
-            <p className="home-close-lede">
-              Every inquiry goes to the founder by email: a data license, an advisory brief, or a research question
-              or correction.
-            </p>
-            <p className="mt-7">
-              <Link href="/contact" className="home-close-button">
-                Contact Stratellar
-                <ArrowUpRight />
-              </Link>
-            </p>
-            <ul className="home-close-links">
-              <li><Link href="/intelligence#licensing">Data licensing</Link></li>
-              <li><Link href="/advisory">Advisory</Link></li>
-              <li><Link href="/research">Research</Link></li>
-            </ul>
-          </div>
-        </Container>
+      </div>
+
+      {/* Second cut-out: one invitation and the three reasons people write. The footer continues on the ground. */}
+      <section aria-labelledby="contact-heading" data-zone="fault" className="home-close">
+        <div className="home-close-inner">
+          <h2 id="contact-heading" className="home-close-title">Bring a question</h2>
+          <p className="home-close-lede">
+            Every inquiry goes to the founder by email: a data license, an advisory brief, or a research question
+            or correction.
+          </p>
+          <Link href="/contact" className="home-close-button">
+            Contact Stratellar
+            <ArrowUpRight />
+          </Link>
+          <ul className="home-close-links">
+            <li><Link href="/intelligence#licensing">Data licensing</Link></li>
+            <li><Link href="/advisory">Advisory</Link></li>
+            <li><Link href="/research">Research</Link></li>
+          </ul>
+        </div>
       </section>
     </div>
   );

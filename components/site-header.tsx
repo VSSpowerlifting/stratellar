@@ -4,13 +4,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import {
-  EVIDENCE_JOURNEY_HREF, exploreJourneys, headerNav, isActivePath as isActive, isNavCurrent as isCurrent,
-  journeyFor, journeys, sectionFor, sections, site, toolsNav,
-} from "@/lib/site";
+import { EVIDENCE_JOURNEY_HREF, exploreJourneys, isActivePath as isActive, journeyFor, sectionFor, sections, site } from "@/lib/site";
 import { formatDate } from "@/lib/format";
 import { Container } from "@/components/ui/container";
-import { Wordmark } from "@/components/ui/brand";
 
 /**
  * Disclosure state for the menus: closes on Escape (returning focus to the toggle), on a click or focus move
@@ -52,15 +48,6 @@ function useDisclosure<T extends HTMLElement>(pathname: string) {
   return [open, setOpen, container, toggle] as const;
 }
 
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden className="h-4 w-4 shrink-0">
-      <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <path d="m10.5 10.5 3 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 function RecordAsOf({ className }: { className?: string }) {
   return (
     <span className={cn("whitespace-nowrap font-display text-xs text-faint", className)}>
@@ -72,6 +59,9 @@ function RecordAsOf({ className }: { className?: string }) {
 /** `aria-current` for a link: "page" when it is this page, "true" when it is the section this page sits in. */
 const ariaCurrent = (pathname: string, href: string, inSection: boolean) =>
   pathname === href ? ("page" as const) : inSection ? ("true" as const) : undefined;
+
+/** The three capabilities stay in the bar from 48rem; About moves to the menu. */
+const primary = sections.filter((s) => s.href !== "/about");
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -102,91 +92,59 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [router]);
 
+  // The menu's layout changes at 48rem (panel above, full-width sheet below): close it rather than re-place it.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 48rem)");
+    const close = () => setMenuOpen(false);
+    mq.addEventListener("change", close);
+    return () => mq.removeEventListener("change", close);
+  }, [setMenuOpen]);
+
+  const menuLink = (href: string, label: string, current: boolean) => (
+    <Link href={href} onClick={closeMenu} aria-current={ariaCurrent(pathname, href, current)}>
+      {label}
+    </Link>
+  );
+
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-[2px]">
-      <div ref={menuBox}>
-        {/* One row, three columns: the name, the four destinations on the centre line, search and menu. */}
-        <Container width="wide" className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[auto_1fr_auto] md:gap-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
-          <Link href="/" aria-label={`${site.name}, overview`} aria-current={pathname === "/" ? "page" : undefined} className="min-w-0 justify-self-start">
-            <Wordmark markClassName="h-7 sm:h-8" />
+    <header className="site-header sticky top-0 z-40 bg-background">
+      <div ref={menuBox} className="relative">
+        {/* One ivory bar: the lockup, the three capabilities, Contact, and a menu for everything else. */}
+        <div className="site-bar">
+          <Link href="/" aria-label={`${site.name}, overview`} aria-current={pathname === "/" ? "page" : undefined} className="site-brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/stratellar-lockup.svg" alt="" width={175} height={36} className="site-lockup" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-stretch justify-center self-stretch md:flex">
-            {sections.map((item) => {
-              const current = section === item.href;
-              return (
+          <div className="site-nav">
+            <nav aria-label="Main" className="site-nav-primary">
+              {primary.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={ariaCurrent(pathname, item.href, current)}
-                  className={cn(
-                    "relative flex items-center px-2 font-display text-[0.9375rem] text-muted transition-colors hover:text-foreground lg:px-5",
-                    current && "text-foreground after:absolute after:inset-x-2 after:bottom-[-1px] after:h-px after:bg-foreground lg:after:inset-x-5",
-                  )}
+                  aria-current={ariaCurrent(pathname, item.href, section === item.href)}
+                  className="site-nav-link"
                 >
                   {item.label}
                 </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-1 justify-self-end">
-            {/* The working tools sit apart from the four destinations: quieter, beside search. */}
-            <nav aria-label="Tools" className="hidden items-center md:flex">
-              {toolsNav.map((item) => {
-                const current = section === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={ariaCurrent(pathname, item.href, current)}
-                    className={cn(
-                      "inline-flex h-10 items-center px-2 font-display text-sm text-muted transition-colors hover:text-foreground lg:px-2.5",
-                      current && "text-foreground underline decoration-foreground decoration-1 underline-offset-[6px]",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <span aria-hidden className="mx-1.5 hidden h-4 w-px bg-border-strong lg:block" />
+              ))}
             </nav>
-            <Link
-              href="/search"
-              aria-label={`Search ${site.name}`}
-              aria-current={pathname === "/search" ? "page" : undefined}
-              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 px-2.5 font-display text-sm text-muted transition-colors hover:text-foreground md:h-10 md:min-w-0"
-            >
-              <SearchIcon />
-              <span className="hidden lg:inline">Search</span>
-              <kbd className="hidden border border-border px-1.5 font-mono text-[10px] leading-4 text-faint xl:inline">/</kbd>
-            </Link>
-            <Link
-              href="/contact"
-              aria-current={pathname === "/contact" ? "page" : undefined}
-              className="ml-0.5 hidden h-9 items-center border border-foreground px-3 font-display text-sm text-foreground transition-colors hover:bg-foreground hover:text-background aria-[current=page]:bg-foreground aria-[current=page]:text-background md:inline-flex lg:ml-1.5 lg:px-3.5"
-            >
+            <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className="site-nav-link site-contact">
               Contact
             </Link>
             <button
               ref={menuToggle}
               type="button"
+              aria-label="Menu"
               aria-expanded={menuOpen}
               aria-controls={menuId}
               onClick={() => setMenuOpen((o) => !o)}
-              className="inline-flex h-11 items-center gap-2 px-2.5 font-display text-sm text-foreground md:hidden"
+              className="site-menu-btn"
             >
-              <svg viewBox="0 0 16 16" aria-hidden className="h-4 w-4">
-                {menuOpen ? (
-                  <path d="m3.5 3.5 9 9M12.5 3.5l-9 9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-                ) : (
-                  <path d="M2 5.5h12M2 10.5h12" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-                )}
-              </svg>
-              <span className="max-[359px]:sr-only">{menuOpen ? "Close" : "Menu"}</span>
+              <span aria-hidden className="site-menu-bars"><i /><i /><i /></span>
             </button>
           </div>
-        </Container>
+        </div>
 
         {/* Inside a record journey: a switch between journeys, then the current journey's own views. On the
             Explore entry page the row lists the journeys. On narrow screens the views scroll inside the row; the
@@ -278,94 +236,24 @@ export function SiteHeader() {
           </div>
         ) : null}
 
-        {/* Below md: the four destinations, then the tools (the record journeys under Explore, and
-            Markets), then utilities. The
-            menu sits below the sticky bar (4rem) and, inside a journey, the views row (2.5rem), plus their
-            borders; its height leaves room for both so its last items can always scroll into view. */}
-        <nav
-          id={menuId}
-          aria-label="Main"
-          hidden={!menuOpen}
-          className={cn(
-            "overflow-y-auto border-t border-border bg-background md:hidden",
-            hasViewsRow ? "max-h-[calc(100dvh-6.625rem)]" : "max-h-[calc(100dvh-4.125rem)]",
-          )}
-        >
-          <Container width="wide" className="pb-8 pt-2">
-            <ul className="divide-y divide-border">
-              <li>
-                <Link href="/" onClick={closeMenu} aria-current={pathname === "/" ? "page" : undefined} className="block py-3.5 font-display text-xl text-foreground">
-                  Overview
-                </Link>
-              </li>
-              <li>
-                <Link href="/intelligence" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/intelligence", section === "/intelligence")} className="block py-3.5 font-display text-xl text-foreground">
-                  Intelligence
-                </Link>
-              </li>
-              <li>
-                <Link href="/research" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/research", section === "/research")} className="block py-3.5 font-display text-xl text-foreground">
-                  Research
-                </Link>
-              </li>
-              <li>
-                <Link href="/advisory" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/advisory", section === "/advisory")} className="block py-3.5 font-display text-xl text-foreground">
-                  Advisory
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/about", section === "/about")} className="block py-3.5 font-display text-xl text-foreground">
-                  About
-                </Link>
-                <ul className="grid grid-cols-2 gap-x-4 pb-2">
-                  {(journeys.find((j) => j.href === EVIDENCE_JOURNEY_HREF)?.views ?? []).map((view) => (
-                    <li key={view.href}>
-                      <Link href={view.href} onClick={closeMenu} aria-current={ariaCurrent(pathname, view.href, isActive(pathname, view.href))} className={cn("block py-3 font-display text-[0.9375rem] text-muted", isActive(pathname, view.href) && "text-foreground")}>
-                        {view.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-              <li>
-                <Link href="/contact" onClick={closeMenu} aria-current={pathname === "/contact" ? "page" : undefined} className="block py-3.5 font-display text-xl text-foreground">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-            <p id={`${menuId}-tools`} className="mt-6 border-t border-border-strong pt-4 font-display text-xs text-muted">Tools</p>
-            <ul aria-labelledby={`${menuId}-tools`} className="divide-y divide-border">
-              <li>
-                <Link href="/explore" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/explore", section === "/explore")} className="block py-3.5 font-display text-xl text-foreground">
-                  Explore
-                </Link>
-                <ul className="grid grid-cols-2 gap-x-4 pb-2">
-                  {exploreJourneys.map((j) => {
-                    const current = isCurrent(pathname, headerNav[journeys.findIndex((x) => x.href === j.href)]);
-                    return (
-                      <li key={j.href}>
-                        <Link href={j.href} onClick={closeMenu} aria-current={ariaCurrent(pathname, j.href, current)} className={cn("block py-3 font-display text-[0.9375rem] text-muted", current && "text-foreground")}>
-                          {j.label}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </li>
-              <li>
-                <Link href="/markets" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/markets", section === "/markets")} className="block py-3.5 font-display text-xl text-foreground">
-                  Markets
-                </Link>
-              </li>
-            </ul>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-strong pt-4 font-display text-sm">
-              <Link href="/search" onClick={closeMenu} className="inline-flex min-h-11 items-center text-muted hover:text-foreground">Search</Link>
-              <Link href="/saved" onClick={closeMenu} className="inline-flex min-h-11 items-center text-muted hover:text-foreground">Saved</Link>
-              <RecordAsOf className="w-full" />
-            </div>
-          </Container>
+        {/* The menu: a plain list of links under the bar and seam. Below 48rem the three capabilities join it. */}
+        <nav id={menuId} aria-label="Menu" hidden={!menuOpen} className="site-menu">
+          <ul>
+            <li className="site-menu-narrow">{menuLink("/intelligence", "Intelligence", section === "/intelligence")}</li>
+            <li className="site-menu-narrow">
+              <Link href="/research" onClick={closeMenu} aria-current={ariaCurrent(pathname, "/research", section === "/research")}>
+                Research
+              </Link>
+            </li>
+            <li className="site-menu-narrow">{menuLink("/advisory", "Advisory", section === "/advisory")}</li>
+            <li>{menuLink("/about", "About", section === "/about")}</li>
+            <li>{menuLink("/explore", "Explore", section === "/explore")}</li>
+            <li>{menuLink("/markets", "Markets", section === "/markets")}</li>
+            <li>{menuLink("/search", "Search", false)}</li>
+          </ul>
         </nav>
       </div>
+      <div aria-hidden className="site-seam" />
     </header>
   );
 }
