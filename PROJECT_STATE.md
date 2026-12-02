@@ -1,3 +1,7 @@
+## 2026-12-02 — Homepage Option C
+
+- The masthead pairs the existing Stone in the Hall artwork with the shorter introduction and one transparent outline link to the shared capability section. The introduction follows the rotating headline directly. “Materials. Policy. Capital.” still leads the three panels on the *Throw* seam.
+
 ## 2026-12-02 — Compact Stone in the Hall masthead
 
 - The opening keeps the rotating headline, introduction, motion control and Stone in the Hall composition. The three service rows have been removed from the opening, so the existing malachite capability section is the next stop. The masthead uses a shorter artwork frame and fades into the existing capability overlay.
