@@ -1,12 +1,12 @@
 # Founder-approved web copy implementation
 
-The [replacement ledger](founder-approved-web-copy-ledger.json) accounts for all 93 manifest entries. It records 92 verbatim replacements across 98 source occurrences and one verified unchanged legend (`ES-05.04`). The candidate uses the revised `TU-02.01` supplied on 2 December 2026, pending founder approval. The ledger retains the original manifest wording for that entry. Baseline line numbers refer to the integrated tree at `5448e0f5`. All reviewed blob IDs matched the manifest at `4411f9d3`.
+The [replacement ledger](founder-approved-web-copy-ledger.json) accounts for all 93 manifest entries. It records 92 verbatim replacements across 98 source occurrences and one verified unchanged legend (`ES-05.04`). On 2 December 2026, Benjamin Yang approved the revised `TU-02.01` and final editorial wording at `a5931109`. The ledger retains the original manifest wording for that entry. Baseline line numbers refer to the integrated tree at `5448e0f5`. All reviewed blob IDs matched the manifest at `4411f9d3`.
 
 ## Repository reconciliation
 
 | PR | Disposition |
 | --- | --- |
-| [#319](https://github.com/VSSpowerlifting/stratellar/pull/319) | Open draft at `cf283fa1`, with successful CI. This draft candidate includes that exact head and current `main` in its history. It targets `main` so the existing editorial CI workflow runs. If #319 lands first by squash, review the resulting standard diff to confirm it is empty. |
+| [#319](https://github.com/VSSpowerlifting/stratellar/pull/319) | Open draft at `cf283fa1`, with successful CI. The candidate includes that exact head and current `main` in its history. Use a merge commit for #320 after the publication gate clears so the original #319 commits reach `main` once. |
 | [#318](https://github.com/VSSpowerlifting/stratellar/pull/318) | Included through its merge at `a4311caa`. The new Escondida presentation links, checksums and prior edition links are present. |
 | [#302](https://github.com/VSSpowerlifting/stratellar/pull/302) | Open. The first-party Hemerdon memo move remains on #302. This candidate keeps the current issued memo link. The two PRs overlap on the review record, which must be fingerprinted and reviewed against the combined page if the memo move lands. |
 | [#247](https://github.com/VSSpowerlifting/stratellar/pull/247) | Open draft for an earlier fingerprint of the China export-control article. The new review record binds to this candidate. The older draft's metadata and unfinished checks do not carry forward. |
@@ -48,7 +48,7 @@ All eight records are ready for the founder’s inspection. The tungsten fingerp
 | `/research/second-source-traction-magnets` | [Second-source traction magnets](reviews/second-source-traction-magnets.json) |
 | `/research/tungsten-supply-security#section-2` | [Tungsten supply security](reviews/tungsten-supply-security.json) |
 
-Review each full page and its metadata, desktop preview, mobile preview, and facts and source links. Record the actual reviewer, date, and specific notes for the four completed checks in each record. For the qualitative read, compare how the MP opening leads into borrowing terms, how the Escondida screen distinguishes economic equivalence from physical output, and how the magnet sourcing and policy articles place their timing and legal qualifications. Record approval of the revised `TU-02.01` with the tungsten copy review. The existing publication gate requires completed human attestations.
+Review each full page and its metadata, desktop preview, mobile preview, and facts and source links. Record the actual reviewer, date, and specific notes for the four completed checks in each record. For the qualitative read, compare how the MP opening leads into borrowing terms, how the Escondida screen distinguishes economic equivalence from physical output, and how the magnet sourcing and policy articles place their timing and legal qualifications. The wording approval above applies to all 92 replacements. The existing publication gate requires completed human attestations for all eight routes.
 
 ## Lint, tests and production build
 

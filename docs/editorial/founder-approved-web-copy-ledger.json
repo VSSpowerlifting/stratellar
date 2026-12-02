@@ -19,6 +19,12 @@
     "components/research/fi002-screen.tsx": "3806405e8260f3e2a9fe5954f006e88347df39576c33d5a43b5b2d968bd993aa",
     "lib/fi002.ts": "30a5f98d736acda9c87821634b19926e60608edb368f47709a050cfd2499eb5a"
   },
+  "wordingApproval": {
+    "approvedBy": "Benjamin Yang",
+    "date": "2026-12-02",
+    "approvedCommit": "a5931109edd9dca70e61ebc1080cda546585e36f",
+    "scope": "Final editorial wording in PR #320, including the revised TU-02.01."
+  },
   "entries": [
     {
       "id": "MP-01.01",
@@ -1537,7 +1543,7 @@
       },
       "renderedText": "after",
       "originalManifestAfter": "In September, Tungsten West announced a binding eight-year offtake agreement under which Elmet would purchase tungsten at prices linked to benchmarks for ammonium paratungstate (APT). Elmet furnished its 22 September release as Exhibit 99.1 under Item 7.01 of an SEC Form 8-K. For the mine, the deal establishes a contracted route to an allied conversion partner, with its commercial value becoming clearer as concentrate is delivered, processed, and paid for.",
-      "approval": "Revised paragraph supplied 2 December 2026. Founder approval pending.",
+      "approval": "Benjamin Yang approved the revised paragraph on 2 December 2026 at a5931109.",
       "supersededDraftReason": "The original manifest used 'tungsten' for the purchase. Elmet's Form 8-K and furnished release specify tungsten concentrate.",
       "verificationNote": "Tungsten West RNS 8695V (23 September 2026) confirms the binding eight-year term and variable pricing referenced to European APT pricing. Elmet Form 8-K Item 8.01 specifies tungsten concentrate purchases. Item 7.01 confirms that the 22 September Exhibit 99.1 was furnished, and the exhibit describes conversion through the allied refining network. The last sentence is a prospective assessment of commercial value."
     },
