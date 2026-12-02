@@ -13,6 +13,10 @@ Stratellar publishes independently authored, source-linked industrial-policy and
 
 The repo-local **Stratellar Deck Architect** skill coordinates engagement framing, evidence, financial analysis, the editable exhibit engine and slide-level production QA. Claude Code uses [the canonical skill](../../../.claude/skills/smpt-deck-architect/SKILL.md); Codex uses [its repository entry point](../../../.agents/skills/smpt-deck-architect/SKILL.md), which loads that same workflow. For the next engineering steps, see the [deck engine upgrade roadmap](DECK_ENGINE_UPGRADE_ROADMAP.md). This documentation/skill addition does not upgrade renderers or authorize publication.
 
+## Working references
+
+Use the [presentation field guide](PRESENTATION_FIELD_GUIDE.md) to choose a format and an exhibit, the [executive deck worksheet](templates/executive-deck-worksheet.md) to plan and review a deck, and the [page-level benchmark register](../../institution/benchmarks/reference-register.md#page-level-visual-reviews) to find the original institutional references.
+
 ## Read in this order
 
 0. [Publication Design System](../PUBLICATION_DESIGN_SYSTEM.md) — how the shared tokens apply to decks, memos, covers, social images and exhibits, and which generators are migrated.
