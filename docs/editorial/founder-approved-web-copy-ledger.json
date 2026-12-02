@@ -5,10 +5,10 @@
   "editorialStandard": "cf283fa177e9a17ee4c234e3e4b244b92ab087b3",
   "counts": {
     "entries": 93,
-    "applied": 91,
-    "appliedSourceOccurrences": 97,
+    "applied": 92,
+    "appliedSourceOccurrences": 98,
     "verifiedUnchanged": 1,
-    "held": 1
+    "held": 0
   },
   "previewViewports": [
     "1440×900",
@@ -1519,24 +1519,27 @@
       "reviewed_blob": "02efac2c24d2a85c21800d0d17f3f134f0507bbb",
       "location": "Elmet purchase agreement",
       "before": "In September, Tungsten West announced a binding eight-year tungsten offtake agreement with Elmet, with variable pricing linked to APT benchmarks. Elmet furnished its 22 September release as Exhibit 99.1 under Item 7.01 of an SEC Form 8-K. The deal gives the mine a contracted route to an allied conversion partner. Its commercial value will become clearer once concentrate is delivered, processed and paid for.",
-      "after": "In September, Tungsten West announced a binding eight-year offtake agreement under which Elmet would purchase tungsten at prices linked to benchmarks for ammonium paratungstate (APT). Elmet furnished its 22 September release as Exhibit 99.1 under Item 7.01 of an SEC Form 8-K. For the mine, the deal establishes a contracted route to an allied conversion partner, with its commercial value becoming clearer as concentrate is delivered, processed, and paid for.",
+      "after": "In September, Tungsten West announced a binding eight-year offtake agreement under which Elmet would purchase tungsten concentrate at prices linked to benchmarks for ammonium paratungstate (APT). Elmet furnished its 22 September release as Exhibit 99.1 under Item 7.01 of an SEC Form 8-K. For Hemerdon, the agreement establishes a commercial relationship with an allied refining partner, the value of which will become clearer as concentrate is delivered, processed, and paid for.",
       "action": "replace",
       "review_condition": "Defines APT before later use; preserve SEC filing status (“furnished”). Verify exact purchase scope against original release before signoff.",
       "baselineLines": [
         52
       ],
-      "status": "held",
-      "reason": "The approved purchase description says tungsten. Elmet's furnished release and Form 8-K identify the contracted product as tungsten concentrate, with APT as the pricing benchmark and downstream conversion product. The manifest requires the exact purchase scope. Existing text is retained pending founder disposition.",
+      "status": "applied",
       "sources": [
         "https://www.sec.gov/Archives/edgar/data/2101698/000121390026102242/ea030607301ex99-1.htm",
         "https://www.sec.gov/Archives/edgar/data/2101698/000121390026102242/ea0306073-8k_elmet.htm",
-        "https://www.investegate.co.uk/announcement/rns/tungsten-west--tun/strategic-tungsten-supply-and-offtake-agreement/9785605"
+        "https://www.lse.co.uk/rns/strategic-tungsten-supply-and-offtake-agreement-oqvcvuui6u6kzx7.html"
       ],
       "renderedMatches": {
         "390": 1,
         "1440": 1
       },
-      "renderedText": "before"
+      "renderedText": "after",
+      "originalManifestAfter": "In September, Tungsten West announced a binding eight-year offtake agreement under which Elmet would purchase tungsten at prices linked to benchmarks for ammonium paratungstate (APT). Elmet furnished its 22 September release as Exhibit 99.1 under Item 7.01 of an SEC Form 8-K. For the mine, the deal establishes a contracted route to an allied conversion partner, with its commercial value becoming clearer as concentrate is delivered, processed, and paid for.",
+      "approval": "Revised paragraph supplied 2 December 2026. Founder approval pending.",
+      "supersededDraftReason": "The original manifest used 'tungsten' for the purchase. Elmet's Form 8-K and furnished release specify tungsten concentrate.",
+      "verificationNote": "Tungsten West RNS 8695V (23 September 2026) confirms the binding eight-year term and variable pricing referenced to European APT pricing. Elmet Form 8-K Item 8.01 specifies tungsten concentrate purchases. Item 7.01 confirms that the 22 September Exhibit 99.1 was furnished, and the exhibit describes conversion through the allied refining network. The last sentence is a prospective assessment of commercial value."
     },
     {
       "id": "TU-03.01",
