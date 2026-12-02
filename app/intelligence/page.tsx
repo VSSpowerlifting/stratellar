@@ -52,7 +52,8 @@ const WORKED_EXAMPLES = {
 /**
  * The two offers compared in the licensing section. Each line names something that exists today: the public
  * snapshot ships status histories, versioned JSON with checksums, and a data dictionary (SNAPSHOT_CONTENTS), so
- * the public list says so rather than leaving them to read as licensed-only. Update schedules are agreed in writing.
+ * the public list says so rather than leaving them to read as licensed-only. Update schedules, expanded coverage,
+ * and integration support are each agreed in writing.
  */
 const PUBLIC_OFFER = [
   "Selected regulatory records",
@@ -67,6 +68,10 @@ const COMMERCIAL_OFFER = [
   "Versioned, machine-readable datasets",
   "Documented data structures",
   "Agreed update schedules",
+  // Founder-approved (PR #316) as individually scoped offerings, subject to feasibility, capacity, and a written
+  // agreement. They are not unconditional coverage commitments or service guarantees; keep "by agreement".
+  "Expanded regulatory coverage by agreement",
+  "Dataset integration support by agreement",
 ] as const;
 
 const SNAPSHOT_CONTENTS = [
