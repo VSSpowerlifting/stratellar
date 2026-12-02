@@ -22,6 +22,12 @@ import { pathToFileURL } from "node:url";
 import ts from "typescript";
 
 const RULES = [
+  ["mechanical-checklist", /\b(?:would|should|must|can)\s+(?:test|consider|evaluate|examine|assess)\s+(?:three|four|five|six|\d+)\s+(?:things|questions|factors|criteria)\s*:\s*whether\b/gi,
+    "Develop the decision criteria as an analytical argument, or justify necessary enumeration."],
+  ["repeated-whether", /\bwhether\b[^;.!?]{1,220};\s*whether\b[^;.!?]{1,220};\s*(?:and\s+)?whether\b/gi,
+    "Integrate the decision criteria into prose unless their enumerated form carries meaning."],
+  ["repeated-negation", /\b(?:it|this|that|they|these)\s+(?:does|do|is|are|can|will)\s+not\b[^.!?]{0,180}\b(?:and|or)\s+(?:it|this|that|they|these)\s+(?:does|do|is|are|can|will)\s+not\b/gi,
+    "State the supported proposition and retain material negative facts where necessary."],
   ["rhetorical-negation", /\bnot\s+(?:just|only|merely)\b.{0,120}?\bbut\b/gi,
     "State the substantive finding directly, or document a necessary distinction."],
   ["contrast-after-punctuation", /[;,]\s*(?:it|this|that|they|these)\s+(?:does|do|is|are|can|will)\s+not\b/gi,
@@ -430,6 +436,7 @@ function main(args) {
         "::[" + f.rule + "] " + f.match + " — " + f.suggestion);
       failures++;
     }
+    console.log("Editorial fingerprint " + file + ": " + hashes.content);
     console.log("Editorial gate " + file + ": " + blocks.length + " changed paragraphs/headings, " +
       findings.length + " style flags, " + pending.length + " unresolved.");
   }

@@ -1,24 +1,24 @@
 {
   "article": "app/research/mp-materials-10x-financing/page.tsx",
-  "contentSha256": "973e7155ee2eadda57932d575482b86947f49123eeeaa6f916914a4f077b6593",
+  "contentSha256": "134e54b17a262dfe028f87f477ea7b82542fb4c543e366b94e7a8af3843549bc",
   "reviewer": "Benjamin Yang",
   "reviewDate": "2026-12-01",
   "checks": {
     "readAllCopy": {
       "verified": true,
-      "notes": "Founder read the whole FI003 web edition at commit b4fd296d (headline, standfirst, executive summary, findings, Exhibits 01 and 02, scope, cutoff and independence text, citation, sources and downloads) and approved it on 1 December 2026."
+      "notes": "Founder statement, 1 December 2026: completed the human editorial review of the revised FI003 version 1.1 article copy, including the new headline and standfirst."
     },
     "desktopPreview": {
       "verified": true,
-      "notes": "Founder inspected the full-page desktop render (1440 px) of the local production-equivalent build of b4fd296d, including the europium research cover; no Vercel preview deployment was used."
+      "notes": "Founder statement, 1 December 2026: reviewed desktop rendering of the revised FI003 article (agent render at 1440 px showed no overflow or console errors)."
     },
     "mobilePreview": {
       "verified": true,
-      "notes": "Founder inspected the full-page phone render (390 px, 2x) of the local build of b4fd296d, including the stacked Exhibit 01 list and the forward calendar."
+      "notes": "Founder statement, 1 December 2026: reviewed mobile rendering of the revised FI003 article (agent render at 390 px showed no overflow or console errors)."
     },
     "sourceLinksAndFacts": {
       "verified": true,
-      "notes": "Founder confirmed the figures, dates and status labels against the approved FI003 report; source links and the public report copy were also checked technically by Claude (report.pdf SHA-256 215235f2...). No external legal clearance was obtained; contract readings remain Stratellar's interpretation."
+      "notes": "Founder statement, 1 December 2026: reviewed source attribution and factual consistency, including the adviser passage attributed to MP's 8-K Exhibit 99.1 announcement."
     }
   },
   "exceptions": []

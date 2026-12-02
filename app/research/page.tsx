@@ -29,8 +29,8 @@ export default function ResearchIndex() {
             <ResearchCover data-cover="mp-materials-10x-financing" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
             <div className="lg:order-1 lg:col-span-5">
               <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>1 December 2026</p><p>Stratellar</p></div>
-              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/mp-materials-10x-financing" className={titleLink}>MP Materials chose equity to build its 10X magnet plant</Link></h2>
-              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">In July 2025, MP Materials raised $724.2 million in common equity as it prepared to build its second domestic rare-earth magnet plant. Stratellar examines the financing decision, the conditions governing its revolving credit facility, and the financial risks associated with construction and commissioning.</p>
+              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/mp-materials-10x-financing" className={titleLink}>How MP Materials is financing America’s rare-earth magnet ambitions</Link></h2>
+              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">MP Materials expects to invest more than $1.25 billion in 10X, its second domestic rare-earth magnet plant. Stratellar examines how its July 2025 equity raise and revolving credit facility now shape the company’s cash, its access to credit, and the risks of completing construction.</p>
             </div>
           </article>
 
