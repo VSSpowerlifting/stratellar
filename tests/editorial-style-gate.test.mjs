@@ -583,3 +583,21 @@ test("FI002 dedicated social preview permits only the exact approved artwork mig
     before.replace('url: "/opengraph-image",', 'url: "/research/escondida-copper/opengraph-image",'),
   ]) assert.equal(isDedicatedFi002SocialPreview(file, before, edited), false);
 });
+
+
+test("flags mechanical decision checklists and repeated rhetorical negatives", () => {
+  const samples = [
+    ["A chief financial officer would test four things: whether debt can be drawn; whether repayment can wait; and whether recourse is limited.", ["mechanical-checklist", "repeated-whether"]],
+    ["These do not establish expenditure, and they do not establish a funding gap.", ["repeated-negation"]],
+  ];
+  for (const [prose, expected] of samples) {
+    const actual = scanChangedProse("<p>" + prose + "</p>", [{ start: 1, end: 1 }]).findings.map(f => f.rule);
+    for (const rule of expected) assert.ok(actual.includes(rule), rule);
+  }
+});
+
+test("new voice checks preserve ordinary enumeration and material negative facts", () => {
+  const prose = "<p>The facility covers cash, investments, and letters of credit. The commitment did not fund. The first test occurs in September.</p>";
+  assert.equal(scanChangedProse(prose, [{ start: 1, end: 1 }]).findings.length, 0);
+  assert.equal(scanChangedProse("<ul><li>First, verify the amount.</li><li>Second, verify the date.</li></ul>", [{ start: 1, end: 1 }]).findings.length, 0);
+});
