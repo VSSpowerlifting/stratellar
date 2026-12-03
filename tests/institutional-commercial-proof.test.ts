@@ -18,8 +18,8 @@ test("selected work distinguishes the commercial license from independent resear
   assert.match(index, /Independent research/);
   const caseStudy = read("app/work/interzona/page.tsx");
   assert.match(caseStudy, /Interzona\.ai/);
-  assert.match(caseStudy, /commercial data licensing agreement/);
-  assert.match(caseStudy, /no claim about completed integration/);
+  assert.match(caseStudy, /Interzona\.ai licensed Stratellar’s Controls dataset/);
+  assert.match(caseStudy, /Subsequent platform integration and use have not been assessed/);
   assert.match(caseStudy, /12 November 2026/);
   assert.ok(secondaryNav.some((item) => item.href === "/work"));
   assert.match(read("app/sitemap.ts"), /\/work\/interzona/);
