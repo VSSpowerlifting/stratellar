@@ -12,6 +12,7 @@ const footerColumns = [
       { href: "/intelligence", label: "Intelligence" },
       { href: "/research", label: "Research" },
       { href: "/advisory", label: "Advisory" },
+      { href: "/work", label: "Selected work" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
     ],
@@ -56,8 +57,7 @@ export function SiteFooter() {
             <Wordmark markClassName="h-9" descriptor />
             <p className="mt-5 max-w-xs font-lockup text-lg leading-7 text-foreground">{site.tagline}</p>
             <p className="mt-3 max-w-xs font-display text-sm leading-6 text-muted">
-              {site.legalName}. Founded and led by{" "}
-              <Link href="/about" className="link-quiet text-foreground">{site.founder}</Link>.
+              {site.legalName} · {site.descriptor}
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">

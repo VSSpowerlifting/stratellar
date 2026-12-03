@@ -37,7 +37,9 @@ test("the homepage keeps the market chart reveal and presents the feature as a s
   assert.match(html, /data-motion-kind="chart"[\s\S]*?id="home-market-heading"/);
   const remaining = html.slice(end);
   assert.equal((remaining.match(/data-motion-kind="cards"/g) ?? []).length, 2);
-  assert.equal((remaining.match(/data-motion-item/g) ?? []).length, 7);
+  // Selected Work adds one commercial case to the existing animated entries.
+  assert.equal((remaining.match(/data-motion-item/g) ?? []).length, 8);
+  assert.match(remaining, /data-motion-item[^>]*>[\s\S]*?href="\/work\/interzona"/);
   assert.equal((remaining.match(/data-motion-kind="chart"/g) ?? []).length, 1);
   assert.doesNotMatch(html, /data-motion-kind="chain"/);
 });

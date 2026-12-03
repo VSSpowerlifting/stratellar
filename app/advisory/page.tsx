@@ -6,12 +6,11 @@ import { FirmCover } from "@/components/firm/firm-cover";
 import { FirmPlate } from "@/components/firm/firm-plate";
 import { InquiryLink } from "@/components/inquiry-link";
 import { AntimonyCard, HemerdonCard, SuspensionCard, TungstenCard } from "@/components/editorial/evidence-card";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Advisory",
   description:
-    "Founder-led research engagements on strategic-materials regulation, public financing, competing projects, and supply disruption. Each one is scoped to a single decision and built from primary sources.",
+    "Selectively commissioned research and advisory engagements on strategic-materials regulation, public financing, competing projects, and supply disruption. Each one is scoped to a single decision and built from primary sources.",
   alternates: { canonical: "/advisory" },
 };
 
@@ -311,9 +310,8 @@ export default function AdvisoryPage() {
         <Container width="wide" className="py-14 sm:py-20">
           <h2 id="scoping-heading" className="display-2 text-foreground">From brief to delivery</h2>
           <p className="mt-4 max-w-[40rem] font-display text-[0.9375rem] leading-7 text-muted">
-            Every engagement is carried out by the founder,{" "}
-            <Link href="/about" className="link-quiet text-foreground">{site.founder}</Link>, who maintains the records
-            and writes the published research.
+            Each engagement is scoped individually against the decision, available evidence, and delivery capacity.
+            Stratellar applies its published research methods to the agreed question.
           </p>
           <ol role="list" className="m-0 mt-10 grid list-none gap-x-8 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(([name, text], i) => (
