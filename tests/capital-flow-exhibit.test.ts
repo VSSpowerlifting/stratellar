@@ -300,7 +300,7 @@ test("the MP exhibit keeps status distinctions exact and follows the page's mark
   // The MP event has no row that is merely committed, so that key is not shown.
   assert.ok(!text.includes("Not yet disbursed"));
 
-  // No definition lists (the homepage asserts none), no joined-with-middot strings, no arrows.
+  // No definition lists in the flow diagram, no joined-with-middot strings, no arrows.
   assert.ok(!/<d[ldt][\s>]/.test(markup));
   assert.ok(!/[·→↗↳]/.test(text));
   // Marks are decorative and labelled in text.

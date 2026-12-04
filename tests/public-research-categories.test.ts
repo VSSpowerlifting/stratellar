@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+import Home from "../app/page";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const index = read("app/research/page.tsx");
@@ -48,12 +51,16 @@ test("house style keeps public grouping separate from archival research identifi
   assert.match(style, /filenames, evidence registers, archival records and suggested citations/);
 });
 
-test("homepage featured research cards use the same public categories", () => {
-  const home = read("app/page.tsx");
-  assert.equal(home.split('category: "Strategy & Finance"').length - 1, 2);
-  assert.equal(home.split('category: "Policy Research"').length - 1, 2);
-  assert.match(read("components/home/featured-case.tsx"), /Featured analysis · Strategy &amp; Finance/);
-  assert.doesNotMatch(home, /category: "(Financial Intelligence|Applied Strategy|Research Dossier|Policy Analysis)/);
+test("each independent homepage study carries its published category", () => {
+  const html = renderToStaticMarkup(createElement(Home));
+  const studies = [...html.matchAll(/<li\b[^>]*>((?:(?!<\/li>)[\s\S])*?href="(\/research\/[^"]+)"(?:(?!<\/li>)[\s\S])*?)<\/li>/g)];
+  assert.equal(studies.length, 3);
+  for (const [, item, href] of studies) {
+    const publication = publications.find(({ slug }) => href === `/research/${slug}`);
+    assert.ok(publication, href);
+    assert.ok(item.includes(publication.category.replace("&", "&amp;")), href);
+    assert.match(item, /<time dateTime="\d{4}-\d{2}-\d{2}"/i);
+  }
 });
 
 test("China article has a publication-specific LinkedIn/Open Graph image", () => {

@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { headerNav, isNavCurrent, journeys, nav, secondaryNav } from "../lib/site";
+import { exploreJourneys, headerNav, isNavCurrent, journeys, nav, secondaryNav } from "../lib/site";
 import { getInvestigationEntries } from "../lib/research-experience";
 import { getAllEvents, getAllMaterials } from "../lib/data";
-import Home from "../app/page";
+import Explore from "../app/explore/page";
 import EventPage from "../app/events/[id]/page";
 import { Breadcrumbs } from "../components/ui/breadcrumbs";
 
@@ -61,9 +61,9 @@ test("every navigation and journey link points at a route that exists", () => {
   for (const href of hrefs) assert.ok(routeExists(href), `${href} has no app route`);
 });
 
-test("homepage research, evidence examples, material entries and navigation lead to published routes", () => {
-  const view = renderToStaticMarkup(createElement(Home));
-  for (const j of journeys) {
+test("the record hub links its journeys and every material dossier", () => {
+  const view = renderToStaticMarkup(createElement(Explore));
+  for (const j of exploreJourneys) {
     assert.ok(view.includes(`href="${j.href}"`), `journey ${j.label} is linked`);
     assert.ok(j.question.length > 20, `journey ${j.label} retains its editorial question in navigation data`);
   }
@@ -71,11 +71,8 @@ test("homepage research, evidence examples, material entries and navigation lead
     const directory = entry.href.split("/").slice(0, -1).join("/");
     assert.ok(routeExists(`${directory}/[id]`), entry.href);
   }
-  assert.match(view, /id="examples"/);
   for (const m of getAllMaterials())
     assert.ok(view.includes(`href="/materials/${m.slug}"`), m.id);
-  assert.match(view, /id="home-market-heading"/);
-  assert.ok(view.includes('href="/markets"'), "the homepage's market CTA reaches the published route");
 });
 
 test("breadcrumbs mark the current page once and never link it", () => {

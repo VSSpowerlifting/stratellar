@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import Home from "@/app/page";
+import Work from "@/app/work/page";
 import Advisory from "@/app/advisory/page";
 import { antimonyTradeoff, hemerdonFinding, suspensionStatus, tungstenStages } from "@/lib/work-examples";
 
@@ -31,7 +31,7 @@ test("the Hemerdon split keeps the accordion apart from the committed instrument
 });
 
 test("the antimony example is labeled illustrative and draws the ceiling on the same scale as the options", () => {
-  const html = renderToStaticMarkup(createElement(Home));
+  const html = renderToStaticMarkup(createElement(Advisory));
   assert.match(html, /Illustrative · hypothetical buyer/);
   assert.ok(html.includes(`left:${(antimonyTradeoff.ceiling.value / antimonyTradeoff.scaleMax) * 100}%`));
   for (const o of antimonyTradeoff.options) {
@@ -40,12 +40,13 @@ test("the antimony example is labeled illustrative and draws the ceiling on the 
   }
 });
 
-test("each homepage capability shows its own kind of evidence and links to it", () => {
-  const html = renderToStaticMarkup(createElement(Home));
-  assert.ok(html.includes('href="/controls/ctl-cn-ree-2025-04-export-licensing"'), "Intelligence shows a record");
-  assert.ok(html.includes(`href="${hemerdonFinding.study}"`), "Research shows a finding");
-  assert.ok(html.includes(`href="${antimonyTradeoff.study}"`), "Advisory shows a decision");
-  assert.ok(!html.includes("/images/work-examples/"), "no raster crops of slides remain");
+test("the work index distinguishes the commercial delivery and the illustrative decision study", () => {
+  const html = renderToStaticMarkup(createElement(Work));
+  assert.match(html, /Commercial data licensing/);
+  assert.match(html, /href="\/work\/interzona"/);
+  assert.match(html, /Independent research · Illustrative sourcing decision/);
+  assert.match(html, /hypothetical manufacturer/);
+  assert.match(html, /href="\/research\/second-source-traction-magnets"/);
 });
 
 test("each Advisory engagement carries one web-native example from a published study", () => {

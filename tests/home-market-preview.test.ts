@@ -29,11 +29,7 @@ test("homepage market preview uses published observations and an honest common p
   for (const id of ids) assert.ok(html.includes(`home-market-reveal-${id}`), id);
 });
 
-test("homepage chart replaces the corpus aside, stays chart-first and honors reduced motion", () => {
-  const page = readFileSync("app/page.tsx", "utf8");
+test("market chart motion honors the reader's motion preference", () => {
   const css = readFileSync("app/globals.css", "utf8");
-  assert.match(page, /<HomeMarketPreview \/>/);
-  assert.doesNotMatch(page, /Current corpus|corpus-heading/);
-  assert.ok(page.indexOf("<HomeMarketPreview />") < page.indexOf('id="examples"'));
   assert.match(css, /@media \(prefers-reduced-motion: no-preference\)[\s\S]*?\.market-line-reveal/);
 });

@@ -1,3 +1,9 @@
+## 2026-12-03 — Malachite homepage
+
+The founder selected the malachite composition from the homepage commission. The opening uses the 00:01.44 seam from *Throw*, with separate desktop and portrait stills. The three service routes lead into the Interzona licensing case and three dated research publications. The approved Boska headline keeps its single arrival cycle, mouse-entry replay, and static mobile and reduced-motion states.
+
+The licensing figures describe the 12 November 2026 delivery. The studio credit identifies the seam as illustrative CGI. Records and Markets are accessible in the homepage header, and the research and data pages retain their detailed exhibits.
+
 ## 2026-12-02 — Restored pre-compaction homepage
 
 - Restored the homepage presentation and film treatment byte-for-byte from `033071da`, the last release with the three original hero service links. Mockup C remains in release history at `0f9e64c4`. Its additional seam still and the experimental film library remain in the repository.

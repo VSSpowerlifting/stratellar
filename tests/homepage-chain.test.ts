@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import Home from "../app/page";
 import MaterialsPage from "../app/materials/page";
 import { getAllMaterials } from "../lib/data";
 import { CHAIN_STAGES, chainStageCounts } from "../lib/homepage-chain";
@@ -43,7 +42,6 @@ test("off-chain stages appear only when they hold records", () => {
   for (const s of outside) assert.ok(s.commitments + s.controls + s.designations > 0, s.stage);
 });
 
-const view = renderToStaticMarkup(createElement(Home));
 const materialsView = renderToStaticMarkup(createElement(MaterialsPage));
 
 test("the materials page draws the strip from real counts above the material-stage browser", () => {
@@ -54,6 +52,6 @@ test("the materials page draws the strip from real counts above the material-sta
   assert.equal(materialsView.split('id="chain-heading"').length, 2);
 });
 
-test("the homepage links each material", () => {
-  for (const m of getAllMaterials()) assert.ok(view.includes(`href="/materials/${m.slug}"`), m.slug);
+test("the materials index links every published dossier", () => {
+  for (const m of getAllMaterials()) assert.ok(materialsView.includes(`href="/materials/${m.slug}"`), m.slug);
 });

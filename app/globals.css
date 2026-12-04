@@ -773,14 +773,12 @@ nav[data-spy-ready] a[aria-current="location"] { color: var(--fg); }
   .on-seam .photo-plate { background: none; }
 }
 
-/* Site header: one ivory bar on every page (the official lockup, the three capabilities, Contact, a menu for the
-   rest) over a thin strip of malachite banding. The bar follows the page measure; the homepage sets a wider one. */
+/* Shared site navigation. The homepage uses the reversed lockup on the dark masthead. */
 html { --hall: 10, 28, 26; --home-gutter: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
 .site-header { --site-max: 80rem; --site-pad: 1rem; --site-bar-h: 4rem; }
 @media (min-width: 40rem) { .site-header { --site-pad: 1.5rem; } }
 @media (min-width: 64rem) { .site-header { --site-pad: 2rem; } }
 @media (min-width: 64rem) and (min-aspect-ratio: 5/4) { .site-header { --site-bar-h: 4.5rem; } }
-html:has(.home) .site-header { --site-max: 90rem; --site-pad: var(--home-gutter); }
 .site-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--site-bar-h); max-width: var(--site-max); margin-inline: auto; padding-inline: var(--site-pad); }
 .site-brand { display: inline-flex; flex: none; align-items: center; min-height: 44px; }
 .site-lockup { display: block; width: auto; max-width: none; height: 2.25rem; }
@@ -815,6 +813,37 @@ html:has(.home) .site-header { --site-max: 90rem; --site-pad: var(--home-gutter)
   .site-menu ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; max-width: var(--site-max); margin-inline: auto; }
   .site-menu li:not(:last-child) { border: 0; }
   .site-menu a { font-size: .9375rem; min-height: 44px; }
+}
+[data-home-header] {
+  --site-pad: clamp(1.25rem, 4.5vw, 5.5rem);
+  --site-max: 110rem;
+  --site-bar-h: 5.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  --bg: #0b1b18;
+  --fg: #f6f5f1;
+  --border: #365047;
+}
+[data-home-header] .site-seam { display: none; }
+[data-home-header] .site-lockup { width: clamp(10.15rem, 13.4vw, 12.1rem); height: auto; }
+[data-home-header] .site-nav { gap: clamp(.75rem, 1.9vw, 2rem); }
+[data-home-header] .site-nav-link { font-size: .9rem; }
+[data-home-header] .site-contact { min-height: 2.75rem; padding-inline: 1.25rem; }
+[data-home-header] .site-menu { top: 100%; }
+[data-home-header] .site-nav-utilities { display: none; }
+[data-home-header] :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (min-width: 64rem) {
+  [data-home-header] .site-nav-utilities {
+    display: flex; align-items: center; gap: clamp(.875rem, 1.6vw, 1.8rem);
+    padding-inline-start: clamp(1rem, 1.9vw, 2rem); border-inline-start: 1px solid var(--border);
+  }
+  [data-home-header] .site-menu-btn, [data-home-header] .site-menu { display: none !important; }
+  [data-home-header] .site-nav-utilities a { font-size: .875rem; font-weight: 400; }
+  [data-home-header] .site-nav-utilities a:hover { text-decoration: underline; text-underline-offset: .3em; }
+}
+@media (max-width: 47.99rem) {
+  [data-home-header] { --site-bar-h: 4.25rem; }
+  [data-home-header] .site-contact { border: 0; padding: 0 .35rem; }
 }
 @media print { .site-seam, .site-nav { display: none; } }
 
@@ -1155,7 +1184,6 @@ main:has(.home) + footer {
   position: relative; z-index: 1; background: rgba(var(--hall), .92); color: var(--malachite-mist);
 }
 main:has(.home) + footer .max-w-7xl { max-width: 90rem; padding-inline: var(--home-gutter); }
-.home-credits { display: grid; gap: .375rem; max-width: 62rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: .8125rem; line-height: 1.5; color: var(--faint); }
 .home-motion-text { padding-block: .78rem; margin-block: -.78rem; color: var(--fg); }
 .home-motion-text:hover { text-decoration: underline; text-underline-offset: .3em; }
 

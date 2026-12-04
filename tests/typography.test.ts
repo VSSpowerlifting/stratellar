@@ -6,7 +6,7 @@ const read = (path: string) => readFileSync(path, "utf8");
 
 test("editorial typesetting follows display, title and small analytical roles", () => {
   const css = read("app/globals.css");
-  assert.match(css, /\.home-display \{ font-family: var\(--type-editorial\); font-weight: 500/);
+  assert.match(read("app/homepage.css"), /\.seam-headline \{[^}]*font: 500 [^}]*var\(--font-boska\)/);
   assert.match(css, /\.article-title \{ font-family: var\(--type-editorial\); font-weight: 600/);
   assert.match(css, /\.article-h2 \{ font-family: var\(--type-editorial\); font-weight: 600/);
   assert.match(css, /\.article-figure \{ font-family: var\(--type-text\); font-weight: 500/);
