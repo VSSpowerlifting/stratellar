@@ -66,6 +66,7 @@ const primary = sections.filter((s) => s.href !== "/about");
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
+  const isHome = pathname === "/";
   const [menuOpen, setMenuOpen, menuBox, menuToggle] = useDisclosure<HTMLDivElement>(pathname);
   const [switchOpen, setSwitchOpen, switchBox, switchToggle] = useDisclosure<HTMLDivElement>(pathname);
   const menuId = useId();
@@ -107,13 +108,12 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="site-header sticky top-0 z-40 bg-background">
+    <header data-home-header={isHome || undefined} className="site-header sticky top-0 z-40 bg-background">
       <div ref={menuBox} className="relative">
-        {/* One ivory bar: the lockup, the three capabilities, Contact, and a menu for everything else. */}
         <div className="site-bar">
-          <Link href="/" aria-label={`${site.name}, overview`} aria-current={pathname === "/" ? "page" : undefined} className="site-brand">
+          <Link href="/" aria-label={isHome ? `${site.name}, ${site.descriptor}, overview` : `${site.name}, overview`} aria-current={isHome ? "page" : undefined} className="site-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/stratellar-lockup.svg" alt="" width={175} height={36} className="site-lockup" />
+            <img src={isHome ? "/brand/stratellar-lockup-reversed.svg" : "/brand/stratellar-lockup.svg"} alt="" width={175} height={36} className="site-lockup" />
           </Link>
 
           <div className="site-nav">
@@ -129,6 +129,14 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
+            {isHome && (
+              <nav className="site-nav-utilities" aria-label="Records and information">
+                <Link className="site-nav-link" href="/explore">Records</Link>
+                <Link className="site-nav-link" href="/markets">Markets</Link>
+                <Link className="site-nav-link" href="/about">About</Link>
+                <Link className="site-nav-link" href="/search">Search</Link>
+              </nav>
+            )}
             <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className="site-nav-link site-contact">
               Contact
             </Link>
@@ -247,7 +255,7 @@ export function SiteHeader() {
             </li>
             <li className="site-menu-narrow">{menuLink("/advisory", "Advisory", section === "/advisory")}</li>
             <li>{menuLink("/about", "About", section === "/about")}</li>
-            <li>{menuLink("/explore", "Explore", section === "/explore")}</li>
+            <li>{menuLink("/explore", isHome ? "Records" : "Explore", section === "/explore")}</li>
             <li>{menuLink("/markets", "Markets", section === "/markets")}</li>
             <li>{menuLink("/search", "Search", false)}</li>
           </ul>

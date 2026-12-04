@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Home from "../app/page";
 import { headerNav, isNavCurrent, journeys, secondaryNav } from "../lib/site";
 
-const homepage = () => readFileSync("app/page.tsx", "utf8");
 const header = () => readFileSync("components/site-header.tsx", "utf8");
 
 test("Selected work and research are promoted without crowding desktop navigation", () => {
@@ -11,22 +13,19 @@ test("Selected work and research are promoted without crowding desktop navigatio
   assert.equal(headerNav.length, 5);
   assert.ok(headerNav.every((item) => item.href !== "/research"));
   assert.ok(journeys.every((item) => !item.href.startsWith("/research")));
-  const source = homepage();
-  const capabilities = source.indexOf('id="capabilities"');
-  const research = source.indexOf('id="latest-heading"');
-  const explore = source.indexOf('id="tools"');
-  // The page opens on type and the capability triptych; the homepage no longer places a site photograph.
-  const triptych = source.indexOf("<CapabilityTriptych />");
-  const featured = source.indexOf("<FeaturedCase />");
-  assert.ok(triptych >= 0 && triptych < capabilities && capabilities < featured);
-  assert.ok(!source.includes("<PhotoPlate"));
-  assert.ok(featured < research && research < explore);
-  assert.match(source.slice(research, explore), /href="\/work"[^>]*>\s*Explore selected work/);
-  assert.match(source.slice(research, explore), /href="\/work\/interzona"/);
+  const html = renderToStaticMarkup(createElement(Home));
+  assert.match(html, /href="\/work"/);
+  assert.match(html, /href="\/research"/);
+  assert.match(html, /href="\/work\/interzona"/);
   assert.match(readFileSync("app/work/page.tsx", "utf8"), /href="\/research"[^>]*>Explore all research/);
-  assert.match(source, /href="\/research"/);
-  assert.match(source.slice(explore), /href="\/explore"[^>]*>Explore the data/);
-  assert.ok(readFileSync("lib/fi002.ts", "utf8").includes('"/research/escondida-copper"'));
+});
+
+test("the homepage header exposes the record, markets, company and search routes beside the capabilities", () => {
+  const source = header();
+  const utilities = /<nav[^>]+aria-label="Records and information"[^>]*>([\s\S]*?)<\/nav>/.exec(source)?.[1] ?? "";
+  const links = [...utilities.matchAll(/href="([^"]+)"[^>]*>([^<]+)<\/Link>/g)].map(([, href, text]) => [href, text]);
+  assert.deepEqual(links, [["/explore", "Records"], ["/markets", "Markets"], ["/about", "About"], ["/search", "Search"]]);
+  assert.match(source, /isHome \? "\/brand\/stratellar-lockup-reversed\.svg" : "\/brand\/stratellar-lockup\.svg"/);
 });
 
 test("Research remains accessible on mobile and in the footer", () => {

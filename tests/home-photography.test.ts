@@ -41,45 +41,27 @@ test("homepage photographs stay out of the research cover and firm-page registri
   for (const [id, photo] of Object.entries(homePhotographs)) assert.ok(!others.has(photo.src), id);
 });
 
-test("the seam unites the tagline and linked capability panels between the masthead and the evidence", () => {
+test("the masthead serves the responsive Throw still with its studio and CGI disclosure", () => {
   const html = renderToStaticMarkup(createElement(Home));
-  const masthead = html.indexOf('class="home-masthead"');
-  const start = html.indexOf('<section aria-label="Capabilities" data-zone="seam" class="home-band">');
-  const end = html.indexOf('id="capabilities"');
-  assert.ok(masthead >= 0 && masthead < start && start < end);
-  assert.equal(html.split('data-zone="seam"').length - 1, 1);
-
-  const triptych = html.slice(start, end);
-  const tagline = '<p class="home-band-tagline">Materials. Policy. Capital.</p>';
-  assert.equal(html.split(tagline).length - 1, 1);
-  assert.ok(triptych.indexOf(tagline) < triptych.indexOf('class="home-triptych"'));
-  const links = Array.from(triptych.matchAll(/<a(?=[^>]* class="home-panel-link")(?=[^>]* href="([^"]+)")[^>]*>([\s\S]*?)<\/a>/g));
-  const services = [
-    ["/intelligence", "Intelligence", "Source-linked data on policy, capital, and industrial development.", "Records and licensing"],
-    ["/research", "Research", "Independent analysis of markets, policy, and project economics.", "Published studies"],
-    ["/advisory", "Advisory", "Focused strategic analysis for consequential commercial decisions.", "Scoped work"],
-  ] as const;
-
-  assert.deepEqual(links.map((link) => link[1]), services.map(([href]) => href));
-  for (const [i, [, name, description, cue]] of services.entries()) {
-    const panel = links[i][2];
-    assert.ok(panel.includes(`<h2 class="home-panel-title">${name}</h2>`));
-    assert.ok(panel.includes(`<p class="home-panel-line">${description}</p>`));
-    assert.ok(panel.includes(`<p class="home-panel-cue">${cue}`));
+  const picture = /<picture[^>]*>([\s\S]*?)<\/picture>/.exec(html)?.[1] ?? "";
+  for (const name of ["seam-wide.webp", "seam-portrait.webp"]) {
+    assert.ok(picture.includes(`/home/${name}`), name);
+    assert.ok(existsSync(`public/home/${name}`), name);
   }
-  assert.doesNotMatch(triptych, /<img|<figure/);
+  assert.match(picture, /<source[^>]*media="\(max-width: 640px\)"/);
+  assert.match(picture, /<img[^>]*alt=""/);
+  assert.match(html, /Throw<\/cite>, Film 002\. Stratellar Studio\. Illustrative CGI\./);
+  assert.doesNotMatch(html, /<video\b|<audio\b/);
 });
 
-test("the masthead is type on the ground: one headline, the descriptor, and no photograph before the triptych", () => {
+test("the masthead preserves the founder's descriptor, stable heading and exact emphasized lede", () => {
   const html = renderToStaticMarkup(createElement(Home));
-  const hero = html.slice(0, html.indexOf('aria-label="Capabilities"'));
-  assert.match(hero, /<h1[^>]*id="home-heading"/);
-  assert.match(hero, /<p class="home-tagline">Strategic Materials Intelligence\.<\/p>/);
-  // The only image before the triptych is the decorative ground still: hidden from assistive technology, empty alt.
-  const ground = hero.slice(hero.indexOf('class="home-ground"'), hero.indexOf('class="home-masthead"'));
-  assert.match(html.slice(0, html.indexOf('class="home-ground"')), /aria-hidden="true"[^>]*$/);
-  assert.equal((ground.match(/<img/g) ?? []).length, 1);
-  assert.match(ground, /<img[^>]*alt=""/);
-  assert.doesNotMatch(hero.slice(hero.indexOf('class="home-masthead"')), /<img|<figure/);
-  assert.doesNotMatch(hero, /<figure/);
+  const title = /<h1([^>]*)>([\s\S]*?)<\/h1>/.exec(html);
+  assert.ok(title);
+  const approved = "Intelligence for the world’s strategic materials.";
+  assert.match(title[1], /aria-label="Intelligence for the world’s strategic materials\."/);
+  assert.equal(title[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(), approved);
+  assert.match(title[2], /aria-hidden="true"[^>]*>[\s\S]*?Intelligence/);
+  assert.match(html, />Strategic Materials Intelligence<\/p>/);
+  assert.match(html, /Independent <strong>intelligence<\/strong>, <strong>research<\/strong>, and <strong>advisory<\/strong> across critical minerals and strategic materials supply chains\./);
 });

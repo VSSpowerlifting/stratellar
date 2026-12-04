@@ -19,7 +19,7 @@ import {
   ProjectFinancialRecord,
   ProjectUnknowns,
 } from "../components/projects/project-investigation";
-import Home from "../app/page";
+import Markets from "../app/markets/page";
 
 const wagerup = "prj-au-alcoa-sojitz-gallium";
 
@@ -141,15 +141,14 @@ test("financial chronology retains amount wording, status dates, qualifications 
   assert.doesNotMatch(missing, /<time /);
 });
 
-test("homepage market context leads straight to the source-backed explorer and evidence", () => {
-  const view = renderToStaticMarkup(createElement(Home));
-  assert.match(view, /Mineral price trends/);
-  assert.match(view, /World Bank Pink Sheet and IMF PCPS/);
-  assert.ok(view.includes('href="/markets"'));
-  assert.doesNotMatch(view, /Current corpus/);
-  assert.match(view, /href="\/materials\/gallium"/);
-  assert.match(view, /href="\/capital\/fin-au-alcoa-sojitz-gallium-2025-equity"/);
-  assert.doesNotMatch(view, /<dialog/);
+test("the market explorer publishes its sources and methods with a direct reading path", () => {
+  const view = renderToStaticMarkup(createElement(Markets));
+  assert.match(view, /Critical Minerals Market Monitor/);
+  assert.match(view, /World Bank/);
+  assert.match(view, /IMF/);
+  assert.match(view, /USGS/);
+  assert.match(view, /Sources and licences/);
+  assert.match(view, /Method and definitions/);
   const layout = readFileSync("app/layout.tsx", "utf8");
   assert.doesNotMatch(layout, /TitlePage/);
   assert.match(layout, /<SkipLink/);

@@ -26,22 +26,12 @@ test("scroll reveal keeps server-rendered content visible until JS opts into mot
   assert.match(script, /prefers-reduced-motion: reduce/);
 });
 
-test("the homepage keeps the market chart reveal and presents the feature as a static entry", () => {
+test("homepage content and the initial hero word are available before motion runs", () => {
   const html = renderToStaticMarkup(createElement(Home));
-  const start = html.indexOf('id="featured-analysis"');
-  const end = html.indexOf('id="latest-heading"');
-  assert.ok(start >= 0 && end > start);
-  assert.match(html.slice(0, start), /data-motion-kind="columns"/);
-  assert.equal((html.slice(0, start).match(/class="work-column /g) ?? []).length, 3);
-  assert.doesNotMatch(html.slice(start, end), /data-motion-kind="chart"|exhibit-bar/);
-  assert.match(html, /data-motion-kind="chart"[\s\S]*?id="home-market-heading"/);
-  const remaining = html.slice(end);
-  assert.equal((remaining.match(/data-motion-kind="cards"/g) ?? []).length, 2);
-  // Selected Work adds one commercial case to the existing animated entries.
-  assert.equal((remaining.match(/data-motion-item/g) ?? []).length, 8);
-  assert.match(remaining, /data-motion-item[^>]*>[\s\S]*?href="\/work\/interzona"/);
-  assert.equal((remaining.match(/data-motion-kind="chart"/g) ?? []).length, 1);
-  assert.doesNotMatch(html, /data-motion-kind="chain"/);
+  assert.match(html, /class="home-hero-word[^"]*">Intelligence</);
+  assert.match(html, /href="\/work\/interzona"/);
+  assert.match(html, /href="\/research\/mp-materials-10x-financing"/);
+  assert.doesNotMatch(html, /data-motion-ready|data-motion-kind|autoplay/i);
 });
 
 test("the supply-chain strip keeps its in-view entrance on the materials page", () => {
