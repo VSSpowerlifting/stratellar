@@ -1,8 +1,7 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CallBand } from "@/components/firm/call-band";
-import { FirmCover } from "@/components/firm/firm-cover";
+import { FilmCredit, InlayWindow, SeamSlot } from "@/components/firm/material";
 import { FirmPlate } from "@/components/firm/firm-plate";
 import { InquiryLink } from "@/components/inquiry-link";
 import { ArrowUpRight } from "@/components/home/arrow";
@@ -181,22 +180,40 @@ export default function IntelligencePage() {
 
   return (
     <div data-flush-footer>
-      <FirmCover
-        kicker="Intelligence"
-        title="Which export controls were in force on the day a shipment left port?"
-        standfirst="Stratellar offers a documented, versioned Controls package for teams integrating the data into their own products or workflows. Delivery, updates, and permitted uses are agreed in writing. The public snapshot is available under CC BY 4.0, including for commercial reuse."
-        actions={
-          <>
-            <a href={DOWNLOAD_HREF} className="research-button">Download the public snapshot</a>
-            <a href="#licensing" className="research-button-secondary">Compare public and licensed use</a>
-          </>
-        }
-        bed={
-          <div className="strip-photo">
-            <FirmPlate photo="bayport-terminal" frame="aspect-auto" sizes="(min-width: 80rem) 76rem, 100vw" priority />
+      <section aria-labelledby="cover-heading" className="on-seam slate-cover">
+        <Container width="wide" className="slate-cover-inner">
+          <InlayWindow className="slate-cover-window" focus="22% 50%" wideBelow="1023px" priority />
+          <div className="settle min-w-0">
+            <p className="sheet-kicker">Intelligence</p>
+            <h1 id="cover-heading" className="sheet-title" data-length="long">
+              Which export controls were in force on the day a shipment left port?
+            </h1>
+            <p className="standfirst">
+              Stratellar offers a documented, versioned Controls package for teams integrating the data into their
+              own products or workflows. Delivery, updates, and permitted uses are agreed in writing. The public
+              snapshot is available under CC BY 4.0, including for commercial reuse.
+            </p>
+            <div className="sheet-actions">
+              <a href={DOWNLOAD_HREF} className="research-button">Download the public snapshot</a>
+              <a href="#licensing" className="research-button-secondary">Compare public and licensed use</a>
+            </div>
           </div>
-        }
-      />
+          <div className="min-w-0">
+            <dl className="fig-row seam-rule slate-cover-figs">
+              {figures.map(([term, value]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd className="fig-md">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="slate-cover-foot seam-quiet">
+              <p>In the public snapshot. Legal status through {asOf}.</p>
+              <FilmCredit />
+            </div>
+          </div>
+        </Container>
+      </section>
 
       {specimen && specimenEvent && specimenHistory.length > 0 ? (
         <section aria-labelledby="specimen-heading" className="bg-background">
@@ -295,6 +312,9 @@ export default function IntelligencePage() {
               <h2 id="questions-heading">Three questions the dataset answers</h2>
               <p>Worked examples from the snapshot&rsquo;s README, legal status through {asOf}.</p>
             </div>
+            <div className="strip-photo mb-10 sm:mb-14">
+              <FirmPlate photo="bayport-terminal" frame="aspect-auto" sizes="(min-width: 80rem) 76rem, 100vw" />
+            </div>
             <ol className="rows">
               {WORKED_EXAMPLES.items.map((item) => (
                 <li key={item.figure}>
@@ -324,15 +344,6 @@ export default function IntelligencePage() {
             Every clause, policy event, status entry, and cited source in one versioned download. A team can
             verify that the files it received are the files that were published.
           </p>
-
-          <dl className="fig-row mt-12">
-            {figures.map(([term, value]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd className="fig">{value}</dd>
-              </div>
-            ))}
-          </dl>
 
           <div className="mt-14 overflow-hidden">
             <table className="file-table">
@@ -486,30 +497,34 @@ export default function IntelligencePage() {
       </section>
 
       <section id="records" aria-labelledby="records-heading" className="scroll-mt-24 bg-card">
-        <Container width="wide" className="sec">
-          <div className="sec-head">
-            <h2 id="records-heading">Also in the public record</h2>
-            <Link href="/explore" className="onward">Explore all records <ArrowUpRight className="home-arrow" /></Link>
-          </div>
-          <dl className="fig-row" style={{ "--cols": 3 } as CSSProperties}>
+        <SeamSlot bed="fault" credit={false} />
+        <Container width="wide" className="pb-[clamp(3rem,6vw,5.5rem)]">
+          <dl className="fig-hang">
             {records.map((r) => (
               <div key={r.href}>
                 <dt>
                   <Link href={r.href} className="block text-foreground hover:text-accent">
                     <span className="fig block">{r.count}</span>
-                    <span className="mt-2 block font-medium">{r.name}</span>
+                    <span className="mt-2 block font-display font-medium">{r.name}</span>
                   </Link>
-                  <span className="mt-1 block text-[0.9375rem] leading-6">{r.note}</span>
+                  <span className="mt-1 block font-display text-[0.9375rem] leading-6 text-muted">{r.note}</span>
                 </dt>
                 <dd className="foot-label">{r.layer}</dd>
               </div>
             ))}
           </dl>
-          <p className="onward-row mt-8">
-            <Link href="/coverage" className="onward">Coverage <ArrowUpRight className="home-arrow" /></Link>
-            <Link href="/methodology" className="onward">Methodology <ArrowUpRight className="home-arrow" /></Link>
-            <Link href="/data" className="onward">Data and API <ArrowUpRight className="home-arrow" /></Link>
-          </p>
+          <div className="sec-head mt-12" style={{ marginBottom: 0 }}>
+            <h2 id="records-heading">Also in the public record</h2>
+            <Link href="/explore" className="onward">Explore all records <ArrowUpRight className="home-arrow" /></Link>
+          </div>
+          <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <p className="onward-row">
+              <Link href="/coverage" className="onward">Coverage <ArrowUpRight className="home-arrow" /></Link>
+              <Link href="/methodology" className="onward">Methodology <ArrowUpRight className="home-arrow" /></Link>
+              <Link href="/data" className="onward">Data and API <ArrowUpRight className="home-arrow" /></Link>
+            </p>
+            <FilmCredit />
+          </div>
         </Container>
       </section>
 
@@ -520,6 +535,7 @@ export default function IntelligencePage() {
         body="Send one email naming the dataset, the product or service it would go into, and how your users would see it."
         kind="licence"
         label="Request license terms"
+        above="card"
       />
     </div>
   );

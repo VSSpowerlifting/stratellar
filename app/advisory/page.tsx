@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { CallBand } from "@/components/firm/call-band";
 import { FirmCover } from "@/components/firm/firm-cover";
-import { BedStrip } from "@/components/firm/bed-strip";
+import { SeamSlot } from "@/components/firm/material";
 import { FirmPlate } from "@/components/firm/firm-plate";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { InquiryLink } from "@/components/inquiry-link";
@@ -179,8 +179,9 @@ export default function AdvisoryPage() {
             </a>
           </>
         }
-        bed={<BedStrip bed="fault" priority />}
+        bed={<SeamSlot bed="seam" priority />}
         bedBleed
+        display
       />
 
       <section id="engagements" aria-labelledby="engagements-heading" className="scroll-mt-24 bg-background">
@@ -204,7 +205,7 @@ export default function AdvisoryPage() {
             </div>
           </div>
 
-          <div className="rows mt-12">
+          <div className="rows mt-12" data-pin="">
             {engagements.map((e) => (
               <article key={e.id} id={e.id} aria-labelledby={`${e.id}-heading`} className="scroll-mt-24">
                 <div className="min-w-0">
@@ -238,8 +239,8 @@ export default function AdvisoryPage() {
         </Container>
       </section>
 
-      <section id="studies" aria-labelledby="studies-heading" className="on-seam scroll-mt-24">
-        <Container width="wide" className="py-14 sm:py-24">
+      <section id="studies" aria-labelledby="studies-heading" className="on-seam slate-step scroll-mt-24">
+        <Container width="wide" className="pb-14 pt-[calc(var(--throw)+3.5rem)] sm:pb-24 sm:pt-[calc(var(--throw)+6rem)]">
           <div className="sec-split">
             <div className="min-w-0">
               <p className="kicker">Published research</p>
@@ -251,20 +252,15 @@ export default function AdvisoryPage() {
             </p>
           </div>
 
-          <ul role="list" className="m-0 mt-12 list-none p-0">
+          <ul role="list" className="slate-studies">
             {studies.map((s) => (
-              <li
-                key={s.href}
-                className="seam-rule grid gap-x-10 gap-y-3 py-7 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,14rem)] lg:items-baseline"
-              >
+              <li key={s.href} className="seam-rule">
                 <p className="fig-md m-0 whitespace-nowrap">{s.figure}</p>
-                <div className="min-w-0">
-                  <p className="seam-quiet m-0 max-w-[36rem] font-display text-base leading-7">{s.line}</p>
-                  <h3 className="mt-2 font-display text-xl font-medium leading-7">
-                    <Link href={s.href} className="link-quiet inline-block py-1">{s.title}</Link>
-                  </h3>
-                </div>
-                <p className="seam-quiet m-0 font-display text-[0.9375rem] italic leading-6 md:col-start-2 lg:col-start-3">
+                <p className="seam-quiet m-0 max-w-[34rem] font-display text-base leading-7">{s.line}</p>
+                <h3 className="font-display text-xl font-medium leading-7">
+                  <Link href={s.href} className="link-quiet inline-block py-1">{s.title}</Link>
+                </h3>
+                <p className="seam-quiet m-0 font-display text-[0.9375rem] italic leading-6">
                   {s.demonstrates ? (
                     <>
                       Shows{" "}
@@ -331,6 +327,8 @@ export default function AdvisoryPage() {
         kind="advisory"
         label="Send a brief"
         note="Leave out anything confidential in a first message."
+        above="card"
+        step="left"
       >
         <Link href="/intelligence" className="link-quiet inline-flex min-h-11 items-center">
           Data licensing

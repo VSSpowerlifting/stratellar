@@ -1,3 +1,17 @@
+## 2026-12-05 — Material vocabulary across the public site (draft PR, not merged)
+
+Branch `claude/material-vocabulary`. Founder approved Studies 1 and 3 of the creative-director critique; Study 2 kept as a device, Study 4 set aside.
+
+- Vocabulary: ivory is the ground, the dark band is slate, malachite is the seam. Pieces live in `components/firm/material.tsx` (`InlayWindow`, `SeamSlot`, `FilmCredit`) and the "Material vocabulary" block of `app/sheet.css` (`.slate-step`, `.window`, `.slot`, `.slate-cover`, `.fig-hang`, `.study-cover`, `.rows[data-pin]`, `.slate-studies`). All film placements are stills of Film 002 with the credit beside them; no new motion.
+- Homepage: the Record is a slate band with a stepped top and an Inlay window that overhangs into Selected work. Masthead, research desk and Selected work are unchanged.
+- Intelligence: slate cover with the Inlay window and the four release figures; Bayport photograph moved above the worked questions; "Also in the public record" hangs its three counts from a narrow slot.
+- Advisory: display-scale title over a narrow Seam slot (a still; the Fault film and its Pause control are gone from this page); engagement titles pin while their detail scrolls; the studies slab is two abreast with a stepped top.
+- Research index: the newest study opens the page as a full-height split cover; a stepped slate band closes it with the approved Advisory line.
+- About and the shared closing band take the stepped joint.
+- Data, record, Markets and article pages are unchanged.
+- Known, not from this change: `/markets` overflows by 10 px at 320 px (range buttons).
+- New short label "In the public snapshot." on the Intelligence cover has no recorded editorial approval beyond the founder's brief.
+
 ## 2026-12-05 — Marker bed language across the public site
 
 The founder's brief extended the approved homepage to the rest of the site. Firm pages now share one order (page name, light headline, a bed, then the standfirst and the way in), drawn in `app/sheet.css` and `components/firm/firm-cover.tsx`.
