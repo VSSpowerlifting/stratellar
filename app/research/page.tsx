@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { ArrowUpRight } from "@/components/home/arrow";
 import { ResearchCover } from "@/components/editorial/research-cover";
 
 export const metadata: Metadata = {
@@ -113,21 +112,6 @@ export default function ResearchIndex() {
           </div>
         </div>
       </Container>
-
-      <section aria-labelledby="commission-heading" className="on-seam slate-step">
-        <Container width="wide">
-          <div className="grid gap-8 pb-14 pt-[calc(var(--throw)+3.5rem)] sm:pb-20 sm:pt-[calc(var(--throw)+5rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-[clamp(2rem,6vw,6rem)]">
-            <div className="min-w-0">
-              <p className="kicker">Advisory</p>
-              <h2 id="commission-heading" className="call-title">Research for one strategic-materials decision.</h2>
-            </div>
-            <div className="min-w-0">
-              <p className="standfirst max-w-xl">Selectively commissioned research and advisory engagements, scoped to one decision.</p>
-              <Link href="/advisory" className="onward mt-3">Scoped work <ArrowUpRight className="home-arrow" /></Link>
-            </div>
-          </div>
-        </Container>
-      </section>
     </div>
   );
 }
