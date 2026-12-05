@@ -1,5 +1,7 @@
 ## 2026-12-05 — Material vocabulary across the public site (PR #337)
 
+**Released and closed, 2026-12-05.** PR #337 squash-merged at reviewed head `32d96869` as `38ee97d5`, with `validate` and the Vercel preview passing. The Vercel production deployment for `38ee97d5` succeeded. Observed live on stratellar.com after deployment: `/`, `/intelligence`, `/advisory`, `/about`, `/research`, `/markets` and all seven research articles return 200; every article serves the shared opening (`.article-hero`, `opening` cover frame); the footer film credit is present; the Research index has no closing band. Escondida at 1440 × 900 live: opening 623 px, two columns, no overflow, no console errors. Not checked live: phone and tablet widths (checked locally before merge), Safari, Firefox, screen readers, the production parity audit. The workstream is closed; open items are under "Maintenance, not blocking" below.
+
 Branch `claude/material-vocabulary`. Founder approved Studies 1 and 3 of the creative-director critique; Study 2 kept as a device, Study 4 set aside.
 
 - Vocabulary: ivory is the ground, the dark band is slate, malachite is the seam. Pieces live in `components/firm/material.tsx` (`InlayWindow`, `SeamSlot`, `FilmCredit`) and the "Material vocabulary" block of `app/sheet.css` (`.slate-step`, `.window`, `.slot`, `.slate-cover`, `.fig-hang`, `.study-cover`, `.rows[data-pin]`, `.slate-studies`). All film placements are stills of Film 002 with the credit beside them; no new motion.
