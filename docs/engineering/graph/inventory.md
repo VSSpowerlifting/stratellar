@@ -38,7 +38,7 @@ These are read from `records[key]` and never become edges in Phase I.
 - `targetJurisdictions` resolves only by country code and is used for CN and US. It is listed in the manifest but not yet an edge type; it would be a useful extension (see the roadmap).
 - Status histories, `terms`, `outcomes` and `financialAmountHistory`: each entry carries its own source, and the slice reads them on its two clocks.
 - Actor and jurisdiction codes: commitment `providerJurisdiction` and organization and programme `actor`. The validator checks that they agree; the graph keeps them as attributes.
-- Reverse indexes: `jurisdictions.eventIds`, `materials.eventIds` and `materials.sourceIds` restate links the events and sources already hold. The builder resolves them; they add no edges.
+- `jurisdictions.eventIds` and `materials.eventIds` restate exactly the links events already hold through `jurisdiction` and `affectedMaterialIds`. A material's or jurisdiction's own `sourceIds` cite its profile text. The builder resolves all four; they add no edges.
 - `modifiesExternalInstruments` (instruments outside the corpus), `stageAllocation` and `materialAttribution` (structures on a commitment).
 - Free text that names a body but is not joined to a record: `events.issuingBody`, commitment `legalAuthority`, `provider`, `recipient`, `facility` and `locations`.
 - Labels: mechanisms, sectors, framing categories, `measureType`, `direction`, product codes, milestone `kind`, `scope` and `claimMode`.
