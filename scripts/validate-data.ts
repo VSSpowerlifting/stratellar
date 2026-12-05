@@ -15,6 +15,7 @@
  */
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { loadLifecycleRegistry, presentIdsOf, validateLifecycleRegistry } from "../lib/lifecycle";
 import { dirname, join } from "node:path";
 
 import {
@@ -53,7 +54,8 @@ import { formatCapitalControlIssue, parseCapitalControlSeed, validateCapitalCont
 import type { CapitalControlCollection } from "./validate-capital-control";
 import { checkSeedPolicy } from "../lib/distribution-policy";
 
-const seedDir = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "seed");
+const projectRootDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const seedDir = join(projectRootDir, "data", "seed");
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(seedDir, `${name}.json`), "utf8")) as T;
 
 const events = read<PolicyEvent[]>("events");
@@ -643,6 +645,21 @@ for (const issue of capitalControl.warnings) warn(formatCapitalControlIssue(issu
   const policy = checkSeedPolicy(seedCollections);
   for (const i of policy.errors) err(`distribution policy: ${i.collection}.${i.path}: ${i.problem}`);
   for (const i of policy.warnings) warn(`distribution policy: ${i.collection}.${i.path}: ${i.problem}`);
+
+  // --- Identity lifecycle: retired ids stay retired; successors resolve ------
+  //
+  // data/lifecycle/registry.json records withdrawals, merges, splits, correction and development
+  // annotations and name disambiguations (lib/lifecycle.ts). Collections are keyed as the record
+  // index keys them (financial-commitments.json -> financialCommitments).
+  const camel = (s: string) => s.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+  const byCollection = Object.fromEntries(
+    Object.entries(seedCollections).map(([k, rows]) => [camel(k), rows as { id: string; name?: string }[]]),
+  );
+  const lifecycle = validateLifecycleRegistry(loadLifecycleRegistry(projectRootDir), presentIdsOf(byCollection), {
+    nameOf: (c, id) => byCollection[c]?.find((r) => r.id === id)?.name,
+  });
+  for (const i of lifecycle.errors) err(`lifecycle registry entry ${i.entry}: ${i.problem}`);
+  for (const i of lifecycle.pending) warn(`lifecycle registry entry ${i.entry}: ${i.problem}`);
 }
 
 // --- Leak proof: the build graph must not import candidate data -------------
