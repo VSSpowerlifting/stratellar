@@ -1,6 +1,6 @@
 # Boska and Switzer
 
-Indian Type Foundry publishes these institutional faces through Fontshare.
+Indian Type Foundry publishes these faces through Fontshare. They set marketing and commercial artwork and new social editions. The website is set in Newsreader and does not load them.
 
 | Face | Role | Foundry |
 | --- | --- | --- |
@@ -24,20 +24,20 @@ The licence text governs.
 
 ## How the files reach the build
 
-`scripts/fetch-brand-fonts.mjs` downloads the two files from Fontshare's CDN into `app/fonts/fontshare/`, which `.gitignore` excludes. It runs before `npm run dev`, `npm run build`, `npm run brand:templates` and `npm run brand:build`, and when the cover tool renders a social image. To run it directly:
+`scripts/fetch-brand-fonts.mjs` downloads the two files from Fontshare's CDN into `app/fonts/fontshare/`, which `.gitignore` excludes. It runs before `npm run brand:templates` and `npm run brand:build`, and when the cover tool renders a social image. To run it directly:
 
 ```bash
 npm run fonts
 ```
 
-A file already present with the pinned hash is left alone, so the network is used once per checkout. A failed download or a hash that does not match stops the build: the site is never built with a substituted face.
+A file already present with the pinned hash is left alone, so the network is used once per checkout. A failed download or a hash that does not match stops the brand build: artwork is never built with a substituted face.
 
 | File | SHA-256 | Bytes |
 | --- | --- | --- |
 | `Boska-Variable.woff2` | `a196ec634df15b51b3e27a918c3fb8436533a93a53f4b505b5ec78d679a3937d` | 47276 |
 | `Switzer-Variable.woff2` | `d1bf801ffb1a6096def70a7c532255722ad87d948b13a8a586e342f7091f8ee4` | 43220 |
 
-The layout preloads both upright variable faces. Body italics may use browser synthesis for emphasis. Boska headings use upright cuts. `tests/brand-fonts.test.ts` checks the pins, ignore rule, local font declarations and global web roles.
+`tests/brand-fonts.test.ts` checks the pins and the ignore rule, and that the website loads Newsreader and neither of these files.
 
 ## Manual download
 

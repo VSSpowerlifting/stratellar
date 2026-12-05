@@ -29,7 +29,7 @@ Text on a plate fill (`#FDFDFB`) is allowed only on graphite or malachite. Pure 
 - **JetBrains Mono**: record identifiers only.
 - A missing Spectral or Archivo stops a formal deliverable build. PowerPoint cannot embed fonts, so the **PDF export is the canonical form**; the PPTX is the editable source and needs both faces installed. Formal publication fonts are resolved from local installations.
 
-**Institutional output.** Web publications, marketing, commercial documents and new social editions use Boska and Switzer. Use Boska 500 for large display and 600 for editorial titles, Switzer 400–500 for reading and supporting text, and Switzer 500–600 for analytical headlines, figures, tables and chart labels. Apply the [font acquisition and licensing rules](../brand/fonts/README.md). Keep the formal type policy in `publication-tokens.json` as the formal renderer’s input.
+**Institutional output.** Web publications use Newsreader, as the [brand system](../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) sets out. Marketing, commercial documents and new social editions use Boska and Switzer. Use Boska 500 for large display and 600 for editorial titles, Switzer 400–500 for reading and supporting text, and Switzer 500–600 for analytical headlines, figures, tables and chart labels. Apply the [font acquisition and licensing rules](../brand/fonts/README.md). Keep the formal type policy in `publication-tokens.json` as the formal renderer’s input.
 
 ## Applying the system by medium
 

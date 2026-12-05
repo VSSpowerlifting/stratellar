@@ -18,9 +18,11 @@ test("Boska and Switzer are fetched from the foundry's CDN, unmodified and pinne
     assert.ok(font.bytes > 0, font.file);
   }
   const pkg = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
-  for (const hook of ["fonts", "predev", "prebuild", "prebrand:build", "prebrand:templates"]) {
+  for (const hook of ["fonts", "prebrand:build", "prebrand:templates"]) {
     assert.equal(pkg.scripts[hook], "node scripts/fetch-brand-fonts.mjs", hook);
   }
+  // The website is set in Newsreader, so running or building it never waits on the foundry's CDN.
+  for (const hook of ["predev", "prebuild"]) assert.equal(pkg.scripts[hook], undefined, hook);
 });
 
 test("the font binaries are never committed: the licence forbids redistribution through a repository", () => {
@@ -35,26 +37,22 @@ test("the font binaries are never committed: the licence forbids redistribution 
   for (const font of fonts) assert.ok(readme.includes(font.sha256), `README pins ${font.file}`);
 });
 
-test("the layout loads the pinned files and nothing else under those names", () => {
+test("the website loads one family, Newsreader, and none of the Fontshare files", () => {
   const layout = read("app/layout.tsx");
-  assert.match(layout, /import localFont from "next\/font\/local"/);
-  for (const font of fonts) assert.ok(layout.includes(`./fonts/fontshare/${font.file}`), font.file);
-  // Every Fontshare file the layout names is one the fetch step pins; an unpinned face cannot slip in.
-  const named = [...layout.matchAll(/\.\/fonts\/fontshare\/([\w-]+\.woff2)/g)].map((m) => m[1]).sort();
-  assert.deepEqual(named, fonts.map((f) => f.file).sort());
-  assert.match(layout, /variable: "--font-boska"/);
-  assert.match(layout, /variable: "--font-switzer"/);
+  assert.match(layout, /import \{[^}]*\bNewsreader\b[^}]*\} from "next\/font\/google"/);
+  assert.match(layout, /Newsreader\(\{[^}]*style: \["normal", "italic"\][^}]*axes: \["opsz"\][^}]*variable: "--font-newsreader"/);
+  assert.doesNotMatch(layout, /next\/font\/local|fontshare|boska|switzer/i);
 });
 
-test("the root brand fonts feed institutional roles on every route", () => {
+test("Newsreader feeds every web type role", () => {
   const layout = read("app/layout.tsx");
   const css = read("app/globals.css");
-  assert.match(layout, /className=\{`[^`]*\$\{boska.variable\} \$\{switzer.variable\}/);
-  assert.match(css, /--type-editorial: var\(--font-boska\)/);
-  assert.match(css, /--type-text: var\(--font-switzer\)/);
+  assert.match(layout, /className=\{`[^`]*\$\{newsreader.variable\}/);
+  assert.match(css, /--type-editorial: var\(--font-newsreader\)/);
+  assert.match(css, /--type-text: var\(--font-newsreader\)/);
   assert.match(css, /--font-display: var\(--type-text\)/);
   assert.match(css, /--font-sans: var\(--type-text\)/);
   assert.match(css, /--font-editorial: var\(--type-editorial\)/);
   assert.match(css, /body \{[^}]*font-family: var\(--type-text\)/);
-  assert.doesNotMatch(css, /--home-(sans|serif)/);
+  assert.doesNotMatch(css, /--home-(sans|serif)|--font-(boska|switzer)/);
 });

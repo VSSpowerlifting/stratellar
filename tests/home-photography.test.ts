@@ -41,20 +41,33 @@ test("homepage photographs stay out of the research cover and firm-page registri
   for (const [id, photo] of Object.entries(homePhotographs)) assert.ok(!others.has(photo.src), id);
 });
 
-test("the masthead serves the responsive Throw still with its studio and CGI disclosure", () => {
+test("the masthead serves three strips of Throw, each with a still, and its studio and CGI disclosure", () => {
   const html = renderToStaticMarkup(createElement(Home));
-  const picture = /<picture[^>]*>([\s\S]*?)<\/picture>/.exec(html)?.[1] ?? "";
-  for (const name of ["seam-wide.webp", "seam-portrait.webp"]) {
-    assert.ok(picture.includes(`/home/${name}`), name);
-    assert.ok(existsSync(`public/home/${name}`), name);
+  const frame = /<div class="bed-frame"[^>]*>([\s\S]*?)<nav/.exec(html)?.[1] ?? "";
+  assert.match(html, /<div class="bed-frame" aria-hidden="true">/);
+  for (const bed of ["seam", "fault", "settle"]) {
+    for (const file of [`bed-${bed}.jpg`, `bed-${bed}-sm.jpg`, `bed-${bed}.mp4`, `bed-${bed}-sm.mp4`]) {
+      assert.ok(frame.includes(`/home/${file}`), file);
+      assert.ok(existsSync(`public/home/${file}`), file);
+    }
   }
-  assert.match(picture, /<source[^>]*media="\(max-width: 640px\)"/);
-  assert.match(picture, /<img[^>]*alt=""/);
+  assert.equal([...frame.matchAll(/<source[^>]*media="\(max-width: 760px\)"[^>]*srcSet=/g)].length, 3);
+  assert.equal([...frame.matchAll(/<img[^>]*alt=""/g)].length, 3);
+  // Only the first strip is on show before scripting; film is fetched and played by the page, never on its own.
+  assert.equal([...frame.matchAll(/data-on="true"/g)].length, 1);
+  const videos = [...frame.matchAll(/<video\b[^>]*>/g)].map((m) => m[0]);
+  assert.equal(videos.length, 3);
+  for (const video of videos) {
+    assert.match(video, /muted/);
+    assert.match(video, /playsInline|playsinline/);
+    assert.match(video, /preload="none"/);
+    assert.doesNotMatch(video, /autoplay|controls/i);
+  }
+  assert.doesNotMatch(html, /<audio\b/);
   assert.match(html, /Throw<\/cite>, Film 002\. Stratellar Studio\. Illustrative CGI\./);
-  assert.doesNotMatch(html, /<video\b|<audio\b/);
 });
 
-test("the masthead preserves the founder's descriptor, stable heading and exact emphasized lede", () => {
+test("the masthead keeps the founder's headline with a stable accessible name", () => {
   const html = renderToStaticMarkup(createElement(Home));
   const title = /<h1([^>]*)>([\s\S]*?)<\/h1>/.exec(html);
   assert.ok(title);
@@ -62,6 +75,9 @@ test("the masthead preserves the founder's descriptor, stable heading and exact 
   assert.match(title[1], /aria-label="Intelligence for the world’s strategic materials\."/);
   assert.equal(title[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(), approved);
   assert.match(title[2], /aria-hidden="true"[^>]*>[\s\S]*?Intelligence/);
-  assert.match(html, />Strategic Materials Intelligence<\/p>/);
-  assert.match(html, /Independent <strong>intelligence<\/strong>, <strong>research<\/strong>, and <strong>advisory<\/strong> across critical minerals and strategic materials supply chains\./);
+  // The rotating word is its own element, so it alone carries the accent.
+  assert.match(title[2], /<span class="home-hero-word bed-word">Intelligence<\/span>/);
+  // Each capability the headline names is a link directly under the film.
+  const caps = /<nav id="capabilities"[^>]*>([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "";
+  assert.deepEqual([...caps.matchAll(/<strong>([^<]+)<\/strong>/g)].map((m) => m[1]), ["Intelligence", "Research", "Advisory"]);
 });

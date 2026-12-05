@@ -25,7 +25,9 @@ test("the homepage header exposes the record, markets, company and search routes
   const utilities = /<nav[^>]+aria-label="Records and information"[^>]*>([\s\S]*?)<\/nav>/.exec(source)?.[1] ?? "";
   const links = [...utilities.matchAll(/href="([^"]+)"[^>]*>([^<]+)<\/Link>/g)].map(([, href, text]) => [href, text]);
   assert.deepEqual(links, [["/explore", "Records"], ["/markets", "Markets"], ["/about", "About"], ["/search", "Search"]]);
-  assert.match(source, /isHome \? "\/brand\/stratellar-lockup-reversed\.svg" : "\/brand\/stratellar-lockup\.svg"/);
+  // One light header on every page: the homepage no longer swaps in the reversed lockup.
+  assert.match(source, /src="\/brand\/stratellar-lockup\.svg"/);
+  assert.doesNotMatch(source, /stratellar-lockup-reversed/);
 });
 
 test("Research remains accessible on mobile and in the footer", () => {
