@@ -1,3 +1,14 @@
+## 2026-12-05 — Intelligence graph, Phase I (internal)
+
+An internal, read-only relationship graph over the published corpus, with one organization slice and a reference consumer. No route, public field, seed record, website file or market file changed.
+
+- `lib/intelligence-graph.ts`: 12 node types (key `type:id`, digest equal to the record index), a closed registry of 29 relationship types with `meaning` and `doesNotMean`, evidence class, granularity and attestation on every edge. The builder fails closed on dangling, duplicate, cross-type, uncited, unknown-type, self-referencing and `cand-` inputs. The as-of view filters by source publication date and reports `recordSaysOn` and `publiclyEvidencedOn` separately. `diffGraphs` reports additions, changes and removals by key.
+- Corpus `7d37caae…`: 876 nodes and 1,862 edges. The nine F5-0 kinds are reproduced exactly (399 edges, same citations). No derived or hypothesis edge is emitted.
+- `lib/intelligence-graph-slice.ts` and `npm run graph:intel -- --slice org-mp-materials`: supply-chain exposure (2 clauses reached through recorded links, with material-level coverage listed separately), investment stage per row with no totals, opportunity evidence per project, and sync digests. `docs/engineering/graph/consumer.mjs` answers the four workflows from the slice alone.
+- Docs: `docs/engineering/graph/` (README, roadmap with the API position and next objective, Explorer data contract and design handoff, captured output). Tests: `tests/intelligence-graph.test.ts` (26 tests, including the ten negative cases and eight review regressions).
+- Adversarial review (27 agents): 20 findings confirmed and fixed, 2 refuted. Fixes include a reference pass over every id-bearing field, uncited nodes failing closed, child rows dated by their own status history and never before their event, supersession edges cited by the successor, `derivedChangedNodes` in `diffGraphs`, an `answersDigest` that moves with the clocks, separate partial and full payment flags, context projects reached only through financing, and one material scope for exposure counts.
+- Reported, not fixed: `lib/dataset-manifest.ts:139` marks `projectDesignations.projectId` nullable against a non-null type and data; `org-mp-10x-development` has no recorded parent; the MP event is unverified and its framing source secondary. Decisions needed: id-permanence and withdrawal policy, whether validate builds the graph, the allowlist for `reviewedBy`, `notes` and `lifecycleReview` in slices, and F5's status as the audited subset.
+
 ## 2026-12-05 — Marker bed language across the public site
 
 The founder's brief extended the approved homepage to the rest of the site. Firm pages now share one order (page name, light headline, a bed, then the standfirst and the way in), drawn in `app/sheet.css` and `components/firm/firm-cover.tsx`.

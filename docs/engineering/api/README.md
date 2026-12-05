@@ -84,6 +84,12 @@ nothing changed.
   returns `404` plain text; an unknown path returns the site's HTML 404 page.
 - Stability: fields and endpoints are added, never repurposed. Ignore keys you do not recognise.
 
+## Internal relationship graph
+
+[`docs/engineering/graph/`](../graph/README.md) describes an internal, read-only relationship graph built from
+the same records. It is not part of the public API and adds no endpoint or field. Its node digests equal the
+record index's `sha256`, so the two can be checked against each other.
+
 ## Licence
 
 The public data is free to use under CC BY 4.0 with attribution, including commercially, and is provided as-is.
