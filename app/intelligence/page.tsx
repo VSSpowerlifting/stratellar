@@ -1,13 +1,15 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CallBand } from "@/components/firm/call-band";
 import { FirmCover } from "@/components/firm/firm-cover";
 import { FirmPlate } from "@/components/firm/firm-plate";
 import { InquiryLink } from "@/components/inquiry-link";
+import { ArrowUpRight } from "@/components/home/arrow";
 import { Container } from "@/components/ui/container";
-import { getAllJurisdictions, getDatasetSummary } from "@/lib/data";
+import { getAllJurisdictions, getDatasetSummary, getMaterialsByIds } from "@/lib/data";
 import { formatDateLongUS } from "@/lib/format";
-import { jurisdictionLabels } from "@/lib/labels";
+import { controlMeasureTypeLabels, controlStatusLabels, jurisdictionLabels } from "@/lib/labels";
 import { buildPublishedControlsSnapshotBundle } from "@/lib/published-controls-download";
 
 export const metadata: Metadata = {
@@ -81,31 +83,73 @@ const SNAPSHOT_CONTENTS = [
   "A worked Python import example that uses only the standard library and verifies checksums, keys, and joins before printing results",
 ] as const;
 
+/** The record laid out under the cover. It is read from the pinned release by id and withheld if absent. */
+const SPECIMEN_ID = "ctl-cn-us-2024-graphite-end-use-review";
+
+type ReleaseClause = {
+  id: string;
+  eventId: string;
+  issuer: string;
+  measureType: keyof typeof controlMeasureTypeLabels;
+  clause: string;
+  targetJurisdictions: string[];
+  materialIds: string[];
+  productScopeAsStated: string | null;
+  notes: string | null;
+  evidence: { sourceId: string; locator: string | null }[];
+};
+type ReleaseStatus = {
+  measureId: string;
+  sequence: number;
+  status: keyof typeof controlStatusLabels;
+  date: string | null;
+  sourceId: string;
+  until: string | null;
+  note: string | null;
+};
+type ReleaseEvent = { id: string; documentLabel: string; titleOriginal: string | null; issuingBody: string };
+type ReleaseSource = { id: string; url: string; title: string; publisher: string; datePublished: string | null };
+
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+
 export default function IntelligencePage() {
   const summary = getDatasetSummary();
   // Every Controls figure comes from the pinned release the download serves, so the page states what the ZIP
   // contains even after the live record moves on.
-  const { manifest, files } = buildPublishedControlsSnapshotBundle();
+  const { manifest, files, zipSha256 } = buildPublishedControlsSnapshotBundle();
   const rows = (name: string) => manifest.datasets[name].rows;
   const asOf = formatDateLongUS(manifest.asOf);
-  const clauseCount = rows("control-clauses.json");
+  const read = <T,>(name: string) => JSON.parse(files.find((file) => file.name === name)?.content ?? "[]") as T[];
 
   // Clauses in the release by issuing jurisdiction, largest first, and the in-scope jurisdictions with none.
-  const releaseClauses = JSON.parse(
-    files.find((file) => file.name === "control-clauses.json")?.content ?? "[]",
-  ) as { issuer: string }[];
+  const releaseClauses = read<ReleaseClause>("control-clauses.json");
   const byIssuer = new Map<string, number>();
   for (const clause of releaseClauses) byIssuer.set(clause.issuer, (byIssuer.get(clause.issuer) ?? 0) + 1);
   const issuers = [...byIssuer.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const label = (code: string) => jurisdictionLabels[code as keyof typeof jurisdictionLabels] ?? code;
   const noClauses = getAllJurisdictions().map((j) => j.id).filter((id) => !byIssuer.has(id));
 
-  const facts = [
-    ["Control clauses", String(clauseCount)],
-    ["Policy actions", String(rows("policy-events.json"))],
-    ["Status entries", String(rows("control-status-history.json"))],
-    ["Cited sources", String(rows("sources.json"))],
-    ["Legal status as of", asOf],
+  // One clause from the release, with the action it sits under, its dated statuses and the sources cited.
+  const specimen = releaseClauses.find((clause) => clause.id === SPECIMEN_ID);
+  const specimenEvent = specimen
+    ? read<ReleaseEvent>("policy-events.json").find((event) => event.id === specimen.eventId)
+    : undefined;
+  const specimenHistory = read<ReleaseStatus>("control-status-history.json")
+    .filter((entry) => entry.measureId === SPECIMEN_ID)
+    .sort((a, b) => a.sequence - b.sequence);
+  const releaseSources = new Map(read<ReleaseSource>("sources.json").map((source) => [source.id, source]));
+  const specimenSources = specimen
+    ? [...new Set(specimen.evidence.map((e) => e.sourceId))]
+        .map((id) => releaseSources.get(id))
+        .filter((source): source is ReleaseSource => Boolean(source))
+    : [];
+  const locator = (sourceId: string) => specimen?.evidence.find((e) => e.sourceId === sourceId)?.locator ?? null;
+
+  const figures = [
+    ["Control clauses", rows("control-clauses.json")],
+    ["Policy actions", rows("policy-events.json")],
+    ["Status entries", rows("control-status-history.json")],
+    ["Cited sources", rows("sources.json")],
   ] as const;
 
   /** Each row: the framework layer, the record kept for it, and what the record holds. */
@@ -114,19 +158,22 @@ export default function IntelligencePage() {
       layer: "Policy",
       href: "/events",
       name: "Policy actions",
-      note: `${summary.events} laws, regulations, funding decisions, and official statements.`,
+      count: summary.events,
+      note: "Laws, regulations, funding decisions, and official statements.",
     },
     {
       layer: "Capital",
       href: "/capital",
       name: "Financing",
-      note: `${summary.financialCommitments} financial commitments, with their programs and organizations.`,
+      count: summary.financialCommitments,
+      note: "Financial commitments, with their programs and organizations.",
     },
     {
       layer: "Industrial execution",
       href: "/projects",
       name: "Industrial projects",
-      note: `${summary.projects} projects, with reported milestones and linked financing.`,
+      count: summary.projects,
+      note: "Projects, with reported milestones and linked financing.",
     },
   ] as const;
 
@@ -144,41 +191,122 @@ export default function IntelligencePage() {
             <a href="#licensing" className="research-button-secondary">Compare public and licensed use</a>
           </>
         }
-        plate={
-          <FirmPlate
-            photo="bayport-terminal"
-            frame="aspect-[3/2] sm:aspect-[16/9] lg:aspect-[5/6]"
-            sizes="100vw"
-            uprightFrom="64rem"
-            uprightSizes="(min-width: 80rem) 34rem, 42vw"
-            priority
-          />
+        bed={
+          <div className="strip-photo">
+            <FirmPlate photo="bayport-terminal" frame="aspect-auto" sizes="(min-width: 80rem) 76rem, 100vw" priority />
+          </div>
         }
       />
 
+      {specimen && specimenEvent && specimenHistory.length > 0 ? (
+        <section aria-labelledby="specimen-heading" className="bg-background">
+          <Container width="wide" className="sec">
+            <div className="sec-head">
+              <h2 id="specimen-heading">One clause, as the snapshot records it</h2>
+              <p>Legal status through {asOf}</p>
+            </div>
+            <article className="specimen">
+              <header className="specimen-head">
+                <span className="mono-id">{specimen.id}</span>
+                <span>
+                  {controlMeasureTypeLabels[specimen.measureType]}, {label(specimen.issuer)}
+                </span>
+              </header>
+              <div className="specimen-body sec-split">
+                <div className="min-w-0">
+                  <h3 className="specimen-title">{specimenEvent.documentLabel}</h3>
+                  {specimenEvent.titleOriginal ? (
+                    <p className="specimen-original" lang="zh">{specimenEvent.titleOriginal}</p>
+                  ) : null}
+                  <dl className="ledger mt-6">
+                    <div>
+                      <dt>Issued by</dt>
+                      <dd>{specimenEvent.issuingBody}</dd>
+                    </div>
+                    <div>
+                      <dt>Clause</dt>
+                      <dd>{specimen.clause}</dd>
+                    </div>
+                    <div>
+                      <dt>Destination</dt>
+                      <dd>{specimen.targetJurisdictions.map((code) => regionNames.of(code) ?? code).join(", ")}</dd>
+                    </div>
+                    <div>
+                      <dt>Material</dt>
+                      <dd>{getMaterialsByIds(specimen.materialIds).map((m) => m.nameEn).join(", ")}</dd>
+                    </div>
+                    {specimen.productScopeAsStated ? (
+                      <div>
+                        <dt>Scope as stated</dt>
+                        <dd lang="zh">{specimen.productScopeAsStated}</dd>
+                      </div>
+                    ) : null}
+                    {specimen.notes ? (
+                      <div>
+                        <dt>Note</dt>
+                        <dd>{specimen.notes}</dd>
+                      </div>
+                    ) : null}
+                    <div>
+                      <dt>Sources</dt>
+                      <dd>
+                        {specimenSources.map((source) => (
+                          <a key={source.id} href={source.url} className="link-quiet block text-accent" lang="zh">
+                            {source.title}
+                            {locator(source.id) ? <span lang="en" className="text-muted">, {locator(source.id)}</span> : null}
+                          </a>
+                        ))}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+                <div className="min-w-0">
+                  <h3 className="foot-label mb-4">Status history</h3>
+                  <ol className="status-rail">
+                    {specimenHistory.map((entry, i) => (
+                      <li key={entry.sequence} data-current={i === specimenHistory.length - 1 ? "" : undefined}>
+                        {entry.date ? <time dateTime={entry.date}>{formatDateLongUS(entry.date)}</time> : null}
+                        <strong>
+                          {controlStatusLabels[entry.status]}
+                          {entry.until ? ` until ${formatDateLongUS(entry.until)}` : ""}
+                        </strong>
+                        {entry.note ? <span lang="zh">{entry.note}</span> : null}
+                        <span className="mono-id">{entry.sourceId}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="sec-note mt-6">
+                    This is the row in the release of {asOf}. The live record may carry later entries.
+                  </p>
+                  <Link href={`/controls/${specimen.id}`} className="onward">
+                    Open the live record <ArrowUpRight className="home-arrow" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </Container>
+        </section>
+      ) : null}
+
       {showWorkedExamples ? (
         <section aria-labelledby="questions-heading" className="bg-background">
-          <Container width="wide" className="py-14 sm:py-20">
-            <h2 id="questions-heading" className="display-2 max-w-[20em]">Three questions the dataset answers</h2>
-            <p className="kicker mt-3">
-              Worked examples from the snapshot&rsquo;s README, legal status through {asOf}.
-            </p>
-            <div className="mt-10 grid border-t border-border-strong lg:grid-cols-3">
-              {WORKED_EXAMPLES.items.map((item, i) => (
-                <article
-                  key={item.figure}
-                  className={
-                    "min-w-0 border-b border-border py-8 lg:border-b-0 lg:py-10 " +
-                    (i === 0 ? "lg:pr-10" : "lg:border-l lg:border-border lg:px-10")
-                  }
-                >
-                  <h3 className="display-3">{item.question}</h3>
-                  <p className="article-figure tnum mt-6 text-accent">{item.figure}</p>
-                  <p className="mt-4 font-display text-[0.9375rem] leading-7 text-foreground">{item.answer}</p>
-                </article>
-              ))}
+          <Container width="wide" className="sec">
+            <div className="sec-head">
+              <h2 id="questions-heading">Three questions the dataset answers</h2>
+              <p>Worked examples from the snapshot&rsquo;s README, legal status through {asOf}.</p>
             </div>
-            <p className="mt-8 max-w-[44rem] font-display text-sm leading-6 text-muted">
+            <ol className="rows">
+              {WORKED_EXAMPLES.items.map((item) => (
+                <li key={item.figure}>
+                  <h3 className="row-question">{item.question}</h3>
+                  <div className="min-w-0">
+                    <p className="fig-md text-accent">{item.figure}</p>
+                    <p className="sec-body mt-4">{item.answer}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="sec-note mt-8">
               A match covers the items a clause specifies. Whether a particular shipment is caught still depends
               on the product and conditions in the source document, which every record links to.
             </p>
@@ -186,39 +314,67 @@ export default function IntelligencePage() {
         </section>
       ) : null}
 
-      <section id="controls" aria-labelledby="controls-heading" className="scroll-mt-24 border-t border-border bg-card">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="controls-heading" className="display-2">What is in the snapshot</h2>
-          <p className="standfirst mt-4 max-w-2xl">
+      <section id="controls" aria-labelledby="controls-heading" className="scroll-mt-24 bg-card">
+        <Container width="wide" className="sec">
+          <div className="sec-head">
+            <h2 id="controls-heading">What is in the snapshot</h2>
+            <p>Legal status as of {asOf}</p>
+          </div>
+          <p className="sec-lede" data-measure="wide">
             Every clause, policy event, status entry, and cited source in one versioned download. A team can
             verify that the files it received are the files that were published.
           </p>
 
-          <dl className="fact-grid mt-10">
-            {facts.map(([term, value]) => (
+          <dl className="fig-row mt-12">
+            {figures.map(([term, value]) => (
               <div key={term}>
                 <dt>{term}</dt>
-                <dd className="tnum">{value}</dd>
+                <dd className="fig">{value}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="mt-14 overflow-hidden">
+            <table className="file-table">
+              <caption>
+                Dataset version <span className="mono-id">{manifest.datasetVersion}</span>. SHA-256 of the ZIP:{" "}
+                <span className="mono-id">{zipSha256}</span>
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">File</th>
+                  <th scope="col" className="num">Rows</th>
+                  <th scope="col">SHA-256</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(manifest.datasets).map(([name, entry]) => (
+                  <tr key={name}>
+                    <td className="mono-id">{name}</td>
+                    <td className="num">{entry.rows}</td>
+                    <td className="hash mono-id">{entry.sha256}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="sec-split mt-14">
             <div className="min-w-0">
-              <h3 className="label">Contents</h3>
-              <ul className="mt-3 border-t border-border-strong font-display text-[0.9375rem] leading-7 text-foreground">
+              <h3 className="foot-label">Contents</h3>
+              <ul className="mt-3 border-t border-border-strong font-display text-base leading-7 text-foreground">
                 {SNAPSHOT_CONTENTS.map((line) => (
                   <li key={line} className="border-b border-border py-3">{line}</li>
                 ))}
               </ul>
             </div>
             <div className="min-w-0">
-              <h3 className="label">Coverage</h3>
-              <p className="tnum mt-3 border-t border-border-strong pt-3 font-display text-[0.9375rem] leading-7 text-foreground">
+              <h3 className="foot-label">Coverage</h3>
+              <p className="tnum mt-3 border-t border-border-strong pt-3 font-display text-base leading-7 text-foreground">
                 Clauses by issuer: {issuers.map(([code, n]) => `${label(code)} ${n}`).join(", ")}.
                 {noClauses.length > 0 ? ` None is recorded for ${noClauses.map(label).join(", ")}.` : null}
               </p>
-              <p className="mt-3 font-display text-[0.9375rem] leading-7 text-foreground">
+              <p className="mt-3 font-display text-base leading-7 text-foreground">
                 Coverage is selective. A missing row cannot establish that a material or destination is
                 unrestricted. Instruments issued after {asOf} are outside this snapshot.
               </p>
@@ -229,34 +385,38 @@ export default function IntelligencePage() {
             <a href={DOWNLOAD_HREF} className="research-button">Download the public snapshot</a>
             <Link href="/controls" className="research-button-secondary">Open Controls</Link>
           </div>
-          <p className="mt-5 flex flex-wrap gap-x-6 font-display text-sm text-muted">
-            <Link href="/data" className="link-quiet inline-flex min-h-11 items-center">Data and API</Link>
-            <Link href="/coverage" className="link-quiet inline-flex min-h-11 items-center">Coverage</Link>
-            <Link href="/methodology" className="link-quiet inline-flex min-h-11 items-center">Methodology</Link>
+          <p className="onward-row mt-4">
+            <Link href="/data" className="onward">Data and API <ArrowUpRight className="home-arrow" /></Link>
+            <Link href="/coverage" className="onward">Coverage <ArrowUpRight className="home-arrow" /></Link>
+            <Link href="/methodology" className="onward">Methodology <ArrowUpRight className="home-arrow" /></Link>
           </p>
         </Container>
       </section>
 
-      <section id="licensing" aria-labelledby="licensing-heading" className="scroll-mt-24 border-t border-border bg-background">
-        <Container width="wide" className="py-14 sm:py-20">
-          <p className="kicker">Stratellar Controls</p>
-          <h2 id="licensing-heading" className="display-2 mt-3 max-w-[20em]">
-            Regulatory intelligence, built for integration.
-          </h2>
-          <p className="standfirst mt-4 max-w-3xl">
-            Structured intelligence on the trade restrictions and regulatory developments shaping
-            strategic-material supply chains. Designed for organizations incorporating regulatory evidence into
-            their products, research, and commercial workflows.
-          </p>
+      <section id="licensing" aria-labelledby="licensing-heading" className="scroll-mt-24 bg-background">
+        <Container width="wide" className="sec">
+          <div className="sec-head">
+            <h2 id="licensing-heading">Stratellar Controls</h2>
+          </div>
+          <div className="sec-split">
+            <p className="sec-lede">
+              Regulatory intelligence, built for integration.
+            </p>
+            <p className="sec-body">
+              Structured intelligence on the trade restrictions and regulatory developments shaping
+              strategic-material supply chains. Designed for organizations incorporating regulatory evidence into
+              their products, research, and commercial workflows.
+            </p>
+          </div>
 
-          <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-stretch">
+          <div className="mt-12 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch">
             <section
               aria-labelledby="offer-public-heading"
-              className="flex min-w-0 flex-col border border-border bg-card p-6 sm:p-8"
+              className="flex min-w-0 flex-col border border-border-strong bg-card p-6 sm:p-8 lg:border-r-0"
             >
               <p className="kicker">Open access</p>
-              <h3 id="offer-public-heading" className="display-3 mt-2">Public Controls</h3>
-              <ul className="m-0 mt-6 list-none border-t border-border-strong p-0 font-display text-[0.9375rem] leading-6 text-foreground">
+              <h3 id="offer-public-heading" className="row-title mt-2">Public Controls</h3>
+              <ul className="m-0 mt-6 list-none border-t border-border-strong p-0 font-display text-base leading-6 text-foreground">
                 {PUBLIC_OFFER.map((line) => (
                   <li key={line} className="border-b border-border py-3">{line}</li>
                 ))}
@@ -271,7 +431,7 @@ export default function IntelligencePage() {
               className="on-seam flex min-w-0 flex-col p-6 sm:p-10"
             >
               <p className="kicker">Commercial licensing</p>
-              <h3 id="offer-commercial-heading" className="display-2 mt-2">Commercial Controls</h3>
+              <h3 id="offer-commercial-heading" className="row-title mt-2">Commercial Controls</h3>
               <ul className="seam-rule m-0 mt-6 list-none p-0 font-display text-base leading-6">
                 {COMMERCIAL_OFFER.map((line) => (
                   <li
@@ -286,8 +446,8 @@ export default function IntelligencePage() {
             </section>
           </div>
 
-          <div className="mt-8 max-w-[44rem] font-display">
-            <p className="text-[0.9375rem] leading-7 text-foreground">
+          <div className="mt-10 max-w-[44rem] font-display">
+            <p className="text-base leading-7 text-foreground">
               Commercial packages are individually scoped according to each organization&rsquo;s coverage,
               integration, and analytical requirements. Public datasets remain available under their existing
               open-access terms.
@@ -305,36 +465,50 @@ export default function IntelligencePage() {
         </Container>
       </section>
 
-      <section aria-labelledby="commercial-work-heading" className="border-t border-border bg-background">
-        <Container width="wide" className="py-14 sm:py-20">
-          <p className="label">Selected work · Commercial data licensing</p>
-          <h2 id="commercial-work-heading" className="display-2 mt-3">Export-control intelligence for Interzona.ai</h2>
-          <p className="mt-4 max-w-[40rem] font-display text-[1.0625rem] leading-8 text-foreground">
-            Stratellar supplied a versioned dataset of control clauses, policy events, historical legal statuses, and source metadata for use in a commercial research platform.
-          </p>
-          <Link href="/work/interzona" className="link-quiet mt-5 inline-flex min-h-11 items-center">Read the commercial case study</Link>
+      <section aria-labelledby="commercial-work-label" className="bg-background">
+        <Container width="wide" className="sec">
+          <div className="sec-head">
+            <h2 id="commercial-work-label">Selected work</h2>
+            <p>Commercial data licensing</p>
+          </div>
+          <div className="sec-split">
+            <h3 id="commercial-work-heading" className="sec-lede">Export-control intelligence for Interzona.ai</h3>
+            <div className="min-w-0">
+              <p className="sec-body">
+                Stratellar supplied a versioned dataset of control clauses, policy events, historical legal statuses, and source metadata for use in a commercial research platform.
+              </p>
+              <Link href="/work/interzona" className="onward mt-3">
+                Read the commercial case study <ArrowUpRight className="home-arrow" />
+              </Link>
+            </div>
+          </div>
         </Container>
       </section>
 
-      <section id="records" aria-labelledby="records-heading" className="scroll-mt-24 border-t border-border bg-card">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="records-heading" className="display-2">Also in the public record</h2>
-          <ul className="m-0 mt-8 grid list-none gap-x-10 border-t border-border-strong p-0 md:grid-cols-3">
+      <section id="records" aria-labelledby="records-heading" className="scroll-mt-24 bg-card">
+        <Container width="wide" className="sec">
+          <div className="sec-head">
+            <h2 id="records-heading">Also in the public record</h2>
+            <Link href="/explore" className="onward">Explore all records <ArrowUpRight className="home-arrow" /></Link>
+          </div>
+          <dl className="fig-row" style={{ "--cols": 3 } as CSSProperties}>
             {records.map((r) => (
-              <li key={r.href} className="border-b border-border py-5 md:border-b-0">
-                <p className="label">{r.layer}</p>
-                <Link href={r.href} className="display-3 mt-2 inline-flex min-h-11 items-center hover:text-accent">
-                  {r.name}
-                </Link>
-                <p className="tnum mt-1 font-display text-sm leading-6 text-muted">{r.note}</p>
-              </li>
+              <div key={r.href}>
+                <dt>
+                  <Link href={r.href} className="block text-foreground hover:text-accent">
+                    <span className="fig block">{r.count}</span>
+                    <span className="mt-2 block font-medium">{r.name}</span>
+                  </Link>
+                  <span className="mt-1 block text-[0.9375rem] leading-6">{r.note}</span>
+                </dt>
+                <dd className="foot-label">{r.layer}</dd>
+              </div>
             ))}
-          </ul>
-          <p className="mt-4 flex flex-wrap gap-x-6 font-display text-sm text-muted">
-            <Link href="/explore" className="link-quiet inline-flex min-h-11 items-center">Explore all records</Link>
-            <Link href="/coverage" className="link-quiet inline-flex min-h-11 items-center">Coverage</Link>
-            <Link href="/methodology" className="link-quiet inline-flex min-h-11 items-center">Methodology</Link>
-            <Link href="/data" className="link-quiet inline-flex min-h-11 items-center">Data and API</Link>
+          </dl>
+          <p className="onward-row mt-8">
+            <Link href="/coverage" className="onward">Coverage <ArrowUpRight className="home-arrow" /></Link>
+            <Link href="/methodology" className="onward">Methodology <ArrowUpRight className="home-arrow" /></Link>
+            <Link href="/data" className="onward">Data and API <ArrowUpRight className="home-arrow" /></Link>
           </p>
         </Container>
       </section>

@@ -1,3 +1,15 @@
+## 2026-12-05 — Marker bed language across the public site
+
+The founder's brief extended the approved homepage to the rest of the site. Firm pages now share one order (page name, light headline, a bed, then the standfirst and the way in), drawn in `app/sheet.css` and `components/firm/firm-cover.tsx`.
+
+- Intelligence opens on the Bayport terminal photograph and shows one control clause exactly as the pinned Controls snapshot records it, the README's three worked questions, the snapshot's files with row counts and SHA-256 values, the public and commercial terms, the Interzona case and the public-record counts. Advisory opens on the Fault cut of *Throw* (`components/firm/bed-strip.tsx`) and sets each engagement type beside its illustrative questions, approach, deliverable and published example. About carries a still of the Seam cut; Contact is three plain pathways.
+- Footage outside the homepage plays only while on screen and with motion allowed, has a Pause motion control, and carries the "*Throw*, Film 002. Stratellar Studio. Illustrative CGI." credit. Reduced motion and no-script show the still.
+- The research index leads with the newest study and lists the rest with their covers; article heads sit on the left edge (CSS only). `app/research/page.tsx` changed in class names and wrappers only, and its editorial fingerprint is unchanged. No article text, seed data, route or record changed.
+- `PageHeading` and the record head are left-aligned with the lead beside the title; data pages keep their density and take no film. The footer labels and links are larger.
+- `tests/site-wide-motion.test.ts` now counts the seven research index articles by element, since the cards no longer carry the old `grid` class.
+- Local verification (5 December 2026, Chromium, dev server): 18 routes at 1440 and 390 px with HTTP 200, no page errors and no horizontal overflow; film plays and pauses on Advisory; reduced motion shows the still with no control; tab order on Intelligence reaches every link with a visible 2 px outline. Not tested: Safari, Firefox, screen readers, touch devices.
+- New page copy on Intelligence (specimen labels, section headings) has no recorded human editorial approval beyond the founder's brief.
+
 ## 2026-12-05 — Marker bed homepage and one web typeface
 
 The founder approved homepage concept B, Marker bed. The headline keeps its rotation; the rotating word (Intelligence, Research, Advisory) is malachite `--accent` (7.14:1 on paper) and the fixed phrase stays ink. The word, an edge-to-edge strip of *Throw* (Seam, Fault and Settle loops, cut at native resolution to `public/home/bed-*`), and the marked capability change as one state in `components/home/marker-bed.tsx`. Below it: three dated studies under "Independent research", the record counts (derived from seed data) linking to `/events`, `/capital` and `/projects`, and the Interzona licensing case.

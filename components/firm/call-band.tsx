@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { InquiryLink } from "@/components/inquiry-link";
-import { StrataBand } from "@/components/ui/brand";
 import type { contact } from "@/lib/site";
 
 /**
@@ -30,19 +29,18 @@ export function CallBand({
 }) {
   return (
     <section aria-labelledby={id} className="on-seam">
-      <Container width="wide" className="grid gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+      <Container width="wide" className="grid gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-[clamp(2rem,6vw,6rem)]">
         <div className="min-w-0">
           <p className="kicker">{kicker}</p>
-          <h2 id={id} className="display-2 mt-3 max-w-[18em]">{title}</h2>
-          <p className="standfirst mt-4 max-w-xl">{body}</p>
+          <h2 id={id} className="call-title">{title}</h2>
         </div>
         <div className="min-w-0">
-          <InquiryLink kind={kind} label={label} primary tone="seam" />
-          {children ? <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-display text-sm">{children}</div> : null}
-          {note ? <p className="seam-quiet mt-5 max-w-md font-display text-xs leading-5">{note}</p> : null}
+          <p className="standfirst max-w-xl">{body}</p>
+          <InquiryLink kind={kind} label={label} primary tone="seam" className="mt-6" />
+          {children ? <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-display text-base">{children}</div> : null}
+          {note ? <p className="seam-quiet mt-4 max-w-md font-display text-sm leading-6">{note}</p> : null}
         </div>
       </Container>
-      <StrataBand ground="seam" className="h-10 sm:h-14" />
     </section>
   );
 }

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { CallBand } from "@/components/firm/call-band";
 import { FirmCover } from "@/components/firm/firm-cover";
+import { BedStrip } from "@/components/firm/bed-strip";
 import { FirmPlate } from "@/components/firm/firm-plate";
+import { ArrowUpRight } from "@/components/home/arrow";
 import { InquiryLink } from "@/components/inquiry-link";
 import { AntimonyCard, HemerdonCard, SuspensionCard, TungstenCard } from "@/components/editorial/evidence-card";
 
@@ -162,9 +164,6 @@ const steps = [
   ],
 ] as const;
 
-const partRow = "grid gap-1 border-t border-border py-4 first:border-t-0 first:pt-0 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6";
-const partBody = "m-0 font-display text-[0.9375rem] leading-7 text-foreground";
-
 export default function AdvisoryPage() {
   return (
     <div data-flush-footer>
@@ -174,117 +173,98 @@ export default function AdvisoryPage() {
         standfirst="Stratellar takes on a small number of research engagements for companies with a decision that turns on strategic-materials policy, public financing, or a competitor’s project. Each one is scoped to a single question and delivered with every claim tied to the document behind it."
         actions={
           <>
-            <InquiryLink kind="advisory" label="Send a brief" primary tone="seam" />
-            <a href="#engagements" className="link-quiet inline-flex min-h-11 items-center font-display text-sm">
-              See the four engagement types
+            <InquiryLink kind="advisory" label="Send a brief" primary />
+            <a href="#engagements" className="onward">
+              See the four engagement types <ArrowUpRight className="home-arrow" />
             </a>
           </>
         }
-        plate={
-          <FirmPlate
-            photo="bingham-canyon"
-            frame="aspect-[3/2] sm:aspect-[16/9] lg:aspect-[5/6]"
-            sizes="100vw"
-            uprightFrom="64rem"
-            uprightSizes="(min-width: 80rem) 34rem, 42vw"
-            priority
-            limits
-          />
-        }
+        bed={<BedStrip bed="fault" priority />}
+        bedBleed
       />
 
       <section id="engagements" aria-labelledby="engagements-heading" className="scroll-mt-24 bg-background">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="engagements-heading" className="display-2 text-foreground">Four kinds of engagement</h2>
-          <p className="mt-4 max-w-[40rem] font-display text-[0.9375rem] leading-7 text-muted">
-            The questions below are illustrative, written to show scope. The deliverables are representative formats. The examples come from published studies.
-          </p>
-          <div id="research-support" className="mt-8 max-w-[40rem] scroll-mt-24">
-            <h3 className="font-display text-[0.9375rem] font-semibold text-foreground">
-              Research support for consultancies
-            </h3>
-            <p className="mt-2 font-display text-[0.9375rem] leading-7 text-muted">
-              A consultancy or intelligence platform can commission any of the four as research support for its own
-              analysis, delivered under the same sourcing standard and scoped the same way.
+        <Container width="wide" className="sec">
+          <div className="sec-head">
+            <h2 id="engagements-heading">Four kinds of engagement</h2>
+            <a href="#scoping" className="onward">From brief to delivery <ArrowUpRight className="home-arrow" /></a>
+          </div>
+          <div className="sec-split">
+            <p className="sec-note">
+              The questions below are illustrative, written to show scope. The deliverables are representative formats. The examples come from published studies.
             </p>
+            <div id="research-support" className="min-w-0 scroll-mt-24">
+              <h3 className="font-display text-base font-medium text-foreground">
+                Research support for consultancies
+              </h3>
+              <p className="sec-note mt-2">
+                A consultancy or intelligence platform can commission any of the four as research support for its own
+                analysis, delivered under the same sourcing standard and scoped the same way.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-10 border-b border-border-strong">
-            {engagements.map((e, i) => (
-              <article
-                key={e.id}
-                id={e.id}
-                aria-labelledby={`${e.id}-heading`}
-                className="grid scroll-mt-24 gap-6 border-t border-border-strong py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16 sm:py-12"
-              >
+          <div className="rows mt-12">
+            {engagements.map((e) => (
+              <article key={e.id} id={e.id} aria-labelledby={`${e.id}-heading`} className="scroll-mt-24">
                 <div className="min-w-0">
-                  <p aria-hidden className="tnum font-display font-medium text-2xl leading-none text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 id={`${e.id}-heading`} className="display-3 mt-3 text-foreground">{e.title}</h3>
-                  <p className="mt-3 max-w-[26rem] font-display text-sm leading-6 text-muted">{e.audience}</p>
-                  <div className="mt-6 max-w-[27rem]">
+                  <h3 id={`${e.id}-heading`} className="row-title">{e.title}</h3>
+                  <p className="sec-note mt-3 max-w-[26rem]">{e.audience}</p>
+                  <p className="sec-body mt-6 max-w-[30rem]">{e.situation}</p>
+                </div>
+                <div className="min-w-0">
+                  <ul role="list" className="m-0 list-none p-0">
+                    {e.questions.map((q) => (
+                      <li key={q} className="row-question">“{q}”</li>
+                    ))}
+                  </ul>
+                  <dl className="ledger mt-8">
+                    <div>
+                      <dt>Approach</dt>
+                      <dd>{e.approach}</dd>
+                    </div>
+                    <div>
+                      <dt>Deliverable</dt>
+                      <dd>{e.deliverable}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-8 max-w-[30rem]">
                     <WorkExample id={e.id} />
                   </div>
                 </div>
-                <dl className="m-0 min-w-0">
-                  <div className={partRow}>
-                    <dt className="label">Situation</dt>
-                    <dd className={partBody}>{e.situation}</dd>
-                  </div>
-                  <div className={partRow}>
-                    <dt className="label">Questions</dt>
-                    <dd className="m-0">
-                      <ul role="list" className="m-0 list-none space-y-3 p-0">
-                        {e.questions.map((q) => (
-                          <li key={q} className="font-display text-[1.0625rem] italic leading-7 text-foreground">
-                            “{q}”
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                  <div className={partRow}>
-                    <dt className="label">Approach</dt>
-                    <dd className={partBody}>{e.approach}</dd>
-                  </div>
-                  <div className={partRow}>
-                    <dt className="label">Deliverable</dt>
-                    <dd className={partBody}>{e.deliverable}</dd>
-                  </div>
-                </dl>
               </article>
             ))}
           </div>
-
         </Container>
       </section>
 
       <section id="studies" aria-labelledby="studies-heading" className="on-seam scroll-mt-24">
-        <Container width="wide" className="py-14 sm:py-20">
-          <p className="kicker">Published research</p>
-          <h2 id="studies-heading" className="display-2 mt-3">Seven published studies show the standard</h2>
-          <p className="standfirst mt-4 max-w-2xl">
-            Stratellar’s published studies are independent research, written from public sources and free to read.
-            Each shows the standard of sourcing an engagement of that kind would carry.
-          </p>
+        <Container width="wide" className="py-14 sm:py-24">
+          <div className="sec-split">
+            <div className="min-w-0">
+              <p className="kicker">Published research</p>
+              <h2 id="studies-heading" className="call-title">Seven published studies show the standard</h2>
+            </div>
+            <p className="standfirst max-w-xl lg:self-end">
+              Stratellar’s published studies are independent research, written from public sources and free to read.
+              Each shows the standard of sourcing an engagement of that kind would carry.
+            </p>
+          </div>
 
-          <ul role="list" className="m-0 mt-10 list-none p-0">
+          <ul role="list" className="m-0 mt-12 list-none p-0">
             {studies.map((s) => (
               <li
                 key={s.href}
-                className="seam-rule grid gap-x-10 gap-y-3 py-7 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,14rem)] lg:items-baseline"
+                className="seam-rule grid gap-x-10 gap-y-3 py-7 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_minmax(0,14rem)] lg:items-baseline"
               >
-                <p className="article-figure tnum m-0 whitespace-nowrap">
-                  {s.figure}
-                </p>
+                <p className="fig-md m-0 whitespace-nowrap">{s.figure}</p>
                 <div className="min-w-0">
-                  <p className="seam-quiet m-0 max-w-[36rem] font-display text-[0.9375rem] leading-7">{s.line}</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold leading-7">
+                  <p className="seam-quiet m-0 max-w-[36rem] font-display text-base leading-7">{s.line}</p>
+                  <h3 className="mt-2 font-display text-xl font-medium leading-7">
                     <Link href={s.href} className="link-quiet inline-block py-1">{s.title}</Link>
                   </h3>
                 </div>
-                <p className="seam-quiet m-0 font-display text-sm leading-6 md:col-start-2 lg:col-start-3">
+                <p className="seam-quiet m-0 font-display text-[0.9375rem] italic leading-6 md:col-start-2 lg:col-start-3">
                   {s.demonstrates ? (
                     <>
                       Shows{" "}
@@ -300,35 +280,41 @@ export default function AdvisoryPage() {
             ))}
           </ul>
 
-          <p className="seam-rule m-0 pt-6 font-display text-sm">
-            <Link href="/research" className="link-quiet inline-flex min-h-11 items-center">All research</Link>
+          <p className="seam-rule m-0 pt-4">
+            <Link href="/research" className="onward">All research <ArrowUpRight className="home-arrow" /></Link>
           </p>
         </Container>
       </section>
 
       <section id="scoping" aria-labelledby="scoping-heading" className="scroll-mt-24 bg-card">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="scoping-heading" className="display-2 text-foreground">From brief to delivery</h2>
-          <p className="mt-4 max-w-[40rem] font-display text-[0.9375rem] leading-7 text-muted">
-            Each engagement is scoped individually against the decision, available evidence, and delivery capacity.
-            Stratellar applies its published research methods to the agreed question.
-          </p>
-          <ol role="list" className="m-0 mt-10 grid list-none gap-x-8 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map(([name, text], i) => (
-              <li key={name} className="border-t border-border-strong pt-4">
-                <p className="m-0 flex items-baseline gap-3">
-                  <span className="tnum font-display font-medium text-xl leading-none text-accent">
-                    <span className="sr-only">Step </span>
-                    {i + 1}
-                  </span>
-                  <span className="font-display text-[0.9375rem] font-semibold text-foreground">{name}</span>
-                </p>
-                <p className="mt-2 font-display text-sm leading-6 text-foreground">{text}</p>
-              </li>
-            ))}
-          </ol>
+        <Container width="wide" className="sec" >
+          <div className="sec-head">
+            <h2 id="scoping-heading">From brief to delivery</h2>
+          </div>
+          <div className="sec-split">
+            <div className="min-w-0">
+              <p className="sec-body">
+                Each engagement is scoped individually against the decision, available evidence, and delivery capacity.
+                Stratellar applies its published research methods to the agreed question.
+              </p>
+              <ol role="list" className="status-rail mt-10">
+                {steps.map(([name, text], i) => (
+                  <li key={name}>
+                    <strong>
+                      <span className="sr-only">Step {i + 1}: </span>
+                      {name}
+                    </strong>
+                    <span className="max-w-[34rem]" style={{ color: "var(--fg)" }}>{text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="min-w-0">
+              <FirmPlate photo="bingham-canyon" frame="aspect-[3/2]" sizes="(min-width: 64rem) 34rem, 100vw" limits />
+            </div>
+          </div>
 
-          <p id="boundaries" className="mt-14 max-w-[40rem] scroll-mt-24 border-t border-border-strong pt-8 font-display text-[0.9375rem] leading-7 text-foreground">
+          <p id="boundaries" className="mt-14 max-w-[40rem] scroll-mt-24 border-t border-border-strong pt-8 font-display text-base leading-7 text-foreground">
             Stratellar provides research and analysis. Legal, investment, engineering, lobbying, and transaction
             advice stays with your licensed advisers. The{" "}
             <Link href="/methodology" className="link-quiet">methodology</Link> sets out how entries are sourced,
