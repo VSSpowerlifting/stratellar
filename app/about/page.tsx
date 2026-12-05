@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { CallBand } from "@/components/firm/call-band";
 import { FirmPlate } from "@/components/firm/firm-plate";
+import { BedStrip } from "@/components/firm/bed-strip";
+import { ArrowUpRight } from "@/components/home/arrow";
 import { FirmHead } from "@/components/firm/firm-head";
 import { getAllSources } from "@/lib/data";
 import { formatDateLongUS } from "@/lib/format";
@@ -54,8 +56,10 @@ export default function AboutPage() {
         kicker="About"
         title="An independent firm for strategic-materials decisions."
         standfirst={`${site.legalName} examines how policy and capital shape strategic-material supply chains and the commercial decisions surrounding them.`}
+        bed={<BedStrip bed="seam" still priority />}
+        bedBleed
         aside={
-          <dl className="fact-grid">
+          <dl className="ledger">
             <div>
               <dt>Company</dt>
               <dd>{site.legalName}</dd>
@@ -64,7 +68,7 @@ export default function AboutPage() {
               <dt>Founded</dt>
               <dd className="tnum">2026</dd>
             </div>
-            <div className="col-span-full">
+            <div>
               <dt>Specialism</dt>
               <dd>{site.descriptor}</dd>
             </div>
@@ -73,9 +77,9 @@ export default function AboutPage() {
       />
 
       <section aria-labelledby="firm-heading" className="bg-background">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="firm-heading" className="display-2 text-foreground">The firm</h2>
-          <div className="mt-6 max-w-[38rem] space-y-6 font-display text-[1.0625rem] leading-8">
+        <Container width="wide" className="sec">
+          <div className="sec-head"><h2 id="firm-heading">The firm</h2></div>
+          <div className="sec-body">
             <p>
               Export controls, public financing, and industrial projects now decide who can buy, process, and
               sell rare earths, tungsten, antimony, gallium, and copper. The facts sit in ministry
@@ -87,12 +91,12 @@ export default function AboutPage() {
               status, its terms, and the source it came from. The firm publishes that work in three forms.
             </p>
           </div>
-          <ul className="m-0 mt-10 grid list-none gap-x-10 border-t border-border-strong p-0 md:grid-cols-3">
+          <ul className="m-0 mt-12 grid list-none gap-x-10 border-t border-border-strong p-0 md:grid-cols-3">
             {capabilities.map((c) => (
-              <li key={c.href} className="border-b border-border">
+              <li key={c.href} className="border-b border-border md:border-b-0">
                 <Link href={c.href} className="group block min-h-11 py-5">
-                  <span className="display-3 block text-foreground group-hover:text-accent">{c.label}</span>
-                  <span className="mt-1 block font-display text-sm leading-6 text-muted">{c.note}</span>
+                  <span className="row-title block text-foreground group-hover:text-accent">{c.label}</span>
+                  <span className="mt-3 block font-display text-[0.9375rem] leading-6 text-muted">{c.note}</span>
                 </Link>
               </li>
             ))}
@@ -100,40 +104,38 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="framework-heading" className="border-y border-border bg-malachite-tint">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="framework-heading" className="display-2 text-foreground">Policy, capital, industrial execution, commercial outcomes</h2>
-          <p className="mt-4 max-w-xl font-display text-[1.0625rem] leading-8 text-foreground">
-            Every record and study follows the same four questions.
-          </p>
+      <section aria-labelledby="framework-heading" className="on-seam">
+        <Container width="wide" className="py-14 sm:py-24">
+          <p className="kicker">Every record and study follows the same four questions.</p>
+          <h2 id="framework-heading" className="call-title" style={{ maxWidth: "22ch" }}>Policy, capital, industrial execution, commercial outcomes</h2>
           <ol className="m-0 mt-10 grid list-none gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {framework.map((f, i) => (
-              <li key={f.step} className="border-t border-border-strong py-5">
-                <p className="label tnum">{i + 1}</p>
-                <h3 className="display-3 mt-2 text-foreground">{f.step}</h3>
-                <p className="mt-2 font-display text-[0.9375rem] leading-7 text-muted">{f.line}</p>
+              <li key={f.step} className="seam-rule py-5">
+                <p className="kicker tnum">{i + 1}</p>
+                <h3 className="mt-2 font-display text-2xl font-normal leading-tight">{f.step}</h3>
+                <p className="seam-quiet mt-2 font-display text-base leading-7">{f.line}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-6 max-w-2xl border-t border-border-strong pt-4 font-display text-sm leading-6 text-muted">
+          <p className="seam-rule seam-quiet mt-6 max-w-2xl pt-4 font-display text-[0.9375rem] leading-6">
             Anticipated commercial implications are labeled as analysis. Observed outcomes are recorded only
             when a source reports them.
           </p>
         </Container>
       </section>
 
-      <section aria-labelledby="independence-heading" className="border-y border-border bg-card">
-        <Container width="wide" className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      <section aria-labelledby="independence-heading" className="bg-card">
+        <Container width="wide" className="grid gap-10 py-14 sm:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-[clamp(2rem,6vw,6rem)]">
           <p className="m-0">
-            <span className="figure-xxl block">{sourceCount}</span>
+            <span className="fig block">{sourceCount}</span>
             <span className="mt-3 block max-w-[16rem] font-display text-sm leading-6 text-muted">
               sources in the{" "}
               <Link href="/sources" className="link-quiet text-foreground">public register</Link>
             </span>
           </p>
           <div className="min-w-0">
-            <h2 id="independence-heading" className="display-2 text-foreground">Research independence and governance</h2>
-            <div className="mt-6 max-w-[38rem] space-y-6 font-display text-[1.0625rem] leading-8">
+            <h2 id="independence-heading" className="sec-lede">Research independence and governance</h2>
+            <div className="sec-body mt-6">
               <p>
                 Stratellar retains editorial control over its public records and research. Licensing and advisory
                 clients have no approval rights over public coverage, classifications, corrections, or conclusions.
@@ -149,16 +151,16 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="evidence-heading" className="bg-background">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="evidence-heading" className="display-2 text-foreground">Evidence</h2>
-          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
+        <Container width="wide" className="sec">
+          <div className="sec-head"><h2 id="evidence-heading">Evidence</h2></div>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
             <div className="min-w-0">
               <ul className="m-0 grid list-none gap-x-10 border-t border-border-strong p-0 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {evidence.map((e) => (
                   <li key={e.href} className="border-b border-border">
                     <Link href={e.href} className="group block min-h-11 py-5">
-                      <span className="display-3 block text-foreground group-hover:text-accent">{e.label}</span>
-                      <span className="mt-1 block font-display text-sm leading-6 text-muted">{e.note}</span>
+                      <span className="block font-display text-2xl leading-tight text-foreground group-hover:text-accent">{e.label}</span>
+                      <span className="mt-1 block font-display text-[0.9375rem] leading-6 text-muted">{e.note}</span>
                     </Link>
                   </li>
                 ))}
@@ -177,20 +179,22 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="experience-heading" className="border-t border-border bg-card">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="experience-heading" className="display-2 text-foreground">Selected work</h2>
-          <p className="mt-4 max-w-[38rem] font-display text-[1.0625rem] leading-8 text-foreground">
+      <section aria-labelledby="experience-heading" className="bg-card">
+        <Container width="wide" className="sec">
+          <div className="sec-head">
+            <h2 id="experience-heading">Selected work</h2>
+            <Link href="/work" className="onward">Explore selected work <ArrowUpRight className="home-arrow" /></Link>
+          </div>
+          <p className="sec-body">
             Stratellar has supplied structured export-control intelligence under a commercial data license with Interzona.ai. Our independent studies demonstrate related financial and industrial analysis methods.
           </p>
-          <Link href="/work" className="link-quiet mt-5 inline-flex min-h-11 items-center">Explore selected work</Link>
         </Container>
       </section>
-      <section aria-labelledby="leadership-heading" className="border-t border-border bg-background">
-        <Container width="wide" className="py-14 sm:py-20">
-          <h2 id="leadership-heading" className="display-2 text-foreground">Leadership</h2>
-          <h3 className="display-3 mt-6 text-foreground">{site.founder}</h3>
-          <p className="mt-2 font-display text-sm text-muted">Founder &amp; Chief Executive Officer</p>
+      <section aria-labelledby="leadership-heading" className="bg-background">
+        <Container width="wide" className="sec">
+          <div className="sec-head"><h2 id="leadership-heading">Leadership</h2></div>
+          <h3 className="sec-lede">{site.founder}</h3>
+          <p className="mt-3 font-display text-base italic text-muted">Founder &amp; Chief Executive Officer</p>
         </Container>
       </section>
       <CallBand

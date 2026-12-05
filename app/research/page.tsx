@@ -8,33 +8,34 @@ export const metadata: Metadata = {
   description: "Source-linked original research from Stratellar.",
 };
 
-/* Shared presentation for the gallery entries: the newest publication leads, the rest hang in two columns. */
-const meta = "flex flex-wrap gap-x-5 gap-y-1 font-display text-[0.8125rem] leading-5 text-muted";
-const category = "font-medium text-accent";
-const card = "grid row-span-2 grid-rows-subgrid content-start items-start gap-y-6";
-const cardTitle = "research-card-title mt-3 text-foreground";
-const cardStandfirst = "mt-3 max-w-[34rem] text-pretty text-[0.9375rem] leading-7 text-muted";
-const titleLink = "decoration-border-strong underline-offset-[0.18em] hover:text-accent hover:underline";
+/* Shared presentation: the newest study leads, the rest follow as a dated list with their covers. */
+const meta = "study-meta";
+const category = "text-accent";
+const card = "";
+const cardTitle = "";
+const cardStandfirst = "study-standfirst";
+const titleLink = "";
 
 export default function ResearchIndex() {
   return (
     <div data-flush-footer>
-      <Container width="wide" className="py-14 sm:py-20">
-        <header className="title-block settle">
+      <Container width="wide" className="pb-14 pt-10 sm:pb-20 sm:pt-14">
+        <header className="page-head settle">
           <h1 className="page-title text-foreground">Research</h1>
-          <hr className="sheet-rule rule-draw mt-10 w-full" data-centre="" />
         </header>
-        <div className="mt-12 sm:mt-16">
-          <article className="grid gap-8 border-b border-border pb-14 lg:grid-cols-12 lg:items-center lg:gap-14 sm:pb-16">
-            <ResearchCover data-cover="mp-materials-10x-financing" data-frame="feature" priority className="lg:order-2 lg:col-span-7" />
-            <div className="lg:order-1 lg:col-span-5">
-              <div className={meta}><p className={category}>Strategy &amp; Finance</p><p>1 December 2026</p><p>Stratellar</p></div>
-              <h2 className="display-2 mt-4 text-foreground"><Link href="/research/mp-materials-10x-financing" className={titleLink}>How MP Materials is financing America’s rare-earth magnet ambitions</Link></h2>
-              <p className="mt-5 text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">MP Materials expects to invest more than $1.25 billion in 10X, its second U.S. rare-earth magnet plant. After replacing its original construction financing commitment with a share offering and revolving credit facility in 2025, MP faces changing lending conditions as it works toward production.</p>
+        <div className="mt-10 sm:mt-14">
+          <article className="study-lead">
+            <div className="study-lead-text">
+              <div>
+                <div className={meta}><p className={category}>Strategy &amp; Finance</p><p className="date">1 December 2026</p><p>Stratellar</p></div>
+                <h2><Link href="/research/mp-materials-10x-financing" className={titleLink}>How MP Materials is financing America’s rare-earth magnet ambitions</Link></h2>
+              </div>
+              <p className="study-standfirst">MP Materials expects to invest more than $1.25 billion in 10X, its second U.S. rare-earth magnet plant. After replacing its original construction financing commitment with a share offering and revolving credit facility in 2025, MP faces changing lending conditions as it works toward production.</p>
             </div>
+            <ResearchCover data-cover="mp-materials-10x-financing" data-frame="feature" priority />
           </article>
 
-          <div className="grid gap-x-12 gap-y-16 pt-14 sm:pt-16 md:grid-cols-2 lg:gap-x-16">
+          <div className="study-list">
             <article className={card}>
               <ResearchCover data-cover="second-source-traction-magnets" />
               <div>

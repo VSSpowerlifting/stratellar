@@ -1,0 +1,186 @@
+/*
+ * Inner pages: the homepage's anatomy carried inward. A light headline, a bed beneath it (film, a documentary
+ * photograph, or a record), and the way into the work. Set in Newsreader; malachite is the only accent.
+ */
+
+/* Cover: the head of a firm page. */
+.sheet-cover { background: var(--bg); color: var(--fg); }
+.sheet-cover-head { padding-top: clamp(2rem, 5.5vh, 4.25rem); padding-bottom: clamp(1.5rem, 4vh, 3rem); }
+.sheet-kicker { margin: 0; font-family: var(--type-text); font-size: 1.0625rem; font-style: italic; line-height: 1.4; color: var(--accent); }
+.sheet-title {
+  margin: .5rem 0 0;
+  max-width: 19ch;
+  font-family: var(--type-text);
+  font-size: clamp(2.375rem, 5.4vw, 5.5rem);
+  font-weight: 300;
+  line-height: .98;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.sheet-title[data-length="long"] { max-width: 22ch; font-size: clamp(2.125rem, 4.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.028em; }
+.sheet-cover-foot { display: grid; gap: 1.75rem; padding-top: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.sheet-cover-foot .standfirst { max-width: 40rem; color: var(--fg); }
+.sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+@media (min-width: 64rem) {
+  .sheet-cover-foot { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .sheet-cover-foot > :only-child { grid-column: 1 / -1; }
+}
+
+/* The bed strip: one cut of the film, edge to edge, with its credit beneath. */
+.strip-frame { position: relative; height: clamp(8.5rem, 28svh, 19rem); overflow: hidden; background: var(--seam); }
+.strip-frame img, .strip-frame video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.strip-frame video { opacity: 0; transition: opacity .6s ease; }
+.strip-frame video[data-on="true"] { opacity: 1; }
+.strip-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-top: .7rem; font-family: var(--type-text); font-size: .875rem; color: var(--muted); }
+.strip-credit { margin: 0 0 0 auto; text-align: right; }
+.strip-pause { appearance: none; margin: -.5rem 0; padding: .5rem 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: var(--border-strong); }
+.strip-pause:hover { color: var(--fg); text-decoration-color: currentColor; }
+.strip-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* A documentary photograph in the bed keeps to the page measure, so it is never enlarged past its pixels. */
+.strip-photo .photo-plate { height: clamp(11rem, 36svh, 26rem); }
+.strip-photo .firm-caption { max-width: none; text-align: right; font-size: .8125rem; line-height: 1.25rem; color: var(--muted); }
+@media (max-width: 47.99rem) {
+  .strip-foot { flex-direction: column-reverse; align-items: flex-start; gap: .35rem; }
+  .strip-credit, .strip-photo .firm-caption { margin-left: 0; text-align: left; }
+}
+
+/* Section head: a name on the left, the way in on the right, hung from a hairline. */
+.sec { border-top: 1px solid var(--border); padding-top: clamp(1.25rem, 2.6vw, 2rem); padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: clamp(1.5rem, 3.2vw, 2.75rem); }
+.sec-head h2 { margin: 0; font-family: var(--type-text); font-size: 1.125rem; font-weight: 500; letter-spacing: -.005em; line-height: 1.4; }
+.sec-head p { margin: 0; font-size: 1rem; font-style: italic; color: var(--muted); }
+.sec-lede { margin: 0; max-width: 24ch; font-family: var(--type-text); font-size: clamp(1.75rem, 3.3vw, 3.125rem); font-weight: 340; line-height: 1.05; letter-spacing: -.024em; text-wrap: balance; }
+.sec-lede[data-measure="wide"] { max-width: 30ch; }
+.sec-lede + .fig-row { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.sec-body { max-width: 40rem; font-family: var(--type-text); font-size: 1.0625rem; line-height: 1.65; color: var(--fg); }
+.sec-body p + p { margin-top: 1rem; }
+.sec-note { max-width: 44rem; font-family: var(--type-text); font-size: .9375rem; line-height: 1.6; color: var(--muted); }
+.sec-split { display: grid; gap: 2rem; }
+@media (min-width: 64rem) { .sec-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 6vw, 6rem); align-items: start; } }
+
+/* The onward link: italic malachite with the up-right arrow. */
+.onward { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-family: var(--type-text); font-style: italic; color: var(--accent); }
+.onward:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.onward .home-arrow { width: 1rem; height: 1rem; }
+.onward:hover .home-arrow { transform: translate(2px, -2px); }
+.on-seam .onward { color: var(--malachite-light); }
+.onward-row { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+
+/* Light figures, as on the homepage record. */
+.fig { font-family: var(--type-text); font-weight: 300; font-size: clamp(2.75rem, 5.6vw, 5.5rem); line-height: .92; letter-spacing: -.038em; font-variant-numeric: lining-nums tabular-nums; }
+.fig-md { font-family: var(--type-text); font-weight: 300; font-size: clamp(2.125rem, 3.6vw, 3.5rem); line-height: .95; letter-spacing: -.032em; font-variant-numeric: lining-nums tabular-nums; }
+.fig-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem clamp(1.5rem, 3vw, 3rem); margin: 0; }
+.fig-row > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .45rem; min-width: 0; }
+.fig-row dt { font-size: 1rem; line-height: 1.3; color: var(--muted); }
+.fig-row dd { margin: 0; }
+.fig-row a:hover .fig, .fig-row a:hover .fig-md { color: var(--accent); }
+@media (min-width: 48rem) { .fig-row { grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); } }
+
+/* Ledger: label and value on a hairline, the form a record's facts take. */
+.ledger { margin: 0; border-top: 1px solid var(--border-strong); font-family: var(--type-text); }
+.ledger > div { display: grid; gap: .1rem 1.5rem; padding: .7rem 0; border-bottom: 1px solid var(--border); }
+.ledger dt { font-size: .9375rem; font-style: italic; line-height: 1.5; color: var(--muted); }
+.ledger dd { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.5; color: var(--fg); overflow-wrap: anywhere; }
+.ledger .mono, .mono-id { font-family: var(--font-mono, ui-monospace, monospace); font-size: .8125rem; letter-spacing: 0; }
+@media (min-width: 36rem) { .ledger > div { grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr); } }
+.on-seam .ledger { border-top-color: color-mix(in oklab, var(--malachite-light) 45%, var(--seam)); }
+.on-seam .ledger > div { border-bottom-color: color-mix(in oklab, var(--malachite-light) 26%, var(--seam)); }
+.on-seam .ledger dt { color: var(--on-malachite); }
+.on-seam .ledger dd { color: var(--bg); }
+
+/* A record laid on the table: the specimen sheet on Intelligence. */
+.specimen { border: 1px solid var(--border-strong); background: var(--plate); }
+.specimen-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; padding: .8rem clamp(1rem, 2.4vw, 1.75rem); border-bottom: 1px solid var(--border-strong); font-size: .875rem; color: var(--muted); }
+.specimen-body { padding: clamp(1.25rem, 2.6vw, 2rem) clamp(1rem, 2.4vw, 1.75rem); }
+.specimen-title { margin: 0; max-width: 30ch; font-family: var(--type-text); font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 400; line-height: 1.14; letter-spacing: -.016em; text-wrap: balance; }
+.specimen-original { margin: .6rem 0 0; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+.status-rail { list-style: none; margin: 0; padding: 0; }
+.status-rail li { position: relative; padding: 0 0 1.25rem 1.5rem; border-left: 1px solid var(--border-strong); }
+.status-rail li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.status-rail li::before { content: ""; position: absolute; left: -4.5px; top: .5rem; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--accent); background: var(--plate); }
+.status-rail li[data-current]::before { background: var(--accent); }
+.status-rail time { display: block; font-style: italic; color: var(--muted); font-size: .9375rem; }
+.status-rail strong { display: block; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.status-rail span { display: block; font-size: .9375rem; line-height: 1.55; color: var(--muted); }
+.status-rail [lang="zh"] { color: var(--fg); }
+
+/* Rows that pair a question or a name with its answer: engagements, worked questions, studies. */
+.rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border-strong); }
+.rows > * { display: grid; gap: 1.25rem; padding: clamp(1.75rem, 3.4vw, 3rem) 0; border-top: 1px solid var(--border-strong); }
+@media (min-width: 64rem) { .rows > * { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 6vw, 6rem); } }
+.row-title { margin: 0; font-family: var(--type-text); font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 340; line-height: 1.04; letter-spacing: -.024em; }
+.row-question { margin: 0; font-family: var(--type-text); font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); font-style: italic; font-weight: 400; line-height: 1.38; text-wrap: pretty; }
+.row-question + .row-question { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+/* File table: the manifest of a download. */
+.file-table { width: 100%; border-collapse: collapse; font-family: var(--type-text); font-size: .9375rem; }
+.file-table caption { caption-side: bottom; padding-top: .75rem; text-align: left; font-size: .875rem; color: var(--muted); }
+.file-table th { padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--border-strong); font-size: .875rem; font-style: italic; font-weight: 400; text-align: left; color: var(--muted); }
+.file-table td { padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--border); vertical-align: baseline; }
+.file-table td:last-child, .file-table th:last-child { padding-right: 0; }
+.file-table .num { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.file-table .hash { color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 47.99rem) {
+  .file-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .file-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: .65rem 0; border-bottom: 1px solid var(--border); }
+  .file-table td { padding: 0; border: 0; }
+  .file-table .hash { grid-column: 1 / -1; padding-top: .2rem; }
+}
+
+/* Research index: the lead study, then a dated list with its covers. */
+.study-lead { display: grid; gap: clamp(1.75rem, 3.5vw, 3rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.study-lead h2 { margin: .6rem 0 0; max-width: 18ch; font-family: var(--type-text); font-size: clamp(2.125rem, 4.4vw, 4.5rem); font-weight: 320; line-height: 1.01; letter-spacing: -.03em; text-wrap: balance; }
+.study-lead-text { display: grid; gap: 1.25rem; }
+@media (min-width: 64rem) { .study-lead-text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 6vw, 6rem); align-items: end; } }
+.study-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0 .85em; font-family: var(--type-text); font-size: 1rem; color: var(--muted); }
+.study-meta p { margin: 0; }
+.study-meta p + p { font-style: italic; }
+.study-list > * > :first-child { align-self: start; }
+.study-list { border-bottom: 1px solid var(--border); }
+.study-standfirst { margin: 0; max-width: 40rem; font-family: var(--type-text); font-size: 1.0625rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.study-list { list-style: none; margin: 0; padding: 0; }
+.study-list > * { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem) 0; border-top: 1px solid var(--border); }
+.study-list h2 { margin: .45rem 0 .7rem; max-width: 24ch; font-family: var(--type-text); font-size: clamp(1.625rem, 2.6vw, 2.5rem); font-weight: 360; line-height: 1.07; letter-spacing: -.022em; text-wrap: balance; }
+.study-lead h2 a:hover, .study-list h2 a:hover { color: var(--accent); }
+.study-lead h2 a:focus-visible, .study-list h2 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (min-width: 48rem) { .study-list > * { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-items: start; } }
+@media (min-width: 64rem) { .study-list > * { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
+
+/* Article hero: the title block reads from the left edge, like every other head on the site. */
+.article-hero { align-items: flex-start; text-align: left; }
+.article-hero .article-title { max-width: 20ch; font-weight: 320; font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1; letter-spacing: -.03em; text-align: left; }
+.article-hero .standfirst { color: var(--fg); }
+.article-hero .justify-center { justify-content: flex-start; }
+.article-hero > figure, .article-hero > [data-cover-plate] { align-self: stretch; }
+
+/* Page heading on the record, market and reference pages: compact, left, light. */
+.page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding-bottom: clamp(1.25rem, 2.4vw, 2rem); border-bottom: 1px solid var(--border-strong); }
+.page-head .page-title { max-width: 20ch; font-weight: 320; letter-spacing: -.028em; text-wrap: balance; }
+.page-head-lead { margin: 0; max-width: 40rem; font-family: var(--type-text); font-size: 1.0625rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+@media (min-width: 64rem) {
+  .page-head[data-lead] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+  .page-head[data-lead] > nav { grid-column: 1 / -1; }
+  .page-head[data-lead] .page-head-lead { padding-bottom: .35rem; }
+}
+
+/* Closing band. */
+.call-title { margin: .5rem 0 0; max-width: 16ch; font-family: var(--type-text); font-size: clamp(2.125rem, 4.4vw, 4.5rem); font-weight: 300; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+
+/* Footer. */
+/* A record's own head: the same left edge as a page head, with the record's identity and status under the title. */
+.record-head { display: flex; flex-direction: column; align-items: flex-start; }
+.record-head > * { max-width: 100%; }
+.record-head .page-title { font-weight: 320; letter-spacing: -.028em; text-wrap: balance; }
+
+.foot-tagline { margin: 1.25rem 0 0; max-width: 16ch; font-family: var(--type-text); font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 320; line-height: 1.1; letter-spacing: -.02em; color: var(--fg); }
+.foot-label { margin: 0; font-family: var(--type-text); font-size: .9375rem; font-style: italic; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-frame video { transition: none; }
+  .onward:hover .home-arrow { transform: none; }
+}
+@media print {
+  .strip-frame, .strip-foot { display: none; }
+}
+
+.rows .row-question + .ledger, .rows ul + .ledger, .rows ol + .ledger { margin-top: 1.5rem; }

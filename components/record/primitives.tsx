@@ -76,19 +76,19 @@ export function RecordTitleBlock({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="title-block settle">
-      <Breadcrumbs items={breadcrumbs} className="mb-7 [&_ol]:justify-center" />
+    <header className="record-head settle">
+      <Breadcrumbs items={breadcrumbs} className="mb-7" />
       {device}
       <h1 className="page-title max-w-4xl text-foreground">{title}</h1>
       {subtitle}
       {identity ? (
-        <ul className="mt-6 flex flex-wrap items-baseline justify-center gap-x-6 gap-y-1.5 font-display text-[0.9375rem] leading-6 text-muted">
+        <ul className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1.5 font-display text-[0.9375rem] leading-6 text-muted">
           {identity}
         </ul>
       ) : null}
       {status}
-      {children ? <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">{children}</div> : null}
-      <hr className="sheet-rule mt-10 w-full" data-centre="" />
+      {children ? <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">{children}</div> : null}
+      <hr className="sheet-rule mt-10 w-full" />
     </header>
   );
 }
