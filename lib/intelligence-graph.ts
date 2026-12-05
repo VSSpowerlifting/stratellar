@@ -543,7 +543,7 @@ function ownSourceIds(type: GraphNodeType, r: AnyRecord): string[] {
 }
 
 /** Every id-bearing field of a record, with the type it must resolve to. Edge fields are checked again when the edge is added. */
-function referenceFields(type: GraphNodeType, r: AnyRecord): [string, string, GraphNodeType][] {
+export function referenceFields(type: GraphNodeType, r: AnyRecord): [string, string, GraphNodeType][] {
   const out: [string, string, GraphNodeType][] = [];
   const many = (field: string, ids: readonly string[] | undefined, want: GraphNodeType) => {
     for (const id of ids ?? []) out.push([field, id, want]);

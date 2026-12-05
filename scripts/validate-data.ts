@@ -51,6 +51,7 @@ import { MARKET_DATASET_IDS, validateMarketData } from "../lib/markets";
 import type { MarketCoverageFile, MarketDataset, MarketManifest, MarketSeries, ObservationsFile } from "../lib/markets";
 import { formatCapitalControlIssue, parseCapitalControlSeed, validateCapitalControl } from "./validate-capital-control";
 import type { CapitalControlCollection } from "./validate-capital-control";
+import { checkSeedPolicy } from "../lib/distribution-policy";
 
 const seedDir = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "seed");
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(seedDir, `${name}.json`), "utf8")) as T;
@@ -627,6 +628,22 @@ for (const issue of [
 ])
   err(formatCapitalControlIssue(issue));
 for (const issue of capitalControl.warnings) warn(formatCapitalControlIssue(issue));
+
+// --- Distribution policy: every public seed field is classified, fail closed ----
+//
+// lib/distribution-policy.ts classes each seed field. A field with no class, or a seed field
+// classed as anything but "open" (data/seed is in a public repository), fails validation.
+{
+  const seedCollections: Record<string, unknown[]> = {};
+  for (const name of readdirSync(seedDir).filter((f) => f.endsWith(".json")).sort()) {
+    const parsed = JSON.parse(readFileSync(join(seedDir, name), "utf8")) as unknown;
+    const rows = Array.isArray(parsed) ? parsed : Object.values(parsed as Record<string, unknown>).find(Array.isArray);
+    seedCollections[name.replace(/\.json$/, "")] = (rows as unknown[] | undefined) ?? [];
+  }
+  const policy = checkSeedPolicy(seedCollections);
+  for (const i of policy.errors) err(`distribution policy: ${i.collection}.${i.path}: ${i.problem}`);
+  for (const i of policy.warnings) warn(`distribution policy: ${i.collection}.${i.path}: ${i.problem}`);
+}
 
 // --- Leak proof: the build graph must not import candidate data -------------
 //
