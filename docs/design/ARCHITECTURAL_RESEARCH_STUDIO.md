@@ -44,10 +44,9 @@ set, a dash pattern for each, and a single-hue malachite ramp for ordered magnit
 
 ## Type
 
-- **Boska** (`font-editorial`): 500 for large display (`.display-1`); 600 for editorial titles, substantial headings and publication titles (`.display-2`, `.page-title`, `.article-title`).
-- **Switzer** (body, `font-sans` and `font-display`): 400–500 for reading, navigation, tables, captions and supporting text. Use 500–600 for figures, chart labels, small headings and analytical statements (`.display-3`, `.standfirst` and the figure styles).
+- **Newsreader** is the one web family (`font-editorial`, `font-sans` and `font-display` all resolve to it). Light 300–340 for the homepage headline, cover titles and large figures; regular 400 for page and publication titles (`.page-title`, `.article-title`), reading, navigation, tables and captions; medium 450–500 for section headings (`.article-h2`), card titles and labels; italic for dates, kickers and onward links.
 - **JetBrains Mono** (`font-mono`): technical identifiers, code and keyboard hints. Use tabular figures in data displays and sentence case in labels.
-- Use Switzer at compact sizes. The official logo, lockup and footer signature use their existing faces. See the [brand system](../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) for the formal publication exceptions and licensing.
+- The smallest web text is 13 CSS px (`text-xs`). The official logo, lockup and footer signature use their existing faces. See the [brand system](../brand/STRATELLAR_BRAND_SYSTEM.md#4-typography) for the formal publication exceptions and licensing.
 
 
 ## Layout

@@ -9,7 +9,7 @@ const SIZES: Record<MonogramSize, string> = {
 };
 
 /**
- * Actor marker — an ISO-code monogram in Switzer on the plate surface inside a
+ * Actor marker — an ISO-code monogram in the text face on the plate surface inside a
  * hairline frame. Deliberately not a flag image.
  */
 export function ActorMonogram({

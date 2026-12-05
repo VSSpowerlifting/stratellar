@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/home/arrow";
-import { RotatingHeroWord } from "@/components/home/rotating-hero-word";
+import { MarkerBed, type Capability } from "@/components/home/marker-bed";
+import { getDatasetSummary } from "@/lib/data";
 import { formatDateLongUS } from "@/lib/format";
 import { site } from "@/lib/site";
 import { datasetJsonLd, jsonLdScript, websiteJsonLd } from "@/lib/structured-data";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
 };
 
-const services = [
+const services: Capability[] = [
   { name: "Intelligence", href: "/intelligence#licensing", description: "Source-linked data on policy, capital, and industrial development.", action: "Records and licensing" },
   { name: "Research", href: "/research", description: "Independent analysis of markets, policy, and project economics.", action: "Published studies" },
   { name: "Advisory", href: "/advisory", description: "A sourced answer on regulatory exposure, project finance, a competitor, or a supply disruption, scoped to your decision.", action: "Scoped work" },
@@ -50,72 +50,70 @@ const studies = [
 ];
 
 export default function Home() {
+  const [lead, ...others] = studies;
+  const summary = getDatasetSummary();
+  const record = [
+    { label: "Policy actions", href: "/events", count: summary.events },
+    { label: "Financial commitments", href: "/capital", count: summary.financialCommitments },
+    { label: "Industrial projects", href: "/projects", count: summary.projects },
+  ];
+
   return (
-    <div className="seam-home" data-flush-footer>
+    <div className="bed-home" data-flush-footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(datasetJsonLd()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd()) }} />
-      <section className="seam-masthead" aria-labelledby="home-heading">
-        <picture className="seam-image">
-          <source media="(max-width: 640px)" srcSet="/home/seam-portrait.webp" />
-          <Image src="/home/seam-wide.webp" width={1920} height={1080} unoptimized fetchPriority="high" loading="eager" alt="" />
-        </picture>
-        <div>
-          <p className="seam-descriptor">{site.descriptor}</p>
-          <h1 id="home-heading" className="seam-headline" aria-label="Intelligence for the world’s strategic materials.">
-            <span data-title-first><RotatingHeroWord /></span>{" "}
-            <span data-title-join>for the world’s</span>{" "}
-            <span data-title-end>strategic materials.</span>
-          </h1>
+      <MarkerBed capabilities={services} />
+
+      <section className="bed-desk" aria-labelledby="latest-heading">
+        <div className="bed-section-head">
+          <h2 id="latest-heading">Independent research</h2>
+          <Link href="/research" className="bed-more">All research <ArrowUpRight /></Link>
         </div>
-        <div className="seam-frame-foot">
-          <p className="seam-credit"><cite>Throw</cite>, Film 002. Stratellar Studio. Illustrative CGI.</p>
-          <p className="seam-lede">
-            Independent <strong>intelligence</strong>, <strong>research</strong>, and <strong>advisory</strong> across critical minerals and strategic materials supply chains.
-          </p>
-        </div>
-      </section>
-      <nav id="capabilities" aria-label="Stratellar capabilities" className="seam-services">
-        <ul>
-          {services.map(({ name, description, action, href }) => (
-            <li key={name}>
-              <Link href={href} prefetch={false}>
-                <span className="seam-service-title">{name}<ArrowUpRight /></span>
-                <p>{description}</p>
-                <span className="seam-action">{action}</span>
-              </Link>
+        <ul className="bed-studies">
+          {[lead, ...others].map((study) => (
+            <li key={study.href}>
+              <p className="bed-meta"><time dateTime={study.date}>{formatDateLongUS(study.date)}</time><span>{study.category}</span></p>
+              <h3><Link href={study.href}>{study.title}</Link></h3>
             </li>
           ))}
         </ul>
-      </nav>
-      <section className="seam-work" aria-labelledby="latest-heading">
-        <div className="seam-section-head">
-          <h2 id="latest-heading">Selected work</h2>
-          <Link href="/work" className="seam-index-link" aria-label="View all selected work">View all <ArrowUpRight /></Link>
+      </section>
+
+      <section className="bed-record" aria-labelledby="record-heading">
+        <div className="bed-section-head">
+          <h2 id="record-heading">The record</h2>
+          <Link href="/explore" className="bed-more">Explore the records <ArrowUpRight /></Link>
         </div>
-        <div className="seam-work-grid">
-          <article className="seam-commercial">
-            <div className="seam-meta"><span>Commercial data licensing</span></div>
-            <h3>Export-control intelligence for Interzona.ai</h3>
-            <p>In November 2026, Interzona.ai licensed Stratellar’s Controls dataset for use in its research platform.</p>
-            <dl className="seam-delivery">
+        <div className="bed-record-list">
+          {record.map(({ label, href, count }) => (
+            <Link key={href} href={href} prefetch={false}>
+              <span className="bed-count">{count}</span>
+              <span className="bed-count-label">{label}</span>
+            </Link>
+          ))}
+        </div>
+        <p className="bed-note">Source-linked records, revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.</p>
+      </section>
+
+      <section className="bed-work" aria-labelledby="work-heading">
+        <div className="bed-section-head">
+          <h2 id="work-heading">Selected work</h2>
+          <Link href="/work" className="bed-more" aria-label="View all selected work">View all <ArrowUpRight /></Link>
+        </div>
+        <article className="bed-case">
+          <div>
+            <p className="bed-meta"><span>Commercial data licensing</span></p>
+            <h3><Link href="/work/interzona">Export-control intelligence for Interzona.ai</Link></h3>
+            <p className="bed-case-text">In November 2026, Interzona.ai licensed Stratellar’s Controls dataset for use in its research platform.</p>
+          </div>
+          <div>
+            <dl className="bed-delivery">
               <div><dt>Control clauses</dt><dd>53</dd></div>
               <div><dt>Historical status entries</dt><dd>119</dd></div>
             </dl>
-            <p className="seam-cutoff">Coverage of the licensed dataset, as of <time dateTime="2026-11-12">12 November 2026</time>.</p>
-            <Link href="/work/interzona" className="seam-index-link">Read the case study <ArrowUpRight /></Link>
-          </article>
-          <div className="seam-research">
-            <h3>Independent research</h3>
-            <ul>
-              {studies.map((study) => (
-                <li key={study.href}>
-                  <div className="seam-meta"><time dateTime={study.date}>{formatDateLongUS(study.date)}</time><span>{study.category}</span></div>
-                  <h4><Link href={study.href}>{study.title}</Link></h4>
-                </li>
-              ))}
-            </ul>
+            <p className="bed-note">Coverage of the licensed dataset, as of <time dateTime="2026-11-12">12 November 2026</time>.</p>
           </div>
-        </div>
+        </article>
       </section>
     </div>
   );
