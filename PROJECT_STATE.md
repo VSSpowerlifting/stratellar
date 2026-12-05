@@ -1,3 +1,7 @@
+## 2026-12-05 — Institutional product thesis
+
+The founder-approved intelligence product thesis is recorded verbatim in [practice and knowledge management](docs/institution/practice.md#institutional-product-thesis), with development principles and a statement of present capability limits. The institutional library index and `AGENTS.md` route to it. It is a required messaging reference for the website transformation and commercial collateral. This change is documentation only.
+
 ## 2026-12-05 — Marker bed language across the public site
 
 The founder's brief extended the approved homepage to the rest of the site. Firm pages now share one order (page name, light headline, a bed, then the standfirst and the way in), drawn in `app/sheet.css` and `components/firm/firm-cover.tsx`.

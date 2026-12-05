@@ -59,3 +59,5 @@ Preserve the existing schema, source rights, reviewer authority and publication 
 ## Institutional knowledge
 
 Use the [Stratellar institutional library](docs/institution/README.md), approved for internal pilot use, for task-specific routing across research, financial modeling, editorial work, visuals, imagery, advisory, commercial materials and review. Open the relevant route on demand. Existing data, brand, publication and human-approval rules govern their respective work.
+
+Before intelligence product, data architecture, API or distribution, website-transformation or commercial-collateral work, read the founder-approved [institutional product thesis](docs/institution/practice.md#institutional-product-thesis). It is a required messaging reference. It states strategic direction; verify present capability before making any claim.
