@@ -154,7 +154,7 @@
 .article-hero > figure, .article-hero > [data-cover-plate] { align-self: stretch; }
 
 /* Page heading on the record, market and reference pages: compact, left, light. */
-.page-head { display: grid; gap: .9rem; padding-bottom: clamp(1.25rem, 2.4vw, 2rem); border-bottom: 1px solid var(--border-strong); }
+.page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding-bottom: clamp(1.25rem, 2.4vw, 2rem); border-bottom: 1px solid var(--border-strong); }
 .page-head .page-title { max-width: 20ch; font-weight: 320; letter-spacing: -.028em; text-wrap: balance; }
 .page-head-lead { margin: 0; max-width: 40rem; font-family: var(--type-text); font-size: 1.0625rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
 @media (min-width: 64rem) {
