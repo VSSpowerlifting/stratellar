@@ -10,6 +10,7 @@ Stratellar studies how policy and capital change what industrial projects can de
 | --- | --- |
 | Research or analysis | [Methods](methods.md), then the [project brief and workplan](templates.md#research-brief-and-workplan). For tracker records, begin with [repository source rules](../../CLAUDE.md#source-rules) and the [operating playbook](../operating-playbook.md). |
 | Financial model | [Existing model standard](../research/SMPT_APPLIED_STRATEGY_STANDARD.md#4-excel-model-standard), [capital and project method](methods.md#2-capital-to-execution), and the [strategy skills map](../research/strategy-skills/README.md). |
+| Product, data, API or commercial messaging | [Institutional product thesis](practice.md#institutional-product-thesis): founder-approved direction, development principles and present limits. |
 | Advisory or commercial material | [Advisory and client delivery](advisory.md) and the [proposal template](templates.md#advisory-proposal-and-scope-of-work). Use current repository instructions for public wording and distribution. |
 | Editorial or publication work | [Publication and review workflow](publication-and-review.md) and the mandatory [house style](../research/SMPT_RESEARCH_PUBLICATION_HOUSE_STYLE.md). |
 | Visualization or presentation | [Visual communication](publication-and-review.md#visual-communication) and the [existing presentation system](../design/presentations/README.md). |

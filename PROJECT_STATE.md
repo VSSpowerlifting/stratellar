@@ -1,3 +1,7 @@
+## 2026-12-05 — Institutional product thesis
+
+The founder-approved intelligence product thesis is recorded verbatim in [practice and knowledge management](docs/institution/practice.md#institutional-product-thesis), with development principles and a statement of present capability limits. The institutional library index and `AGENTS.md` route to it. It is a required messaging reference for the website transformation and commercial collateral. This change is documentation only.
+
 ## 2026-12-05 — API integration readiness (manifest 1.1.0)
 
 Additive changes to the public JSON API so a downstream system can sync and read legal status without scraping CSV. No seed record changed; no endpoint, field or key order was removed or repurposed.
