@@ -13,12 +13,15 @@
  * fields are added, never repurposed). It is distinct from `corpus.version`,
  * which names the curated corpus release.
  */
-import { datasetCounts, datasetIdentity, type DatasetCollectionKey } from "./dataset-metadata";
+import { datasetCounts, datasetIdentity, datasetLicense, type DatasetCollectionKey } from "./dataset-metadata";
 import { site } from "./site";
 
-export const MANIFEST_VERSION = "1.0.0";
+export const MANIFEST_VERSION = "1.1.0";
 export const MANIFEST_PATH = "/api/v1/dataset-manifest";
 export const INTEGRATION_GUIDE_PATH = "/data/guide";
+/** Paths of the 1.1.0 endpoints. Literal here so the manifest imports no derived-data module. */
+export const RECORD_INDEX_URL = "/api/v1/record-index";
+export const CONTROL_STATUS_URL = "/api/v1/control-status";
 
 type Csv = { url: string; filename: string };
 
@@ -147,7 +150,7 @@ const outOfCorpusFields = [
   { field: "controlMeasures.modifiesExternalInstruments[]", meaning: "Instruments modified by a clause that the corpus does not track, as the source names them." },
   { field: "controlMeasures.legalBasisAsStated", meaning: "Legal basis in the source's words, including untracked instruments." },
   { field: "controlMeasures.targetEntities[]", meaning: "Named entities as the source states them; not joined to organizations." },
-  { field: "*.untrackedMaterialsAsStated[]", meaning: "Materials the source names that are outside the tracked material set." },
+  { field: "*.untrackedMaterialsAsStated[]", meaning: "Materials the source names that are not coded in the record's materialIds, as the source words them. Most are outside the tracked material set, but some entries name a material that is also tracked (for example copper or boron) and are pending review; a filter on materialIds alone does not return those records. Not a join." },
   { field: "*.locations[].countryCode", meaning: "ISO 3166 country code of a stated location; not a join to jurisdictions." },
   { field: "organizations.countryCode", meaning: "ISO 3166 country code of an organization; not a join to jurisdictions." },
   { field: "sources.url", meaning: "Link to the original publication outside this site." },
@@ -173,7 +176,7 @@ export function buildDatasetManifest() {
       revisedOn: site.revisedOn,
       meanings: {
         releasedOn: "Date of the latest source-reviewed curated corpus release (dataset.json generatedAt). It does not claim every historical record was rechecked on that date.",
-        legalStatusAsOf: "Cutoff for control status: control-measures CSV currentStatus and scheduledStatus fields, and the capital-control summary's controls block, are evaluated on this date. It is not a claim that every instrument was freshly rechecked.",
+        legalStatusAsOf: "Cutoff for control status: /api/v1/control-status, the statusOn block of /api/v1/control-measures/{id}, the control-measures CSV currentStatus and scheduledStatus fields, and the capital-control summary's controls block are evaluated on this date. It is not a claim that every instrument was freshly rechecked.",
         revisedOn: "Date of the last curated research or legal revision of the site.",
         "events.date": "The event's recorded operative or announcement date.",
         "events.lifecycle.officialPublicationDate": "Date the issuing body published the instrument; null when not coded.",
@@ -226,7 +229,7 @@ export function buildDatasetManifest() {
         key: "controlStatusHistory",
         csv: { url: "/api/export/control-status-history.csv", filename: "stratellar-control-status-history.csv" },
         joinsTo: "controlMeasures",
-        isCurrent: "Marks the last recorded entry, which can be a scheduled change. For legal status on legalStatusAsOf use the control-measures CSV statusAsOf, currentStatus, currentStatusDate and currentStatusUntil, and its separate scheduledStatus, scheduledStatusFrom and scheduledStatusUntil.",
+        isCurrent: "Marks the last recorded entry, which can be a scheduled change. For legal status on legalStatusAsOf use /api/v1/control-status (JSON), or the control-measures CSV statusAsOf, currentStatus, currentStatusDate and currentStatusUntil, and its separate scheduledStatus, scheduledStatusFrom and scheduledStatusUntil.",
       },
     ],
     summaries: [
@@ -239,9 +242,11 @@ export function buildDatasetManifest() {
     outOfCorpusFields,
     controlStatus: {
       asOfDate: site.legalStatusAsOf,
+      json: CONTROL_STATUS_URL,
+      recordField: "statusOn in /api/v1/control-measures/{id}",
       inEffect: "The last dated status entry on or before the as-of date. An undated entry can follow an eligible dated entry in the recorded sequence. Its effective date remains unknown.",
       scheduled: "The first status entry dated after the as-of date. It is not in effect yet.",
-      notYetEffective: "When no entry is in effect on the as-of date, the control-measures CSV currentStatus columns show the first recorded entry and the scheduled columns show the first future entry, so both can describe the same entry. Compare currentStatusDate with statusAsOf.",
+      notYetEffective: "When no entry is in effect on the as-of date, the JSON inEffect is null. The control-measures CSV currentStatus columns instead show the first recorded entry and the scheduled columns show the first future entry, so both can describe the same entry. Compare currentStatusDate with statusAsOf.",
       statedEnd: "until is inclusive: a status whose until equals the as-of date is still in effect. A passed end with no later entry means the corpus records no operative status after it; it does not infer renewal or expiry.",
     },
     financialCounting: {
@@ -261,6 +266,47 @@ export function buildDatasetManifest() {
       { key: "controlsSnapshot", note: "The issued Controls research ZIP at /api/export/controls-snapshot.zip has its own pinned manifest, legal-status cutoff and checksums." },
       { key: "watchlist", note: "Monitored sources at /api/v1/watchlist are a work register, not corpus records, and are not counted." },
     ],
+    // Added in 1.1.0. Keys above are unchanged.
+    license: datasetLicense(),
+    changeDetection: {
+      recordIndex: RECORD_INDEX_URL,
+      rule: "Compare the per-record sha256 values with the ones stored at your last sync: fetch changed and new ids from the list endpoints, and treat ids that disappear as withdrawn from public output. Compare collection digests or the corpusDigest first to skip unchanged collections.",
+      releaseLabels: "corpus.version, dates.releasedOn and dataset.json generatedAt are editorial release labels. They can stay fixed while records are revised, so they are not change signals.",
+      detailEnvelopes: "Per-record endpoints bundle linked records and derived fields; a detail response can change when a linked record changes. Watch the linked records' digests or the response ETag.",
+      derivedViews: "Record digests do not cover views evaluated on a date. /api/v1/control-status and the statusOn block of control-measure detail responses follow dates.legalStatusAsOf; the capital-control and capital-intelligence summaries follow dates.legalStatusAsOf and dates.releasedOn. Refetch them when either date changes, even if corpusDigest is unchanged, or revalidate them with ETag.",
+    },
+    http: {
+      methods: "GET and HEAD. Every endpoint is a static build artifact; there are no query parameters, filters or pagination, and query strings are ignored.",
+      cors: "Every /api/* response, including 404s, carries Access-Control-Allow-Origin: *, and ETag is exposed to scripts. No credentials are involved. A plain GET needs no preflight; browsers revalidate cached responses with If-None-Match on their own.",
+      caching: "Successful responses from the production host carry an ETag. Send If-None-Match to receive 304 Not Modified when nothing changed. JSON list, record and summary endpoints send Cache-Control: public, max-age=3600.",
+      errors: [
+        "A per-record endpoint with an unknown id returns 404 with a JSON body { error: \"not found\", id }.",
+        "A citation endpoint with an unknown id returns 404 with the plain-text body \"not found\".",
+        "A path that names no endpoint returns the site's 404 page as HTML; check the status before parsing.",
+      ],
+    },
+    citations: {
+      note: "Citation exports for policy events: the whole corpus, or one event by id (an event id from /api/v1/events). They cite the record and its primary document separately.",
+      formats: [
+        { format: "CSL-JSON", all: "/api/cite/csl", record: "/api/cite/csl/{id}" },
+        { format: "BibTeX", all: "/api/cite/bibtex", record: "/api/cite/bibtex/{id}" },
+        { format: "RIS", all: "/api/cite/ris", record: "/api/cite/ris/{id}" },
+      ],
+    },
+    fieldNotes: [
+      { field: "controlMeasures.targetScopes[]", meaning: "How a clause defines whom it applies to. all_jurisdictions means it applies whatever the destination or origin, and its targetJurisdictions is empty. To find clauses that reach a jurisdiction, include clauses whose targetScopes has all_jurisdictions as well as those whose targetJurisdictions lists the code. An empty targetScopes means the source does not define its targets." },
+      { field: "controlMeasures.statusHistory[].until", meaning: "Optional. Absent or null where the source states no end; treat both as no stated end." },
+      { field: "financialCommitments.lifecycleReview", meaning: "Optional. Absent means the row has not yet been reviewed under the lifecycle-refresh system; it does not mean the status is stale or current." },
+      { field: "financialCommitments.associatedProjectIds[]", meaning: "Optional. Present only where one unsplit amount explicitly supports two or more projects; absent means not applicable. Non-allocative." },
+      { field: "financialCommitments.financialAmountHistory[]", meaning: "Optional. Audited versions of the same facility's amount; absent means the history is unreviewed, not that the amount never changed. The last version matches amount." },
+      { field: "financialCommitments.amount.basisLabel, amount.basisNote", meaning: "Optional. Set only where a source or review states what the figure is (for example an announced amount); absent means no basis is claimed, not that the amount is confirmed as executed or paid." },
+      { field: "*.note", meaning: "Optional free-text notes may be absent or null; treat both the same." },
+    ],
+    stability: {
+      policy: "/api/v1 is a stable contract: fields and endpoints are added, never repurposed. No removal or deprecation process has been defined; any breaking change would be announced in this manifest with a new major manifestVersion.",
+      versioning: "manifestVersion follows semantic versioning for this document and the endpoints it describes: a minor version adds fields or endpoints; a major version would mark a breaking change.",
+      consumers: "Ignore keys you do not recognize; new keys are appended to records, envelopes and exports.",
+    },
   };
 }
 

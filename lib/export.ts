@@ -3,7 +3,7 @@
  * so the route handlers can be prerendered with `dynamic = "force-static"`.
  */
 import { site } from "./site";
-import { datasetCounts, datasetIdentity } from "./dataset-metadata";
+import { datasetCounts, datasetIdentity, datasetLicense } from "./dataset-metadata";
 import {
   getAllControlMeasures,
   getAllEvents,
@@ -74,6 +74,8 @@ export function buildDataset() {
     // Public signed claims only; never include private M3 adjudications or review queues.
     projectMilestones: getAllProjectMilestones(),
     capitalIntelligenceSummary: buildCapitalIntelligenceSummary(),
+    // Appended last so the published key order is unchanged (manifest 1.1.0).
+    license: datasetLicense(),
   };
 }
 
