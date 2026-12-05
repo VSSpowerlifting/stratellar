@@ -4,6 +4,7 @@
  * stable contract — add fields, never repurpose them.
  */
 import { evidenceSourceIds } from "@/lib/capital-control";
+import { controlStatusOn } from "@/lib/control-status";
 import { getAllControlMeasures, getControlMeasureById, getEventById, getSourcesByIds } from "@/lib/data";
 
 export const dynamic = "force-static";
@@ -28,5 +29,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     event: { id: event.id, date: event.date, jurisdiction: event.jurisdiction, titleEn: event.titleEn, documentNumber: event.documentNumber ?? null },
     modifiedBy: getAllControlMeasures().filter((m) => m.modifiesMeasureIds.includes(id)).map((m) => m.id),
     sources: getSourcesByIds(evidenceSourceIds(measure)),
+    // Added in manifest 1.1.0: status on legalStatusAsOf; inEffect is null when no entry is in effect.
+    statusOn: controlStatusOn(measure),
   });
 }

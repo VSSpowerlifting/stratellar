@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container, PageHeading } from "@/components/ui/container";
 import { formatDate } from "@/lib/format";
 import { formatMoney, groupDecimal, type CommitmentTotals } from "@/lib/capital-control";
-import { MANIFEST_PATH } from "@/lib/dataset-manifest";
+import { CONTROL_STATUS_URL, MANIFEST_PATH, RECORD_INDEX_URL } from "@/lib/dataset-manifest";
 import { financingExample, sourceDateGaps, walkthrough } from "@/lib/integration-guide";
 import { site } from "@/lib/site";
 
@@ -84,6 +84,13 @@ export default function IntegrationGuidePage() {
             <C>/api/v1/actors</C> and exported as <C>jurisdictions</C>. Fields such as{" "}
             <C>modifiesExternalInstruments</C>, <C>legalBasisAsStated</C> and <C>untrackedMaterialsAsStated</C> name
             things outside the corpus on purpose and are listed under <C>outOfCorpusFields</C>.
+          </p>
+          <p>
+            A clause can reach a jurisdiction without naming it. When <C>targetScopes</C> includes{" "}
+            <C>all_jurisdictions</C>, the clause applies whatever the destination and its <C>targetJurisdictions</C> list
+            is empty, so a search for clauses that reach the United States has to include those clauses as well as the
+            ones that list <C>US</C>. The manifest&apos;s <C>fieldNotes</C> record this and the optional fields that are
+            absent rather than empty.
           </p>
         </section>
 
@@ -224,7 +231,15 @@ export default function IntegrationGuidePage() {
             ) : null}
           </p>
           <p>
-            When a clause has no entry in effect on the cutoff, for example one announced with a later start date,{" "}
+            The same reading is published as JSON.{" "}
+            <a href={CONTROL_STATUS_URL} className="link-quiet"><C>{CONTROL_STATUS_URL}</C></a> lists every clause with
+            the entry in effect on the cutoff (<C>inEffect</C>), the next scheduled entry (<C>scheduled</C>) and whether a
+            stated end has passed (<C>endPassed</C>), each entry copied from the clause&apos;s status history with its
+            source. Each <C>/api/v1/control-measures/{"{id}"}</C> response carries the same block as <C>statusOn</C>.
+          </p>
+          <p>
+            When a clause has no entry in effect on the cutoff, for example one announced with a later start date, the
+            JSON gives <C>inEffect</C> as <C>null</C>. In the CSV,{" "}
             <C>currentStatus</C> shows its first recorded entry and the scheduled columns show the first future entry,
             so both can describe the same entry. Compare <C>currentStatusDate</C> with <C>statusAsOf</C> before reading
             it as in effect.
@@ -260,6 +275,28 @@ export default function IntegrationGuidePage() {
               <Link href="/methodology#limitations" className="link-quiet">limitations</Link>.
             </li>
           </ul>
+        </section>
+
+        <section aria-labelledby="sync" className="space-y-3">
+          <h2 id="sync" className={h2}>Keeping a copy current</h2>
+          <p>
+            The release version and date are editorial labels and can stay the same while individual records are
+            revised, so they cannot tell a downstream copy what changed.{" "}
+            <a href={RECORD_INDEX_URL} className="link-quiet"><C>{RECORD_INDEX_URL}</C></a> can. It gives a SHA-256 digest
+            for every record exactly as its list endpoint serves it, one digest per collection and one for the corpus.
+            Store the index after each sync; next time, compare the corpus digest, then the collection digests, and
+            fetch only the records whose digests changed or are new. An id that no longer appears is no longer served.
+          </p>
+          <p>
+            The digests cover records, not views evaluated on a date. Control status on the cutoff, the{" "}
+            <C>statusOn</C> block and the capital summaries can change while every digest stays the same, so refetch
+            them when the index&apos;s <C>legalStatusAsOf</C> or <C>releasedOn</C> changes.
+          </p>
+          <p>
+            Per-record responses bundle linked records, so one can change when a record it links to changes. Successful API
+            responses carry an <C>ETag</C>; sending it back in <C>If-None-Match</C> returns <C>304 Not Modified</C> when
+            nothing changed. All <C>/api</C> responses, including 404s, can be read from any origin.
+          </p>
         </section>
 
         <section aria-labelledby="financing" className="space-y-3">
