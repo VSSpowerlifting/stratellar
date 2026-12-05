@@ -45,3 +45,24 @@ export function datasetCounts() {
 }
 
 export type DatasetCollectionKey = keyof ReturnType<typeof datasetCounts>;
+
+/**
+ * The public-data licence statement, mirrored from the Terms of use on /data
+ * (app/data/page.tsx). It restates that page; it sets no new terms. Keep the
+ * two in step: change the page first, then this block.
+ */
+export function datasetLicense() {
+  return {
+    name: "CC BY 4.0",
+    url: "https://creativecommons.org/licenses/by/4.0/",
+    statement:
+      "The public data is free to use under CC BY 4.0 with attribution, including commercially, and is provided as-is.",
+    quotations:
+      "Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+    commercialLicense: "A commercial license is a separate written agreement, described at /intelligence#licensing.",
+    termsUrl: "/data",
+    excludes: [
+      "The market-data layer (/markets and /api/export/markets.csv) is not covered by this statement; each release carries its publisher's own terms in its manifest.",
+    ],
+  };
+}

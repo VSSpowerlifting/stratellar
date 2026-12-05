@@ -193,13 +193,16 @@ test("dataset.json keeps its download name, headers and key order", async () => 
     "name", "version", "generatedAt", "scopeFrom", "notice", "counts", "events", "framing", "materials", "jurisdictions", "sources",
     "financialCommitments", "controlMeasures", "capitalControlSummary", "organizations", "projects", "programmes",
     "projectDesignations", "projectMilestones", "capitalIntelligenceSummary",
+    // Manifest 1.1.0 appended license after every 1.0.0 key; the earlier order is unchanged.
+    "license",
   ]);
 });
 
 const RECORD_KEYS: Record<string, string[]> = {
   events: ["event", "framing", "sources"],
   financialCommitments: ["commitment", "event", "parents", "children", "sources"],
-  controlMeasures: ["measure", "event", "modifiedBy", "sources"],
+  // statusOn appended in manifest 1.1.0.
+  controlMeasures: ["measure", "event", "modifiedBy", "sources", "statusOn"],
   organizations: ["organization", "rolledUpOrganizationIds", "providedRowIds", "receivedRowIds", "sponsoredProjectIds", "administeredProgrammeIds", "heldDesignationIds", "children", "sources"],
   projects: ["project", "governments", "providerOrgIds", "layers", "associatedRowIds", "designationIds", "latestImplementation", "reviewedProjectMilestones", "reviewedMilestoneSources", "reviewedMilestoneEvidenceBasis", "sources"],
   programmes: ["programme", "parentProgrammeId", "childProgrammeIds", "envelopesListedNotSummed", "recordedAwardTotals", "recordedAwardIds", "otherLayers", "designationIds", "sources"],
