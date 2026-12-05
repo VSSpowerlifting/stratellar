@@ -243,8 +243,8 @@ The slice was written with `npm run graph:intel -- --slice org-mp-materials --ou
 
 ```json
 {
-  "sliceDigest": "6cd0e08b49d13b0a9f6c3f97d9620c3ae8e7213aee720589a5a8559623362f28",
-  "answersDigest": "21652cc26beef5284de357b375292a1ef8e7985a892a02768bcc7cc4f7556868",
+  "sliceDigest": "66dbfe2224b76af493abc2663cf2a42cbe24bee92a42550a02631283dec6b3ea",
+  "answersDigest": "2c4f3e75372dee73d0ce2d665f28249dea3ae5b31db434aea86eb3292424c268",
   "counts": {
     "nodes": 37,
     "edges": 67
@@ -314,8 +314,12 @@ The slice was written with `npm run graph:intel -- --slice org-mp-materials --ou
       "financial_commitment:fin-us-dod-mp-2025-bank-financing",
       "financial_commitment:fin-us-dod-mp-2025-magnet-offtake"
     ],
-    "eventsNotVerified": [
-      "event:evt-us-dod-mp-2025"
+    "eventsNotVerified": [],
+    "eventsWithoutRecordedVerificationDate": [
+      {
+        "event": "event:evt-us-dod-mp-2025",
+        "note": "Verified, but the record gives no verification date."
+      }
     ],
     "framingSourceConfidence": [
       {
@@ -324,7 +328,8 @@ The slice was written with `npm run graph:intel -- --slice org-mp-materials --ou
         "confidence": "secondary"
       }
     ],
-    "latestCitedSourceDate": "2026-09-23"
+    "latestCitedSourceDate": "2026-09-23",
+    "latestOwnRecordSourceDate": "2026-08-07"
   }
 }
 ```

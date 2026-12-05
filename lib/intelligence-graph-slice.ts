@@ -402,6 +402,15 @@ function sliceGaps(x: {
   ]).filter((o) => !x.family.has(o));
   const cited = uniqSorted(x.edges.flatMap((e) => e.citations.map((c) => c.sourceId)));
   const latest = cited.map((id) => sources.get(id)!).map((s) => s.datePublished ?? s.dateAccessed).sort(lex).pop() ?? null;
+  const ownCited = uniqSorted([
+    ...[...x.family].flatMap((o) => (x.orgs.get(o)?.evidence ?? []).map((e) => e.sourceId)),
+    ...x.rows.flatMap((c) => [
+      ...c.evidence, ...c.financialStatusHistory, ...c.implementationStatusHistory, ...c.terms, ...c.outcomes, ...c.relationships,
+      ...(c.financialAmountHistory ?? []),
+    ].map((e) => e.sourceId)),
+    ...x.projects.flatMap((p) => p.evidence.map((e) => e.sourceId)),
+  ]);
+  const ownLatest = ownCited.map((id) => sources.get(id)!).map((s) => s.datePublished ?? s.dateAccessed).sort(lex).pop() ?? null;
   return {
     organizationsWithoutRecordedParent: uniqSorted(outside.filter((o) => !x.orgs.get(o)?.parents.length)).map((o) => ({
       organization: nodeKey("organization", o),
@@ -421,8 +430,14 @@ function sliceGaps(x: {
       .filter((c) => c.valueRole === "funding_option" && !c.financialStatusHistory.some((e) => OPTION_OUTCOMES.includes(e.status)))
       .map((c) => nodeKey("financial_commitment", c.id)),
     legacyImplementationStatusRows: x.rows.filter((c) => c.implementationStatusHistory.length > 0).map((c) => nodeKey("financial_commitment", c.id)).sort(lex),
-    eventsNotVerified: x.input.events.filter((e) => x.eventIds.includes(e.id) && !e.lifecycle.verifiedAt).map((e) => nodeKey("event", e.id)),
+    eventsNotVerified: x.input.events.filter((e) => x.eventIds.includes(e.id) && e.verificationStatus !== "verified").map((e) => nodeKey("event", e.id)),
+    eventsWithoutRecordedVerificationDate: x.input.events
+      .filter((e) => x.eventIds.includes(e.id) && e.verificationStatus === "verified" && !e.lifecycle.verifiedAt)
+      .map((e) => ({ event: nodeKey("event", e.id), note: "Verified, but the record gives no verification date." })),
     framingSourceConfidence: x.framing.map((f) => ({ framing: nodeKey("framing_claim", f.id), sourceId: f.sourceId, confidence: sources.get(f.sourceId)?.confidence ?? null })),
+    /** Latest source date cited anywhere in the slice, including control clauses and material context. */
     latestCitedSourceDate: latest,
+    /** Latest source date cited by the organization family's own records: the organizations, their financing rows and their projects. */
+    latestOwnRecordSourceDate: ownLatest,
   };
 }

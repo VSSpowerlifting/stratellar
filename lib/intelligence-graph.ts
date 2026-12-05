@@ -708,6 +708,30 @@ export function buildIntelligenceGraph(input: GraphInputs, options: BuildOptions
     }
   }
 
+  // 1c. Lifecycle identity. A supersession names a newer event, agrees with the superseded
+  // status and never loops; no two organizations share a name or alias, so a lookup by name
+  // cannot resolve to two records.
+  const eventsById = new Map(input.events.map((e) => [e.id, e]));
+  for (const e of input.events) {
+    if ((e.policyStatus === "superseded") !== Boolean(e.supersededByEventId))
+      fail(`event:${e.id}: policyStatus ${e.policyStatus} disagrees with supersededByEventId ${e.supersededByEventId ?? "null"}`);
+    const successor = e.supersededByEventId ? eventsById.get(e.supersededByEventId) : undefined;
+    if (successor && successor.date < e.date) fail(`event:${e.id}: superseded by an older event ${successor.id}`);
+    const seen = new Set<string>();
+    for (let at: string | null | undefined = e.id; at; at = eventsById.get(at)?.supersededByEventId) {
+      if (seen.has(at)) fail(`event:${e.id}: supersession cycle through ${at}`);
+      seen.add(at);
+    }
+  }
+  const nameOwner = new Map<string, string>();
+  for (const o of input.organizations) {
+    for (const n of new Set([o.name, ...o.aliases].map((x) => x.trim().toLowerCase()).filter(Boolean))) {
+      const owner = nameOwner.get(n);
+      if (owner && owner !== o.id) fail(`organization name or alias "${n}" names both ${owner} and ${o.id}`);
+      nameOwner.set(n, o.id);
+    }
+  }
+
   // 2. Nodes.
   const nodes = new Map<string, AsOfNode>();
   for (const [key, { type, record }] of records) {

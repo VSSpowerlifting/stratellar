@@ -11,7 +11,11 @@ The intelligence graph is a typed view of the published corpus. Records become n
 | [`consumer.mjs`](consumer.mjs) | A dependency-free downstream consumer of a slice. |
 | `tests/intelligence-graph.test.ts` | Integrity, F5 parity, the ten negative cases, lifecycle and the consumer. |
 | [`example-output.md`](example-output.md) | A captured run. |
-| [`roadmap.md`](roadmap.md) | The API position, the next engineering objective and a classified backlog. |
+| [`research.md`](research.md) | Precedents (PROV, GLEIF, Wikidata, BODS and others) and what Stratellar adopts, adapts or rejects. |
+| [`inventory.md`](inventory.md) | Every relationship family, its class and evidence granularity, and the facility, capacity, stage and ownership decisions. |
+| [`lifecycle.md`](lifecycle.md) | Identity, aliases, supersession, withdrawal and correction, releases and the six dates. |
+| [`worked-example.md`](worked-example.md) | An illustrative MP Materials question answered from the slice, with its gaps. |
+| [`roadmap.md`](roadmap.md) | The API position, static-site capabilities, defensibility and the licence boundary, phases and a classified backlog. |
 | [`explorer-contract.md`](explorer-contract.md) | The data contract and handoff for a future Intelligence Explorer. No UI is built. |
 
 ```bash
@@ -92,6 +96,8 @@ The nine F5-0 kinds in `lib/evidence-pathway-contract.ts` are a subset of this r
 - a relationship type is unknown, or a financial or organization relationship verb is unsupported;
 - one row both allocates to and associates with the same project;
 - a milestone has no reviewer, or its occurred and target dates are conflated;
+- an event's supersession disagrees with its `policyStatus`, names an older event or loops;
+- two organizations share a name or alias (compared case-insensitively);
 - an as-of date is malformed.
 
 ## Time: two clocks
@@ -111,7 +117,8 @@ Take MP Materials' bank financing on 2025-09-01. The record dates its lapse 26 A
 
 - Ids are permanent and never reused. The type is part of identity.
 - `diffGraphs(prev, next)` reports added, removed and changed nodes by key and digest, and edges by id and fingerprint. A removed edge whose endpoint also disappeared is flagged `endpointRemoved`. `derivedChangedNodes` lists nodes whose record is unchanged but whose derived fields (first-evidenced date, as-of status readings) differ, for example between two as-of views.
-- The graph does not say *why* something changed. A removed key may be a withdrawal or a correction. A changed digest may be a correction or a real-world development. Phase I publishes no tombstones or redirects (`identity.redirects` is empty), and [`roadmap.md`](roadmap.md) lists the policy this needs.
+- The builder fails if an event's supersession disagrees with its status, points to an older event or loops, or if two organizations share a name or alias.
+- The graph does not say *why* something changed. A removed key may be a withdrawal or a correction. A changed digest may be a correction or a real-world development. Phase I publishes no tombstones or redirects (`identity.redirects` is empty), and [`lifecycle.md`](lifecycle.md) sets out the policy this needs.
 
 ## The organization slice
 

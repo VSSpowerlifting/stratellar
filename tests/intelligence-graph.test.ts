@@ -288,6 +288,42 @@ test("governance: supersession has no cycles and framing actors match their even
   for (const f of input.framing) assert.equal(f.actor, jurisdictionOf.get(f.eventId), f.id);
 });
 
+test("lifecycle: supersession must agree with status, point forward and never loop", () => {
+  const a = corpus();
+  const old = a.events.find((e) => e.supersededByEventId)!;
+  old.policyStatus = "active";
+  throwsIntegrity(() => build(a), /disagrees with supersededByEventId/);
+  const b = corpus();
+  const later = b.events.find((e) => e.supersededByEventId)!;
+  const successor = b.events.find((e) => e.id === later.supersededByEventId)!;
+  successor.date = "2000-01-01";
+  throwsIntegrity(() => build(b), /superseded by an older event/);
+  const c = corpus();
+  const first = c.events.find((e) => e.supersededByEventId)!;
+  const second = c.events.find((e) => e.id === first.supersededByEventId)!;
+  second.supersededByEventId = first.id;
+  second.policyStatus = "superseded";
+  second.date = first.date;
+  throwsIntegrity(() => build(c), /supersession cycle/);
+});
+
+test("lifecycle: no two organizations share a name or alias", () => {
+  const a = corpus();
+  const [x, y] = a.organizations;
+  y.aliases = [...y.aliases, ` ${x.name.toUpperCase()} `];
+  throwsIntegrity(() => build(a), /names both/);
+});
+
+test("slice: verification is read from verificationStatus, and a missing date is reported apart", () => {
+  assert.deepEqual(mpSlice.gaps.eventsNotVerified, []);
+  assert.deepEqual(mpSlice.gaps.eventsWithoutRecordedVerificationDate.map((g) => g.event), ["event:evt-us-dod-mp-2025"]);
+  assert.ok(mpSlice.gaps.latestOwnRecordSourceDate! <= mpSlice.gaps.latestCitedSourceDate!);
+  const a = corpus();
+  a.events.find((e) => e.id === "evt-us-dod-mp-2025")!.verificationStatus = "provisional";
+  const s = buildOrganizationSlice(build(a), a, MP, { capitalAsOf: published.corpus!.releasedOn, legalAsOf: published.corpus!.legalStatusAsOf });
+  assert.deepEqual(s.gaps.eventsNotVerified, ["event:evt-us-dod-mp-2025"]);
+});
+
 test("slice: MP Materials slice is complete, cited and deterministic", () => {
   const again = buildOrganizationSlice(buildPublishedIntelligenceGraph(), loadPublishedGraphInputs(), MP);
   assert.equal(again.sliceDigest, mpSlice.sliceDigest);
