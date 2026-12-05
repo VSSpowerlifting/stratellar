@@ -28,13 +28,25 @@ const engagements = [
     situation:
       "A licensing rule, export control, or suspension has changed, and you need to know which of your materials, suppliers, and shipments it reaches before the next purchase order or contract renewal.",
     questions: [
-      "We buy magnets containing dysprosium and terbium from two suppliers in China. Which of the April 2025 rare-earth licensing requirements apply to our grades while the six October 2025 announcements are suspended through January 10, 2027?",
-      "Our tungsten carbide powder ships from China to a plant in Germany. Which control clauses name it, what does each require of the exporter, and what status does each carry today?",
+      {
+        context: "We buy magnets containing dysprosium and terbium from two suppliers in China.",
+        ask: "Which April 2025 rare-earth licensing requirements apply to our grades while the six October 2025 announcements are suspended through January 10, 2027?",
+      },
+      {
+        context: "Our tungsten carbide powder ships from China to a plant in Germany.",
+        ask: "Which control clauses name it, what does each require of the exporter, and what status does each carry today?",
+      },
     ],
-    approach:
-      "Read the operative text in the original language, clause by clause. Map each clause to the materials, items, and destinations it names. Date every status. List the points your counsel needs to confirm.",
-    deliverable:
-      "Regulatory exposure brief: a clause-level table, a dated status timeline, and a list of open legal questions for counsel.",
+    approach: [
+      "Read the operative text in the original language, clause by clause.",
+      "Map each clause to the materials, items, and destinations it names.",
+      "Date every status.",
+      "List the points your counsel needs to confirm.",
+    ],
+    deliverable: {
+      name: "Regulatory exposure brief",
+      contents: "A clause-level table, a dated status timeline, and a list of open legal questions for counsel.",
+    },
   },
   {
     id: "capital",
@@ -43,13 +55,24 @@ const engagements = [
     situation:
       "A project needs government money, or a competitor has just received it. An announced figure can include amounts that are not yet committed, drawable, or repayable on the terms the headline suggests.",
     questions: [
-      "We are developing a tungsten processing plant in the United Kingdom. Which public instruments have financed tungsten or comparable critical-mineral projects, on what disclosed terms, and what conditions did each funder state?",
-      "A competitor announced a government-backed financing for a processing project. How much of the headline is committed, what conditions attach, and when does repayment begin?",
+      {
+        context: "We are developing a tungsten processing plant in the United Kingdom.",
+        ask: "Which public instruments have financed tungsten or comparable critical-mineral projects, on what disclosed terms, and what conditions did each funder state?",
+      },
+      {
+        context: "A competitor announced a government-backed financing for a processing project.",
+        ask: "How much of the headline is committed, what conditions attach, and when does repayment begin?",
+      },
     ],
-    approach:
-      "Separate announcement, commitment, disbursement, and repayment from filings and agency records. Keep each instrument and currency apart. Attribute every term to the party that stated it.",
-    deliverable:
-      "Financing map and memorandum: the capital stack by instrument and status, key conditions and dates, and an editable model where the terms support one.",
+    approach: [
+      "Separate announcement, commitment, disbursement, and repayment from filings and agency records.",
+      "Keep each instrument and currency apart.",
+      "Attribute every term to the party that stated it.",
+    ],
+    deliverable: {
+      name: "Financing map and memorandum",
+      contents: "The capital stack by instrument and status, key conditions and dates, and an editable model where the terms support one.",
+    },
   },
   {
     id: "competitive",
@@ -58,13 +81,22 @@ const engagements = [
     situation:
       "You are weighing an investment, a partnership, or a market entry, and the answer depends on which announced projects will be producing material, at what stage, and with whose backing.",
     questions: [
-      "Which rare-earth separation projects have recorded financing, permits, and construction milestones, and which rest on operator statements alone?",
-      "How does government support for tungsten mining and processing compare across the EU, the United Kingdom, and Japan, by instrument and by what has been spent?",
+      {
+        ask: "Which rare-earth separation projects have recorded financing, permits, and construction milestones, and which rest on operator statements alone?",
+      },
+      {
+        ask: "How does government support for tungsten mining and processing compare across the EU, the United Kingdom, and Japan, by instrument and by what has been spent?",
+      },
     ],
-    approach:
-      "Build the landscape project by project from filings, permits, and agency awards. Mark what an operator reports apart from what a government or a filing confirms. Compare by supply-chain stage.",
-    deliverable:
-      "Competitive landscape: project profiles, a stage-by-stage comparison, and a watch list of dated milestones that would change the picture.",
+    approach: [
+      "Build the landscape project by project from filings, permits, and agency awards.",
+      "Mark what an operator reports apart from what a government or a filing confirms.",
+      "Compare by supply-chain stage.",
+    ],
+    deliverable: {
+      name: "Competitive landscape",
+      contents: "Project profiles, a stage-by-stage comparison, and a watch list of dated milestones that would change the picture.",
+    },
   },
   {
     id: "disruption",
@@ -73,13 +105,24 @@ const engagements = [
     situation:
       "You depend on one supplier country for a material, and the board wants to know what an interruption would cost and what to do now.",
     questions: [
-      "If our antimony trioxide supply stops for eight months, how much inventory covers the gap, what does holding it cost, and which alternative sources could qualify in time?",
-      "Our gallium comes through one trader. Which restrictions sit upstream of that trader, and what is the earliest date a second origin could be under contract?",
+      {
+        context: "Suppose our antimony trioxide supply stops for eight months.",
+        ask: "How much inventory covers the gap, what does holding it cost, and which alternative sources could qualify in time?",
+      },
+      {
+        context: "Our gallium comes through one trader.",
+        ask: "Which restrictions sit upstream of that trader, and what is the earliest date a second origin could be under contract?",
+      },
     ],
-    approach:
-      "Start from the recorded controls and the sourced supply picture. Build scenarios with every assumption listed and kept apart from evidence. Test each option against cost, lead time, and qualification.",
-    deliverable:
-      "Scenario model and decision memorandum: an editable spreadsheet, the options with what each depends on, and a short briefing for executives.",
+    approach: [
+      "Start from the recorded controls and the sourced supply picture.",
+      "Build scenarios with every assumption listed and kept apart from evidence.",
+      "Test each option against cost, lead time, and qualification.",
+    ],
+    deliverable: {
+      name: "Scenario model and decision memorandum",
+      contents: "An editable spreadsheet, the options with what each depends on, and a short briefing for executives.",
+    },
   },
 ] as const;
 
@@ -216,17 +259,29 @@ export default function AdvisoryPage() {
                 <div className="min-w-0">
                   <ul role="list" className="m-0 list-none p-0">
                     {e.questions.map((q) => (
-                      <li key={q} className="row-question">“{q}”</li>
+                      <li key={q.ask} className="row-ask">
+                        {"context" in q ? <span className="row-context">{q.context}</span> : null}
+                        <span className="row-question">{q.ask}</span>
+                      </li>
                     ))}
                   </ul>
                   <dl className="ledger mt-8">
                     <div>
                       <dt>Approach</dt>
-                      <dd>{e.approach}</dd>
+                      <dd>
+                        <ul role="list" className="ledger-lines">
+                          {e.approach.map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+                      </dd>
                     </div>
                     <div>
                       <dt>Deliverable</dt>
-                      <dd>{e.deliverable}</dd>
+                      <dd>
+                        <strong className="ledger-name">{e.deliverable.name}</strong>
+                        <span className="block">{e.deliverable.contents}</span>
+                      </dd>
                     </div>
                   </dl>
                   <div className="mt-8 max-w-[30rem]">

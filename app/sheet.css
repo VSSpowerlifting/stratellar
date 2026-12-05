@@ -26,13 +26,12 @@
   .sheet-cover-foot > :only-child { grid-column: 1 / -1; }
 }
 
-/* The bed strip: one cut of the film, edge to edge, with its credit beneath. */
+/* The bed strip: one cut of the film, edge to edge, with the pause control beneath when it plays. */
 .strip-frame { position: relative; height: clamp(8.5rem, 28svh, 19rem); overflow: hidden; background: var(--seam); }
 .strip-frame img, .strip-frame video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .strip-frame video { opacity: 0; transition: opacity .6s ease; }
 .strip-frame video[data-on="true"] { opacity: 1; }
 .strip-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-top: .7rem; font-family: var(--type-text); font-size: .875rem; color: var(--muted); }
-.strip-credit { margin: 0 0 0 auto; text-align: right; }
 .strip-pause { appearance: none; margin: -.5rem 0; padding: .5rem 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: var(--border-strong); }
 .strip-pause:hover { color: var(--fg); text-decoration-color: currentColor; }
 .strip-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -41,7 +40,7 @@
 .strip-photo .firm-caption { max-width: none; text-align: right; font-size: .8125rem; line-height: 1.25rem; color: var(--muted); }
 @media (max-width: 47.99rem) {
   .strip-foot { flex-direction: column-reverse; align-items: flex-start; gap: .35rem; }
-  .strip-credit, .strip-photo .firm-caption { margin-left: 0; text-align: left; }
+  .strip-photo .firm-caption { margin-left: 0; text-align: left; }
 }
 
 /* Section head: a name on the left, the way in on the right, hung from a hairline. */
@@ -111,6 +110,14 @@
 .row-title { margin: 0; font-family: var(--type-text); font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 340; line-height: 1.04; letter-spacing: -.024em; }
 .row-question { margin: 0; font-family: var(--type-text); font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); font-style: italic; font-weight: 400; line-height: 1.38; text-wrap: pretty; }
 .row-question + .row-question { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+/* A question with its circumstance: the circumstance is read first and quietly, the question carries the weight. */
+.row-ask { max-width: 37rem; }
+.row-ask + .row-ask { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.row-ask .row-question { display: block; font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.42; }
+.row-context { display: block; margin-bottom: .4rem; font-family: var(--type-text); font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.ledger-lines { list-style: none; margin: 0; padding: 0; }
+.ledger-lines li + li { margin-top: .3rem; }
+.ledger-name { display: block; font-weight: 500; }
 
 /* File table: the manifest of a download. */
 .file-table { width: 100%; border-collapse: collapse; font-family: var(--type-text); font-size: .9375rem; }
@@ -207,8 +214,6 @@
 /* Slot: a narrow cut through the page, edge to edge. */
 .slot { position: relative; height: var(--slot, clamp(2.5rem, 4.4vw, 4rem)); overflow: hidden; background: var(--seam); }
 .slot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
-.film-credit { margin: 0; font-family: var(--type-text); font-size: .875rem; color: var(--muted); }
-.on-seam .film-credit { color: var(--on-malachite); }
 
 /* On slate. */
 .on-seam .sheet-kicker { color: var(--malachite-light); }

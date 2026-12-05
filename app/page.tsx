@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { MarkerBed, type Capability } from "@/components/home/marker-bed";
-import { FilmCredit, InlayWindow } from "@/components/firm/material";
+import { InlayWindow } from "@/components/firm/material";
 import { getDatasetSummary } from "@/lib/data";
 import { formatDateLongUS } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -96,7 +96,6 @@ export default function Home() {
           </div>
           <div className="bed-record-foot">
             <p className="bed-note">Source-linked records, revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.</p>
-            <FilmCredit />
           </div>
         </div>
         <InlayWindow className="bed-record-window" wideBelow="760px" />

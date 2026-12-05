@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CallBand } from "@/components/firm/call-band";
-import { FilmCredit, InlayWindow, SeamSlot } from "@/components/firm/material";
+import { InlayWindow, SeamSlot } from "@/components/firm/material";
 import { FirmPlate } from "@/components/firm/firm-plate";
 import { InquiryLink } from "@/components/inquiry-link";
 import { ArrowUpRight } from "@/components/home/arrow";
@@ -209,7 +209,6 @@ export default function IntelligencePage() {
             </dl>
             <div className="slate-cover-foot seam-quiet">
               <p>In the public snapshot. Legal status through {asOf}.</p>
-              <FilmCredit />
             </div>
           </div>
         </Container>
@@ -467,7 +466,10 @@ export default function IntelligencePage() {
               A commercial license is a written agreement with Stratellar LLC. The public snapshot is licensed
               under{" "}
               <a href="https://creativecommons.org/licenses/by/4.0/" className="link-quiet text-foreground">CC BY 4.0</a>,
-              which requires attribution, a link to the license, and a note of any changes. Price series on the{" "}
+              which requires attribution, a link to the license, and a note of any changes.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Price series on the{" "}
               <Link href="/markets" className="link-quiet text-foreground">Market Monitor</Link> are republished
               from the World Bank, the IMF, and USGS under each publisher&rsquo;s terms and are outside any
               Stratellar license. Quoted source text and photographs keep their own rights.
@@ -497,7 +499,7 @@ export default function IntelligencePage() {
       </section>
 
       <section id="records" aria-labelledby="records-heading" className="scroll-mt-24 bg-card">
-        <SeamSlot bed="fault" credit={false} />
+        <SeamSlot bed="fault" />
         <Container width="wide" className="pb-[clamp(3rem,6vw,5.5rem)]">
           <dl className="fig-hang">
             {records.map((r) => (
@@ -523,7 +525,6 @@ export default function IntelligencePage() {
               <Link href="/methodology" className="onward">Methodology <ArrowUpRight className="home-arrow" /></Link>
               <Link href="/data" className="onward">Data and API <ArrowUpRight className="home-arrow" /></Link>
             </p>
-            <FilmCredit />
           </div>
         </Container>
       </section>

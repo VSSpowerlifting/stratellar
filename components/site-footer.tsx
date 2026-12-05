@@ -83,6 +83,9 @@ export function SiteFooter() {
           </p>
           <p className="max-w-xl sm:text-right">{site.boundary}</p>
         </div>
+        <p className="mt-3 font-display text-[0.8125rem] leading-5 text-muted">
+          Cinematic imagery: <cite>Throw</cite>, Film 002, Stratellar Studio. Illustrative CGI.
+        </p>
       </Container>
     </footer>
   );

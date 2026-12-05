@@ -4,17 +4,9 @@ import { cn } from "@/lib/utils";
 /**
  * The material vocabulary: ivory is the travertine ground, the dark band is slate, and malachite is the seam
  * between them. These are the pieces that show the material itself. Every one is a still of Film 002, so
- * nothing here moves and nothing needs a pause control; the credit and CGI disclosure go beside each placement.
+ * nothing here moves and nothing needs a pause control. The film's credit and CGI disclosure are stated once,
+ * in the site footer.
  */
-
-/** The studio credit and CGI disclosure for any placement of the film. */
-export function FilmCredit({ className }: { className?: string }) {
-  return (
-    <p className={cn("film-credit", className)}>
-      <cite>Throw</cite>, Film 002. Stratellar Studio. Illustrative CGI.
-    </p>
-  );
-}
 
 /**
  * A window onto the film's Inlay shot: travertine, slate, and the malachite seam in one frame. `wideBelow` is
@@ -52,12 +44,10 @@ export function InlayWindow({
 /** A narrow slot cut through the page, edge to edge, showing one bed of the film. */
 export function SeamSlot({
   bed,
-  credit = true,
   priority = false,
   className,
 }: {
   bed: "seam" | "fault" | "settle";
-  credit?: boolean;
   priority?: boolean;
   className?: string;
 }) {
@@ -77,11 +67,6 @@ export function SeamSlot({
           />
         </picture>
       </div>
-      {credit ? (
-        <div className="strip-foot mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FilmCredit className="strip-credit" />
-        </div>
-      ) : null}
     </div>
   );
 }

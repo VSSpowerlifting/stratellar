@@ -11,6 +11,13 @@ Branch `claude/material-vocabulary`. Founder approved Studies 1 and 3 of the cre
 - Data, record, Markets and article pages are unchanged.
 - Known, not from this change: `/markets` overflows by 10 px at 320 px (range buttons).
 - New short label "In the public snapshot." on the Intelligence cover has no recorded editorial approval beyond the founder's brief.
+### Final readability pass (same PR, 2026-12-05)
+
+- Visible film credits removed from every placement (homepage masthead and Record band, Intelligence cover and closing row, Advisory slot, About strip). Credit and CGI disclosure now stated once, in the site footer: "Cinematic imagery: *Throw*, Film 002, Stratellar Studio. Illustrative CGI." Documentary-photo captions and research-exhibit attribution untouched. `tests/home-photography.test.ts` asserts the footer line and that the homepage carries no caption.
+- Advisory: each illustrative question is split into its circumstance (roman, muted) and the question (italic, slightly smaller, 37rem measure); Approach is set one sentence per line; the deliverable name is set in medium weight above its contents. Wording changes are limited to four small edits, awaiting founder approval.
+- Intelligence licence note split into two paragraphs, wording unchanged. Homepage Inlay shadow softened.
+- Open: the editorial gate on `app/research/page.tsx` still fails. The only content change is the closing Advisory band; `docs/editorial/reviews/research-index.json` needs the founder's own attestation for hash `be64e0fd…a41b` before merge.
+
 ## 2026-12-05 — Intelligence graph, Phase I (internal)
 
 An internal, read-only relationship graph over the published corpus, with one organization slice and a reference consumer. No route, public field, seed record, website file or market file changed.
