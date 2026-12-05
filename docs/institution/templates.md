@@ -122,6 +122,18 @@ Keep the existing editorial composition, registered photography and analytical e
 
 For an institutional brand announcement rather than a research edition, use the [Introducing Stratellar launch carousel](../../brand/social/launch-carousel/README.md) (approved 1 December 2026) as the reference. Reuse its photographic, typographic and attribution system, and adapt the layout to the content. Its layouts are not required for research publications, and its numeral-over-photograph overlap was an exception for that carousel only.
 
+### Secondary social design reference: immersive framework carousel
+
+Reviewed 2 December 2026: McKinsey & Company, *Beyond the copilot*, AWS re:Invent, seven-page social PDF supplied by the founder (3:4 portrait). The [related publisher article](https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/beyond-the-copilot-scaling-the-agentic-product-development-life-cycle) identifies the subject; it is not a link to the exact social PDF. Keep the original in the authorized reference workspace, not the public repository.
+
+| Reference pages | Observed design principle | Stratellar adaptation |
+| --- | --- | --- |
+| 1 | Large editorial headline, short subtitle, edge-bleeding subject and continuous line motif | Open with a concrete industrial question; use original or registered subject-specific imagery and restrained geological contours in the existing palette. |
+| 2–6 | Repeatable section cue, one proposition, concise explanation, distinct illustration and recurring practical marker | For a framework or intelligence sequence, use an optional “What to watch” or commercial implication tied to a specific observable condition, source or decision. Vary imagery without distracting from the evidence. |
+| 7 | Minimal closing page returns to the cover's visual motif | Use one relevant study, methodology or evidence-access direction; retain cutoff and qualifications when needed. |
+
+This is an optional composition family for short intelligence, research-derived frameworks and strategic perspectives, not a new product or a replacement for approved Stratellar masters. Maintain the existing 4:5 social format, Boska/Switzer typography, official lockup, malachite and warm ivory palette, registered documentary imagery, and source treatment. Edge-bleed photographs or original non-documentary geological graphics may be used where they preserve contrast, safe margins and phone-size legibility. Do not reuse McKinsey artwork, branding, distinctive line compositions or PDF pages, and do not present decorative graphics as evidence. Keep chart-led and lighter analytical pages where the evidence warrants them; the recurring marker is optional rather than a quota. The normal editorial, rights, accessibility and human release gates apply.
+
 ## Presentation storyboard
 
 ~~~text
