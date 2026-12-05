@@ -51,11 +51,11 @@ export function AtlasIndex({
 }
 
 /**
- * Standard page heading, drawn as a centred title block: breadcrumb trail, serif title (the shared
- * `.page-title` scale), lead, then a sheet rule with a centre tick that the page body hangs from. Detail pages
+ * Standard page heading for record, market and reference pages: breadcrumb trail, a light title on the left
+ * edge and the lead beside it, closed by a hairline the page body hangs from (`.page-head` in `app/sheet.css`). Detail pages
  * pass `breadcrumbs` so the page's place in its journey is said once. `eyebrow` is accepted for existing callers
  * but no longer drawn: the header already names the section, and a label above every title said it twice.
- * `align="start"` keeps the block on the left edge for pages whose heading shares a row with controls.
+ * `align` is accepted for existing callers; every heading now sits on the left edge.
  */
 export function PageHeading({
   title,
@@ -72,17 +72,12 @@ export function PageHeading({
   align?: "centre" | "start";
   className?: string;
 }) {
-  const centred = align === "centre";
+  void align;
   return (
-    <header className={cn(centred && "title-block", className)}>
-      {breadcrumbs?.length ? (
-        <Breadcrumbs items={breadcrumbs} className={cn("mb-6", centred && "[&_ol]:justify-center")} />
-      ) : null}
-      <h1 className="page-title max-w-4xl text-foreground">{title}</h1>
-      {lead ? (
-        <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted sm:text-[1.0625rem] sm:leading-8">{lead}</p>
-      ) : null}
-      <hr className="sheet-rule mt-10 w-full" data-centre={centred ? "" : undefined} />
+    <header className={cn("page-head settle", className)} data-lead={lead ? "" : undefined}>
+      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
+      <h1 className="page-title text-foreground">{title}</h1>
+      {lead ? <p className="page-head-lead">{lead}</p> : null}
     </header>
   );
 }

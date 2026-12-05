@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { FirmHead } from "@/components/firm/firm-head";
 import { StrataBand } from "@/components/ui/brand";
+import { ArrowUpRight } from "@/components/home/arrow";
 import { InquiryLink } from "@/components/inquiry-link";
 import { jsonLdScript, organizationJsonLd } from "@/lib/structured-data";
 
@@ -49,28 +50,23 @@ export default function ContactPage() {
         standfirst="Contact Stratellar about the dataset, decision, or research question you are working on."
       />
 
-      <Container width="wide" className="py-14 sm:py-20">
-        <ol className="m-0 list-none divide-y divide-border border-y border-border-strong p-0">
+      <Container width="wide" className="pb-16 sm:pb-24">
+        <ul className="rows">
           {pathways.map((p, i) => (
-            <li key={p.kind} className="grid gap-5 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-12">
+            <li key={p.kind}>
               <div className="min-w-0">
-                <p aria-hidden className="tnum font-display font-medium text-2xl leading-none text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h2 className="display-2 mt-3 text-foreground">{p.title}</h2>
-                <p className="mt-2 font-display text-sm">
-                  <Link href={p.more.href} className="link-quiet inline-flex min-h-11 items-center text-muted">
-                    {p.more.label}
-                  </Link>
-                </p>
+                <h2 className="row-title">{p.title}</h2>
+                <Link href={p.more.href} className="onward mt-2">
+                  {p.more.label} <ArrowUpRight className="home-arrow" />
+                </Link>
               </div>
               <div className="min-w-0">
-                <p className="max-w-xl font-display text-[1.0625rem] leading-8 text-foreground">{p.note}</p>
+                <p className="sec-body">{p.note}</p>
                 <InquiryLink kind={p.kind} label={p.label} className="mt-5" primary={i === 0} />
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </Container>
 
       <section className="on-seam"><StrataBand ground="seam" className="h-10 sm:h-14" /></section>

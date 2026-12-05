@@ -62,8 +62,8 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {footerColumns.map((column) => (
               <div key={column.label}>
-                <p className="font-display text-xs text-faint">{column.label}</p>
-                <ul className="mt-3 font-display text-sm md:space-y-2.5">
+                <p className="foot-label">{column.label}</p>
+                <ul className="mt-3 font-display text-base md:space-y-2">
                   {column.links.map((item) => (
                     <li key={item.href}>
                       <Link href={item.href} className="inline-flex min-h-11 items-center text-foreground hover:text-accent md:min-h-0">
@@ -76,7 +76,7 @@ export function SiteFooter() {
             ))}
           </nav>
         </div>
-        <div className="mt-14 flex flex-col justify-between gap-2 border-t border-border pt-5 font-display text-xs leading-5 text-faint sm:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-2 border-t border-border pt-5 font-display text-[0.8125rem] leading-5 text-muted sm:flex-row">
           <p>
             © {site.revisedOn.slice(0, 4)} {site.legalName}. Last revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.{" "}
             <Link href="/coverage" className="link-quiet">Coverage is selective</Link>.
