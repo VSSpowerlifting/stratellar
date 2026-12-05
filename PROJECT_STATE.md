@@ -11,6 +11,9 @@ Branch `claude/material-vocabulary`. Founder approved Studies 1 and 3 of the cre
 - Data, record, Markets and article pages are unchanged.
 - Known, not from this change: `/markets` overflows by 10 px at 320 px (range buttons).
 - New short label "In the public snapshot." on the Intelligence cover has no recorded editorial approval beyond the founder's brief.
+## 2026-12-05 — Institutional product thesis
+
+The founder-approved intelligence product thesis is recorded verbatim in [practice and knowledge management](docs/institution/practice.md#institutional-product-thesis), with development principles and a statement of present capability limits. The institutional library index and `AGENTS.md` route to it. It is a required messaging reference for the website transformation and commercial collateral. This change is documentation only.
 
 ## 2026-12-05 — Marker bed language across the public site
 
