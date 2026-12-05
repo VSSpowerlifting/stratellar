@@ -18,6 +18,8 @@ Stratellar transforms fragmented regulatory documents, financial disclosures, an
 
 Through its intelligence API and structured data products, Stratellar enables institutions to integrate this evidence directly into their own analytical systems, risk models, and commercial decision-making workflows.
 
+The founder approval recorded here covers the thesis text above. The material below applies it; where they differ, the thesis text governs.
+
 ### Relationship to institutional work
 
 | Area | What the thesis sets | Governing material |
