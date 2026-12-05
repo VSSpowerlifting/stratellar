@@ -130,7 +130,8 @@ export default function TungstenResearchDossier() {
   return (
     <div data-flush-footer>
       <section className="border-b border-border-strong">
-        <Container width="wide" className="article-hero py-12 sm:py-20">
+        <Container width="wide" className="article-hero">
+          <div className="article-head">
           <a href="/research" className="font-display text-sm text-muted underline underline-offset-4 hover:text-accent">← Research</a>
           <p className="mt-8 font-display text-[0.8125rem] font-medium text-accent">Policy Research</p>
           <h1 className="article-title mt-4 text-foreground">Tungsten Supply Security</h1>
@@ -140,12 +141,13 @@ export default function TungstenResearchDossier() {
             <a href={downloads[0].href} className="research-button" download>Download the full dossier (PDF)</a>
             <a href={downloads[1].href} className="research-button-secondary" download>Executive memo (PDF)</a>
           </div>
+          </div>
           <ResearchCover
             data-cover="tungsten-supply-security"
-            data-frame="banner"
+            data-frame="opening"
             data-caption="full"
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            className="mt-12 sm:mt-16"
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            priority
           />
         </Container>
       </section>

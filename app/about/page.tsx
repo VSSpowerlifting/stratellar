@@ -104,8 +104,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="framework-heading" className="on-seam">
-        <Container width="wide" className="py-14 sm:py-24">
+      <section aria-labelledby="framework-heading" className="on-seam slate-step" data-step="left">
+        <Container width="wide" className="pb-14 pt-[calc(var(--throw)+3.5rem)] sm:pb-24 sm:pt-[calc(var(--throw)+6rem)]">
           <p className="kicker">Every record and study follows the same four questions.</p>
           <h2 id="framework-heading" className="call-title" style={{ maxWidth: "22ch" }}>Policy, capital, industrial execution, commercial outcomes</h2>
           <ol className="m-0 mt-10 grid list-none gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-4">

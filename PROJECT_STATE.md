@@ -1,3 +1,38 @@
+## 2026-12-05 — Material vocabulary across the public site (PR #337)
+
+Branch `claude/material-vocabulary`. Founder approved Studies 1 and 3 of the creative-director critique; Study 2 kept as a device, Study 4 set aside.
+
+- Vocabulary: ivory is the ground, the dark band is slate, malachite is the seam. Pieces live in `components/firm/material.tsx` (`InlayWindow`, `SeamSlot`, `FilmCredit`) and the "Material vocabulary" block of `app/sheet.css` (`.slate-step`, `.window`, `.slot`, `.slate-cover`, `.fig-hang`, `.study-cover`, `.rows[data-pin]`, `.slate-studies`). All film placements are stills of Film 002 with the credit beside them; no new motion.
+- Homepage: the Record is a slate band with a stepped top and an Inlay window that overhangs into Selected work. Masthead, research desk and Selected work are unchanged.
+- Intelligence: slate cover with the Inlay window and the four release figures; Bayport photograph moved above the worked questions; "Also in the public record" hangs its three counts from a narrow slot.
+- Advisory: display-scale title over a narrow Seam slot (a still; the Fault film and its Pause control are gone from this page); engagement titles pin while their detail scrolls; the studies slab is two abreast with a stepped top.
+- Research index: the newest study opens the page as a full-height split cover; a stepped slate band closes it with the approved Advisory line.
+- About and the shared closing band take the stepped joint.
+- Data, record, Markets and article pages are unchanged.
+- Known, not from this change: `/markets` overflows by 10 px at 320 px (range buttons).
+- New short label "In the public snapshot." on the Intelligence cover has no recorded editorial approval beyond the founder's brief.
+### Final readability pass (same PR, 2026-12-05)
+
+- Visible film credits removed from every placement (homepage masthead and Record band, Intelligence cover and closing row, Advisory slot, About strip). Credit and CGI disclosure now stated once, in the site footer: "Cinematic imagery: *Throw*, Film 002, Stratellar Studio. Illustrative CGI." Documentary-photo captions and research-exhibit attribution untouched. `tests/home-photography.test.ts` asserts the footer line and that the homepage carries no caption.
+- Advisory: each illustrative question is split into its circumstance (roman, muted) and the question (italic, slightly smaller, 37rem measure); Approach is set one sentence per line; the deliverable name is set in medium weight above its contents. Wording changes are limited to four small edits, awaiting founder approval.
+- Intelligence licence note split into two paragraphs, wording unchanged. Homepage Inlay shadow softened.
+- Editorial gate resolved without a new attestation: the closing Advisory band on the Research index was removed, so the page's content again matches the approved record (`ceafc3cb…e51`). The index now ends on the study list.
+
+### Research article openings (same PR, 2026-12-05)
+
+- All seven articles open on one composition: title block beside the cover from 1024 px, cover after the actions below that. Opening height at 1440 × 900 fell from about 1,360 to 1,470 px to about 590 to 650 px; the first body heading is on the first screen.
+- FI002 (Escondida) uses the shared opening and section-heading type. Its report thumbnail, section navigation, scenario exhibit and downloads are unchanged. Its own hero rules were removed from `publication.module.css`.
+- `ResearchCover` gains the `opening` frame (16:9 stacked, 3:2 beside the title). Rules: `.article-hero` and `.article-head` in `app/sheet.css`. Standard: `docs/research/AUTOMATIC_COVER_POLICY.md#article-opening-standard`; `AGENTS.md` points to it.
+- Presentation only: every article fingerprint matches its review record. `tests/typography.test.ts` now asserts the shared title on FI002.
+
+### Maintenance, not blocking
+
+- `/markets` overflows by 10 px at 320 px (range buttons). Predates this work.
+- At 768 to 1023 px the stacked cover makes the opening about 950 px tall; a narrower two-column step could be considered.
+- `ResearchCover` keeps the unused-by-articles `banner` frame, and `app/globals.css` keeps the base centred `.article-hero` rule that `app/sheet.css` overrides. Both can be consolidated.
+- "In the public snapshot." on the Intelligence cover was approved in the founder's brief, with no separate review record.
+- Local Vercel CLI is 62.1.0; current is 68.6.0.
+
 ## 2026-12-05 — Intelligence graph, Phase I (internal)
 
 An internal, read-only relationship graph over the published corpus, with one organization slice and a reference consumer. No route, public field, seed record, website file or market file changed.

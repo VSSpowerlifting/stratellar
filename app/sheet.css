@@ -26,13 +26,12 @@
   .sheet-cover-foot > :only-child { grid-column: 1 / -1; }
 }
 
-/* The bed strip: one cut of the film, edge to edge, with its credit beneath. */
+/* The bed strip: one cut of the film, edge to edge, with the pause control beneath when it plays. */
 .strip-frame { position: relative; height: clamp(8.5rem, 28svh, 19rem); overflow: hidden; background: var(--seam); }
 .strip-frame img, .strip-frame video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .strip-frame video { opacity: 0; transition: opacity .6s ease; }
 .strip-frame video[data-on="true"] { opacity: 1; }
 .strip-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-top: .7rem; font-family: var(--type-text); font-size: .875rem; color: var(--muted); }
-.strip-credit { margin: 0 0 0 auto; text-align: right; }
 .strip-pause { appearance: none; margin: -.5rem 0; padding: .5rem 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: var(--border-strong); }
 .strip-pause:hover { color: var(--fg); text-decoration-color: currentColor; }
 .strip-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -41,7 +40,7 @@
 .strip-photo .firm-caption { max-width: none; text-align: right; font-size: .8125rem; line-height: 1.25rem; color: var(--muted); }
 @media (max-width: 47.99rem) {
   .strip-foot { flex-direction: column-reverse; align-items: flex-start; gap: .35rem; }
-  .strip-credit, .strip-photo .firm-caption { margin-left: 0; text-align: left; }
+  .strip-photo .firm-caption { margin-left: 0; text-align: left; }
 }
 
 /* Section head: a name on the left, the way in on the right, hung from a hairline. */
@@ -111,6 +110,14 @@
 .row-title { margin: 0; font-family: var(--type-text); font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 340; line-height: 1.04; letter-spacing: -.024em; }
 .row-question { margin: 0; font-family: var(--type-text); font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); font-style: italic; font-weight: 400; line-height: 1.38; text-wrap: pretty; }
 .row-question + .row-question { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+/* A question with its circumstance: the circumstance is read first and quietly, the question carries the weight. */
+.row-ask { max-width: 37rem; }
+.row-ask + .row-ask { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.row-ask .row-question { display: block; font-size: clamp(1.125rem, 1.45vw, 1.3125rem); line-height: 1.42; }
+.row-context { display: block; margin-bottom: .4rem; font-family: var(--type-text); font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.ledger-lines { list-style: none; margin: 0; padding: 0; }
+.ledger-lines li + li { margin-top: .3rem; }
+.ledger-name { display: block; font-weight: 500; }
 
 /* File table: the manifest of a download. */
 .file-table { width: 100%; border-collapse: collapse; font-family: var(--type-text); font-size: .9375rem; }
@@ -147,11 +154,28 @@
 @media (min-width: 64rem) { .study-list > * { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); } }
 
 /* Article hero: the title block reads from the left edge, like every other head on the site. */
-.article-hero { align-items: flex-start; text-align: left; }
-.article-hero .article-title { max-width: 20ch; font-weight: 320; font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1; letter-spacing: -.03em; text-align: left; }
-.article-hero .standfirst { color: var(--fg); }
+/*
+ * Research article opening, the standard for every study. One compact block: the title, standfirst, record
+ * line and documents on the left, the cover beside them from 64rem and beneath them below that. The analysis
+ * starts within the first screen. Pages supply `.article-hero > .article-head` followed by the cover.
+ */
+.article-hero { display: grid; gap: 1.75rem; align-items: start; padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(2rem, 4vw, 3.25rem); text-align: left; }
+.article-head { min-width: 0; }
+.article-head > * { margin-top: 1rem; }
+.article-head > :first-child { margin-top: 0; }
+.article-head > a:first-child { display: inline-block; padding-block: .35rem; }
+.article-head > a:first-child + p { margin-top: 1.25rem; }
+.article-hero .article-title { max-width: 21ch; margin-top: .5rem; font-weight: 320; font-size: clamp(2rem, 3.6vw, 3.375rem); line-height: 1.04; letter-spacing: -.028em; text-align: left; }
+.article-hero .standfirst { max-width: 36rem; font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); line-height: 1.5; color: var(--fg); }
+.article-head > p + p:not(.standfirst) { margin-top: .5rem; }
+.article-head > .standfirst + p { margin-top: 1rem; }
+.article-head > .flex { margin-top: 1.5rem; gap: .6rem; }
 .article-hero .justify-center { justify-content: flex-start; }
-.article-hero > figure, .article-hero > [data-cover-plate] { align-self: stretch; }
+.article-hero > figure, .article-hero > [aria-hidden] { min-width: 0; margin: 0; }
+@media (min-width: 64rem) {
+  .article-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2.5rem, 5vw, 5rem); }
+  .article-hero > figure, .article-hero > [aria-hidden] { margin-top: 3.2rem; }
+}
 
 /* Page heading on the record, market and reference pages: compact, left, light. */
 .page-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; padding-bottom: clamp(1.25rem, 2.4vw, 2rem); border-bottom: 1px solid var(--border-strong); }
@@ -184,3 +208,94 @@
 }
 
 .rows .row-question + .ledger, .rows ul + .ledger, .rows ol + .ledger { margin-top: 1.5rem; }
+
+/*
+ * Material vocabulary. Ivory is the travertine ground, the dark band is slate, malachite is the seam. Four
+ * devices, used where a page calls for one and never all together: the stepped joint, the window, the slot,
+ * and the inversion (`.on-seam`).
+ */
+
+/* Stepped joint: a slate band whose top edge drops along a fault, the offset in the mark. The ground is drawn
+   behind the content, so a window may overhang the band's edge. `--step-above` is the color showing in the step. */
+.slate-step { --throw: clamp(.75rem, 2.4vw, 2.125rem); position: relative; isolation: isolate; }
+.on-seam.slate-step { background: var(--step-above, var(--bg)); }
+.slate-step::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--seam); clip-path: polygon(0 0, 57.2% 0, 58.6% var(--throw), 100% var(--throw), 100% 100%, 0 100%); }
+.slate-step[data-step="left"]::before { clip-path: polygon(0 var(--throw), 41.4% var(--throw), 42.8% 0, 100% 0, 100% 100%, 0 100%); }
+.slate-step > .slate-step-body { padding-top: var(--throw); }
+
+/* Window: a framed crop of the film. */
+.window { position: relative; overflow: hidden; background: var(--seam-bed); }
+.window img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 30% 50%); }
+.window[data-lift] { box-shadow: 0 1.9rem 3.75rem -1.9rem rgb(0 0 0 / .55); }
+
+/* Slot: a narrow cut through the page, edge to edge. */
+.slot { position: relative; height: var(--slot, clamp(2.5rem, 4.4vw, 4rem)); overflow: hidden; background: var(--seam); }
+.slot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+
+/* On slate. */
+.on-seam .sheet-kicker { color: var(--malachite-light); }
+.on-seam .fig-row dt { color: var(--on-malachite); }
+.on-seam .sec-head h2 { color: var(--bg); }
+
+/* Slate cover (Intelligence): the head of the page set in slate, the release counted in it, and a window
+   running its full height. */
+.slate-cover { position: relative; }
+.slate-cover-inner { position: relative; display: grid; gap: clamp(2rem, 4vw, 3.5rem); padding-top: clamp(2rem, 5.5vh, 4.25rem); padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.slate-cover .sheet-title { color: var(--bg); }
+.slate-cover .standfirst { max-width: 40rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.slate-cover .sheet-actions { margin-top: 1.75rem; }
+.slate-cover-figs { padding-top: clamp(1.25rem, 2.4vw, 1.75rem); }
+.slate-cover-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1.5rem; margin-top: 1.5rem; font-family: var(--type-text); font-size: .9375rem; }
+.slate-cover-foot p { margin: 0; }
+.slate-cover-window { height: clamp(6rem, 22vw, 9rem); }
+@media (min-width: 64rem) {
+  .slate-cover-inner { --win: clamp(14rem, 23vw, 20.5rem); padding-right: calc(var(--win) + clamp(2.5rem, 5vw, 5rem) + 2rem); min-height: min(46rem, 82svh); align-content: space-between; }
+  .slate-cover-window { position: absolute; top: 0; bottom: 0; right: 2rem; width: var(--win); height: auto; }
+}
+
+/* Hanging figures (the slot's companion): each figure hangs from the slot on its own line, the middle one
+   dropped by the throw. */
+.fig-hang { display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 3rem); margin: 0; }
+.fig-hang > div { min-width: 0; padding: clamp(2rem, 4vw, 3.25rem) 0 0 1.1rem; border-left: 1px solid var(--fg); }
+.fig-hang dd { margin: .75rem 0 0; }
+@media (min-width: 48rem) {
+  .fig-hang { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fig-hang > div:nth-child(2) { margin-top: clamp(.75rem, 2.4vw, 2.125rem); }
+}
+
+/* Research cover: the lead study's picture runs to the left edge of the page; the page name and the study sit
+   beside it. */
+.study-cover { --gutter: max(1rem, calc((100vw - 80rem) / 2 + 2rem)); display: grid; gap: 1.75rem; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.study-cover-text { display: flex; flex-direction: column; padding: clamp(1.75rem, 6vw, 2.5rem) 1rem 0; }
+.study-cover-text h1 { margin: 0; font-family: var(--type-text); font-size: 1.0625rem; font-style: italic; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--accent); }
+.study-cover-text h2 { margin: .6rem 0 0; max-width: 17ch; font-family: var(--type-text); font-size: clamp(2rem, 3.9vw, 3.5rem); font-weight: 300; line-height: 1.03; letter-spacing: -.028em; text-wrap: balance; }
+.study-cover-text h2 a:hover { color: var(--accent); }
+.study-cover-text h2 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.study-cover-text .study-meta { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+.study-cover-text .study-standfirst { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border-strong); }
+.study-cover figcaption { padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 40rem) { .study-cover-text, .study-cover figcaption { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 64rem) {
+  .study-cover { grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); gap: 0; align-items: stretch; }
+  .study-cover > figure, .study-cover > [aria-hidden] { order: -1; }
+  .study-cover-text { padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0 clamp(2rem, 4vw, 4rem); }
+  .study-cover-text .study-standfirst { margin-top: auto; }
+  .study-cover figcaption { padding-left: var(--gutter); padding-right: 0; }
+}
+
+/* Long rows: the name of a row stays in view while its answer scrolls past. */
+@media (min-width: 64rem) { .rows[data-pin] > * > :first-child { position: sticky; top: 6.5rem; align-self: start; } }
+
+/* Advisory cover: nearly empty, one seam. */
+.sheet-title[data-scale="display"] { max-width: 15ch; font-size: clamp(2.5rem, 6.4vw, 5.75rem); line-height: .97; letter-spacing: -.034em; }
+.sheet-cover[data-air] .sheet-cover-head { padding-top: clamp(3rem, 11vh, 8rem); padding-bottom: clamp(2.5rem, 9vh, 6.5rem); }
+
+/* Studies on slate, two abreast. */
+.slate-studies { list-style: none; margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; padding: 0; display: grid; }
+.slate-studies > li { display: flex; flex-direction: column; gap: .6rem; padding: 1.75rem 0; }
+@media (min-width: 64rem) { .slate-studies { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); } }
+
+@media print {
+  .slate-step::before, .slot, .window { display: none; }
+  .on-seam.slate-step { background: none; }
+}

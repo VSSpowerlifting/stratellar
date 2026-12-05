@@ -5,82 +5,23 @@
   line-height: 1.6;
   color: var(--paper-accent);
 }
-.publication :global(.fi-hero) {
-  border-bottom: 1px solid var(--border-strong);
-}
-.publication :global(.fi-back) {
-  display: table;
-  margin-inline: auto;
-  font-size: 0.8rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  color: var(--muted);
-}
-.publication :global(.fi-hero-grid) {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  margin-top: 2.5rem;
-}
-.publication :global(.fi-hero .fi-eyebrow) {
-  color: var(--accent);
-}
-.publication h1 {
-  font-family: var(--type-editorial);
-  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
-  font-weight: 600;
-  letter-spacing: -0.018em;
-  line-height: 1.06;
-  max-width: 23ch;
-  margin: 1rem auto 0;
-  text-wrap: balance;
-}
-.publication :global(.fi-deck) {
-  max-width: 36rem;
-  font-family: var(--type-text);
-  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-  line-height: 1.5;
-  color: var(--muted);
-  margin: 1.5rem auto 0;
-  text-wrap: pretty;
-}
-.publication :global(.fi-byline) {
-  font-size: 0.8rem;
-  line-height: 1.9;
-  color: var(--muted);
-  margin-top: 1.75rem;
-}
-.publication :global(.fi-byline a) {
-  color: var(--fg);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.publication :global(.fi-actions) {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-}
-.publication :global(.fi-actions a) {
-  display: flex;
+/* The opening follows the shared research standard (`.article-hero` in app/sheet.css). */
+.publication :global(.article-head .research-button),
+.publication :global(.article-head .research-button-secondary) {
   gap: 1.25rem;
   justify-content: space-between;
 }
-.publication :global(.fi-actions span) {
+.publication :global(.article-head .research-button span),
+.publication :global(.article-head .research-button-secondary span) {
   font-size: 0.75rem;
-}
-.publication :global(.fi-hero-note) {
-  font-size: 0.7rem;
-  color: var(--muted);
-  margin-top: 1rem;
 }
 /* The report itself, as a small plate under the title block: first page beside its label. */
 .publication :global(.fi-cover) {
   display: flex;
   align-items: center;
-  margin-top: 2rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1rem;
   border: 1px solid var(--border);
   background: var(--paper);
   text-align: left;
@@ -160,11 +101,11 @@
 }
 .publication h2 {
   font-family: var(--type-editorial);
-  font-size: clamp(1.75rem, 2.9vw, 2.375rem);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
   max-width: 30ch;
   margin-top: 0.75rem;
 }
@@ -563,12 +504,6 @@
   }
 }
 @media (max-width: 639px) {
-  .publication :global(.fi-hero-grid) {
-    margin-top: 2rem;
-  }
-  .publication h1 {
-    max-width: none;
-  }
   .publication :global(.fi-section-nav) {
     gap: 0.75rem 1rem;
   }

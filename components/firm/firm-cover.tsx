@@ -17,6 +17,7 @@ export function FirmCover({
   bedBleed = false,
   children,
   headingId = "cover-heading",
+  display = false,
 }: {
   kicker: string;
   title: ReactNode;
@@ -28,13 +29,15 @@ export function FirmCover({
   bedBleed?: boolean;
   children?: ReactNode;
   headingId?: string;
+  /** A larger headline with more air around it, for a cover that carries little else. */
+  display?: boolean;
 }) {
   const long = typeof title === "string" && title.length > 44;
   return (
-    <section aria-labelledby={headingId} className="sheet-cover">
+    <section aria-labelledby={headingId} className="sheet-cover" data-air={display ? "" : undefined}>
       <Container width="wide" className="sheet-cover-head settle">
         <p className="sheet-kicker">{kicker}</p>
-        <h1 id={headingId} className="sheet-title" data-length={long ? "long" : undefined}>{title}</h1>
+        <h1 id={headingId} className="sheet-title" data-length={long && !display ? "long" : undefined} data-scale={display ? "display" : undefined}>{title}</h1>
       </Container>
       {bed ? bedBleed ? bed : <Container width="wide">{bed}</Container> : null}
       <Container width="wide" className="sheet-cover-foot">

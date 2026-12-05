@@ -18,7 +18,11 @@ test("editorial typesetting follows display, title and small analytical roles", 
   assert.match(read("components/ui/brand.tsx"), /font-lockup [^"]*font-medium/);
   assert.match(read("components/ui/brand.tsx"), /font-descriptor/);
   const fi = read("app/research/escondida-copper/publication.module.css");
-  assert.match(fi, /h1 \{[^}]*var\(--type-editorial\)[^}]*font-weight: 600/);
+  // FI002 opens on the shared research standard: its title is `.article-title`, with no title rule of its own.
+  assert.match(read("app/research/escondida-copper/page.tsx"), /<h1 className="article-title /);
+  assert.doesNotMatch(fi, /h1 \{/);
+  assert.match(fi, /\.publication h2 \{[^}]*var\(--type-editorial\)[^}]*font-weight: 500/);
+  assert.match(read("app/sheet.css"), /\.article-hero \{ display: grid;/);
   assert.match(fi, /fi-result\) \{[^}]*var\(--type-text\)[^}]*font-weight: 500/);
   assert.doesNotMatch(fi, /archivo|spectral/);
 });

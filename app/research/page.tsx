@@ -19,22 +19,18 @@ const titleLink = "";
 export default function ResearchIndex() {
   return (
     <div data-flush-footer>
-      <Container width="wide" className="pb-14 pt-10 sm:pb-20 sm:pt-14">
-        <header className="page-head settle">
-          <h1 className="page-title text-foreground">Research</h1>
-        </header>
-        <div className="mt-10 sm:mt-14">
-          <article className="study-lead">
-            <div className="study-lead-text">
-              <div>
-                <div className={meta}><p className={category}>Strategy &amp; Finance</p><p className="date">1 December 2026</p><p>Stratellar</p></div>
-                <h2><Link href="/research/mp-materials-10x-financing" className={titleLink}>How MP Materials is financing America’s rare-earth magnet ambitions</Link></h2>
-              </div>
-              <p className="study-standfirst">MP Materials expects to invest more than $1.25 billion in 10X, its second U.S. rare-earth magnet plant. After replacing its original construction financing commitment with a share offering and revolving credit facility in 2025, MP faces changing lending conditions as it works toward production.</p>
-            </div>
-            <ResearchCover data-cover="mp-materials-10x-financing" data-frame="feature" priority />
-          </article>
+      <article className="study-cover settle">
+        <div className="study-cover-text">
+          <h1>Research</h1>
+          <div className={meta}><p className={category}>Strategy &amp; Finance</p><p className="date">1 December 2026</p><p>Stratellar</p></div>
+          <h2><Link href="/research/mp-materials-10x-financing" className={titleLink}>How MP Materials is financing America’s rare-earth magnet ambitions</Link></h2>
+          <p className="study-standfirst">MP Materials expects to invest more than $1.25 billion in 10X, its second U.S. rare-earth magnet plant. After replacing its original construction financing commitment with a share offering and revolving credit facility in 2025, MP faces changing lending conditions as it works toward production.</p>
+        </div>
+        <ResearchCover data-cover="mp-materials-10x-financing" data-frame="lead" sizes="(min-width: 1024px) 57vw, 100vw" priority />
+      </article>
 
+      <Container width="wide" className="pb-14 sm:pb-20">
+        <div>
           <div className="study-list">
             <article className={card}>
               <ResearchCover data-cover="second-source-traction-magnets" />
