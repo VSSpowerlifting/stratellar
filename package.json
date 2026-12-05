@@ -4,9 +4,7 @@
   "private": true,
   "scripts": {
     "fonts": "node scripts/fetch-brand-fonts.mjs",
-    "predev": "node scripts/fetch-brand-fonts.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/fetch-brand-fonts.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

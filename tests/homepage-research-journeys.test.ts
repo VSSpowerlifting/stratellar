@@ -83,7 +83,8 @@ test("homepage licensing figures describe the delivered snapshot at its stated c
   assert.match(commercial, /<dt>Historical status entries<\/dt><dd>119<\/dd>/);
   assert.match(commercial, /Coverage of the licensed dataset, as of <time dateTime="2026-11-12">12 November 2026<\/time>/i);
   assert.match(commercial, /href="\/work\/interzona"/);
-  assert.match(view.slice(view.indexOf("</article>")), /Independent research/);
+  // Published studies are named as independent research, apart from the commercial case.
+  assert.match(view.slice(0, view.indexOf("<article")), /<h2 id="latest-heading">Independent research<\/h2>/);
 });
 
 test("headings form one outline: a single h1 and no skipped levels", () => {

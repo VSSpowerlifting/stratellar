@@ -1,3 +1,13 @@
+## 2026-12-05 — Marker bed homepage and one web typeface
+
+The founder approved homepage concept B, Marker bed. The headline keeps its rotation; the rotating word (Intelligence, Research, Advisory) is malachite `--accent` (7.14:1 on paper) and the fixed phrase stays ink. The word, an edge-to-edge strip of *Throw* (Seam, Fault and Settle loops, cut at native resolution to `public/home/bed-*`), and the marked capability change as one state in `components/home/marker-bed.tsx`. Below it: three dated studies under "Independent research", the record counts (derived from seed data) linking to `/events`, `/capital` and `/projects`, and the Interzona licensing case.
+
+- The website is set in one family, Newsreader (`app/layout.tsx`), with JetBrains Mono for identifiers. Boska and Switzer remain only for commercial, marketing and social artwork through the brand scripts; `predev` and `prebuild` no longer fetch Fontshare files, so a site build needs no Fontshare access. Brand system §4, AGENTS.md, house style and design docs record the policy. Formal PDF and deck type policy and issued research editions are unchanged.
+- Moving footage is homepage-only and carries the "*Throw*, Film 002. Stratellar Studio. Illustrative CGI." credit. Videos are `preload="none"` and play only with motion allowed; reduced motion and no-script show a static "Intelligence" headline and the first still, with no pause control.
+- Removed the previous homepage ground, triptych, motion toggle and rotating-word components and their CSS. No seed data, research text, route or record changed.
+- Local verification (5 December 2026, Chromium): 1440 and 375 px with no horizontal overflow on home, `/capital`, `/events`, `/markets` and an article; header and mobile menu Records → `/explore`; contrast accent 7.14:1, muted 6.30:1, ink 15.35:1; reduced motion static. Not tested: Safari, Firefox, screen readers, touch devices.
+- No human editorial approval is recorded for the new homepage copy beyond the founder's approval of concept B.
+
 ## 2026-12-03 — Malachite homepage
 
 The founder selected the malachite composition from the homepage commission. The opening uses the 00:01.44 seam from *Throw*, with separate desktop and portrait stills. The three service routes lead into the Interzona licensing case and three dated research publications. The approved Boska headline keeps its single arrival cycle, mouse-entry replay, and static mobile and reduced-motion states.

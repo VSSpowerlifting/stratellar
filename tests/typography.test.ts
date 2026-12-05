@@ -6,10 +6,14 @@ const read = (path: string) => readFileSync(path, "utf8");
 
 test("editorial typesetting follows display, title and small analytical roles", () => {
   const css = read("app/globals.css");
-  assert.match(read("app/homepage.css"), /\.seam-headline \{[^}]*font: 500 [^}]*var\(--font-boska\)/);
-  assert.match(css, /\.article-title \{ font-family: var\(--type-editorial\); font-weight: 600/);
-  assert.match(css, /\.article-h2 \{ font-family: var\(--type-editorial\); font-weight: 600/);
-  assert.match(css, /\.article-figure \{ font-family: var\(--type-text\); font-weight: 500/);
+  // One family, Newsreader: light for the homepage headline, regular for titles, medium for section headings.
+  const home = read("app/homepage.css");
+  assert.match(home, /\.bed-headline \{[^}]*font-family: var\(--type-text\);[^}]*font-weight: 300/);
+  assert.match(home, /\.bed-word \{[^}]*color: var\(--accent\)/);
+  assert.doesNotMatch(home + css, /font-(boska|switzer)/);
+  assert.match(css, /\.article-title \{ font-family: var\(--type-editorial\); font-weight: 400/);
+  assert.match(css, /\.article-h2 \{ font-family: var\(--type-editorial\); font-weight: 500/);
+  assert.match(css, /\.article-figure \{ font-family: var\(--type-text\); font-weight: 400/);
   assert.match(css, /\.display-3, \.figure-xl, \.standfirst \{ font-family: var\(--type-text\)/);
   assert.match(read("components/ui/brand.tsx"), /font-lockup [^"]*font-medium/);
   assert.match(read("components/ui/brand.tsx"), /font-descriptor/);
@@ -29,7 +33,8 @@ test("fixed-width typography remains for technical identifiers and literal URLs"
 
 test("house style distinguishes institutional and formal publication type", () => {
   const style = read("docs/research/SMPT_RESEARCH_PUBLICATION_HOUSE_STYLE.md");
-  assert.match(style, /Web research and new social editions\*\* use Boska 500/);
+  assert.match(style, /\*\*Web research\*\* is set in Newsreader throughout/);
+  assert.match(style, /\*\*New social editions\*\* use Boska 500/);
   assert.match(style, /Formal research PDFs[^\n]*use Spectral[^\n]*Archivo/);
   assert.match(style, /Existing publication binaries remain frozen/);
 });

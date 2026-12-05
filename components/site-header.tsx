@@ -113,7 +113,7 @@ export function SiteHeader() {
         <div className="site-bar">
           <Link href="/" aria-label={isHome ? `${site.name}, ${site.descriptor}, overview` : `${site.name}, overview`} aria-current={isHome ? "page" : undefined} className="site-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={isHome ? "/brand/stratellar-lockup-reversed.svg" : "/brand/stratellar-lockup.svg"} alt="" width={175} height={36} className="site-lockup" />
+            <img src="/brand/stratellar-lockup.svg" alt="" width={175} height={36} className="site-lockup" />
           </Link>
 
           <div className="site-nav">
@@ -129,14 +129,12 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
-            {isHome && (
-              <nav className="site-nav-utilities" aria-label="Records and information">
-                <Link className="site-nav-link" href="/explore">Records</Link>
-                <Link className="site-nav-link" href="/markets">Markets</Link>
-                <Link className="site-nav-link" href="/about">About</Link>
-                <Link className="site-nav-link" href="/search">Search</Link>
-              </nav>
-            )}
+            <nav className="site-nav-utilities" aria-label="Records and information">
+              <Link className="site-nav-link" href="/explore" aria-current={ariaCurrent(pathname, "/explore", section === "/explore")}>Records</Link>
+              <Link className="site-nav-link" href="/markets" aria-current={ariaCurrent(pathname, "/markets", section === "/markets")}>Markets</Link>
+              <Link className="site-nav-link" href="/about" aria-current={ariaCurrent(pathname, "/about", section === "/about")}>About</Link>
+              <Link className="site-nav-link" href="/search" aria-current={pathname === "/search" ? "page" : undefined}>Search</Link>
+            </nav>
             <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className="site-nav-link site-contact">
               Contact
             </Link>
@@ -255,7 +253,7 @@ export function SiteHeader() {
             </li>
             <li className="site-menu-narrow">{menuLink("/advisory", "Advisory", section === "/advisory")}</li>
             <li>{menuLink("/about", "About", section === "/about")}</li>
-            <li>{menuLink("/explore", isHome ? "Records" : "Explore", section === "/explore")}</li>
+            <li>{menuLink("/explore", "Records", section === "/explore")}</li>
             <li>{menuLink("/markets", "Markets", section === "/markets")}</li>
             <li>{menuLink("/search", "Search", false)}</li>
           </ul>

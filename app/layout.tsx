@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Spectral } from "next/font/google";
-import localFont from "next/font/local";
+import { Archivo, JetBrains_Mono, Newsreader, Spectral } from "next/font/google";
 import "./globals.css";
 import "./homepage.css";
 import { SkipLink } from "@/components/skip-link";
@@ -22,23 +21,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-// Institutional web faces: Boska for display and editorial headings, Switzer for reading and UI. Both are
-// Indian Type Foundry families under the ITF Free Font License. The unmodified variable files are fetched by
-// `scripts/fetch-brand-fonts.mjs` (pinned by SHA-256) and served from this origin; they are not in the repository.
-const boska = localFont({
-  src: "./fonts/fontshare/Boska-Variable.woff2",
-  weight: "200 900",
-  variable: "--font-boska",
+// The institutional web face: Newsreader, one family for display, reading and interface type. Its optical-size
+// axis carries the range from large light headlines to small table text. Self-hosted by next/font under the SIL
+// Open Font License.
+const newsreader = Newsreader({
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
   fallback: ["Iowan Old Style", "Palatino Linotype", "Georgia", "serif"],
-});
-
-const switzer = localFont({
-  src: "./fonts/fontshare/Switzer-Variable.woff2",
-  weight: "100 900",
-  variable: "--font-switzer",
-  display: "swap",
-  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -58,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${lockupDescriptor.variable} ${lockupSerif.variable} ${jetbrainsMono.variable} ${boska.variable} ${switzer.variable} h-full`}
+      className={`${lockupDescriptor.variable} ${lockupSerif.variable} ${jetbrainsMono.variable} ${newsreader.variable} h-full`}
     >
       <body className="flex min-h-full flex-col antialiased">
         <SkipLink />

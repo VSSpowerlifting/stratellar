@@ -137,23 +137,32 @@ Measured contrast (WCAG 2.x):
 
 ## 4. Typography
 
-Boska and Switzer are Stratellar’s primary institutional typefaces for the public website, intelligence and data interfaces, web research, marketing, commercial documents and new social editions.
+**Website.** Newsreader is the single face of the public website: pages, intelligence and data interfaces and web research. Its optical-size axis carries the range from large light headlines to small table text, so one family sets display, reading and interface type. It is self-hosted through `next/font` under the SIL Open Font License.
 
-| Face and weight | Role |
+| Face and weight | Role on the website |
 | --- | --- |
-| **Boska Medium (500)** | Large display headlines, including the homepage opening |
-| **Boska Semibold (600)** | Editorial and research titles, substantial section headings and social covers |
-| **Switzer Regular (400) or Medium (500)** | Reading text, navigation, captions, labels, tables and interface controls |
-| **Switzer Medium (500) or Semibold (600)** | Analytical statements, exhibit headlines, compact headings, figures, chart labels and emphasis |
+| **Newsreader Light (300–340)** | The homepage headline, cover titles and large figures |
+| **Newsreader Regular (400)** | Page and research titles, reading text, navigation, captions, tables and interface controls |
+| **Newsreader Medium (450–500)** | Section headings, card titles, labels and emphasis |
+| **Newsreader Italic** | Dates, kickers and links that lead onward |
 | **JetBrains Mono (400 or 500)** | Record IDs, technical symbols, literal URLs and code |
 
-Use Switzer below about 24 CSS px on the web and wherever dense or reduced-size reading calls for it. Use medium or semibold Boska, with tight tracking reserved for larger display sizes. Keep labels in sentence case and align numeric columns using tabular figures. Check wrapped headings, chart labels and dense tables at phone and desktop sizes.
+Malachite is the only accent. On the homepage it sets the rotating first word of the headline (Intelligence, Research, Advisory) apart from the fixed phrase, and marks the capability on show. Keep labels in sentence case and align numeric columns using tabular lining figures. The smallest web text is 13 CSS px. Check wrapped headings, chart labels and dense tables at phone and desktop sizes.
 
-The official mark and lockup retain Spectral Medium for the name and Archivo Medium for the descriptor. The existing footer signature uses Spectral Regular for the tagline, and the homepage opening uses Switzer Medium for its small tagline label. The logo sources in `assets/fonts/` are distributed with their SIL Open Font License notices.
+**Marketing, commercial documents and social editions.** Boska and Switzer remain the faces of marketing and commercial artwork and new social editions, which are built by the brand scripts.
 
-Formal research PDFs and memos, financial intelligence decks, advisory and consulting presentations, and formal analytical templates follow their [publication design standards](../design/PUBLICATION_DESIGN_SYSTEM.md), using Spectral and Archivo. Apply the institutional faces to new web, marketing and standalone social outputs from the same study. Published research files and historical social editions stay as issued.
+| Face and weight | Role off the website |
+| --- | --- |
+| **Boska Medium (500)** | Large display headlines |
+| **Boska Semibold (600)** | Editorial titles, substantial section headings and social covers |
+| **Switzer Regular (400) or Medium (500)** | Reading text, captions and labels |
+| **Switzer Medium (500) or Semibold (600)** | Analytical statements, exhibit headlines, compact headings, figures, chart labels and emphasis |
 
-[Boska and Switzer acquisition and licensing](fonts/README.md) covers the pinned and git-ignored Fontshare downloads. Obtain desktop copies directly from Fontshare and use official files as supplied. The web build uses the foundry’s upright variable WOFF2 files. Published social and commercial artworks can use flattened images or outlined text with an accessible text equivalent in the accompanying publication.
+The official mark and lockup retain Spectral Medium for the name and Archivo Medium for the descriptor. The existing footer signature uses Spectral Regular for the tagline. The logo sources in `assets/fonts/` are distributed with their SIL Open Font License notices.
+
+Formal research PDFs and memos, financial intelligence decks, advisory and consulting presentations, and formal analytical templates follow their [publication design standards](../design/PUBLICATION_DESIGN_SYSTEM.md), using Spectral and Archivo. Apply Newsreader to web editions, and Boska and Switzer to marketing and standalone social outputs from the same study. Published research files and historical social editions stay as issued.
+
+[Boska and Switzer acquisition and licensing](fonts/README.md) covers the pinned and git-ignored Fontshare downloads. Obtain desktop copies directly from Fontshare and use official files as supplied. The brand scripts use the foundry’s upright variable WOFF2 files; the website does not load them. Published social and commercial artworks can use flattened images or outlined text with an accessible text equivalent in the accompanying publication.
 
 ## 5. Layout and graphic language
 
