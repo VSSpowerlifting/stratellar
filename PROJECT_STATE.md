@@ -1,3 +1,13 @@
+## 2026-12-06 — Atlas discoverability released to production
+
+**Released and verified in production.** Pull request [#345](https://github.com/VSSpowerlifting/stratellar/pull/345) merged into `main` as merge commit `5c250813fd09879e9d5718276b844fa7c90d7aef` (base `3873f9c4`, reviewed head `8adf0d86`; merge pinned to that head). Production deployment `dpl_E67KeyRS91SerQw13V9VEWGcRkAK` built from `5c250813`. Live at <https://stratellar.com> and <https://stratellar.com/intelligence/explorer>.
+
+- Before merge: `main` unchanged at `3873f9c4`; public diff and commit history scanned for restricted content (none); the `validate` and Vercel checks passed on the exact head; all 959 public API response hashes on the local production build identical to `3873f9c4`.
+- Production checks (Chromium, 1440 and 390 px wide): the header carries "Atlas" on desktop and in the mobile menu; the homepage block shows the cropped capture and the prescribed copy and leads to the Atlas; the opening view shows the statement, the release counts (876 records, 1,862 documented relationships), the instruction and a passing integrity check; Copper, Rare earths and China each return results; the three guided investigations restore from their links; reload, Back and Forward keep the investigation; on a phone the instruction shows without scrolling and the Menu opens an investigation; no console errors; no horizontal overflow.
+- Public API: all 959 baseline responses return 200 from production with hashes identical to `3873f9c4`; `audit:production-parity` reports IN_SYNC.
+- Limits carried from the entry below, unchanged: "documented relationships" counts structural references as well as evidenced relationships; at 1440 × 900 the opening panel scrolls to reach the third investigation and "How to explore"; tooltips are title attributes; the phone search placeholder is cut short; no screen-reader or real-device pass; no accessibility conformance claim. The wording listed there for founder review remains open.
+- No further product development is scheduled from this entry. Phase V (commercial collateral, outreach, advertisement) has not begun.
+
 ## 2026-12-06 — Atlas discoverability, navigation and first-time experience (local branch, unpublished)
 
 **Local release candidate on `claude/atlas-discoverability`, cut from `main` `3873f9c4`. Not pushed, no pull request, not deployed.** A bounded navigation and wording assignment; the public wording was prescribed by the founder. No renderer, data, API or dependency change.
