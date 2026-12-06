@@ -9,7 +9,7 @@ Intelligence graph (internal, read-only) — stratellar-intelligence-graph/0.2
 View: current corpus
 Corpus digest: 7d37caae9156a6a44344b7b96afa88c605231f6a8c60949e4b00748918f441d5
 Graph digest: 03b5fe48c08f4914376d3a767cbe592ff4d32462706522dfb09ce8840a4380da
-Envelope digest: 5f92cc2d85a80a616702d76ab4666064b6798e94f8e7eac97d0bc9598170b4f1
+Envelope digest: 9e0516afbc895099ba37a7324f91ac7f45eec2b90f4f41947867c316eed6a12a
 Identity redirects: 1
 Coverage: financial commitments 109 (implementation status not recorded 75, recorded 34, with an undated financial-status entry 21); control measures 54 (stated until 38, with an undated status entry 3)
 Nodes: 876

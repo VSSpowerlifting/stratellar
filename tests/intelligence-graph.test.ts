@@ -642,7 +642,7 @@ test("identity: redirects come from the lifecycle registry and a withdrawn id is
   assert.equal(interos.kind, "withdrawn");
   assert.equal(interos.collection, "sources");
   assert.deepEqual(interos.toIds, []);
-  assert.equal(interos.reviewStatus, "pending_maintainer");
+  assert.equal(interos.reviewStatus, "approved");
   assert.equal(node(published, "source:src-interos-graphite-2023"), undefined);
   assert.equal(published.nodes.some((n) => n.id === "src-interos-graphite-2023"), false);
   // A different registry gives different redirects: they are read, not hard-coded.

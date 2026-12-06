@@ -68,7 +68,7 @@ One released identifier has been withdrawn:
 | --- | --- | --- | --- |
 | `sources/src-interos-graphite-2023` | from `3fcd46ea` (16 June 2026) | `451309f3` (9 July 2026) | The publisher's page returned HTTP 404 when the broken-source checker first ran. Event `evt-cn-graphite-2023` kept its official primary source, `src-mofcom-39`. |
 
-Its registry entry is `pending_maintainer`, prepared with AI assistance from repository history.
+Its registry entry was prepared with AI assistance from repository history and approved by the founder on 5 December 2026. The approval keeps the entry's publication-action date (9 July 2026), reason code and evidence commit.
 
 Fourteen further ids, seven organizations and seven projects for US Department of Energy selections, were removed on a branch before they reached main (`81d37e09`, `3a40efae`). They were never released, so they have no registry entries. Their records are held in `research/doe-august-2026-project-proposals.json` and may be promoted later under the same ids.
 

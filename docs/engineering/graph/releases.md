@@ -55,7 +55,7 @@ The release check exits 2 when `--base` does not name a commit.
 
 `--strict` is off by default because edits made before the registry existed have no annotation. The comparison warns (`pending_review`) for every `pending_maintainer` entry that is new in head or names a record the release changes.
 
-Against `ca0c6e52`, the Phase I base, the working tree reports 876 records unchanged and no failures. It warns once: the registry's withdrawal of `sources/src-interos-graphite-2023` is new in this release and awaits maintainer review.
+Against `ca0c6e52`, the Phase I base, the working tree reports 876 records unchanged and no failures. It reports no warnings. The registry's withdrawal of `sources/src-interos-graphite-2023`, new in this release, was approved on 5 December 2026; before that approval the comparison warned once (`pending_review`).
 
 ## Dataset manifest 1.2.0
 
