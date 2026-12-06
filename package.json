@@ -65,7 +65,12 @@
     "snapshot:controls": "node --import tsx scripts/build-controls-snapshot.ts",
     "feed:controls": "node --import tsx scripts/controls-feed.ts",
     "feed:controls:verify-baseline": "node --import tsx scripts/recover-controls-baseline.ts",
-    "watch:controls": "node --import tsx scripts/controls-source-watch.ts"
+    "watch:controls": "node --import tsx scripts/controls-source-watch.ts",
+    "distribution:check": "tsx scripts/distribution-check.ts",
+    "package:build": "tsx scripts/build-package.ts",
+    "package:verify": "tsx scripts/verify-package.ts",
+    "fixtures:distribution": "tsx scripts/build-distribution-fixtures.ts",
+    "scan:build": "tsx scripts/scan-build-artifacts.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
