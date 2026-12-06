@@ -16,14 +16,18 @@
  * the repository and reaches a customer only through a projection into a package built outside
  * the repository.
  *
- * Classification is by top-level key; nested paths inherit their key's class. A seed field
- * with no class fails `npm run validate`, so a new field cannot ship without a decision.
+ * Classification is by top-level key, with nested-path overrides in SEED_PATH_POLICY. A nested
+ * path takes the rule of the longest override that covers it, else its top-level key's rule.
+ * Overrides exist so that a nested field is classified on its own terms rather than silently
+ * inheriting its parent's: a nested rule naming anything but `open` fails validation like a
+ * top-level one. A seed field with no class fails `npm run validate`, so a new field cannot ship
+ * without a decision.
  * Editorial status (verificationStatus), distribution eligibility (this file), intellectual
  * property, source restrictions, the dataset licence, customer permissions and delivery
  * commitments are separate concepts: this file records only distribution eligibility and the
  * role a field plays.
  */
-import { fieldPaths, topLevelKey } from "./field-paths";
+import { fieldPaths, longestPrefixRule, pathCovers, topLevelKey } from "./field-paths";
 
 export const DISTRIBUTION_CATEGORIES = ["open", "public_evaluation", "commercial", "private_ip"] as const;
 export type DistributionCategory = (typeof DISTRIBUTION_CATEGORIES)[number];
@@ -227,9 +231,33 @@ export const SEED_FIELD_POLICY: Record<string, Record<string, FieldRule>> = {
 
 export const SEED_COLLECTIONS = Object.keys(SEED_FIELD_POLICY).sort();
 
+/**
+ * Nested-path overrides, per collection, keyed by normalized path (lib/field-paths.ts). Each
+ * covers its path and everything beneath it. Today they record only a nested field's role: a
+ * source citation inside a fact history is evidence, not fact. All are `open`.
+ */
+const NESTED_SOURCE = open("evidence");
+export const SEED_PATH_POLICY: Record<string, Record<string, FieldRule>> = {
+  "control-measures": { "statusHistory[].sourceId": NESTED_SOURCE },
+  "financial-commitments": {
+    "financialAmountHistory[].sourceId": NESTED_SOURCE,
+    "financialAmountHistory[].effectiveNotBeforeEvidence": NESTED_SOURCE,
+    "financialAmountHistory[].effectiveNoLaterThanEvidence": NESTED_SOURCE,
+    "financialStatusHistory[].sourceId": NESTED_SOURCE,
+    "implementationStatusHistory[].sourceId": NESTED_SOURCE,
+    "outcomes[].sourceId": NESTED_SOURCE,
+    "relationships[].sourceId": NESTED_SOURCE,
+    "terms[].sourceId": NESTED_SOURCE,
+  },
+  organizations: { "parents[].organizationId": open("reference"), "parents[].sourceId": NESTED_SOURCE },
+  "project-designations": { "statusHistory[].sourceId": NESTED_SOURCE },
+};
+
 export function fieldRule(collection: string, path: string): FieldRule | null {
   const own = SEED_FIELD_POLICY[collection];
   if (!own) return null;
+  const nested = longestPrefixRule(SEED_PATH_POLICY[collection], path);
+  if (nested) return nested;
   const key = topLevelKey(path);
   return own[key] ?? SHARED[key] ?? null;
 }
@@ -263,7 +291,15 @@ export function checkSeedPolicy(seed: Record<string, readonly unknown[]>): { err
     }
     for (const key of Object.keys(SEED_FIELD_POLICY[collection]))
       if (!used.has(key)) warnings.push({ collection, path: key, problem: "classified field is not present in any record" });
+    const paths = fieldPaths(seed[collection]);
+    for (const [path, rule] of Object.entries(SEED_PATH_POLICY[collection] ?? {})) {
+      if (rule.category !== "open")
+        errors.push({ collection, path, problem: `nested seed rule classed "${rule.category}": only "open" is truthful for data/seed` });
+      if (!paths.some((p) => pathCovers(path, p))) warnings.push({ collection, path, problem: "nested rule matches no seed path" });
+    }
   }
+  for (const collection of Object.keys(SEED_PATH_POLICY))
+    if (!SEED_FIELD_POLICY[collection]) errors.push({ collection, path: "*", problem: "nested rules name a collection with no distribution policy" });
   for (const collection of SEED_COLLECTIONS)
     if (!(collection in seed)) errors.push({ collection, path: "*", problem: "policy names a collection the seed does not have" });
   return { errors, warnings };

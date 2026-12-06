@@ -1,0 +1,39 @@
+{
+  "schema": "stratellar-lifecycle-registry/1",
+  "entries": [
+    {
+      "kind": "merged",
+      "collection": "organizations",
+      "fromIds": [
+        "org-syn-old-alpha"
+      ],
+      "toId": "org-syn-alpha",
+      "publicationActionOn": "2026-11-03",
+      "note": "Synthetic merge of a duplicate organization.",
+      "review": {
+        "status": "approved",
+        "basis": "source_review",
+        "preparedBy": "maintainer",
+        "approvedBy": "synthetic-fixture-approver",
+        "approvedOn": "2026-11-03"
+      }
+    },
+    {
+      "kind": "merged",
+      "collection": "organizations",
+      "fromIds": [
+        "org-syn-delta"
+      ],
+      "toId": "org-syn-alpha",
+      "publicationActionOn": "2026-11-20",
+      "note": "Synthetic merge in the second release.",
+      "review": {
+        "status": "approved",
+        "basis": "source_review",
+        "preparedBy": "maintainer",
+        "approvedBy": "synthetic-fixture-approver",
+        "approvedOn": "2026-11-03"
+      }
+    }
+  ]
+}

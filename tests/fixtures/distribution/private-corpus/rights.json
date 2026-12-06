@@ -1,0 +1,48 @@
+{
+  "schema": "stratellar-private-rights/1",
+  "public": {
+    "sources/src-5n-germanium-2024": {
+      "category": "open",
+      "ipBasis": "third_party_source",
+      "sourceTerms": "public_web"
+    }
+  },
+  "private": {
+    "organizations/org-syn-alpha": {
+      "category": "commercial",
+      "ipBasis": "stratellar_compilation"
+    },
+    "organizations/org-syn-delta": {
+      "category": "public_evaluation",
+      "ipBasis": "stratellar_compilation",
+      "fieldCategories": {
+        "notes": "commercial"
+      }
+    },
+    "organizations/org-syn-epsilon": {
+      "category": "private_ip",
+      "ipBasis": "stratellar_analysis"
+    },
+    "organizations/org-syn-zeta": {
+      "category": "commercial",
+      "ipBasis": "stratellar_compilation"
+    },
+    "organizations/org-syn-old-alpha": {
+      "category": "commercial",
+      "ipBasis": "stratellar_compilation"
+    },
+    "projects/prj-syn-beta": {
+      "category": "commercial",
+      "ipBasis": "stratellar_compilation"
+    },
+    "sources/src-syn-gamma-brief": {
+      "category": "commercial",
+      "ipBasis": "third_party_source",
+      "sourceTerms": "subscription_source"
+    },
+    "financialCommitments/fin-syn-eta-loan": {
+      "category": "commercial",
+      "ipBasis": "stratellar_compilation"
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schema": "stratellar-private-corpus/1",
+  "corpusId": "syn-fixture-corpus",
+  "collections": {
+    "organizations": [
+      {
+        "id": "org-syn-alpha",
+        "name": "Synthetic Alpha Holdings",
+        "nameOriginal": null,
+        "aliases": [],
+        "kind": "company",
+        "countryCode": "AU",
+        "actor": null,
+        "parents": [],
+        "evidence": [
+          {
+            "sourceId": "src-syn-gamma-brief",
+            "supports": [
+              "name",
+              "kind",
+              "country"
+            ],
+            "evidence": "explicit",
+            "locator": "Synthetic locator",
+            "note": null
+          }
+        ],
+        "notes": "SYNTHETIC-RESTRICTED-CANARY commercial organization note."
+      },
+      {
+        "id": "org-syn-epsilon",
+        "name": "Synthetic Epsilon Internal",
+        "nameOriginal": null,
+        "aliases": [],
+        "kind": "company",
+        "countryCode": "AU",
+        "actor": null,
+        "parents": [],
+        "evidence": [
+          {
+            "sourceId": "src-syn-gamma-brief",
+            "supports": [
+              "name",
+              "kind",
+              "country"
+            ],
+            "evidence": "explicit",
+            "locator": "Synthetic locator",
+            "note": null
+          }
+        ],
+        "notes": "SYNTHETIC-RESTRICTED-CANARY private IP record; never packaged."
+      },
+      {
+        "id": "org-syn-zeta",
+        "name": "Synthetic Zeta Candidate",
+        "nameOriginal": null,
+        "aliases": [],
+        "kind": "company",
+        "countryCode": "AU",
+        "actor": null,
+        "parents": [],
+        "evidence": [
+          {
+            "sourceId": "src-syn-gamma-brief",
+            "supports": [
+              "name",
+              "kind",
+              "country"
+            ],
+            "evidence": "explicit",
+            "locator": "Synthetic locator",
+            "note": null
+          }
+        ],
+        "notes": "SYNTHETIC-RESTRICTED-CANARY automated draft awaiting review."
+      }
+    ],
+    "projects": [
+      {
+        "id": "prj-syn-beta",
+        "name": "Synthetic Beta Separation Project",
+        "sponsorOrgIds": [
+          "org-syn-alpha",
+          "org-5n-plus"
+        ],
+        "locations": [
+          {
+            "countryCode": "AU",
+            "subnational": null,
+            "asStated": "Synthetic site"
+          }
+        ],
+        "stages": [
+          "processing"
+        ],
+        "materialIds": [
+          "neodymium"
+        ],
+        "materialAttribution": "tracked_only",
+        "untrackedMaterialsAsStated": [],
+        "evidence": [
+          {
+            "sourceId": "src-syn-gamma-brief",
+            "supports": [
+              "name",
+              "location",
+              "stages",
+              "materials",
+              "sponsors"
+            ],
+            "evidence": "explicit",
+            "locator": "Synthetic locator",
+            "note": null
+          }
+        ],
+        "notes": "SYNTHETIC-RESTRICTED-CANARY commercial project, revised in the second release."
+      }
+    ],
+    "sources": [
+      {
+        "id": "src-syn-gamma-brief",
+        "title": "Synthetic subscription brief SYNTHETIC-RESTRICTED-CANARY",
+        "publisher": "Synthetic Publisher",
+        "url": "https://example.invalid/synthetic-brief",
+        "language": "en",
+        "datePublished": "2026-11-01",
+        "dateAccessed": "2026-11-02",
+        "sourceType": "other",
+        "confidence": "secondary",
+        "notes": "SYNTHETIC-RESTRICTED-CANARY synthetic subscription source."
+      }
+    ],
+    "financialCommitments": [
+      {
+        "id": "fin-syn-eta-loan",
+        "eventId": "evt-us-au-framework-2025",
+        "relationships": [],
+        "instrument": "equity",
+        "valueRole": "commitment",
+        "capitalSource": "public",
+        "amount": {
+          "value": "1000000",
+          "currency": "AUD",
+          "qualifier": "exact",
+          "amountAsStated": "AUD 1 million SYNTHETIC-RESTRICTED-CANARY",
+          "currencyBasis": "stated"
+        },
+        "provider": "Australian Government",
+        "providerJurisdiction": "australia",
+        "providerOrgIds": [
+          "org-au-government"
+        ],
+        "legalAuthority": null,
+        "programmeId": null,
+        "recipient": "Synthetic Alpha Holdings",
+        "recipientOrgIds": [
+          "org-syn-alpha"
+        ],
+        "project": "Gallium recovery at the Alcoa-Sojitz project",
+        "projectId": "prj-au-alcoa-sojitz-gallium",
+        "facility": null,
+        "locations": [
+          {
+            "countryCode": "AU",
+            "subnational": "Western Australia",
+            "asStated": "Wagerup, Western Australia"
+          }
+        ],
+        "stages": [
+          "processing"
+        ],
+        "stageAllocation": "single_stage",
+        "materialIds": [
+          "gallium"
+        ],
+        "materialAttribution": "tracked_only",
+        "untrackedMaterialsAsStated": [],
+        "financialStatusHistory": [
+          {
+            "status": "announced",
+            "date": "2026-11-01",
+            "sourceId": "src-syn-gamma-brief",
+            "note": null
+          }
+        ],
+        "implementationStatusHistory": [],
+        "terms": [],
+        "outcomes": [],
+        "evidence": [
+          {
+            "sourceId": "src-syn-gamma-brief",
+            "supports": [
+              "instrument",
+              "value_role",
+              "capital_source",
+              "amount",
+              "provider",
+              "recipient",
+              "project",
+              "location",
+              "materials",
+              "status"
+            ],
+            "evidence": "explicit",
+            "locator": "Synthetic locator",
+            "note": null
+          }
+        ],
+        "notes": "SYNTHETIC-RESTRICTED-CANARY commercial commitment linked to a public project."
+      }
+    ]
+  }
+}

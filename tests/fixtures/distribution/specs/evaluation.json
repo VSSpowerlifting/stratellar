@@ -1,0 +1,15 @@
+{
+  "schema": "stratellar-package-spec/1",
+  "recipientRef": "rcp-syn-0001",
+  "agreementRef": "agr-syn-0001",
+  "releasedOn": "2026-11-03",
+  "packageId": "pkg-syn-evaluation",
+  "packageVersion": "1.0.0",
+  "scope": {
+    "audience": "evaluation",
+    "categories": [
+      "open",
+      "public_evaluation"
+    ]
+  }
+}
