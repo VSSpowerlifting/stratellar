@@ -8,7 +8,10 @@ import { PhotoPlate } from "./photo-plate";
 const FRAMES = {
   card: "aspect-[16/9]",
   feature: "aspect-[16/9]",
+  lead: "aspect-[4/3] lg:aspect-[6/5]",
   banner: "aspect-[4/3] sm:aspect-[2/1] lg:aspect-[21/9]",
+  // Beside the title block of a research article: wide when stacked, 3:2 in the side column.
+  opening: "aspect-[16/9] lg:aspect-[3/2]",
 } as const;
 
 /**

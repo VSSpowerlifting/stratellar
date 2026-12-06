@@ -216,7 +216,6 @@ export function MarkerBed({ capabilities }: { capabilities: readonly Capability[
         ) : (
           <span />
         )}
-        <p className="bed-credit"><cite>Throw</cite>, Film 002. Stratellar Studio. Illustrative CGI.</p>
       </div>
     </section>
   );

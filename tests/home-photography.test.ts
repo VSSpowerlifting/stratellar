@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "../app/page";
+import { SiteFooter } from "../components/site-footer";
 import { firmPhotographs, homePhotographs, photographs } from "../lib/photography";
 
 const panels = {
@@ -64,7 +65,10 @@ test("the masthead serves three strips of Throw, each with a still, and its stud
     assert.doesNotMatch(video, /autoplay|controls/i);
   }
   assert.doesNotMatch(html, /<audio\b/);
-  assert.match(html, /Throw<\/cite>, Film 002\. Stratellar Studio\. Illustrative CGI\./);
+  // The film is part of the page, uncaptioned. Its credit and CGI disclosure are stated once, in the site footer.
+  assert.doesNotMatch(html, /Film 002|Illustrative CGI/);
+  const footer = renderToStaticMarkup(createElement(SiteFooter));
+  assert.equal([...footer.matchAll(/Throw<\/cite>, Film 002, Stratellar Studio\. Illustrative CGI\./g)].length, 1);
 });
 
 test("the masthead keeps the founder's headline with a stable accessible name", () => {

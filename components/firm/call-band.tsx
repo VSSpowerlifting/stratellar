@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { InquiryLink } from "@/components/inquiry-link";
 import type { contact } from "@/lib/site";
@@ -14,6 +14,8 @@ export function CallBand({
   kind,
   label,
   note,
+  above,
+  step,
   children,
 }: {
   id: string;
@@ -22,14 +24,23 @@ export function CallBand({
   body: ReactNode;
   kind: keyof typeof contact.subjects;
   label: string;
+  /** The surface of the section above, which shows in the step of the band's top edge. */
+  above?: "card";
+  /** Which side of the fault stands higher. Left by default. */
+  step?: "left";
   /** Small print under the button. */
   note?: ReactNode;
   /** Extra links beside the button. */
   children?: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="on-seam">
-      <Container width="wide" className="grid gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-[clamp(2rem,6vw,6rem)]">
+    <section
+      aria-labelledby={id}
+      className="on-seam slate-step"
+      data-step={step}
+      style={above ? ({ "--step-above": "var(--surface)" } as CSSProperties) : undefined}
+    >
+      <Container width="wide" className="grid gap-8 pb-16 pt-[calc(var(--throw)+4rem)] sm:pb-24 sm:pt-[calc(var(--throw)+6rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-[clamp(2rem,6vw,6rem)]">
         <div className="min-w-0">
           <p className="kicker">{kicker}</p>
           <h2 id={id} className="call-title">{title}</h2>

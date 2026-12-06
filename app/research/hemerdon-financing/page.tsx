@@ -66,7 +66,8 @@ export default function HemerdonFinancing() {
   return (
     <div data-flush-footer>
       <section className="border-b border-border-strong">
-        <Container width="wide" className="article-hero py-12 sm:py-20">
+        <Container width="wide" className="article-hero">
+          <div className="article-head">
           <a href="/research" className="font-display text-sm text-muted underline underline-offset-4 hover:text-accent">
             ← Research
           </a>
@@ -92,12 +93,13 @@ export default function HemerdonFinancing() {
               Open the financial model
             </a>
           </div>
+          </div>
           <ResearchCover
             data-cover="hemerdon-financing"
-            data-frame="banner"
+            data-frame="opening"
             data-caption="full"
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            className="mt-12 sm:mt-16"
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            priority
           />
         </Container>
       </section>

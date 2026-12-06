@@ -59,14 +59,13 @@ export function BedStrip({ bed, still = false, priority = false }: { bed: "seam"
           </video>
         ) : null}
       </div>
-      <div className="strip-foot mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {film ? (
+      {film ? (
+        <div className="strip-foot mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <button type="button" className="strip-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
             {paused ? "Play motion" : "Pause motion"}
           </button>
-        ) : null}
-        <p className="strip-credit"><cite>Throw</cite>, Film 002. Stratellar Studio. Illustrative CGI.</p>
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }

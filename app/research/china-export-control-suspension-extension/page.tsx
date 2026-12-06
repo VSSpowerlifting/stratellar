@@ -166,7 +166,8 @@ export default function ChinaSuspensionExtensionPage() {
   return (
     <div data-flush-footer>
       <section className="border-b border-border-strong">
-        <Container width="wide" className="article-hero py-12 sm:py-20">
+        <Container width="wide" className="article-hero">
+          <div className="article-head">
           <a
             href="/research"
             className="font-display text-sm text-muted underline underline-offset-4 hover:text-accent">
@@ -186,12 +187,13 @@ export default function ChinaSuspensionExtensionPage() {
             Stratellar
             {" · "}November 9, 2026{" · "}Research cutoff: November 9, 2026
           </p>
+          </div>
           <ResearchCover
             data-cover="china-export-control-suspension-extension"
-            data-frame="banner"
+            data-frame="opening"
             data-caption="full"
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            className="mt-12 sm:mt-16"
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            priority
           />
         </Container>
       </section>

@@ -62,27 +62,26 @@ const prices = [
 export default function EscondidaCopper() {
   return (
     <div data-flush-footer className={styles.publication}>
-      <section className="fi-hero">
-        <Container width="wide" className="py-10 sm:py-16">
-          <a href="/research" className="fi-back">
+      <section className="border-b border-border-strong">
+        <Container width="wide" className="article-hero">
+          <div className="article-head">
+          <a href="/research" className="font-display text-sm text-muted underline underline-offset-4 hover:text-accent">
             ← Research
           </a>
-          <div className="fi-hero-grid">
-            <div>
-              <p className="fi-eyebrow">
+              <p className="mt-8 font-display text-[0.8125rem] font-medium text-accent">
                 Strategy &amp; Finance
               </p>
-              <h1>
+              <h1 className="article-title mt-4 text-foreground">
                 Goldman Sachs’ Copper Outlook and BHP’s{" "}
                 <span>$6 Billion Escondida Decision</span>
               </h1>
-              <p className="fi-deck">
+              <p className="standfirst mt-6 max-w-[38rem]">
                   How copper-price forecasts and the cost of preserving mine output shape BHP&rsquo;s Escondida investment.
                 </p>
-              <p className="fi-byline">
+              <p className="mt-6 font-display text-sm text-muted">
                 Stratellar{" · "}Research cutoff <time dateTime={fi002.cutoff}>5 November 2026</time>
               </p>
-              <div className="fi-actions">
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <a
                   className="research-button"
                   href={`${fi002.assets}/report.pdf`}
@@ -100,8 +99,6 @@ export default function EscondidaCopper() {
                   Read online <span>→</span>
                 </a>
               </div>
-              
-            </div>
             <a
               href={`${fi002.assets}/report.pdf`}
               target="_blank"
@@ -123,10 +120,10 @@ export default function EscondidaCopper() {
           </div>
           <ResearchCover
             data-cover="escondida-copper"
-            data-frame="banner"
+            data-frame="opening"
             data-caption="full"
-            sizes="(min-width: 1280px) 1216px, 100vw"
-            className="mt-12 sm:mt-16"
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            priority
           />
         </Container>
       </section>

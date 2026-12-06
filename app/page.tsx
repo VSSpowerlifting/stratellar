@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { MarkerBed, type Capability } from "@/components/home/marker-bed";
+import { InlayWindow } from "@/components/firm/material";
 import { getDatasetSummary } from "@/lib/data";
 import { formatDateLongUS } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -79,20 +80,25 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="bed-record" aria-labelledby="record-heading">
-        <div className="bed-section-head">
-          <h2 id="record-heading">The record</h2>
-          <Link href="/explore" className="bed-more">Explore the records <ArrowUpRight /></Link>
+      <section className="bed-record on-seam slate-step" aria-labelledby="record-heading">
+        <div className="bed-record-body">
+          <div className="bed-section-head">
+            <h2 id="record-heading">The record</h2>
+            <Link href="/explore" className="bed-more">Explore the records <ArrowUpRight /></Link>
+          </div>
+          <div className="bed-record-list">
+            {record.map(({ label, href, count }) => (
+              <Link key={href} href={href} prefetch={false}>
+                <span className="bed-count">{count}</span>
+                <span className="bed-count-label">{label}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="bed-record-foot">
+            <p className="bed-note">Source-linked records, revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.</p>
+          </div>
         </div>
-        <div className="bed-record-list">
-          {record.map(({ label, href, count }) => (
-            <Link key={href} href={href} prefetch={false}>
-              <span className="bed-count">{count}</span>
-              <span className="bed-count-label">{label}</span>
-            </Link>
-          ))}
-        </div>
-        <p className="bed-note">Source-linked records, revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.</p>
+        <InlayWindow className="bed-record-window" wideBelow="760px" />
       </section>
 
       <section className="bed-work" aria-labelledby="work-heading">
