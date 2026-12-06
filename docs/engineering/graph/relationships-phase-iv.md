@@ -42,8 +42,8 @@ To keep a detail panel consistent with the graph, check the record against the n
 ## Unresolved decisions
 
 1. **Neighbourhood routes.** A per-record route such as `/api/v1/relationships/{collection}/{id}` would serve one node with its incident edges. The median neighbourhood is about 2.4 KB, the 90th percentile about 6.3 KB and the largest about 98 KB, against 1.74 MB for the whole document. That is 876 more static files, about 3.2 MB in total, and each would need allowlist and boundary coverage. Decide this when a client exists that cannot load the whole file.
-2. **Manifest 1.3.0.** The manifest should list the endpoint once it is published (see the contract). It should ship as its own reviewed diff.
+2. **Manifest 1.3.0.** Applied in the release candidate as its own commit: the manifest lists the endpoint under `relationships` (see the contract and `releases.md`).
 3. **Archived releases.** There is not yet a published, addressable copy of an earlier corpus. Comparing over time needs one before any history feature is built.
-4. **Customer validation.** The roadmap ties publication to a validated customer use. That condition is still open.
+4. **Customer validation.** The founder waived this precondition for the Phase III release (decision D-2); it is recorded as not met, and commercial validation continues in Phases IV and V. The waiver is not evidence of customer demand.
 5. **Explorer input.** The explorer contract was written for an organization slice. If the Explorer reads `/api/v1/relationships` instead, the slice's `answers`, `gaps` and `clocks` are not available from it: status readings and gap lists are deliberately not served. Choose one of two options. Keep the slice as the Explorer's input, or compute those views in the client from record endpoints under the same rules.
 6. **Derived views.** Stacks, roll-ups and co-occurrence stay out of this endpoint. If any is wanted, it needs its own endpoint, its own "does not mean" statements and its own review.

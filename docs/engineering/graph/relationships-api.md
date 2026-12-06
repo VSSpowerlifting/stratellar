@@ -120,9 +120,11 @@ Not confirmed (refuted as speculative or not a defect in this change): broader i
 
 ## Before publication
 
-1. Founder decision to publish. The roadmap made publication conditional on a validated customer use, and that condition is not recorded as met.
-2. The Phase II-C rights items that bear on public output: the public-notices implementation and the third-party rights exceptions.
-3. Founder review of this document and of the before/after response diff (one added route).
-4. Merging the roadmap renumbering (decision D-3), applied on this branch.
-5. Manifest 1.3.0, as above, as its own reviewed diff.
-6. A final boundary check on the merge head: `distribution:check`, `scan:build` with the synthetic corpus configured, and the 958-response baseline.
+Status on the release candidate (6 December 2026):
+
+1. Founder decision to publish. The customer-validation precondition is waived by the founder (D-2) and recorded as not met; pushing, a pull request, a preview, merging and deployment still need founder authorization.
+2. The Phase II-C rights items that bear on public output: the rights notices and documented exceptions are applied (WP-1); N-2, N-7 and N-8 are deferred.
+3. Founder review of this document and of the before/after response comparison: [`phase-iii-rc-compatibility.md`](phase-iii-rc-compatibility.md).
+4. The roadmap renumbering (decision D-3) is on this branch.
+5. Manifest 1.3.0: applied as its own commit.
+6. Boundary check on the release-candidate head: `distribution:check`, `scan:build` with the synthetic corpus and the response baseline (959 responses) pass. Repeat on the merge head if `main` moves.
