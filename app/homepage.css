@@ -81,6 +81,15 @@
 .bed-record-list a:hover .bed-count { color: var(--malachite-light); }
 .bed-record-list a:hover .bed-count-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
 .bed-note { margin: clamp(1.25rem, 2.4vw, 2rem) 0 0; font-size: .9375rem; color: var(--muted); }
+/* The Atlas, featured inside the record: a capture of the working tool beside its name and the way in. */
+.bed-atlas { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); margin-top: clamp(2.5rem, 6vw, 5rem); padding-top: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid rgb(255 255 255 / .16); }
+.bed-atlas-shot { display: block; overflow: hidden; border-radius: 2px; box-shadow: 0 1.25rem 3rem -1.75rem rgb(0 0 0 / .55); }
+.bed-atlas-shot img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.bed-atlas:hover .bed-atlas-shot img { transform: scale(1.015); }
+.bed-atlas-text h3 { margin: 0; font-size: clamp(1.5rem, 2.1vw, 2rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.1; }
+.bed-atlas-text p { margin: .75rem 0 1rem; max-width: 36ch; line-height: 1.45; color: var(--on-malachite); }
+@media (max-width: 960px) { .bed-atlas { grid-template-columns: 1fr; } .bed-atlas-shot { max-width: 30rem; } }
+@media (prefers-reduced-motion: reduce) { .bed-atlas-shot img { transition: none; } .bed-atlas:hover .bed-atlas-shot img { transform: none; } }
 .bed-record-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1.5rem; margin-top: clamp(2.5rem, 6vw, 5rem); }
 .bed-record-foot .bed-note { margin: 0; color: var(--on-malachite); }
 .bed-record > .bed-record-window { position: absolute; top: var(--throw); right: var(--pad); bottom: calc(-1 * var(--hang)); width: var(--win); box-shadow: 0 1.5rem 3.5rem -2rem rgb(0 0 0 / .3); }
@@ -113,6 +122,7 @@
   .bed-record-list { grid-template-columns: 1fr; row-gap: 1.5rem; }
   .bed-record-list a { flex-direction: row; align-items: baseline; gap: .9rem; }
   .bed-count { font-size: 3.25rem; min-width: 3.1ch; }
+  .bed-atlas { grid-template-columns: 1fr; margin-top: 2rem; }
   .bed-record-foot { flex-direction: column; margin-top: 2rem; }
   .bed-record > .bed-record-window { position: relative; inset: auto; width: auto; height: clamp(9rem, 44vw, 14rem); margin-top: 1.75rem; margin-bottom: -2rem; }
   .bed-home .bed-work { padding-top: 4.5rem; }

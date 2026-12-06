@@ -5,7 +5,7 @@ import { describe, summarize } from "@/lib/explorer/describe";
 import { EVIDENCE_CLASS_LABELS, isContextType, nodeTypeLabel, relationshipPhrase, typeOfKey, type ConnectionGroup, type Trail } from "@/lib/explorer/graph";
 import type { Bundle } from "@/lib/explorer/load";
 import { normalize } from "@/lib/explorer/search";
-import { edgeView } from "@/lib/explorer/sheet";
+import { ACTION_HINTS, edgeView } from "@/lib/explorer/sheet";
 import type { ClassFilter } from "@/lib/explorer/url";
 import { formatDate } from "@/lib/format";
 
@@ -259,14 +259,14 @@ export function ConnectionsPanel({
                 const onTrail = trail.keys.includes(r.other);
                 return (
                   <li key={r.edge.id} data-selected={evidence === r.edge.id ? "yes" : "no"}>
-                    <button type="button" className="ex-follow" onClick={() => onFollow(r.edge.id)}>
+                    <button type="button" className="ex-follow" title={ACTION_HINTS.follow} onClick={() => onFollow(r.edge.id)}>
                       <span className="ex-type">{nodeTypeLabel(typeOfKey(r.other))}</span>
                       <span className="ex-row-title">{t?.title}</span>
                       {t?.subtitle ? <span className="ex-row-sub">{t.subtitle}</span> : null}
                       {onTrail ? <span className="ex-row-sub">Already on the trail. Choosing it cuts the trail back to it.</span> : null}
                     </button>
-                    <button type="button" className="ex-evidence-button" aria-pressed={evidence === r.edge.id} onClick={(e) => onEvidence(r.edge.id, e.currentTarget)}>
-                      Evidence
+                    <button type="button" className="ex-evidence-button" aria-pressed={evidence === r.edge.id} title={ACTION_HINTS.evidence} onClick={(e) => onEvidence(r.edge.id, e.currentTarget)}>
+                      Inspect evidence
                       <span className="ex-row-sub tnum">
                         {r.edge.citations.length} {r.edge.citations.length === 1 ? "source" : "sources"}
                         {r.edge.evidenceBoundary ? ` · from ${formatDate(r.edge.evidenceBoundary.date)}` : ""}
@@ -345,7 +345,7 @@ export function EvidencePanel({ bundle, edgeId, onClose, onOpenSource }: { bundl
     return (
       <aside className="ex-evidence" data-open="no" aria-label="Evidence">
         <h2 className="ex-h2">Evidence</h2>
-        <p className="ex-muted">Choose Evidence on any relationship to read what it means, what it does not mean, and the sources cited for it.</p>
+        <p className="ex-muted">Choose Inspect evidence on any relationship to read what it means, what it does not mean, and the sources cited for it.</p>
         <dl className="ex-key">
           <div>
             <dt>

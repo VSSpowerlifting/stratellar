@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { MarkerBed, type Capability } from "@/components/home/marker-bed";
@@ -93,6 +94,16 @@ export default function Home() {
                 <span className="bed-count-label">{label}</span>
               </Link>
             ))}
+          </div>
+          <div className="bed-atlas">
+            <Link href="/intelligence/explorer" className="bed-atlas-shot" prefetch={false} aria-hidden tabIndex={-1}>
+              <Image src="/home/atlas-capture.jpg" alt="" width={768} height={480} sizes="(max-width: 960px) 100vw, 34vw" />
+            </Link>
+            <div className="bed-atlas-text">
+              <h3>Intelligence Atlas</h3>
+              <p>Explore the connections between government policy, capital investment, and industrial development across strategic materials supply chains.</p>
+              <Link href="/intelligence/explorer" className="bed-more" prefetch={false}>Explore the Atlas →</Link>
+            </div>
           </div>
           <div className="bed-record-foot">
             <p className="bed-note">Source-linked records, revised <time dateTime={site.revisedOn}>{formatDateLongUS(site.revisedOn)}</time>.</p>

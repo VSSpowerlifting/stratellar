@@ -157,7 +157,21 @@ export function sheetText(b: Bundle, trail: Trail, url: string): string {
  * Worked examples
  * ---------------------------------------------------------------------------------------------------------- */
 
-export type Example = { id: string; kind: string; question: string; path: string; via: string | null; keys: readonly string[] };
+/**
+ * `label` and `intro` are the plain-language name and question a first-time reader sees before opening an
+ * investigation; `question` is the precise analytical question shown once it is open.
+ */
+export type Example = { id: string; kind: string; label: string; intro: string; question: string; path: string; via: string | null; keys: readonly string[] };
+
+/** The prescribed tooltips for the Atlas actions, applied as title attributes. */
+export const ACTION_HINTS = {
+  follow: "Continue your investigation through this connection.",
+  expand: "Reveal further connections without leaving your current record.",
+  collapse: "Hide the additional connections.",
+  evidence: "Examine the evidence supporting this relationship.",
+  fit: "Bring the visible network into view.",
+  reset: "Return to the opening view.",
+} as const;
 
 /**
  * Three investigations the Explorer is built to carry, each a sequence of records in the public corpus. They are
@@ -167,6 +181,8 @@ export const EXAMPLES: readonly Example[] = [
   {
     id: "regulatory",
     kind: "Regulatory",
+    label: "Policy",
+    intro: "How have China’s rare-earth export restrictions changed?",
     question: "What has modified the October 2025 re-export licensing clause?",
     path: "Policy action, its clause, the suspension, the continued suspension",
     via: "material:rare-earth-elements",
@@ -181,6 +197,8 @@ export const EXAMPLES: readonly Example[] = [
   {
     id: "financing",
     kind: "Financing",
+    label: "Financing",
+    intro: "How is the United States financing domestic magnet production?",
     question: "Which project does one component of the CHIPS award to USA Rare Earth sit against?",
     path: "Award, package, component, project, reviewed milestone",
     via: null,
@@ -195,6 +213,8 @@ export const EXAMPLES: readonly Example[] = [
   {
     id: "organizational",
     kind: "Organizational",
+    label: "International partnerships",
+    intro: "How is Japan supporting rare-earth projects through its partnership with Lynas?",
     question: "What documented relationships connect JOGMEC and Lynas?",
     path: "Organization, joint vehicle, unsplit equity amount, project",
     via: null,

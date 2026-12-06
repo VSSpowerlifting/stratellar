@@ -20,11 +20,11 @@ test("Selected work and research are promoted without crowding desktop navigatio
   assert.match(readFileSync("app/work/page.tsx", "utf8"), /href="\/research"[^>]*>Explore all research/);
 });
 
-test("the homepage header exposes the record, markets, company and search routes beside the capabilities", () => {
+test("the homepage header exposes the record, Atlas, markets, company and search routes beside the capabilities", () => {
   const source = header();
   const utilities = /<nav[^>]+aria-label="Records and information"[^>]*>([\s\S]*?)<\/nav>/.exec(source)?.[1] ?? "";
   const links = [...utilities.matchAll(/href="([^"]+)"[^>]*>([^<]+)<\/Link>/g)].map(([, href, text]) => [href, text]);
-  assert.deepEqual(links, [["/explore", "Records"], ["/markets", "Markets"], ["/about", "About"], ["/search", "Search"]]);
+  assert.deepEqual(links, [["/explore", "Records"], ["/intelligence/explorer", "Atlas"], ["/markets", "Markets"], ["/about", "About"], ["/search", "Search"]]);
   // One light header on every page: the homepage no longer swaps in the reversed lockup.
   assert.match(source, /src="\/brand\/stratellar-lockup\.svg"/);
   assert.doesNotMatch(source, /stratellar-lockup-reversed/);
