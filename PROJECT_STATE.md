@@ -8,7 +8,6 @@
 - Limits carried from the entry below, unchanged: "documented relationships" counts structural references as well as evidenced relationships; at 1440 × 900 the opening panel scrolls to reach the third investigation and "How to explore"; tooltips are title attributes; the phone search placeholder is cut short; no screen-reader or real-device pass; no accessibility conformance claim. The wording listed there for founder review remains open.
 - No further product development is scheduled from this entry. Phase V (commercial collateral, outreach, advertisement) has not begun.
 
-
 ## 2026-12-06 — Market Monitor data refresh (World Bank December 2026, IMF PCPS November 2026)
 
 - World Bank Pink Sheet: December 2, 2026 workbook (SHA-256 `d7a05495…ecc4e14`, 588,632 bytes), release `wb-pink-sheet-monthly-2026-12`, all seven series through **November 2026** (263 months each). Seven observations added, no back revisions. November values match the December Pink Sheet PDF (aluminium 3,093; copper 13,109; nickel 15,646; tin 44,151; zinc 3,735; lead 1,837; platinum 1,421). Next scheduled update stated as January 5, 2027.
