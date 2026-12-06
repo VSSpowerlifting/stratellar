@@ -67,7 +67,9 @@ The fixtures in `tests/fixtures/distribution/` are synthetic. Every restricted i
 
 ## Public enforcement
 
-`npm run distribution:check` runs every public API route handler, as the response baseline does, and walks each JSON body and CSV header against an allowlist of paths per route. It also walks the search index, the sitemap and the JSON-LD. It fails on a path the allowlist does not name, on an id-shaped string that is neither a public id nor a retired one, and on any canary text. Its tests inject each fault to show the gate can fail. CI runs it, and builds the site with the private-corpus variable pointed at a copy of the synthetic corpus before scanning every file of the build output for private ids and canary text. Production builds do not set the variable.
+`npm run distribution:check` runs every public API route handler, as the response baseline does, and walks each JSON body, CSV header and ZIP member against `lib/public-surface-allowlist.json`, a reviewed list of the paths each route may serve. It also walks the search index, the sitemap and the JSON-LD. It fails on a path the allowlist does not name, on an id-shaped string found nowhere in the public seed, the lifecycle registry or the market releases, and on any synthetic marker. A new served field therefore needs two visible changes: a classification that `npm run validate` accepts and an allowlist entry. Its tests inject each fault to show the gate can fail.
+
+CI runs the gate, then copies the synthetic corpus to the runner's temporary directory, builds the site with `STRATELLAR_PRIVATE_CORPUS_DIR` pointing there and runs `npm run scan:build`, which reads every file under `.next` for the corpus path, every corpus id and the canary text. Production builds do not set the variable.
 
 ## Editorial metadata in public responses
 
