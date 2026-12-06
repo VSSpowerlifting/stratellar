@@ -146,6 +146,22 @@ test("7 determinism and integrity: a rebuild is byte-identical, and any tamperin
     delete m.files["lifecycle.json"];
     writeFileSync(path.join(d, "manifest.json"), JSON.stringify(m, null, 2) + "\n");
   }), /required file lifecycle.json/);
+  // A record label the contract does not define, and a category stated to reach an audience it does not.
+  assert.match(errs((d) => rewrite(d, "records/organizations.json", (v) => ((v as unknown as Json[])[0]._rights.audiences = ["public"], v))), /unknown _rights key/);
+  assert.match(errs((d) => {
+    const f = path.join(d, "manifest.json");
+    const m = readJson(f);
+    m.rights.categories.commercial.audiences = ["public", "licensee"];
+    writeFileSync(f, JSON.stringify(m, null, 2) + "\n");
+  }), /states audiences/);
+  // A change file that names a different previous package than the manifest.
+  {
+    const d = copyOf("commercial-v2");
+    rewrite(d, "changes.json", (v) => ((v.previousPackage = { ...v.previousPackage, packageId: "other-package" }), v));
+    const rr = consumer.report(d);
+    assert.equal(rr.ok, false);
+    assert.match(JSON.stringify(rr), /different earlier package/);
+  }
   assert.match(errs((d) => {
     unlinkSync(path.join(d, "graph.json"));
     symlinkSync(path.join(dir("commercial"), "graph.json"), path.join(d, "graph.json"));

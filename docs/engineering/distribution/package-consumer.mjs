@@ -199,6 +199,8 @@ export function rights(pkg) {
   for (const [k, rows] of Object.entries(pkg.records))
     for (const r of rows) {
       const c = r._rights?.category;
+      for (const key of Object.keys(r._rights ?? {}))
+        if (!["category", "ipBasis", "sourceTerms"].includes(key)) errors.push(`${k}/${r.id}: unknown _rights key ${JSON.stringify(key)}`);
       ipBasis[r._rights?.ipBasis] = (ipBasis[r._rights?.ipBasis] ?? 0) + 1;
       if (k === "sources" && r._rights?.sourceTerms !== undefined) sourceTerms[r._rights.sourceTerms] = (sourceTerms[r._rights.sourceTerms] ?? 0) + 1;
       byCategory[c] = (byCategory[c] ?? 0) + 1;
