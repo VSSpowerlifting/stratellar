@@ -131,7 +131,7 @@ export function releaseLines(b: Bundle): string[] {
 export function sheetText(b: Bundle, trail: Trail, url: string): string {
   const out: string[] = [];
   const t = (k: string) => summarize(b, k).title;
-  out.push("Stratellar Intelligence Explorer: trail sheet", "");
+  out.push("Stratellar Intelligence Atlas: trail sheet", "");
   out.push(`Starts at: ${t(trail.keys[0])} (${nodeTypeLabel(typeOfKey(trail.keys[0]))}, ${trail.keys[0]})`);
   if (trail.via) out.push(`Found through the context record ${t(trail.via)}. That is not a step.`);
   out.push(trailCountLine(trailCounts(b.index, trail)), "");

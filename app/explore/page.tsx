@@ -81,7 +81,7 @@ export default function ExplorePage() {
       </form>
       <p className="mx-auto mt-4 max-w-2xl font-display text-[0.9375rem] leading-7 text-muted">
         To follow the recorded relationships between records and read the sources behind each one, open the{" "}
-        <Link href="/intelligence/explorer" className="link-quiet text-foreground">Intelligence Explorer</Link>.
+        <Link href="/intelligence/explorer" className="link-quiet text-foreground">Intelligence Atlas</Link>.
       </p>
 
       <nav aria-label="Collections" className="mt-14">

@@ -396,7 +396,7 @@ export default function IntelligencePage() {
             <Link href="/controls" className="research-button-secondary">Open Controls</Link>
           </div>
           <p className="onward-row mt-4">
-            <Link href="/intelligence/explorer" className="onward">Intelligence Explorer <ArrowUpRight className="home-arrow" /></Link>
+            <Link href="/intelligence/explorer" className="onward">Intelligence Atlas <ArrowUpRight className="home-arrow" /></Link>
             <Link href="/data" className="onward">Data and API <ArrowUpRight className="home-arrow" /></Link>
             <Link href="/coverage" className="onward">Coverage <ArrowUpRight className="home-arrow" /></Link>
             <Link href="/methodology" className="onward">Methodology <ArrowUpRight className="home-arrow" /></Link>
@@ -534,7 +534,7 @@ export default function IntelligencePage() {
           </div>
           <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <p className="onward-row">
-              <Link href="/intelligence/explorer" className="onward">Intelligence Explorer <ArrowUpRight className="home-arrow" /></Link>
+              <Link href="/intelligence/explorer" className="onward">Intelligence Atlas <ArrowUpRight className="home-arrow" /></Link>
               <Link href="/coverage" className="onward">Coverage <ArrowUpRight className="home-arrow" /></Link>
               <Link href="/methodology" className="onward">Methodology <ArrowUpRight className="home-arrow" /></Link>
               <Link href="/data" className="onward">Data and API <ArrowUpRight className="home-arrow" /></Link>

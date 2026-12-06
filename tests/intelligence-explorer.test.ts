@@ -18,7 +18,9 @@ import {
   trailCounts,
   truncateTrail,
   typeOfKey,
+  type Trail,
 } from "../lib/explorer/graph";
+import { FOCUS_COMPACT, FOCUS_WIDE, focusScene, surveyScene } from "../lib/explorer/atlas";
 import { loadBundle, type Bundle } from "../lib/explorer/load";
 import { buildSearchEntries, searchEntries } from "../lib/explorer/search";
 import { EXAMPLES, resolveKeys, sheetSteps, sheetText, TRAIL_LIMITS } from "../lib/explorer/sheet";
@@ -207,4 +209,85 @@ test("the Explorer is reachable from navigation", () => {
   assert.ok(secondaryNav.some((i) => i.href === EXPLORER_PATH));
   for (const page of ["app/intelligence/page.tsx", "app/explore/page.tsx", "app/data/page.tsx"])
     assert.ok(readFileSync(path.join(ROOT, page), "utf8").includes(`href="${EXPLORER_PATH}"`), page);
+});
+
+/* ------------------------------------------------------------------------------------------------------------
+ * The atlas: what is drawn is what is served
+ * ---------------------------------------------------------------------------------------------------------- */
+
+test("the survey draws every surveyed record once and only served relationships", async () => {
+  const b = await bundle();
+  const { index } = b;
+  const routes = EXAMPLES.map((ex) => resolveKeys(index, ex.keys, ex.via)!);
+  const scene = surveyScene(index, routes);
+  const keys = scene.nodes.map((n) => n.key);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const k of keys) assert.ok(index.nodes.has(k), `${k} is not a served record`);
+  // Every served record is placed except sources, which are read as citations.
+  assert.equal(keys.length, index.doc.nodes.filter((n) => n.type !== "source").length);
+  const placed = new Set(keys);
+  for (const e of scene.edges) {
+    const served = index.edges.get(e.id);
+    assert.ok(served, `${e.id} is not a served relationship`);
+    assert.deepEqual([served.from, served.to].sort(), [e.a, e.b].sort());
+    assert.equal(e.evidenceClass, served.evidenceClass);
+    assert.ok(placed.has(e.a) && placed.has(e.b));
+  }
+  // The only lines on the opening view are the steps of the three investigations.
+  const steps = new Set(routes.flatMap((t) => t.hops));
+  for (const e of scene.edges) assert.ok(steps.has(e.id), `${e.id} is drawn without being a step of an investigation`);
+  // Vertical room changes spacing only: a record's date position never moves.
+  const aired = new Map(surveyScene(index, routes, 16).nodes.map((n) => [n.key, n.x]));
+  for (const n of scene.nodes) assert.equal(aired.get(n.key), n.x);
+});
+
+test("a focused view draws served links only, states what it leaves out, and keeps context apart", async () => {
+  const b = await bundle();
+  const { index } = b;
+  const check = (trail: Trail, peek: string | null, o: typeof FOCUS_WIDE) => {
+    const scene = focusScene(index, trail, { ...o, show: "all", peek });
+    const head = trail.keys[trail.keys.length - 1];
+    const drawn = new Set(scene.nodes.map((n) => n.key));
+    assert.equal(drawn.size, scene.nodes.length);
+    for (const e of scene.edges) {
+      const served = index.edges.get(e.id);
+      assert.ok(served, `${e.id} is not a served relationship`);
+      assert.deepEqual([served.from, served.to].sort(), [e.a, e.b].sort());
+      assert.equal(e.evidenceClass, served.evidenceClass);
+      assert.ok(drawn.has(e.a) && drawn.has(e.b));
+    }
+    // Trail edges are exactly the steps taken, in order.
+    assert.deepEqual(scene.edges.filter((e) => e.role === "trail").map((e) => e.id), trail.hops);
+    // Every record linked to the current one is drawn, already on the trail, or counted in a disclosed remainder.
+    const linked = new Set((index.adjacency.get(head) ?? []).map((c) => c.other));
+    const neighbours = scene.nodes.filter((n) => n.role === "neighbor");
+    for (const n of neighbours) assert.ok(linked.has(n.key), `${n.key} is drawn as linked to ${head} without a served link`);
+    const onTrailOrVia = [...linked].filter((k) => trail.keys.includes(k) || k === trail.via).length;
+    const remainder = scene.more.filter((m) => m.anchor === head).reduce((sum, m) => sum + m.count, 0);
+    assert.equal(neighbours.length + remainder + onTrailOrVia, linked.size);
+    // Context records sit in the context bed and nowhere else.
+    for (const n of scene.nodes) assert.equal(n.bed === "context", isContextType(typeOfKey(n.key)), n.key);
+    return scene;
+  };
+  for (const ex of EXAMPLES) {
+    const trail = resolveKeys(index, ex.keys, ex.via)!;
+    for (let i = 1; i <= trail.keys.length; i++) {
+      const part = truncateTrail(trail, i - 1);
+      check(part, null, FOCUS_WIDE);
+      check(part, null, FOCUS_COMPACT);
+    }
+  }
+  // A second ring adds only the chosen record's own served links, and never joins two of its neighbours.
+  const jogmec = startTrail("organization:org-jp-jogmec");
+  const first = check(jogmec, null, FOCUS_WIDE);
+  const pick = first.nodes.find((n) => n.role === "neighbor" && n.type === "project")!;
+  const ring = check(jogmec, pick.key, FOCUS_WIDE);
+  const ringEdges = ring.edges.filter((e) => e.role === "peek");
+  assert.ok(ringEdges.length > 0);
+  for (const e of ringEdges) assert.ok(e.a === pick.key || e.b === pick.key);
+  // The evidence-class lens removes links; it reports how many.
+  const evidenced = focusScene(index, jogmec, { ...FOCUS_WIDE, show: "evidenced", peek: null });
+  for (const e of evidenced.edges) assert.equal(e.evidenceClass, "evidenced_relationship");
+  const structural = (index.adjacency.get("organization:org-jp-jogmec") ?? []).filter((c) => c.edge.evidenceClass !== "evidenced_relationship").length;
+  assert.equal(evidenced.hiddenByClass, structural);
 });

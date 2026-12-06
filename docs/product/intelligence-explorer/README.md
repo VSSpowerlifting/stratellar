@@ -1,4 +1,4 @@
-# Intelligence Explorer: founder review package
+# Intelligence Atlas: founder review package
 
 Phase IV, prepared 6 December 2026. Local branch only: nothing here is pushed, deployed or published.
 
@@ -10,6 +10,27 @@ Two statements apply to everything below.
 
 1. The Phase III customer-validation gate was waived by the founder. The waiver is recorded as not met. It is not evidence of demand, and nothing in this package supplies such evidence.
 2. Every evaluation here was internal: one builder working through the product in a browser. It is not external usability testing, and no customer or outside analyst has used the Explorer.
+
+## Intelligence Atlas (current build)
+
+The founder's creative directive of 6 December 2026 replaced the record ledger as the primary experience. The route, loader, integrity verification, record resolution, relationship semantics, search, URL state, evidence inspection, Evidence Trail and trail sheet are the ones described below; the Atlas is a new surface over them. Sections after this one describe the ledger-era build and are kept as the record of that review.
+
+**Creative direction: a stratified atlas.** The corpus is drawn as a geological section on a dark seam ground. Four beds run across the stage: Policy, Capital, Execution and Context. In the opening survey every one of the 662 surveyed records is a mark, placed by its kind (bed and lane) and by the date it was first evidenced. Position states kind and date and nothing else. The only lines on the survey are the three institutional investigations, drawn from their served relationships. Opening a mark refocuses the stage: the trail runs left to right in step order and the head record's recorded neighbours fan out by bed. An evidenced link is a solid malachite line, a structural link is a dashed line, and both are also named in words. Material, jurisdiction and source records sit in the Context bed and are never passed through.
+
+**Signature interactions.**
+
+1. Open `/intelligence/explorer`. The survey is populated at once; pan by dragging, zoom with the wheel or the `+`, `-` and `Fit` controls, and use "Light up" to dim everything outside one kind.
+2. Type `lynas` in the search field. Matching marks light on the stage and the result list opens a record directly in focus.
+3. Choose an investigation (Regulatory, Financing or Organizational). The trail is drawn step by step with each step's evidence class.
+4. In focus, arrow keys move between neighbours, `Enter` steps to one, `X` (or shift-click) expands a neighbour's own neighbourhood in place without stepping, and `E` opens the evidence for the focused link.
+5. "Trail sheet" writes the trail out with served meanings, limits, sources and release; `?view=sheet` restores it from the URL.
+6. At 390 px the stage sits above tabbed Record, Trail and Evidence panels.
+
+**Screenshots** (`screenshots/`, captured from the local dev server): `atlas-1-opening`, `atlas-2-search`, `atlas-3-investigation-{financing,regulatory,organizational}`, `atlas-4-neighbourhood`, `atlas-5-evidence`, `atlas-6-trail-sheet`, `atlas-7-mobile-{opening,record,trail}`.
+
+**Measured on the local dev server (1440 x 900, Chromium).** Stage visible about 255 to 410 ms after navigation; 61 frames per second idle; 61 frames in one second of continuous panning, worst frame 17.5 ms; horizontal overflow at 390 px: 0; no console or page errors across the capture run. The renderer is Canvas 2D with a deterministic layout and adds no dependency. Production bundle size is unmeasured: reads of the build directory are denied in this workspace.
+
+**Limitations.** A long trail at the widest zoom places its earliest steps behind the left panel (the stage pans, and the panel lists every step). The hover card can cover neighbouring labels. Neighbour fans are capped per bed and state the count left out. Context-bed labels crowd at 390 px. The canvas has a live-region description and full keyboard traversal, and has had no screen-reader pass or automated accessibility audit.
 
 ## Primary user and product thesis
 

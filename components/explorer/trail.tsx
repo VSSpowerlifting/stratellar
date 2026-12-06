@@ -41,6 +41,7 @@ export function TrailColumn({
   onOpenVia,
   onSheet,
   onReset,
+  pinned = false,
 }: {
   bundle: Bundle;
   trail: Trail;
@@ -51,6 +52,8 @@ export function TrailColumn({
   onOpenVia: (key: string) => void;
   onSheet: () => void;
   onReset: () => void;
+  /** Keep the trail open whatever the screen width (the atlas shows it in its own panel). */
+  pinned?: boolean;
 }) {
   const { done, copy } = useCopy();
   const steps = sheetSteps(bundle, trail);
@@ -58,7 +61,7 @@ export function TrailColumn({
   const last = trail.keys.length - 1;
   const endsOnContext = isContextType(typeOfKey(trail.keys[last]));
   // Beside the record on a wide screen the trail stays open; above it on a narrow one it starts folded.
-  const [open, setOpen] = useState(() => typeof window === "undefined" || window.matchMedia(WIDE).matches);
+  const [open, setOpen] = useState(() => pinned || typeof window === "undefined" || window.matchMedia(WIDE).matches);
   useEffect(() => {
     const mq = window.matchMedia(WIDE);
     const onChange = () => mq.matches && setOpen(true);
@@ -173,7 +176,7 @@ export function TrailSheet({ bundle, trail, href, integrity, onBack }: { bundle:
     <article className="ex-sheet" aria-labelledby="ex-sheet-title">
       <div className="ex-sheet-actions">
         <button type="button" className="ex-text-button" onClick={onBack}>
-          Back to the Explorer
+          Back to the Atlas
         </button>
         <span className="ex-sheet-buttons">
           <button type="button" className="ex-text-button" onClick={() => copy("link", url)}>
@@ -191,7 +194,7 @@ export function TrailSheet({ bundle, trail, href, integrity, onBack }: { bundle:
         </span>
       </div>
       <header className="ex-sheet-head">
-        <p className="kicker">Stratellar Intelligence Explorer · Trail sheet</p>
+        <p className="kicker">Stratellar Intelligence Atlas · Trail sheet</p>
         <h2 id="ex-sheet-title" className="ex-sheet-title" tabIndex={-1}>
           A trail of {trail.keys.length} {trail.keys.length === 1 ? "record" : "records"}
         </h2>

@@ -1,3 +1,16 @@
+## 2026-12-06 — Phase IV: Intelligence Atlas (local branch, unpublished)
+
+**Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on checkpoint `dc83c9e5`.
+
+- The founder's creative directive made the graph the primary surface of `/intelligence/explorer`. The ledger shell (`components/explorer/explorer.tsx`) is removed; loader, integrity check, record resolution, relationship semantics, search, URL state, evidence inspection, Evidence Trail and trail sheet are reused unchanged in behaviour.
+- New: `lib/explorer/atlas.ts` (deterministic survey and focus scenes), `components/explorer/field.tsx` (Canvas 2D stage: pan, zoom, hover, keyboard traversal), `components/explorer/atlas.tsx` (shell, search, panels, mobile tabs), `app/intelligence/explorer/atlas.css`. No dependency, API response, export or schema changed.
+- Semantics held: position states kind and first-evidenced date only; every drawn line is a served relationship; evidenced solid, structural dashed, both worded; context records are never passed through; no totals; no verified badge.
+- Links to the route now read "Intelligence Atlas" (`secondaryNav` label "Atlas"); the URL is unchanged.
+- Tests: 12 in `tests/intelligence-explorer.test.ts` (2 new for the survey and focus scenes).
+- Review package: `docs/product/intelligence-explorer/README.md`, section "Intelligence Atlas (current build)", with eleven screenshots.
+- Stated limits: internal evaluation only; Phase III validation gate remains waived and is not evidence of demand; production bundle size unmeasured; no screen-reader pass.
+- Next action: founder product review. Push, pull request and deployment each need separate authorization.
+
 ## 2026-12-06 — Phase IV: Intelligence Explorer (local branch, unpublished)
 
 **Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`.
