@@ -148,6 +148,8 @@ export default function DataPage() {
           <p className="mt-2 max-w-prose text-sm leading-6 text-muted">
             Download the issued historical snapshot of {PUBLIC_CONTROLS_DOWNLOAD_CLAUSES} export-control clauses with linked policy events, dated status histories, and sources.
             The ZIP includes a versioned manifest with checksums, a data dictionary, and a worked import example.
+            It was issued before Stratellar began identifying licence terms in each release, so its manifest has no
+            licence statement of its own. Its files stay as issued, and rights already granted in them are unaffected.
           </p>
           <p className="mt-2 text-sm text-muted">
             Snapshot status as of <time dateTime={PUBLIC_CONTROLS_DOWNLOAD_AS_OF}>{formatDate(PUBLIC_CONTROLS_DOWNLOAD_AS_OF)}</time> · Immutable historical release · Selective coverage
