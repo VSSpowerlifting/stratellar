@@ -14,7 +14,7 @@ import { buildPublishedControlsSnapshotBundle } from "@/lib/published-controls-d
 export const metadata: Metadata = {
   title: "Intelligence",
   description:
-    "A documented, versioned Controls package for teams integrating strategic-materials data. The public Controls snapshot permits commercial reuse under CC BY 4.0.",
+    "Source-linked strategic materials intelligence for institutional research, commercial analysis, and data integration. Versioned Controls datasets, documented structures, and individually scoped commercial delivery.",
   alternates: { canonical: "/intelligence" },
 };
 
@@ -53,8 +53,8 @@ const WORKED_EXAMPLES = {
 /**
  * The two offers compared in the licensing section. Each line names something that exists today: the public
  * snapshot ships status histories, versioned JSON with checksums, and a data dictionary (SNAPSHOT_CONTENTS), so
- * the public list says so rather than leaving them to read as licensed-only. Update schedules, expanded coverage,
- * and integration support are each agreed in writing.
+ * the public list says so rather than leaving them to read as licensed-only. The commercial list is the
+ * founder-approved wording of 6 December 2026; expanded coverage and integration support are each agreed in writing.
  */
 const PUBLIC_OFFER = [
   "Selected regulatory records",
@@ -65,10 +65,10 @@ const PUBLIC_OFFER = [
 
 const COMMERCIAL_OFFER = [
   "Source-linked regulatory intelligence",
-  "Clause-level status histories",
+  "Clause-level legal status histories",
   "Versioned, machine-readable datasets",
-  "Documented data structures",
-  "Agreed update schedules",
+  "Documented data structures and relationships",
+  "Release manifests and integrity verification",
   // Founder-approved (PR #316) as individually scoped offerings, subject to feasibility, capacity, and a written
   // agreement. They are not unconditional coverage commitments or service guarantees; keep "by agreement".
   "Expanded regulatory coverage by agreement",
@@ -189,9 +189,9 @@ export default function IntelligencePage() {
               Which export controls were in force on the day a shipment left port?
             </h1>
             <p className="standfirst">
-              Stratellar offers a documented, versioned Controls package for teams integrating the data into their
-              own products or workflows. Delivery, updates, and permitted uses are agreed in writing. The public
-              snapshot is available under CC BY 4.0, including for commercial reuse.
+              Stratellar provides structured intelligence on the regulatory developments shaping strategic materials
+              supply chains, enabling institutions to incorporate source-linked evidence into their own research, risk
+              models, and commercial products.
             </p>
             <div className="sheet-actions">
               <a href={DOWNLOAD_HREF} className="research-button">Download the public snapshot</a>
@@ -412,11 +412,17 @@ export default function IntelligencePage() {
             <p className="sec-lede">
               Regulatory intelligence, built for integration.
             </p>
-            <p className="sec-body">
-              Structured intelligence on the trade restrictions and regulatory developments shaping
-              strategic-material supply chains. Designed for organizations incorporating regulatory evidence into
-              their products, research, and commercial workflows.
-            </p>
+            <div className="sec-body">
+              <p>
+                Stratellar&rsquo;s Controls dataset connects clause-level regulatory provisions with their underlying
+                sources, affected materials, and dated legal status. Its documented, machine-readable structure
+                reduces the cost of independently reconstructing and maintaining regulatory evidence.
+              </p>
+              <p>
+                Commercial arrangements support direct dataset delivery, individually scoped coverage, and
+                institutional integration.
+              </p>
+            </div>
           </div>
 
           <div className="mt-12 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch">
@@ -458,15 +464,21 @@ export default function IntelligencePage() {
 
           <div className="mt-10 max-w-[44rem] font-display">
             <p className="text-base leading-7 text-foreground">
-              Commercial packages are individually scoped according to each organization&rsquo;s coverage,
-              integration, and analytical requirements. Public datasets remain available under their existing
-              open-access terms.
+              Commercial arrangements are individually scoped according to each institution&rsquo;s coverage,
+              delivery, and integration requirements. Previously released public datasets remain available under
+              their existing open licences.
             </p>
             <p className="mt-4 text-sm leading-6 text-muted">
               A commercial license is a written agreement with Stratellar LLC. The public snapshot is licensed
               under{" "}
               <a href="https://creativecommons.org/licenses/by/4.0/" className="link-quiet text-foreground">CC BY 4.0</a>,
               which requires attribution, a link to the license, and a note of any changes.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Stratellar&rsquo;s CC BY 4.0 licence applies to the rights Stratellar holds in the designated material,
+              including its original contributions to compilations, analysis, and translations. Third-party material
+              remains subject to any applicable rights and source-specific terms. Previously granted licences,
+              public-domain status, and applicable legal exceptions remain unaffected.
             </p>
             <p className="mt-3 text-sm leading-6 text-muted">
               Price series on the{" "}

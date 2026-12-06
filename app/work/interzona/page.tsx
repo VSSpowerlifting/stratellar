@@ -5,10 +5,10 @@ import { FirmHead } from "@/components/firm/firm-head";
 import { CallBand } from "@/components/firm/call-band";
 
 export const metadata: Metadata = {
-  title: "Interzona.ai — Commercial export-control intelligence",
+  title: "Data license: Interzona.ai",
   description: "Stratellar supplied a versioned, source-linked critical-mineral export-control dataset under a commercial data license with Interzona.ai.",
   alternates: { canonical: "/work/interzona" },
-  openGraph: { title: "Export-control intelligence for Interzona.ai", description: "A Stratellar commercial data licensing case study." },
+  openGraph: { title: "Export-control intelligence for Interzona.ai", description: "A Stratellar commercial data license." },
 };
 
 const facts = [

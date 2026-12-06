@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container, PageHeading } from "@/components/ui/container";
 import { formatDate } from "@/lib/format";
 import { formatMoney, groupDecimal, type CommitmentTotals } from "@/lib/capital-control";
-import { CONTROL_STATUS_URL, MANIFEST_PATH, RECORD_INDEX_URL } from "@/lib/dataset-manifest";
+import { CONTROL_STATUS_URL, MANIFEST_PATH, RECORD_INDEX_URL, RELATIONSHIPS_URL } from "@/lib/dataset-manifest";
 import { financingExample, sourceDateGaps, walkthrough } from "@/lib/integration-guide";
 import { site } from "@/lib/site";
 
@@ -91,6 +91,20 @@ export default function IntegrationGuidePage() {
             is empty, so a search for clauses that reach the United States has to include those clauses as well as the
             ones that list <C>US</C>. The manifest&apos;s <C>fieldNotes</C> record this and the optional fields that are
             absent rather than empty.
+          </p>
+          <p>
+            The manifest&apos;s <C>relationships</C> entry points to{" "}
+            <a href={RELATIONSHIPS_URL} className="link-quiet"><C>{RELATIONSHIPS_URL}</C></a>, which serves the published
+            records and the recorded links between them in one file. Each node&apos;s digest equals the record&apos;s
+            digest in the record index. The file serves no status, no amount and no derived association, and a missing
+            link is not evidence that no relationship exists.
+          </p>
+          <p>
+            Designated Stratellar datasets are available under CC BY 4.0 to the extent of Stratellar&apos;s applicable
+            rights. Dataset-specific licences and third-party source terms are identified in the relevant documentation
+            and release manifests. Previously granted licence rights remain unaffected. The manifest&apos;s{" "}
+            <C>license</C> block and the <a href="/data" className="link-quiet">Terms of use</a> name the exceptions:
+            quoted source text, market data and photographs.
           </p>
         </section>
 

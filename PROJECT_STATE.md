@@ -1,3 +1,55 @@
+## 2026-12-06 — Phase III: integrated release candidate (local, unpublished)
+
+**Verified local release candidate; not pushed, merged, deployed or previewed.** Branch `claude/phase-iii-release-candidate` from `origin/main` `5ca7a679`. It carries the reviewed implementation unchanged (`23217d84`, `a9375c1b`, `e83bb483`; local tag `phase-iii-reviewed-impl`), then four release commits: WP-0, WP-1, manifest 1.3.0 and these release records. Final founder authorization is required before any push, pull request, preview, merge or deployment.
+
+**Customer-validation waiver (founder decision D-2).** The Phase III precondition of a validated customer use is waived for this release and recorded as not met. The founder's rationale, verbatim:
+
+> A functional, publicly accessible intelligence product enables more concrete institutional demonstrations, customer discovery, and downstream integration assessment than an unpublished technical implementation.
+>
+> This waiver is not evidence of customer demand, commercial product-market fit, or successful institutional adoption.
+>
+> Commercial validation continues through Phase IV and Phase V.
+>
+> Public deployment, external preview publication, pushing branches, and opening PRs remain subject to final founder authorization.
+
+The roadmap row III reads "waived for this release by the founder (D-2), not met", and the Customer-validated requirements list stays empty.
+
+- WP-0 (the existing case-study route): the founder-approved page title and Open Graph description only. Nothing else on the page changed. The site title template appends " · Stratellar" to the browser title.
+- WP-1: the founder-approved Intelligence page copy applied verbatim (metadata description, standfirst, licensing text, the seven-item commercial list, closing line). N-1 on `/intelligence`, `/data`, the licence block's `quotations` and the README. N-5 on `/data`, `/data/guide` and the API README. Documented exceptions in the licence block (`excludes`) and on `/data`: quoted source text in framing claims and website photographs, plus the existing market-data exclusion. No field-level licence marker, no new source-rights claim, no narrowed grant. N-8 not applied (no verified per-publication rights record). N-2, N-7, commercial terms, assignment documents and Apache-2.0 notices deferred.
+- Manifest 1.3.0: one appended key, `relationships` (URL, schema, contract version, node types, evidence classes, integrity, change detection, limitations). A test ties it to `lib/public-relationships.ts` and the served body. Discovery: `/data`, `/data/guide`, API README, `relationships-api.md`, `releases.md`; the independent consumer gains `discover(manifest)`.
+- Compatibility (`docs/engineering/graph/phase-iii-rc-compatibility.{md,json}`): 956 of 958 existing responses byte-identical; `/api/export/dataset.json` and `/api/v1/dataset-manifest` changed (licence text; 1.3.0); `/api/v1/relationships` added. No breaking change. `corpusDigest`, `graphDigest`, nodes and edges unchanged.
+- Verification: all pass on the release candidate: `validate`; `release:check` against `origin/main` with `--require-approved` (876 records unchanged); `editorial:check`; `typecheck`; `lint` (no warning in a changed file); `npm test` 1663/1663 on Node 24, 22 (22.23.5) and 20 (20.20.2); `distribution:check` (959 responses, no unlisted path); `graph:intel`; `audit:lifecycle --as-of 2026-12-06`; `build` with the synthetic private corpus staged outside the checkout, then `scan:build` (9,415 files, no restricted needle); market CSV parity (0 differences across 2,653 observations). Built-artifact SHA-256 equal the baseline: relationships `d93589bb…`, manifest `8115038d…`, `dataset.json` `985fdee4…`, `markets.csv` `cc7c2aa8…` (unchanged from `main`). The independent consumer verifies the built relationships body against the built record index (876/876 nodes matched, no error or warning). Rendered pages (local dev server): `/intelligence`, `/data`, `/data/guide` and the WP-0 case-study page each have no horizontal overflow at 375 px and at 1280 px; no console error at 375 px other than dev-server reconnect messages (console not separately checked at 1280 px); screenshots taken of `/intelligence` (both widths), `/data` (375 px) and the case-study page (375 px); the WP-0 title and Open Graph description were read from the rendered document. `npm audit --omit=dev --audit-level=moderate` (the CI step): 0 vulnerabilities; lockfile unchanged from `main`. CI has not run on this branch because nothing has been pushed.
+- Open before publication: founder approval of this report; the frozen Controls 2026-11-12 release carries no licence statement: `/data` now says it was issued before Stratellar began identifying licence terms in each release, that its files stay as issued and that previously granted rights are unaffected (no licence is asserted for it; the frozen files and hash-pinned companions are unchanged; any statement for later Controls releases is decided at that release); `main` has no branch protection, so a failing CI run does not block a merge: confirm CI is green on the pull request by hand before merging. The production project is not on Node 20: Vercel production deployments of `main` commits on 5 December 2026 (including `5ca7a679`) completed, and new Node 20 deployments have failed since 1 October 2026. CI's own Node 20 runs on GitHub Actions and is unaffected. Development-dependency advisories (`npm audit` without `--omit=dev`; lockfile unchanged from `main`), deferred: critical `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f) reaches the tree only through `eslint` 9.39.4; all three need Windows and attacker-influenced spawn arguments. ESLint runs locally and in CI on Ubuntu runners over repository files, so neither condition holds, and the package is not in the build output or the production runtime. High `zod` 4.4.3 (GHSA-mrhx-c7xc-m3w5, memory exhaustion on oversized constrained collections) arrives through `eslint-config-next` → `eslint-plugin-react-hooks`, which validates its own lint options; no untrusted input reaches it. The seven moderate advisories (`minimatch` via `typescript-eslint`) are lint-time only. Remediate with a scoped lint-toolchain update, not in this release.
+
+## 2026-12-06 — Phase III: connected Intelligence API (local branch, unpublished)
+
+**Implemented and verified locally; not pushed, merged, deployed or linked.** Branch `claude/phase-iii-connected-api` from `5ca7a679`. Founder review is required before publication. The roadmap is renumbered on this branch to the founder's phase sequence (D-3: III API, IV Explorer, V commercial launch), and records that the graph may continue past Phase I.
+
+- `/api/v1/relationships` (`force-static`) serves `stratellar-relationships/1`, contract 1.0.0. It is a field-by-field projection of `buildPublishedIntelligenceGraph(null)` with 876 nodes and 1,862 edges (1,498 evidenced, 364 structural). It covers citations, evidence boundaries and served rules text, plus corpus, graph and response digests. Every node digest equals the record index. No record, relationship or claim type is added.
+- Boundary:
+  - Nothing reads `lib/private/**`, candidates or the corpus variable.
+  - The served bytes are identical with and without a configured synthetic corpus.
+  - No lifecycle, review, notes, internal paths or redirects are served.
+  - One allowlist key (93 paths) is added. `distribution:check` reports 959 responses. CC BY 4.0 is unchanged.
+- The 958 existing responses are byte-identical. The baseline diff is one added line. `MANIFEST_VERSION` stays 1.2.0; manifest 1.3.0 is proposed in the docs, not applied.
+- Docs:
+  - `docs/engineering/graph/relationships-api.md`: contract, boundary, measurements and review record.
+  - `relationships-phase-iv.md`: Phase IV compatibility and open decisions.
+  - `relationships-consumer.mjs`: an independent consumer built on Node built-ins only.
+- Adversarial review (3 lenses, refuting verifiers) confirmed two misstatements in the served rules text: the child-row `firstEvidenced` rule and the citations behind `record`-granularity edges. Both are corrected, and a new test recomputes every value from the served text. It also confirmed a Node 20 pipe truncation in the consumer CLI, which is fixed.
+- Verification:
+  - validate, typecheck and lint (0 errors) pass.
+  - Tests pass 1,661/1,661 on Node 20, 22 and 24.
+  - `npm run build` with the synthetic corpus staged outside the checkout succeeds, and `scan:build` finds no restricted needles.
+  - Markets parity shows 0 differences, and `distribution:check` passes.
+- Before publication:
+  - founder decision and customer-use validation;
+  - Phase II-C notices and third-party rights exceptions;
+  - review of the before/after diff;
+  - merging the roadmap renumbering (applied on this branch);
+  - manifest 1.3.0 as its own diff;
+  - a final boundary check on the merge head.
+
 ## 2026-12-05 — Phase II-B: commercial distribution infrastructure (internal)
 
 **Released and closed, 2026-12-06.** Founder approved in substance, subject to final CI. PR #339 (branch `claude/phase-ii-b-distribution` from `c80da7e3`) squash-merged at reviewed head `fa168855` as `4ecf13c8` (2026-12-06T02:43:10Z), with the merge pinned to that head and all 16 checks passing on it, including CI `validate` and Search research experience branch QA. Spec and deviations: `docs/engineering/distribution/implementation-contract.md`; reader docs: `docs/engineering/distribution/README.md`; open rights decisions: `docs/engineering/distribution/phase-ii-c-decisions.md`; shared vocabulary: `lib/distribution-contract.ts`.

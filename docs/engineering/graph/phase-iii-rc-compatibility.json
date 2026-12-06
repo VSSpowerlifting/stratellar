@@ -1,0 +1,209 @@
+{
+  "schema": "stratellar-compatibility-report/1",
+  "release": "Phase III release candidate",
+  "base": {
+    "ref": "origin/main",
+    "commit": "5ca7a679"
+  },
+  "method": "scripts/public-response-baseline.ts (unchanged) run on main and on the release candidate: status and sha256 of every app/api response body. Changed JSON bodies compared field by field; every changed path is classified, and an unclassified path fails the report.",
+  "totals": {
+    "mainResponses": 958,
+    "releaseCandidateResponses": 959,
+    "byteIdentical": 956,
+    "changed": 2,
+    "added": [
+      "/api/v1/relationships"
+    ],
+    "removed": []
+  },
+  "addedRoutes": [
+    {
+      "route": "/api/v1/relationships",
+      "classification": "additive-endpoint",
+      "releaseCandidateSha256": "d93589bbecd3be9aa82a7417b0073ad5a17ca9f2bbbb2df6d95018251406d028",
+      "note": "New read-only endpoint (stratellar-relationships/1, contract 1.0.0). In the reviewed implementation its body was 83ce631d...; it differs in the release candidate only in license.quotations, license.excludes and responseDigest (see changedRoutes)."
+    }
+  ],
+  "changedRoutes": [
+    {
+      "route": "/api/export/dataset.json",
+      "comparedWith": "main and reviewed head (identical)",
+      "mainSha256": "1802d1422ba0da63e65f4ea1cdbba14b32ebf6c2882bc3dca553254e57c9380e",
+      "reviewedHeadSha256": "1802d1422ba0da63e65f4ea1cdbba14b32ebf6c2882bc3dca553254e57c9380e",
+      "releaseCandidateSha256": "985fdee48ed70ca852c2a639a2f9e9b933f26398a0bcde8f35b61eacb32144bd",
+      "fieldChanges": [
+        {
+          "path": "$.license.quotations",
+          "change": "value",
+          "was": "Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+          "now": "Stratellar's CC BY 4.0 licence applies to the rights Stratellar holds in the designated material, including its original contributions to compilations, analysis, and translations. Third-party material remains subject to any applicable rights and source-specific terms. Previously granted licences, public-domain status, and applicable legal exceptions remain unaffected. Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+          "classification": "licence-text-revision",
+          "note": "Founder-approved N-1 rights statement prepended to the existing fair-use sentence; the existing sentence is kept verbatim. Clarifies; narrows no granted right."
+        },
+        {
+          "path": "$.license.excludes",
+          "change": "array",
+          "removedItems": [],
+          "addedItems": [
+            "This clarifies that quoted source text in framing claims is third-party material: the original-language quotation (quoteOriginal) and any English quotation that is an official translation or an English original (quoteEn where quoteEnSource is \"official\" or \"na\"). Stratellar's own translations (quoteEnSource \"self\") are its contribution and are covered by CC BY 4.0.",
+            "Photographs shown on the website are not part of the data and keep their own rights."
+          ],
+          "classification": "licence-text-revision",
+          "note": "Two documented exceptions added (quoted source text in framing claims; website photographs). The existing /markets exclusion is kept verbatim. Not field-level markers."
+        }
+      ]
+    },
+    {
+      "route": "/api/v1/dataset-manifest",
+      "comparedWith": "main and reviewed head (identical)",
+      "mainSha256": "0ef3f19338bd78677888edc0b608ba011dad8adc040a8bf524fa8c66cec93d1c",
+      "reviewedHeadSha256": "0ef3f19338bd78677888edc0b608ba011dad8adc040a8bf524fa8c66cec93d1c",
+      "releaseCandidateSha256": "8115038de4aed3fda8e43abc596e9931cd230fc00abfacf60cbac23b853dfc77",
+      "fieldChanges": [
+        {
+          "path": "$.manifestVersion",
+          "change": "value",
+          "was": "1.2.0",
+          "now": "1.3.0",
+          "classification": "version-bump",
+          "note": "1.2.0 -> 1.3.0, minor: additive under the manifest's stability policy."
+        },
+        {
+          "path": "$.license.quotations",
+          "change": "value",
+          "was": "Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+          "now": "Stratellar's CC BY 4.0 licence applies to the rights Stratellar holds in the designated material, including its original contributions to compilations, analysis, and translations. Third-party material remains subject to any applicable rights and source-specific terms. Previously granted licences, public-domain status, and applicable legal exceptions remain unaffected. Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+          "classification": "licence-text-revision",
+          "note": "Founder-approved N-1 rights statement prepended to the existing fair-use sentence; the existing sentence is kept verbatim. Clarifies; narrows no granted right."
+        },
+        {
+          "path": "$.license.excludes",
+          "change": "array",
+          "removedItems": [],
+          "addedItems": [
+            "This clarifies that quoted source text in framing claims is third-party material: the original-language quotation (quoteOriginal) and any English quotation that is an official translation or an English original (quoteEn where quoteEnSource is \"official\" or \"na\"). Stratellar's own translations (quoteEnSource \"self\") are its contribution and are covered by CC BY 4.0.",
+            "Photographs shown on the website are not part of the data and keep their own rights."
+          ],
+          "classification": "licence-text-revision",
+          "note": "Two documented exceptions added (quoted source text in framing claims; website photographs). The existing /markets exclusion is kept verbatim. Not field-level markers."
+        },
+        {
+          "path": "$.relationships",
+          "change": "added",
+          "now": {
+            "url": "/api/v1/relationships",
+            "schema": "stratellar-relationships/1",
+            "contractVersion": "1.0.0",
+            "description": "The connected Intelligence API: one static JSON file that serves every published record as a node and every structural or evidenced relationship between records as an edge, with the sources behind each edge and the rules for reading it.",
+            "nodeTypes": [
+              {
+                "type": "event",
+                "collection": "events"
+              },
+              {
+                "type": "framing_claim",
+                "collection": "framing"
+              },
+              {
+                "type": "material",
+                "collection": "materials"
+              },
+              {
+                "type": "jurisdiction",
+                "collection": "jurisdictions"
+              },
+              {
+                "type": "source",
+                "collection": "sources"
+              },
+              {
+                "type": "financial_commitment",
+                "collection": "financialCommitments"
+              },
+              {
+                "type": "control_measure",
+                "collection": "controlMeasures"
+              },
+              {
+                "type": "organization",
+                "collection": "organizations"
+              },
+              {
+                "type": "project",
+                "collection": "projects"
+              },
+              {
+                "type": "programme",
+                "collection": "programmes"
+              },
+              {
+                "type": "project_designation",
+                "collection": "projectDesignations"
+              },
+              {
+                "type": "project_milestone",
+                "collection": "projectMilestones"
+              }
+            ],
+            "evidenceClasses": [
+              "structural_reference",
+              "evidenced_relationship"
+            ],
+            "integrity": "Each node digest equals the record's sha256 in /api/v1/record-index. The file carries corpus.corpusDigest, a graphDigest over its nodes and edges, a fingerprint on every edge and a responseDigest over the whole body; its rules state how each is computed.",
+            "changeDetection": "Compare corpus.corpusDigest or graphDigest with the values from your last fetch; the record index remains the per-record change signal.",
+            "limitations": [
+              "No derived association (stacks, roll-ups, co-occurrence) and no analytical hypothesis is served; every edge is one recorded field of one published record.",
+              "No legal, financial, implementation or designation status and no money amount or total is served; read them from the record endpoints, /api/v1/control-status and /api/v1/capital-control/summary.",
+              "It describes the current published corpus only. Edge dates say when evidence became public; they are not a reconstruction of an earlier release, and edges carry no validity window or causal claim.",
+              "The absence of an edge is not evidence that no relationship exists. Coverage is selective and uneven across jurisdictions, materials and instruments.",
+              "One static file: no query parameters, filters or pagination. Market series, the watchlist and unpublished records are outside it."
+            ]
+          },
+          "classification": "additive-key",
+          "note": "New top-level key appended after corrections; identifies /api/v1/relationships."
+        }
+      ]
+    },
+    {
+      "route": "/api/v1/relationships",
+      "comparedWith": "reviewed head 23217d84..e83bb483 (not on main)",
+      "mainSha256": null,
+      "reviewedHeadSha256": "83ce631d49cd4649249b9a9f63a3dd98517d119b5da19e4989a029c287f97c80",
+      "releaseCandidateSha256": "d93589bbecd3be9aa82a7417b0073ad5a17ca9f2bbbb2df6d95018251406d028",
+      "fieldChanges": [
+        {
+          "path": "$.license.quotations",
+          "change": "value",
+          "was": "Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+          "now": "Stratellar's CC BY 4.0 licence applies to the rights Stratellar holds in the designated material, including its original contributions to compilations, analysis, and translations. Third-party material remains subject to any applicable rights and source-specific terms. Previously granted licences, public-domain status, and applicable legal exceptions remain unaffected. Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+          "classification": "licence-text-revision",
+          "note": "Founder-approved N-1 rights statement prepended to the existing fair-use sentence; the existing sentence is kept verbatim. Clarifies; narrows no granted right."
+        },
+        {
+          "path": "$.license.excludes",
+          "change": "array",
+          "removedItems": [],
+          "addedItems": [
+            "This clarifies that quoted source text in framing claims is third-party material: the original-language quotation (quoteOriginal) and any English quotation that is an official translation or an English original (quoteEn where quoteEnSource is \"official\" or \"na\"). Stratellar's own translations (quoteEnSource \"self\") are its contribution and are covered by CC BY 4.0.",
+            "Photographs shown on the website are not part of the data and keep their own rights."
+          ],
+          "classification": "licence-text-revision",
+          "note": "Two documented exceptions added (quoted source text in framing claims; website photographs). The existing /markets exclusion is kept verbatim. Not field-level markers."
+        },
+        {
+          "path": "$.responseDigest",
+          "change": "value",
+          "was": "0d12680b551aa2bda676e8dc704b92c730c394a23e814a142c9f488353202375",
+          "now": "4fa3bb8e3b0957af367c7041e14ad81d5799eb0112604d90f4fccf2744c3ad31",
+          "classification": "digest-recomputation",
+          "note": "responseDigest covers the whole body except itself, so it follows the licence text. graphDigest, corpusDigest, nodes and edges are unchanged."
+        }
+      ]
+    }
+  ],
+  "breakingChanges": [],
+  "notCovered": [
+    "HTML pages are not in the response baseline; their copy changes are listed in the human-readable report.",
+    "HTTP headers (ETag, cache-control) are set by the host and not hashed here."
+  ]
+}

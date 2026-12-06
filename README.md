@@ -210,7 +210,7 @@ Live counts are on the [coverage dashboard](https://stratellar.com/coverage) rat
 
 ## Usage & citation
 
-The public data is free to use under CC BY 4.0 with attribution, provided as-is; a written commercial licence is a separate agreement. Categorical labels are interpretive judgements anchored to the cited sources, not legal determinations. Quotations are reproduced from the linked originals under fair use for commentary — please cite the original publisher as well as this database.
+The public data is free to use under CC BY 4.0 with attribution, provided as-is; a written commercial licence is a separate agreement. Categorical labels are interpretive judgements anchored to the cited sources, not legal determinations. Stratellar's CC BY 4.0 licence applies to the rights Stratellar holds in the designated material, including its original contributions to compilations, analysis, and translations. Third-party material remains subject to any applicable rights and source-specific terms. Previously granted licences, public-domain status, and applicable legal exceptions remain unaffected. Quotations are reproduced from the linked originals under fair use for commentary — please cite the original publisher as well as this database.
 
 Cite the database and new research as Stratellar. The site's record pages and the BibTeX, RIS and CSL-JSON endpoints generate citations in that form. A study released before the name change is cited with the imprint printed in its files, Strategic Materials Policy Tracker; its research page prints that citation. Record identifiers, citation keys, API paths and dataset versions are unchanged, so references made under the earlier name still resolve.
 
