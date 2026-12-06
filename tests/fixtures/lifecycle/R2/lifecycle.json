@@ -1,0 +1,171 @@
+{
+  "schema": "stratellar-lifecycle-registry/1",
+  "note": "Synthetic acceptance fixture. Registry as of this release.",
+  "entries": [
+    {
+      "kind": "name_disambiguation",
+      "collection": "organizations",
+      "ids": [
+        "org-syn-meridian-ca",
+        "org-syn-meridian-us"
+      ],
+      "note": "Two unrelated synthetic companies, one registered in Canada and one in the United States, trade under the same name.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-01-20"
+      }
+    },
+    {
+      "kind": "withdrawn",
+      "collection": "sources",
+      "id": "src-syn-gamma",
+      "publicationActionOn": "2026-03-10",
+      "reasonCode": "source_unavailable",
+      "note": "The synthetic publisher removed the circular.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-11"
+      }
+    },
+    {
+      "kind": "merged",
+      "collection": "organizations",
+      "fromIds": [
+        "org-syn-aurora-b"
+      ],
+      "toId": "org-syn-aurora-a",
+      "publicationActionOn": "2026-03-10",
+      "note": "Both records describe one synthetic company.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-11"
+      }
+    },
+    {
+      "kind": "split",
+      "collection": "organizations",
+      "fromId": "org-syn-delta-holdings",
+      "toIds": [
+        "org-syn-delta-north",
+        "org-syn-delta-south"
+      ],
+      "publicationActionOn": "2026-03-10",
+      "note": "The holding record covered two separate synthetic companies.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-11"
+      }
+    },
+    {
+      "kind": "corrected",
+      "collection": "sources",
+      "id": "src-syn-alpha",
+      "publicationActionOn": "2026-03-10",
+      "fromDigest": "de3c90a0984bbab79e3d660e30fe402559c7bb808d9768d7df09a2e6d1c1434e",
+      "toDigest": "79658467281736b198dd7bdb6f23ff96d66961f4fc23369421e2cf656bac419e",
+      "fields": [
+        "title"
+      ],
+      "note": "The title in R1 misquoted the notice.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-10"
+      }
+    },
+    {
+      "kind": "development",
+      "collection": "controlMeasures",
+      "id": "ctl-syn-licensing",
+      "publicationActionOn": "2026-03-10",
+      "fromDigest": "cf7157aab494bb4a98d27d0a448309745051386b971b7d47e58ae7508892ea7d",
+      "toDigest": "6669dae74a70b3b78f012897e0657722df3e003a352845cb398644700ed20522",
+      "fields": [
+        "statusHistory[].date",
+        "statusHistory[].sourceId",
+        "statusHistory[].status",
+        "statusHistory[].until"
+      ],
+      "note": "A renewal period was issued.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-10"
+      }
+    },
+    {
+      "kind": "development",
+      "collection": "events",
+      "id": "evt-syn-2024-measure",
+      "publicationActionOn": "2026-03-10",
+      "fromDigest": "d35b770210802771f2d5b1660490b9b9cd6182975fad1a1fb2cf16c42855d069",
+      "toDigest": "b8c8005c3aee5772c5b0a7a3a2811003b4b97f8c9ca12b4db8e4123a2c45ccf2",
+      "fields": [
+        "policyStatus",
+        "supersededByEventId"
+      ],
+      "note": "The measure was superseded by evt-syn-2025-measure; both instruments keep their ids.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-10"
+      }
+    },
+    {
+      "kind": "corrected",
+      "collection": "financialCommitments",
+      "id": "fin-syn-grant-1",
+      "publicationActionOn": "2026-03-10",
+      "fromDigest": "0b3872edca6bb9d5d49e98a0154d619035bd9c4407d42025cba5c1fe58abbdad",
+      "toDigest": "d4fb67b60142aa4b67c2a2cb70ee91bd1d8eb8b5ae601e78502deac28ba2b5db",
+      "fields": [
+        "recipientOrgIds[]"
+      ],
+      "note": "The recipient reference follows the merge of org-syn-aurora-b into org-syn-aurora-a.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-10"
+      }
+    },
+    {
+      "kind": "corrected",
+      "collection": "projects",
+      "id": "prj-syn-ridge",
+      "publicationActionOn": "2026-03-10",
+      "fromDigest": "7f98c54a04ba4cd09e02f19244dbdd2259d87dffd3b697ef679bcaa2eded700c",
+      "toDigest": "a6b56c7b4ccfeb57eeef59f8e8510f59a3656c9d90bb456ecbc20c72762ce8a3",
+      "fields": [
+        "sponsorOrgIds[]"
+      ],
+      "note": "The sponsor reference follows the split of org-syn-delta-holdings.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-03-10"
+      }
+    }
+  ]
+}

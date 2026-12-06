@@ -1,4 +1,4 @@
-# Intelligence graph (Phase I, internal)
+# Intelligence graph (internal)
 
 The intelligence graph is a typed view of the published corpus. Records become nodes, and fields that point at another record become edges. Every edge cites the source that supports it. The graph is built in memory from the same loaders the public API uses. It is **internal**: no route serves it, it adds no field to any public response, and it does not read `data/candidates` or `data/markets`.
 
@@ -7,13 +7,21 @@ The intelligence graph is a typed view of the published corpus. Records become n
 | `lib/intelligence-graph.ts` | Types, the relationship registry, the builder, the as-of view and `diffGraphs`. A pure function of its inputs. |
 | `lib/intelligence-graph-data.ts` | Loads the published corpus and ties the graph to the record index's `corpusDigest`. |
 | `lib/intelligence-graph-slice.ts` | `buildOrganizationSlice`, a closed, cited projection around one organization. |
+| `lib/intelligence-digests.ts` | The digest rules: `envelopeDigest` over the graph, `answersDigest` and `sliceDigest` over a slice, each computed by exclusion. |
+| `lib/graph-integrity.ts` | `checkGraphIntegrity`, run by `npm run validate`: build, reference coverage, F5 pathway parity and the envelope digest. |
+| `lib/reference-coverage.ts` | The treatment table for every id-bearing field and the check that no field goes untreated. |
+| `lib/lifecycle.ts`, `data/lifecycle/registry.json` | The lifecycle registry: withdrawals, merges, splits, change annotations and name disambiguations, and `resolveId`. |
+| `lib/release-changes.ts`, `scripts/release-check.ts` | Release comparison and classification; `npm run release:check -- --base <ref>`. |
 | `scripts/intelligence-graph.ts` | `npm run graph:intel` for the summary, `-- --slice <org>` or `-- --as-of YYYY-MM-DD`. |
-| [`consumer.mjs`](consumer.mjs) | A dependency-free downstream consumer of a slice. |
-| `tests/intelligence-graph.test.ts` | Integrity, F5 parity, the ten negative cases, lifecycle and the consumer. |
+| [`consumer.mjs`](consumer.mjs) | A dependency-free downstream consumer of a slice. It recomputes both slice digests before it plans a sync. |
+| [`release-consumer.mjs`](release-consumer.mjs) | A dependency-free consumer of releases, run against the synthetic fixtures in `tests/fixtures/lifecycle/`. |
+| `tests/intelligence-graph.test.ts`, `tests/graph-integrity.test.ts`, `tests/reference-coverage.test.ts` | Integrity, F5 parity, reference coverage, the negative cases, the two clocks and the slice consumer. |
+| `tests/lifecycle.test.ts`, `tests/release-changes.test.ts`, `tests/release-consumer.test.ts` | Identity resolution, registry validation, release classification and the release consumer. |
 | [`example-output.md`](example-output.md) | A captured run. |
 | [`research.md`](research.md) | Precedents (PROV, GLEIF, Wikidata, BODS and others) and what Stratellar adopts, adapts or rejects. |
 | [`inventory.md`](inventory.md) | Every relationship family, its class and evidence granularity, and the facility, capacity, stage and ownership decisions. |
-| [`lifecycle.md`](lifecycle.md) | Identity, aliases, supersession, withdrawal and correction, releases and the six dates. |
+| [`lifecycle.md`](lifecycle.md) | The identity and lifecycle standard: the registry, resolution, supersession, names, review, withdrawal history and the six dates. |
+| [`releases.md`](releases.md) | Release comparison, change classes, the binding rule, the manifest 1.2.0 correction and the acceptance fixtures. |
 | [`worked-example.md`](worked-example.md) | An illustrative MP Materials question answered from the slice, with its gaps. |
 | [`roadmap.md`](roadmap.md) | The API position, static-site capabilities, defensibility and the licence boundary, phases and a classified backlog. |
 | [`explorer-contract.md`](explorer-contract.md) | The data contract and handoff for a future Intelligence Explorer. No UI is built. |
@@ -97,8 +105,12 @@ The nine F5-0 kinds in `lib/evidence-pathway-contract.ts` are a subset of this r
 - one row both allocates to and associates with the same project;
 - a milestone has no reviewer, or its occurred and target dates are conflated;
 - an event's supersession disagrees with its `policyStatus`, names an older event or loops;
-- two organizations share a name or alias (compared case-insensitively);
+- two organizations share a name or alias (compared after `normName`: NFKC, lower case, collapsed whitespace), unless a `name_disambiguation` entry in the lifecycle registry lists both;
 - an as-of date is malformed.
+
+`npm run validate` runs `checkGraphIntegrity` (`lib/graph-integrity.ts`) on the published corpus. It fails when the graph does not build, when an id-bearing field has no treatment, when the graph's F5 edges differ from `auditEvidencePathways` (a missing or extra edge, or different citations or money allocation), or when the recomputed `envelopeDigest` differs. On the corpus at Phase II-A it reports 876 nodes, 1,862 edges and 399 matched F5 edges.
+
+**Reference coverage.** `lib/reference-coverage.ts` assigns every id-bearing field one treatment: `edge:<type>` (the field becomes edges of that type), `reference_checked` (the builder resolves the id but emits no edge, for example a status entry's `sourceId`), `attribute` (kept on the node) or `free_text`. A field is id-bearing when its name ends in `Id`, `Ids`, `Key` or `Keys`, is `actor` or `actors`, or ends in `jurisdiction` or `jurisdictions`, or when any of its values equals a known id or jurisdiction code. The name rule catches a new reference field before its first value does; a reference field named otherwise is caught only by its values. A new id-bearing field without a treatment fails validation. A value that matches an id never creates an edge by itself; only a declared `edge:` treatment does.
 
 ## Time: two clocks
 
@@ -109,16 +121,22 @@ Current-graph nodes carry no status. The organization slice reads statuses the w
 - `recordSaysOn`: what the record's history says applied on that date.
 - `publiclyEvidencedOn`: what a reader could have shown from sources public on that date.
 
-An undated entry is counted from its evidence boundary: `stated` (the entry's own date), `source_published` (its source's publication date), `review_checked` or `source_accessed`. The last two are dates of Stratellar's own review or access, not dates from the source. This is a counting rule, not a stated effective date.
+Each reading also names the date basis of the entry it selected (`evidenceBasis`): `stated`, `source_published`, `source_accessed`, `review_checked` or `undated_follows_dated_entry`. `review_checked` is Stratellar's own review date; only the record clock uses it, as a fallback for an undated financial status. The public clock never reads a review date. These are counting rules, not stated effective dates. [`lifecycle.md`](lifecycle.md#counting-rules-for-status-entries) gives the rule for each status kind.
 
-Take MP Materials' bank financing on 2025-09-01. The record dates its lapse 26 August 2025, but the source for the lapse was published on 7 November 2025. So `recordSaysOn` is `lapsed` and `publiclyEvidencedOn` is `decided`. The view is built over the current corpus. It is **not** a reconstruction of what Stratellar had published on that date.
+Control readings follow the public API's rule (`controlEntryOn`, `controlEndPassed`). A control reading also reports the selected entry's `until` as `statedUntil` and whether that date has passed as `endPassed`; `until` is inclusive. A commitment with no implementation history reads `not_recorded`.
+
+Take MP Materials' bank financing on 2025-09-01. The record dates its lapse 26 August 2025, but the source for the lapse was published on 7 November 2025. So `recordSaysOn` is `lapsed` and `publiclyEvidencedOn` is `decided`.
+
+The as-of view is built over the current corpus. It states `notARelease: true`, points to the archived releases, and sets `afterCorpusCutoff` when the date is later than the corpus release date. It is not a reconstruction of what Stratellar had published on that date.
 
 ## Identity and lifecycle
 
 - Ids are permanent and never reused. The type is part of identity.
 - `diffGraphs(prev, next)` reports added, removed and changed nodes by key and digest, and edges by id and fingerprint. A removed edge whose endpoint also disappeared is flagged `endpointRemoved`. `derivedChangedNodes` lists nodes whose record is unchanged but whose derived fields (first-evidenced date, as-of status readings) differ, for example between two as-of views.
 - The builder fails if an event's supersession disagrees with its status, points to an older event or loops, or if two organizations share a name or alias.
-- The graph does not say *why* something changed. A removed key may be a withdrawal or a correction. A changed digest may be a correction or a real-world development. Phase I publishes no tombstones or redirects (`identity.redirects` is empty), and [`lifecycle.md`](lifecycle.md) sets out the policy this needs.
+- The lifecycle registry (`data/lifecycle/registry.json`) records why an id left the corpus or why a record changed. `identity.redirects` lists every retired id with its successors, if any. A withdrawn id resolves to a tombstone and never appears as a node.
+- `diffGraphs` still compares content only. The release comparison (`lib/release-changes.ts`) classifies each change against the registry. See [`lifecycle.md`](lifecycle.md) and [`releases.md`](releases.md).
+- The graph carries `envelopeDigest`, a sha256 over every other field. A slice carries `answersDigest` and `sliceDigest`; the consumer recomputes both before it trusts a slice.
 
 ## The organization slice
 
@@ -136,7 +154,7 @@ It answers the four commercial workflows without totals:
 
 | Workflow | Field | What it says | What it does not |
 | --- | --- | --- | --- |
-| A. Supply-chain exposure | `answers.supplyChainExposure`, `materialContext` | Clauses reached through recorded links (never through a material, jurisdiction or source node), with their own stated targets and status on the legal cutoff. | Material-level coverage (`entityExposure: "not_established"`) is listed separately and is not company or transaction exposure. |
+| A. Supply-chain exposure | `answers.supplyChainExposure`, `materialContext` | Clauses reached through recorded links (never through a material, jurisdiction or source node), with their own stated targets and status on the legal cutoff. Each reading also gives the selected entry's `statedUntil` and `endPassed`, which is true only on a date after the stated end (`until` is inclusive). | Material-level coverage (`entityExposure: "not_established"`) is listed separately and is not company or transaction exposure. |
 | B. Investment stage | `answers.investmentStage.rows` | Each row's instrument, value role, amount as stated, status on the capital clock and the basis of that status: `stated` (the entry's own date), `source_published` (its source's publication date), `review_checked` or `source_accessed`. The last two are dates of Stratellar's own review or access, not dates from the source. `paymentRecorded` and `fullDisbursementRecorded` keep partial and full payment apart. | No totals (`totals` is a sentence, not a number). Options, ended rows and unsplit shared amounts are flagged. |
 | C. Opportunity | `answers.opportunity.projects` | Allocated rows, associated unsplit rows, offtake rows, designations, reviewed milestones. | Capacity is a sponsor's plan, not available supply. An announcement is not a purchasing mandate. Without reviewed milestones there is no execution evidence. |
 | D. Integration | `answers.integration`, node digests, `sliceDigest` | Stable keys, digests equal to the record index, a sync recipe. | Why a record changed or was removed. |
@@ -147,7 +165,7 @@ It answers the four commercial workflows without totals:
 
 These touch canonical data or public contracts, so they need maintainer decisions. See [`roadmap.md`](roadmap.md).
 
-1. `lib/dataset-manifest.ts:139` marks `projectDesignations.projectId` as nullable, but the type declares it `string` and all 59 records have one. The public manifest and the data disagree.
+1. Fixed in manifest 1.2.0. The manifest marked `projectDesignations.projectId` as nullable, but the type declares it `string` and all 59 records have one. The correction is recorded in the manifest's `corrections` array; see [`releases.md`](releases.md#dataset-manifest-120).
 2. The graph reads the corpus, which has 54 control clauses. The controls feed's 2026-11-12 baseline has 53 (the controls-feed README documents the change to 54). Any later graph export that names a controls release must say which one it reflects.
 3. `org-mp-10x-development` has no recorded parent. The slice therefore does not treat it as part of MP Materials, which is correct given the record but probably incomplete.
-4. Two MP Materials rows (`fin-us-dod-mp-2025-bank-financing`, `fin-us-dod-mp-2025-magnet-offtake`) carry a non-empty `implementationStatusHistory` beside their financial status history. The slice carries that history in `records[key]`, but the `answers` views read only the financial history.
+4. Two MP Materials rows (`fin-us-dod-mp-2025-bank-financing`, `fin-us-dod-mp-2025-magnet-offtake`) carry a non-empty `implementationStatusHistory` beside their financial status history. The slice carries that history in `records[key]` and lists the rows in `gaps.legacyImplementationStatusRows`; the `answers` views read only the financial history.

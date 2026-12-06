@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ctl-syn-licensing",
+    "eventId": "evt-syn-2024-measure",
+    "measureType": "export_licensing",
+    "statusHistory": [
+      {
+        "status": "in_force",
+        "date": "2025-03-01",
+        "until": "2026-02-28",
+        "sourceId": "src-syn-alpha"
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-syn-alpha",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit"
+      }
+    ]
+  },
+  {
+    "id": "ctl-syn-suspension",
+    "eventId": "evt-syn-2025-measure",
+    "measureType": "export_prohibition",
+    "statusHistory": [
+      {
+        "status": "announced",
+        "date": null,
+        "sourceId": "src-syn-beta"
+      },
+      {
+        "status": "scheduled",
+        "date": "2025-12-01",
+        "until": "2026-02-28",
+        "sourceId": "src-syn-beta"
+      },
+      {
+        "status": "suspended",
+        "date": "2026-03-01",
+        "until": "2026-06-30",
+        "sourceId": "src-syn-beta"
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-syn-beta",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit"
+      }
+    ]
+  }
+]

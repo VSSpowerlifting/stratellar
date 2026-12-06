@@ -52,14 +52,28 @@ const getJson = async (path: string, id?: string) => (await call(path, id)).json
 
 // --- Manifest 1.1.0 ----------------------------------------------------------
 
-test("manifest 1.1.0 keeps every 1.0.0 key in place and appends the new ones", () => {
-  assert.equal(MANIFEST_VERSION, "1.1.0");
+test("manifest 1.2.0 keeps every 1.0.0 and 1.1.0 key in place and appends the corrections key", () => {
+  assert.equal(MANIFEST_VERSION, "1.2.0");
   assert.deepEqual(Object.keys(manifest), [
     "manifestVersion", "manifestUrl", "corpus", "dates", "coverage", "counts", "fullExport", "formats", "collections",
     "histories", "summaries", "projectPackets", "joins", "outOfCorpusFields", "controlStatus", "financialCounting",
     "outOfScope",
     "license", "changeDetection", "http", "citations", "fieldNotes", "stability",
+    // Appended in 1.2.0.
+    "corrections",
   ]);
+  const join = manifest.joins.find((x) => x.from === "projectDesignations" && x.field === "projectId");
+  assert.equal(join?.nullable, false);
+  assert.deepEqual(manifest.corrections, [
+    {
+      version: "1.2.0",
+      path: "joins[from=projectDesignations,field=projectId].nullable",
+      was: true,
+      now: false,
+      reason: manifest.corrections[0].reason,
+    },
+  ]);
+  assert.match(manifest.stability.corrections, /listed in the top-level corrections array/);
   // Every endpoint the manifest names has a route.
   for (const path of [
     RECORD_INDEX_URL,

@@ -133,7 +133,7 @@ export type LifecycleIssue = { entry: number; problem: string };
 export function validateLifecycleRegistry(
   registry: LifecycleRegistry,
   present: PresentIds,
-  opts: { nameOf?: (collection: string, id: string) => string | undefined } = {},
+  opts: { namesOf?: (collection: string, id: string) => string[] } = {},
 ): { errors: LifecycleIssue[]; pending: LifecycleIssue[] } {
   const errors: LifecycleIssue[] = [];
   const pending: LifecycleIssue[] = [];
@@ -144,8 +144,10 @@ export function validateLifecycleRegistry(
     return { errors, pending };
   }
 
+  // Ids are unique across collections, so a retired id is checked against every collection.
   const retired = new Map<string, number>();
   const has = (c: string, id: string) => present[c]?.has(id) ?? false;
+  const presentAnywhere = (id: string) => Object.keys(present).filter((c) => has(c, id));
 
   registry.entries.forEach((e, i) => {
     if (!ENTRY_KINDS.includes(e.kind)) return err(i, `unknown kind "${(e as { kind: string }).kind}"`);
@@ -168,10 +170,10 @@ export function validateLifecycleRegistry(
     }
 
     for (const id of retiredIds(e)) {
-      const k = key(e.collection, id);
-      if (retired.has(k)) err(i, `${e.collection}/${id} is already retired by entry ${retired.get(k)}`);
-      retired.set(k, i);
-      if (has(e.collection, id)) err(i, `${e.collection}/${id} is retired but still present: a retired id is never reused`);
+      if (retired.has(id)) err(i, `${e.collection}/${id} is already retired by entry ${retired.get(id)}`);
+      retired.set(id, i);
+      for (const c of presentAnywhere(id))
+        err(i, `${e.collection}/${id} is retired but ${c === e.collection ? "still present" : `present in ${c}`}: a retired id is never reused`);
     }
 
     if (e.kind === "withdrawn" && !WITHDRAWAL_REASONS.includes(e.reasonCode)) err(i, `unknown reasonCode "${e.reasonCode}"`);
@@ -194,9 +196,12 @@ export function validateLifecycleRegistry(
       if (e.collection !== "organizations") err(i, "name disambiguation applies to organizations");
       if (!Array.isArray(e.ids) || e.ids.length < 2) err(i, "a disambiguation names at least two ids");
       for (const id of e.ids ?? []) if (!has(e.collection, id)) err(i, `${e.collection}/${id} is not present`);
-      if (opts.nameOf && e.ids?.length >= 2) {
-        const names = new Set(e.ids.map((id) => norm(opts.nameOf!(e.collection, id) ?? "")));
-        if (names.size !== 1) err(i, "the disambiguated organizations do not share a name");
+      if (opts.namesOf && e.ids?.length >= 2) {
+        // Each listed organization shares a normalized name or alias with another listed organization.
+        const names = new Map(e.ids.map((id) => [id, new Set(opts.namesOf!(e.collection, id).map(normName).filter(Boolean))]));
+        for (const id of e.ids)
+          if (!e.ids.some((other) => other !== id && [...names.get(id)!].some((n) => names.get(other)!.has(n))))
+            err(i, `${e.collection}/${id} shares no name or alias with another listed organization`);
       }
       if (!e.note) err(i, "a disambiguation states what distinguishes the organizations in note");
     }
@@ -208,15 +213,25 @@ export function validateLifecycleRegistry(
     for (const t of targets ?? []) {
       const res = resolveId(registry, present, e.collection, t);
       if (res.status === "unknown") err(i, `successor ${e.collection}/${t} does not resolve`);
-      if (res.status === "withdrawn") err(i, `successor ${e.collection}/${t} is withdrawn`);
       if (res.status === "cycle") err(i, `successor ${e.collection}/${t} is in a redirect cycle`);
+      // A successor may be withdrawn later; it may not already be withdrawn when the merge or split is recorded.
+      for (const w of tombstonesReached(res))
+        if (!(w.publicationActionOn > (e.publicationActionOn ?? "")))
+          err(i, `successor ${e.collection}/${t} resolves to ${w.id}, withdrawn on ${w.publicationActionOn}, not after this entry`);
     }
   });
 
   return { errors, pending };
 }
 
-const norm = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+function tombstonesReached(res: Resolution): Extract<Resolution, { status: "withdrawn" }>[] {
+  if (res.status === "withdrawn") return [res];
+  if (res.status === "merged" || res.status === "split") return res.current.flatMap(tombstonesReached);
+  return [];
+}
+
+/** The one normalization for comparing organization names and aliases (NFKC, lower case, collapsed whitespace). */
+export const normName = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 
 function describe(e: LifecycleEntry): string {
   if (e.kind === "merged") return `${e.collection}/${e.fromIds.join("+")} -> ${e.toId}`;

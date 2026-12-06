@@ -53,6 +53,7 @@ import type { MarketCoverageFile, MarketDataset, MarketManifest, MarketSeries, O
 import { formatCapitalControlIssue, parseCapitalControlSeed, validateCapitalControl } from "./validate-capital-control";
 import type { CapitalControlCollection } from "./validate-capital-control";
 import { checkSeedPolicy } from "../lib/distribution-policy";
+import { checkGraphIntegrity } from "../lib/graph-integrity";
 
 const projectRootDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const seedDir = join(projectRootDir, "data", "seed");
@@ -656,10 +657,33 @@ for (const issue of capitalControl.warnings) warn(formatCapitalControlIssue(issu
     Object.entries(seedCollections).map(([k, rows]) => [camel(k), rows as { id: string; name?: string }[]]),
   );
   const lifecycle = validateLifecycleRegistry(loadLifecycleRegistry(projectRootDir), presentIdsOf(byCollection), {
-    nameOf: (c, id) => byCollection[c]?.find((r) => r.id === id)?.name,
+    namesOf: (c, id) => {
+      const r = byCollection[c]?.find((x) => x.id === id) as { name?: string; aliases?: string[] } | undefined;
+      return r ? [r.name ?? "", ...(r.aliases ?? [])] : [];
+    },
   });
   for (const i of lifecycle.errors) err(`lifecycle registry entry ${i.entry}: ${i.problem}`);
   for (const i of lifecycle.pending) warn(`lifecycle registry entry ${i.entry}: ${i.problem}`);
+}
+
+// --- Graph integrity and reference coverage --------------------------------
+//
+// lib/graph-integrity.ts builds the internal intelligence graph from the published corpus and
+// fails on a build error, on any difference from the F5 evidence pathways, on a reference field
+// with no declared treatment (lib/reference-coverage.ts) and on an envelope digest that does not
+// recompute. It needs a structurally valid corpus, so it runs only when every earlier check passed;
+// otherwise validation has already failed and the graph check is reported as not run.
+let graphIntegrity: ReturnType<typeof checkGraphIntegrity> | null = null;
+if (errors.length === 0) {
+  try {
+    graphIntegrity = checkGraphIntegrity();
+    for (const m of graphIntegrity.errors) err(m);
+    for (const m of graphIntegrity.warnings) warn(m);
+  } catch (e) {
+    err(`graph integrity: the check could not run: ${(e as Error).message}`);
+  }
+} else {
+  warn("graph integrity: not run, because earlier checks failed; fix those errors and validate again");
 }
 
 // --- Leak proof: the build graph must not import candidate data -------------
@@ -741,4 +765,8 @@ if (errors.length) {
   process.exit(1);
 }
 
+const gi = graphIntegrity!.stats;
+console.log(
+  `Graph integrity: ${gi.nodes} nodes · ${gi.edges} edges · ${gi.pathwayParity?.edges ?? 0} F5 pathway edges matched · built in ${gi.buildMs.toFixed(1)} ms`,
+);
 console.log(`\n✓ Validation passed. ${counts}\n`);

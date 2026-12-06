@@ -110,7 +110,7 @@ test("negative: a successor that does not resolve, is withdrawn, or forms a cycl
       { kind: "withdrawn", collection: "organizations", id: "org-w", reasonCode: "other", publicationActionOn: "2026-10-01", review: approved },
       { kind: "merged", collection: "organizations", fromIds: ["org-x"], toId: "org-w", publicationActionOn: "2026-10-01", review: approved },
     ]),
-    /is withdrawn/,
+    /withdrawn on 2026-10-01, not after this entry/,
   );
   assert.match(
     bad([
@@ -148,9 +148,18 @@ test("negative: a disambiguation must name organizations that really share a nam
   const r = validateLifecycleRegistry(
     reg([{ kind: "name_disambiguation", collection: "organizations", ids: ["org-a", "org-b"], note: "x", review: approved }]),
     present,
-    { nameOf: (_c, id) => ({ "org-a": "Alpha Ltd", "org-b": "Beta Ltd" })[id] },
+    { namesOf: (_c, id) => ({ "org-a": ["Alpha Ltd"], "org-b": ["Beta Ltd"] } as Record<string, string[]>)[id] ?? [] },
   );
-  assert.match(r.errors.map((e) => e.problem).join("\n"), /do not share a name/);
+  assert.match(r.errors.map((e) => e.problem).join("\n"), /shares no name or alias/);
+});
+
+test("a disambiguation covers organizations that share only an alias, compared after normalization", () => {
+  const r = validateLifecycleRegistry(
+    reg([{ kind: "name_disambiguation", collection: "organizations", ids: ["org-a", "org-b"], note: "x", review: approved }]),
+    present,
+    { namesOf: (_c, id) => ({ "org-a": ["5N Plus Semiconductors", "5N  Plus"], "org-b": ["5N Plus Inc.", "5n plus"] } as Record<string, string[]>)[id] ?? [] },
+  );
+  assert.deepEqual(r.errors, []);
 });
 
 test("the committed registry validates against the current corpus", () => {
@@ -163,4 +172,28 @@ test("the committed registry validates against the current corpus", () => {
   const interos = resolveId(registry, live, "sources", "src-interos-graphite-2023");
   assert.equal(interos.status, "withdrawn");
   assert.equal(resolveId(registry, live, "sources", "src-mofcom-39").status, "current");
+});
+
+test("negative: a retired id reused in a different collection fails (ids are unique across types)", () => {
+  const out = validateLifecycleRegistry(
+    reg([{ kind: "withdrawn", collection: "sources", id: "org-a", reasonCode: "other", publicationActionOn: "2026-07-09", review: approved }]),
+    present,
+  ).errors.map((e) => e.problem).join("\n");
+  assert.match(out, /sources\/org-a is retired but present in organizations/);
+});
+
+test("a merge survivor withdrawn after the merge stays valid; one already withdrawn does not", () => {
+  const later = reg([
+    { kind: "merged", collection: "organizations", fromIds: ["org-x"], toId: "org-w", publicationActionOn: "2026-09-01", review: approved },
+    { kind: "withdrawn", collection: "organizations", id: "org-w", reasonCode: "other", publicationActionOn: "2026-11-01", review: approved },
+  ]);
+  assert.deepEqual(validateLifecycleRegistry(later, present).errors, []);
+  const res = resolveId(later, present, "organizations", "org-x");
+  assert.equal(res.status, "merged");
+  assert.equal(res.status === "merged" && res.current[0].status, "withdrawn");
+  const earlier = reg([
+    { kind: "withdrawn", collection: "organizations", id: "org-w", reasonCode: "other", publicationActionOn: "2026-08-01", review: approved },
+    { kind: "merged", collection: "organizations", fromIds: ["org-x"], toId: "org-w", publicationActionOn: "2026-09-01", review: approved },
+  ]);
+  assert.match(validateLifecycleRegistry(earlier, present).errors.map((e) => e.problem).join("\n"), /withdrawn on 2026-08-01, not after this entry/);
 });

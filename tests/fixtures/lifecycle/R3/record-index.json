@@ -1,0 +1,162 @@
+{
+  "indexVersion": "1.0.0",
+  "corpusVersion": "syn-1.2",
+  "releasedOn": "2026-06-20",
+  "collections": [
+    {
+      "key": "events",
+      "url": "/api/v1/events",
+      "count": 3,
+      "digest": "de68da15c7e391a77279982247e6736d94a170682798a8a00d9c67027fc976cf",
+      "records": [
+        {
+          "id": "evt-syn-2023-old",
+          "sha256": "79eaad9152880ee9f51967e41dc76567a07dea4b2a2558c205bd080d145d3873"
+        },
+        {
+          "id": "evt-syn-2024-measure",
+          "sha256": "b8c8005c3aee5772c5b0a7a3a2811003b4b97f8c9ca12b4db8e4123a2c45ccf2"
+        },
+        {
+          "id": "evt-syn-2025-measure",
+          "sha256": "92bd722026ef50a13793bea95f0ee6f5b737a553f705de91d16f887f535ae604"
+        }
+      ]
+    },
+    {
+      "key": "framing",
+      "url": "/api/v1/framing",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "materials",
+      "url": "/api/v1/materials",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "jurisdictions",
+      "url": "/api/v1/actors",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "sources",
+      "url": "/api/v1/sources",
+      "count": 2,
+      "digest": "87ad6b385c615c1d1bbe4dd0075bd1b8ba35b0226c95e30de6aa6df5e7d79b6d",
+      "records": [
+        {
+          "id": "src-syn-alpha",
+          "sha256": "1ce2ebf29294432e6101e7b4834e22056d106e443f153fe36a5b7f6c5d1720db"
+        },
+        {
+          "id": "src-syn-beta",
+          "sha256": "829a66ca16367dcd934d7e6c0ff5b725ec6d3c9d8bd9db60a46677f5b75c66d5"
+        }
+      ]
+    },
+    {
+      "key": "financialCommitments",
+      "url": "/api/v1/financial-commitments",
+      "count": 2,
+      "digest": "b81a26f008e42c17494d418e0362a32178c789997bc7dbe7011b43161c71473c",
+      "records": [
+        {
+          "id": "fin-syn-grant-1",
+          "sha256": "d4fb67b60142aa4b67c2a2cb70ee91bd1d8eb8b5ae601e78502deac28ba2b5db"
+        },
+        {
+          "id": "fin-syn-loan-1",
+          "sha256": "b7e385624f97d2e7ff414867ad6c86bc6c366b22b1aaa5be45eccf727787782f"
+        }
+      ]
+    },
+    {
+      "key": "controlMeasures",
+      "url": "/api/v1/control-measures",
+      "count": 2,
+      "digest": "5cd2799074f4171537662cc10cda8dd99643ebb00aaaa4500a42ca142627e06c",
+      "records": [
+        {
+          "id": "ctl-syn-licensing",
+          "sha256": "6669dae74a70b3b78f012897e0657722df3e003a352845cb398644700ed20522"
+        },
+        {
+          "id": "ctl-syn-suspension",
+          "sha256": "47f3335d341d396551218e5ab6ba50a4109362ad5913abe5d0d3fd67a9b94344"
+        }
+      ]
+    },
+    {
+      "key": "organizations",
+      "url": "/api/v1/organizations",
+      "count": 5,
+      "digest": "fa0d9e04ffb30d07f65a4806bb6052755412fa292abfc818a5aad6aea1359012",
+      "records": [
+        {
+          "id": "org-syn-aurora-a",
+          "sha256": "758f2c72c8e7e4e4498262434648c6fd77fa7731270a8b700c8286f3dda9590b"
+        },
+        {
+          "id": "org-syn-delta-north",
+          "sha256": "c2784a4f38ac83d4d4014b0dc4bf22acbba84f15e3a4e92f22805b5ec771103f"
+        },
+        {
+          "id": "org-syn-delta-south",
+          "sha256": "c1ae4371cf1acf1daddb3898ead6f96fa9119e5df0041eeee022ee8611743bec"
+        },
+        {
+          "id": "org-syn-meridian-ca",
+          "sha256": "379c7be2549ecb19b214320fcabd466ab5c5575168c961697a821364ed41e7e3"
+        },
+        {
+          "id": "org-syn-meridian-us",
+          "sha256": "1d1c5b66ce05e29e7d93c5a55c3667b7ea7bbacde46735bdd88ce472b9c48cb2"
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "url": "/api/v1/projects",
+      "count": 2,
+      "digest": "eed1127351eca7df158eb4dc50c218d6de538bdaf9dc139115308b59d5f04660",
+      "records": [
+        {
+          "id": "prj-syn-ford",
+          "sha256": "93ff211fc3ff4434f947ba7dc61d4b856bcf224efd31fe72afca24e538434122"
+        },
+        {
+          "id": "prj-syn-ridge",
+          "sha256": "a6b56c7b4ccfeb57eeef59f8e8510f59a3656c9d90bb456ecbc20c72762ce8a3"
+        }
+      ]
+    },
+    {
+      "key": "programmes",
+      "url": "/api/v1/programmes",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "projectDesignations",
+      "url": "/api/v1/project-designations",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "projectMilestones",
+      "url": "/api/v1/project-milestones",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    }
+  ],
+  "corpusDigest": "832ca090c075b311a81d7f424e7bcebb59c89dd8d6e0f6d3c1a9feebbf84df2a"
+}

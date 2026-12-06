@@ -16,10 +16,10 @@
 import { datasetCounts, datasetIdentity, datasetLicense, type DatasetCollectionKey } from "./dataset-metadata";
 import { site } from "./site";
 
-export const MANIFEST_VERSION = "1.1.0";
+export const MANIFEST_VERSION = "1.2.0";
 export const MANIFEST_PATH = "/api/v1/dataset-manifest";
 export const INTEGRATION_GUIDE_PATH = "/data/guide";
-/** Paths of the 1.1.0 endpoints. Literal here so the manifest imports no derived-data module. */
+/** Paths of the 1.1.0 endpoints (record index, control status). Literal here so the manifest imports no derived-data module. */
 export const RECORD_INDEX_URL = "/api/v1/record-index";
 export const CONTROL_STATUS_URL = "/api/v1/control-status";
 
@@ -136,7 +136,7 @@ const joins: ManifestJoin[] = [
   j("programmes", "evidence[].sourceId", "sources", "many", false, "sourceIds"),
   j("projectDesignations", "eventId", "events", "one", false, "eventId"),
   j("projectDesignations", "programmeId", "programmes", "one", false, "programmeId"),
-  j("projectDesignations", "projectId", "projects", "one", true, "projectId"),
+  j("projectDesignations", "projectId", "projects", "one", false, "projectId"),
   j("projectDesignations", "holderOrgIds[]", "organizations", "many", true, "holderOrgIds"),
   j("projectDesignations", "materialIds[]", "materials", "many", true, "materialIds"),
   j("projectDesignations", "statusHistory[].sourceId", "sources", "many", false, null),
@@ -306,7 +306,19 @@ export function buildDatasetManifest() {
       policy: "/api/v1 is a stable contract: fields and endpoints are added, never repurposed. No removal or deprecation process has been defined; any breaking change would be announced in this manifest with a new major manifestVersion.",
       versioning: "manifestVersion follows semantic versioning for this document and the endpoints it describes: a minor version adds fields or endpoints; a major version would mark a breaking change.",
       consumers: "Ignore keys you do not recognize; new keys are appended to records, envelopes and exports.",
+      // Added in 1.2.0.
+      corrections: "A manifest key that misdescribed the data may be corrected in a minor version. Every correction is listed in the top-level corrections array with the version that made it, the key's address, its earlier value, its new value and the reason.",
     },
+    // Added in 1.2.0. Keys above are unchanged except where listed here.
+    corrections: [
+      {
+        version: "1.2.0",
+        path: "joins[from=projectDesignations,field=projectId].nullable",
+        was: true,
+        now: false,
+        reason: "ProjectDesignation.projectId is typed as a string and all 59 designation records carry one, so the join is never null.",
+      },
+    ],
   };
 }
 

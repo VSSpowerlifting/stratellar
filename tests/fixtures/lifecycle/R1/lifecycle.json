@@ -1,0 +1,22 @@
+{
+  "schema": "stratellar-lifecycle-registry/1",
+  "note": "Synthetic acceptance fixture. Registry as of this release.",
+  "entries": [
+    {
+      "kind": "name_disambiguation",
+      "collection": "organizations",
+      "ids": [
+        "org-syn-meridian-ca",
+        "org-syn-meridian-us"
+      ],
+      "note": "Two unrelated synthetic companies, one registered in Canada and one in the United States, trade under the same name.",
+      "review": {
+        "status": "approved",
+        "basis": "maintainer_decision",
+        "preparedBy": "maintainer",
+        "approvedBy": "Synthetic Maintainer",
+        "approvedOn": "2026-01-20"
+      }
+    }
+  ]
+}

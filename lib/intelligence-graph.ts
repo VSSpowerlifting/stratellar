@@ -21,11 +21,15 @@
  */
 import {
   BINDING_FINANCIAL_STATUSES,
+  controlEndPassed,
+  controlEntryOn,
   ENDED_FINANCIAL_STATUSES,
   NOT_YET_BINDING_FINANCIAL_STATUSES,
   type FinancialStatusEvidenceBasis,
   type LegalStanding,
 } from "./capital-control";
+import { envelopeDigestOf } from "./intelligence-digests";
+import { identityRedirects, loadLifecycleRegistry, normName, type IdentityRedirect, type LifecycleRegistry } from "./lifecycle";
 import { recordDigest, sha256 } from "./record-index";
 import type {
   ControlMeasure,
@@ -35,6 +39,7 @@ import type {
   FinancialStatus,
   FinancialStatusEntry,
   FramingClaim,
+  ImplementationStatus,
   Jurisdiction,
   Material,
   Organization,
@@ -47,7 +52,7 @@ import type {
   StatusEntry,
 } from "./types";
 
-export const INTELLIGENCE_GRAPH_SCHEMA = "stratellar-intelligence-graph/0.1";
+export const INTELLIGENCE_GRAPH_SCHEMA = "stratellar-intelligence-graph/0.2";
 
 // --- Node types -------------------------------------------------------------------
 
@@ -420,6 +425,19 @@ export type GraphEdge = {
   fingerprint: string;
 };
 
+/**
+ * The date from which the entry behind a reading counts, and what kind of date it is:
+ * - stated: the entry's own date.
+ * - source_published / source_accessed: the entry is undated and counts from its source's public date.
+ * - review_checked: a financial entry counted from the review date (record clock only).
+ * - undated_follows_dated_entry: an undated control entry that follows a dated one in the recorded
+ *   sequence; the record gives it no date, so `date` is null.
+ */
+export type EvidenceBasis = {
+  date: string | null;
+  basis: "stated" | "source_published" | "source_accessed" | "review_checked" | "undated_follows_dated_entry";
+};
+
 export type StatusReading<S extends string> = {
   /**
    * What the current record says held on the date. Each entry counts from its own date or, when
@@ -428,14 +446,29 @@ export type StatusReading<S extends string> = {
    * effective date: the record gives none for an undated entry.
    */
   recordSaysOn: S | null;
-  /** The same, counting only entries whose own source was public by the date. */
+  /**
+   * The same, counting only entries whose own source was public by the date. Undated entries count
+   * from their source's publication date, else its access date; a review date is never used here.
+   */
   publiclyEvidencedOn: S | null;
+  /** The date basis of the entry each clock selected; null when the clock selected none. */
+  evidenceBasis: { recordSaysOn: EvidenceBasis | null; publiclyEvidencedOn: EvidenceBasis | null };
 };
+
+/** A control reading also carries the stated end of the selected entry and whether that end has passed (until is inclusive). */
+export type ControlStatusReading = StatusReading<ControlStatus> & {
+  statedUntil: { recordSaysOn: string | null; publiclyEvidencedOn: string | null };
+  endPassed: { recordSaysOn: boolean; publiclyEvidencedOn: boolean };
+};
+
+/** "not_recorded" means the row's implementationStatusHistory is empty, which is not the same as a recorded status. */
+export type ImplementationReading = StatusReading<ImplementationStatus | "not_recorded">;
 
 export type AsOfNode = GraphNode & {
   financialStatus?: StatusReading<FinancialStatus>;
   legalStanding?: StatusReading<LegalStanding>;
-  controlStatus?: StatusReading<ControlStatus>;
+  implementationStatus?: ImplementationReading;
+  controlStatus?: ControlStatusReading;
   designationStatus?: StatusReading<DesignationStatus>;
 };
 
@@ -446,28 +479,58 @@ export type CorpusMeta = {
   corpusDigest: string;
 };
 
+/** How much of the corpus a status reading can rest on. Counts are over the nodes in the view. */
+export type GraphCoverage = {
+  financialCommitments: {
+    total: number;
+    /** Rows whose implementationStatusHistory is empty. */
+    implementationStatusNotRecorded: number;
+    implementationStatusRecorded: number;
+    /** Rows with at least one undated financial-status entry. */
+    withUndatedFinancialStatusEntry: number;
+  };
+  controlMeasures: {
+    total: number;
+    /** Measures with at least one status entry that states an end date. */
+    withStatedUntil: number;
+    /** Measures with at least one undated status entry. */
+    withUndatedStatusEntry: number;
+  };
+};
+
+export type GraphView =
+  | { kind: "current" }
+  | {
+      kind: "source_evidence_as_of";
+      asOf: string;
+      rule: string;
+      /** This view is computed from the current corpus. It is not an archived release. */
+      notARelease: true;
+      releases: string;
+      /** True when asOf is later than the corpus release date; null when the build has no corpus metadata. */
+      afterCorpusCutoff: boolean | null;
+      evidenceDateBasis: string;
+    };
+
 export type IntelligenceGraph = {
   schema: typeof INTELLIGENCE_GRAPH_SCHEMA;
   internal: true;
   corpus: CorpusMeta | null;
-  view:
-    | { kind: "current" }
-    | {
-        kind: "source_evidence_as_of";
-        asOf: string;
-        rule: string;
-      };
+  view: GraphView;
   identity: {
     nodeKey: string;
     edgeId: string;
     withdrawn: string;
-    redirects: { from: string; to: string; reason: string }[];
+    redirects: IdentityRedirect[];
   };
   counts: { nodes: Record<string, number>; edges: Record<string, number> };
+  coverage: GraphCoverage;
   graphDigest: string;
   nodes: AsOfNode[];
   edges: GraphEdge[];
   exclusions: readonly string[];
+  /** Digest of every other field of this object (lib/intelligence-digests.ts). Always the last field. */
+  envelopeDigest: string;
 };
 
 // --- Build ------------------------------------------------------------------------------
@@ -542,17 +605,24 @@ function ownSourceIds(type: GraphNodeType, r: AnyRecord): string[] {
   }
 }
 
+/**
+ * One reference a record holds: the label used in error messages, the id, the node type it must
+ * resolve to, and the normalized schema path (lib/field-paths.ts) the value sits at. The path is
+ * what lib/reference-coverage.ts declares a treatment for.
+ */
+export type ReferenceField = [field: string, id: string, want: GraphNodeType, path: string];
+
 /** Every id-bearing field of a record, with the type it must resolve to. Edge fields are checked again when the edge is added. */
-export function referenceFields(type: GraphNodeType, r: AnyRecord): [string, string, GraphNodeType][] {
-  const out: [string, string, GraphNodeType][] = [];
-  const many = (field: string, ids: readonly string[] | undefined, want: GraphNodeType) => {
-    for (const id of ids ?? []) out.push([field, id, want]);
+export function referenceFields(type: GraphNodeType, r: AnyRecord): ReferenceField[] {
+  const out: ReferenceField[] = [];
+  const many = (field: string, ids: readonly string[] | undefined, want: GraphNodeType, path = `${field}[]`) => {
+    for (const id of ids ?? []) out.push([field, id, want, path]);
   };
-  const one = (field: string, id: string | null | undefined, want: GraphNodeType) => {
-    if (id !== null && id !== undefined) out.push([field, id, want]);
+  const one = (field: string, id: string | null | undefined, want: GraphNodeType, path = field) => {
+    if (id !== null && id !== undefined) out.push([field, id, want, path]);
   };
   const cited = (field: string, rows: readonly { sourceId: string }[] | undefined) =>
-    many(field, (rows ?? []).map((x) => x.sourceId), "source");
+    many(field, (rows ?? []).map((x) => x.sourceId), "source", `${field}[].sourceId`);
   switch (type) {
     case "event": {
       const e = r as PolicyEvent;
@@ -586,11 +656,12 @@ export function referenceFields(type: GraphNodeType, r: AnyRecord): [string, str
       cited("outcomes", c.outcomes);
       cited("relationships", c.relationships);
       for (const v of c.financialAmountHistory ?? []) {
-        one("financialAmountHistory", v.sourceId, "source");
-        one("financialAmountHistory.effectiveNotBeforeEvidence", v.effectiveNotBeforeEvidence?.sourceId, "source");
-        one("financialAmountHistory.effectiveNoLaterThanEvidence", v.effectiveNoLaterThanEvidence?.sourceId, "source");
+        one("financialAmountHistory", v.sourceId, "source", "financialAmountHistory[].sourceId");
+        one("financialAmountHistory.effectiveNotBeforeEvidence", v.effectiveNotBeforeEvidence?.sourceId, "source", "financialAmountHistory[].effectiveNotBeforeEvidence.sourceId");
+        one("financialAmountHistory.effectiveNoLaterThanEvidence", v.effectiveNoLaterThanEvidence?.sourceId, "source", "financialAmountHistory[].effectiveNoLaterThanEvidence.sourceId");
       }
-      many("relationships.commitmentId", c.relationships.map((x) => x.commitmentId), "financial_commitment");
+      many("relationships.commitmentId", c.relationships.map((x) => x.commitmentId), "financial_commitment", "relationships[].commitmentId");
+      one("providerJurisdiction", c.providerJurisdiction, "jurisdiction");
       many("providerOrgIds", c.providerOrgIds, "organization");
       many("recipientOrgIds", c.recipientOrgIds, "organization");
       one("projectId", c.projectId, "project");
@@ -613,7 +684,8 @@ export function referenceFields(type: GraphNodeType, r: AnyRecord): [string, str
       const o = r as Organization;
       cited("evidence", o.evidence);
       cited("parents", o.parents);
-      many("parents.organizationId", o.parents.map((x) => x.organizationId), "organization");
+      many("parents.organizationId", o.parents.map((x) => x.organizationId), "organization", "parents[].organizationId");
+      one("actor", o.actor, "jurisdiction");
       break;
     }
     case "project": {
@@ -628,6 +700,7 @@ export function referenceFields(type: GraphNodeType, r: AnyRecord): [string, str
       cited("evidence", g.evidence);
       many("administeringOrgIds", g.administeringOrgIds, "organization");
       one("parentProgrammeId", g.parentProgrammeId, "programme");
+      one("actor", g.actor, "jurisdiction");
       break;
     }
     case "project_designation": {
@@ -666,12 +739,15 @@ type Cite = { sourceId: string; locator?: string | null };
 
 export type BuildOptions = {
   corpus?: CorpusMeta | null;
+  /** Lifecycle registry for identity redirects and declared name distinctions. Defaults to data/lifecycle/registry.json. */
+  registry?: LifecycleRegistry;
   /** Build the source-evidence view on this ISO date (see README, "Clocks"). */
   asOf?: string | null;
 };
 
 export function buildIntelligenceGraph(input: GraphInputs, options: BuildOptions = {}): IntelligenceGraph {
   const asOf = options.asOf ?? null;
+  const registry = options.registry ?? loadLifecycleRegistry();
   if (asOf !== null && !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) fail(`as-of date must be YYYY-MM-DD: ${asOf}`);
 
   // 1. Identity: one record per id per type, no unpublished ids, no id shared across types.
@@ -723,12 +799,17 @@ export function buildIntelligenceGraph(input: GraphInputs, options: BuildOptions
       seen.add(at);
     }
   }
-  const nameOwner = new Map<string, string>();
+  // Two organizations may share a name only when one name_disambiguation entry lists both.
+  const distinctPairs = (a: string, b: string) =>
+    registry.entries.some((e) => e.kind === "name_disambiguation" && e.collection === "organizations" && e.ids.includes(a) && e.ids.includes(b));
+  const nameOwners = new Map<string, string[]>();
   for (const o of input.organizations) {
-    for (const n of new Set([o.name, ...o.aliases].map((x) => x.trim().toLowerCase()).filter(Boolean))) {
-      const owner = nameOwner.get(n);
-      if (owner && owner !== o.id) fail(`organization name or alias "${n}" names both ${owner} and ${o.id}`);
-      nameOwner.set(n, o.id);
+    for (const n of new Set([o.name, ...o.aliases].map(normName).filter(Boolean))) {
+      const owners = nameOwners.get(n) ?? [];
+      for (const owner of owners)
+        if (owner !== o.id && !distinctPairs(owner, o.id)) fail(`organization name or alias "${n}" names both ${owner} and ${o.id}`);
+      if (!owners.includes(o.id)) owners.push(o.id);
+      nameOwners.set(n, owners);
     }
   }
 
@@ -885,7 +966,7 @@ export function buildIntelligenceGraph(input: GraphInputs, options: BuildOptions
 
   finalNodes.sort((a, b) => lex(a.key, b.key));
   finalEdges.sort((a, b) => lex(a.id, b.id));
-  return assemble(finalNodes, finalEdges, options.corpus ?? null, asOf);
+  return assemble(finalNodes, finalEdges, options.corpus ?? null, asOf, registry, (key) => records.get(key)!.record);
 }
 
 function finishEdge(e: Omit<GraphEdge, "fingerprint" | "evidenceBoundary"> | GraphEdge): GraphEdge {
@@ -903,7 +984,39 @@ function finishEdge(e: Omit<GraphEdge, "fingerprint" | "evidenceBoundary"> | Gra
   return { ...body, fingerprint: recordDigest(body) };
 }
 
-function assemble(nodes: AsOfNode[], edges: GraphEdge[], corpus: CorpusMeta | null, asOf: string | null): IntelligenceGraph {
+const RELEASES_POINTER =
+  "Archived releases are stored under data/releases/<dataset>/<date>/ (for example data/releases/controls/2026-11-12/). This view is computed from the current corpus and is not one of them.";
+
+function coverageOf(nodes: readonly AsOfNode[], recordOf: (key: string) => AnyRecord): GraphCoverage {
+  const cov: GraphCoverage = {
+    financialCommitments: { total: 0, implementationStatusNotRecorded: 0, implementationStatusRecorded: 0, withUndatedFinancialStatusEntry: 0 },
+    controlMeasures: { total: 0, withStatedUntil: 0, withUndatedStatusEntry: 0 },
+  };
+  for (const n of nodes) {
+    if (n.type === "financial_commitment") {
+      const c = recordOf(n.key) as FinancialCommitment;
+      cov.financialCommitments.total++;
+      if (c.implementationStatusHistory.length === 0) cov.financialCommitments.implementationStatusNotRecorded++;
+      else cov.financialCommitments.implementationStatusRecorded++;
+      if (c.financialStatusHistory.some((e) => e.date === null)) cov.financialCommitments.withUndatedFinancialStatusEntry++;
+    } else if (n.type === "control_measure") {
+      const m = recordOf(n.key) as ControlMeasure;
+      cov.controlMeasures.total++;
+      if (m.statusHistory.some((e) => e.until)) cov.controlMeasures.withStatedUntil++;
+      if (m.statusHistory.some((e) => e.date === null)) cov.controlMeasures.withUndatedStatusEntry++;
+    }
+  }
+  return cov;
+}
+
+function assemble(
+  nodes: AsOfNode[],
+  edges: GraphEdge[],
+  corpus: CorpusMeta | null,
+  asOf: string | null,
+  registry: LifecycleRegistry,
+  recordOf: (key: string) => AnyRecord,
+): IntelligenceGraph {
   const nodeCounts: Record<string, number> = {};
   for (const t of GRAPH_NODE_TYPES) nodeCounts[t] = 0;
   for (const n of nodes) nodeCounts[n.type]++;
@@ -913,29 +1026,38 @@ function assemble(nodes: AsOfNode[], edges: GraphEdge[], corpus: CorpusMeta | nu
   const graphDigest = sha256(
     nodes.map((n) => `N\t${n.key}\t${recordDigest(n)}\n`).join("") + edges.map((e) => `E\t${e.id}\t${e.fingerprint}\n`).join(""),
   );
-  return {
-    schema: INTELLIGENCE_GRAPH_SCHEMA,
-    internal: true,
-    corpus,
-    view: asOf === null
+  const view: GraphView =
+    asOf === null
       ? { kind: "current" }
       : {
           kind: "source_evidence_as_of",
           asOf,
           rule: "Nodes and citations whose sources were public on or before the date (publication date, else Stratellar's access date), read from the current corpus. This is not what Stratellar had published on that date: records added later about earlier sources appear. Status readings are given on two clocks, recordSaysOn and publiclyEvidencedOn.",
-        },
+          notARelease: true,
+          releases: RELEASES_POINTER,
+          afterCorpusCutoff: corpus ? asOf > corpus.releasedOn : null,
+          evidenceDateBasis:
+            "Each reading names the date basis of the entry it selected (evidenceBasis). recordSaysOn counts an undated financial entry from its source's publication date, else the financial review date, else the source access date. publiclyEvidencedOn counts it from the source's publication date, else the source access date. An undated control entry counts only after an earlier dated entry, as the public control-status rule does.",
+        };
+  const graph = {
+    schema: INTELLIGENCE_GRAPH_SCHEMA as typeof INTELLIGENCE_GRAPH_SCHEMA,
+    internal: true as const,
+    corpus,
+    view,
     identity: {
       nodeKey: "type:id. Ids are permanent and never reused; a type is part of identity.",
       edgeId: "relationshipType|fromKey|toKey. Relationship types are never renamed.",
-      withdrawn: "An id absent from a later build is no longer served; the graph does not say why. No tombstones are published in Phase I.",
-      redirects: [],
+      withdrawn: "A withdrawn id is not served as a node. It resolves to a tombstone through the lifecycle registry (data/lifecycle/registry.json, resolveId in lib/lifecycle.ts); identity.redirects lists the retired ids with their successors, if any.",
+      redirects: identityRedirects(registry),
     },
     counts: { nodes: nodeCounts, edges: edgeCounts },
+    coverage: coverageOf(nodes, recordOf),
     graphDigest,
     nodes,
     edges,
     exclusions: GRAPH_EXCLUSIONS,
   };
+  return { ...graph, envelopeDigest: envelopeDigestOf(graph) };
 }
 
 // --- Status on two clocks -----------------------------------------------------------------
@@ -984,58 +1106,111 @@ export function legalStandingOf(status: FinancialStatus | null): LegalStanding |
   return "status_not_stated";
 }
 
+const publicBy = (source: SourceLookup, sourceId: string, date: string) => {
+  const s = source(sourceId);
+  return s !== undefined && sourcePublicDate(s).date <= date;
+};
+
 /**
- * Control and designation entries on the same counting rule as financial ones: a dated entry from
- * its date, an undated entry from its source's public date. The public API's controlEntryOn instead
- * skips an undated first entry; the as-of view follows the documented two-clock rule.
+ * Public-clock financial boundary: the entry's own date, else its source's publication date, else
+ * the source's access date. The financial review date is not a public date and never counts here.
  */
-function entryOnByBoundary<S extends string>(history: readonly StatusEntry<S>[], date: string, source: SourceLookup): StatusEntry<S> | null {
-  let entry: StatusEntry<S> | null = null;
-  for (const e of history) {
-    const s = source(e.sourceId);
-    const from = e.date ?? (s ? sourcePublicDate(s).date : null);
-    if (from !== null && from <= date) entry = e;
+export function publicFinancialEvidence(e: FinancialStatusEntry, source: SourceLookup): EvidenceBasis | null {
+  if (e.date !== null) return { date: e.date, basis: "stated" };
+  const s = source(e.sourceId);
+  return s ? { date: sourcePublicDate(s).date, basis: sourcePublicDate(s).basis } : null;
+}
+
+/** Last entry, in history order, that was public on `date` and whose public-clock boundary is on or before it. */
+export function publicFinancialEntryOn(c: FinancialCommitment, date: string, source: SourceLookup): FinancialStatusEntry | null {
+  let entry: FinancialStatusEntry | null = null;
+  for (const e of c.financialStatusHistory) {
+    if (!publicBy(source, e.sourceId, date)) continue;
+    const b = publicFinancialEvidence(e, source);
+    if (b !== null && b.date !== null && b.date <= date) entry = e;
   }
   return entry;
 }
 
-function withStatus(node: AsOfNode, record: AnyRecord, asOf: string, source: SourceLookup): AsOfNode {
-  const publicBy = (sourceId: string) => {
-    const s = source(sourceId);
-    return s !== undefined && sourcePublicDate(s).date <= asOf;
+/**
+ * Implementation-status and designation entries: a dated entry counts from its date, an undated
+ * entry from its source's public date. Returns the entry with the basis of its date.
+ */
+function entryOnWithBasis<S extends string>(
+  history: readonly StatusEntry<S>[],
+  date: string,
+  source: SourceLookup,
+): { entry: StatusEntry<S>; basis: EvidenceBasis } | null {
+  let hit: { entry: StatusEntry<S>; basis: EvidenceBasis } | null = null;
+  for (const e of history) {
+    const s = source(e.sourceId);
+    const b: EvidenceBasis | null = e.date !== null ? { date: e.date, basis: "stated" } : s ? { date: sourcePublicDate(s).date, basis: sourcePublicDate(s).basis } : null;
+    if (b !== null && b.date !== null && b.date <= date) hit = { entry: e, basis: b };
+  }
+  return hit;
+}
+
+function simpleReading<S extends string>(history: readonly StatusEntry<S>[], date: string, source: SourceLookup): StatusReading<S> {
+  const said = entryOnWithBasis(history, date, source);
+  const shown = entryOnWithBasis(history.filter((e) => publicBy(source, e.sourceId, date)), date, source);
+  return {
+    recordSaysOn: said?.entry.status ?? null,
+    publiclyEvidencedOn: shown?.entry.status ?? null,
+    evidenceBasis: { recordSaysOn: said?.basis ?? null, publiclyEvidencedOn: shown?.basis ?? null },
   };
+}
+
+/**
+ * A control measure's status on `date` on both clocks. Both clocks use the public API's rule
+ * (controlEntryOn, controlEndPassed in lib/capital-control.ts): the last dated entry on or before
+ * the date, an undated entry counting only after an earlier dated one, and a stated end passing
+ * only when `until` is before the date. The public clock first drops entries whose source was not
+ * public by the date, so a scheduled change it cannot see does not mask a passed end.
+ */
+export function controlReadingOn(m: ControlMeasure, date: string, source: SourceLookup): ControlStatusReading {
+  const read = (measure: ControlMeasure) => {
+    const entry = controlEntryOn(measure, date);
+    const basis: EvidenceBasis | null = entry === null ? null : entry.date !== null ? { date: entry.date, basis: "stated" } : { date: null, basis: "undated_follows_dated_entry" };
+    return { status: entry?.status ?? null, until: entry?.until ?? null, endPassed: controlEndPassed(measure, date), basis };
+  };
+  const said = read(m);
+  const shown = read({ ...m, statusHistory: m.statusHistory.filter((e) => publicBy(source, e.sourceId, date)) });
+  return {
+    recordSaysOn: said.status,
+    publiclyEvidencedOn: shown.status,
+    evidenceBasis: { recordSaysOn: said.basis, publiclyEvidencedOn: shown.basis },
+    statedUntil: { recordSaysOn: said.until, publiclyEvidencedOn: shown.until },
+    endPassed: { recordSaysOn: said.endPassed, publiclyEvidencedOn: shown.endPassed },
+  };
+}
+
+function withStatus(node: AsOfNode, record: AnyRecord, asOf: string, source: SourceLookup): AsOfNode {
   switch (node.type) {
     case "financial_commitment": {
       const c = record as FinancialCommitment;
-      const visible = c.financialStatusHistory.filter((e) => publicBy(e.sourceId));
-      const said = financialStatusEntryOnWith(c, asOf, source)?.status ?? null;
-      const shown = financialStatusEntryOnWith(c, asOf, source, visible)?.status ?? null;
+      const saidEntry = financialStatusEntryOnWith(c, asOf, source);
+      const shownEntry = publicFinancialEntryOn(c, asOf, source);
+      const said = saidEntry?.status ?? null;
+      const shown = shownEntry?.status ?? null;
+      const evidenceBasis = {
+        recordSaysOn: saidEntry ? financialStatusEvidenceWith(c, saidEntry, source) : null,
+        publiclyEvidencedOn: shownEntry ? publicFinancialEvidence(shownEntry, source) : null,
+      };
+      const impl: ImplementationReading =
+        c.implementationStatusHistory.length === 0
+          ? { recordSaysOn: "not_recorded", publiclyEvidencedOn: "not_recorded", evidenceBasis: { recordSaysOn: null, publiclyEvidencedOn: null } }
+          : simpleReading<ImplementationStatus | "not_recorded">(c.implementationStatusHistory, asOf, source);
       return {
         ...node,
-        financialStatus: { recordSaysOn: said, publiclyEvidencedOn: shown },
-        legalStanding: { recordSaysOn: legalStandingOf(said), publiclyEvidencedOn: legalStandingOf(shown) },
+        financialStatus: { recordSaysOn: said, publiclyEvidencedOn: shown, evidenceBasis },
+        legalStanding: { recordSaysOn: legalStandingOf(said), publiclyEvidencedOn: legalStandingOf(shown), evidenceBasis },
+        implementationStatus: impl,
       };
     }
-    case "control_measure": {
-      const m = record as ControlMeasure;
-      return {
-        ...node,
-        controlStatus: {
-          recordSaysOn: entryOnByBoundary(m.statusHistory, asOf, source)?.status ?? null,
-          publiclyEvidencedOn: entryOnByBoundary(m.statusHistory.filter((e) => publicBy(e.sourceId)), asOf, source)?.status ?? null,
-        },
-      };
-    }
-    case "project_designation": {
-      const d = record as ProjectDesignation;
-      return {
-        ...node,
-        designationStatus: {
-          recordSaysOn: entryOnByBoundary(d.statusHistory, asOf, source)?.status ?? null,
-          publiclyEvidencedOn: entryOnByBoundary(d.statusHistory.filter((e) => publicBy(e.sourceId)), asOf, source)?.status ?? null,
-        },
-      };
-    }
+    case "control_measure":
+      return { ...node, controlStatus: controlReadingOn(record as ControlMeasure, asOf, source) };
+    case "project_designation":
+      return { ...node, designationStatus: simpleReading((record as ProjectDesignation).statusHistory, asOf, source) };
     default:
       return node;
   }

@@ -18,9 +18,9 @@ The site is built as static files (`force-static` routes). The question for each
 | Connected records | One record and its cited neighbours | Yes: one file per node (876 today) through `generateStaticParams` | Feasible. The same shape as the investigation packet. |
 | Traversal | Multi-hop questions ("what backs this project, through which programmes") | Only as precomputed slices; arbitrary paths need compute | Precompute the slices a workflow needs. Alternatively publish the whole edge list (1,862 edges) and let the client walk it. No query language. |
 | Historical | The graph as it stood on a date | One snapshot per release; arbitrary dates need compute | Per release only. The two-clock as-of view stays internal until a release archive for the full corpus exists. |
-| Synchronisation | What changed since the last pull | Yes: a per-release change file | Feasible, but useful only with the lifecycle policy, because today a removal does not say why. |
+| Synchronisation | What changed since the last pull | Yes: a per-release change file | Feasible. Since Phase II-A the lifecycle registry and the release comparison say why an id left or a record changed (`releases.md`). |
 | Interoperability | Standard formats for loading into other tools | Yes: JSON and CSV edge lists; PROV-aligned citation fields | Feasible. RDF and JSON-LD are not justified at this size. |
-| Reliability | Stable ids, digests, versioning, a defined deprecation path | Ids and digests: yes. Deprecation: no process yet | The manifest is add-only (1.1.0) and has no deprecation process. That gap blocks any graph endpoint becoming a contract. |
+| Reliability | Stable ids, digests, versioning, a defined deprecation path | Ids, digests, tombstones and redirects: yes. Deprecation: no process yet | Manifest 1.2.0 records corrections in a `corrections` array (`releases.md`). It still has no deprecation process, which blocks any graph endpoint becoming a contract. |
 
 ## Defensibility and the licence boundary (§13)
 

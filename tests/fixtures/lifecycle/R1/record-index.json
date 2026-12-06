@@ -1,0 +1,162 @@
+{
+  "indexVersion": "1.0.0",
+  "corpusVersion": "syn-1.0",
+  "releasedOn": "2026-01-15",
+  "collections": [
+    {
+      "key": "events",
+      "url": "/api/v1/events",
+      "count": 3,
+      "digest": "7ebecf283df404d9b63c56f40d46d76dc83bf98123be6a14a2a20ae1cec10ce4",
+      "records": [
+        {
+          "id": "evt-syn-2023-old",
+          "sha256": "79eaad9152880ee9f51967e41dc76567a07dea4b2a2558c205bd080d145d3873"
+        },
+        {
+          "id": "evt-syn-2024-measure",
+          "sha256": "d35b770210802771f2d5b1660490b9b9cd6182975fad1a1fb2cf16c42855d069"
+        },
+        {
+          "id": "evt-syn-2025-measure",
+          "sha256": "92bd722026ef50a13793bea95f0ee6f5b737a553f705de91d16f887f535ae604"
+        }
+      ]
+    },
+    {
+      "key": "framing",
+      "url": "/api/v1/framing",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "materials",
+      "url": "/api/v1/materials",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "jurisdictions",
+      "url": "/api/v1/actors",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "sources",
+      "url": "/api/v1/sources",
+      "count": 3,
+      "digest": "0becc47bf5baa5708e4446bd92140473c940756e2e1d0113ce498dab799de87a",
+      "records": [
+        {
+          "id": "src-syn-alpha",
+          "sha256": "de3c90a0984bbab79e3d660e30fe402559c7bb808d9768d7df09a2e6d1c1434e"
+        },
+        {
+          "id": "src-syn-beta",
+          "sha256": "829a66ca16367dcd934d7e6c0ff5b725ec6d3c9d8bd9db60a46677f5b75c66d5"
+        },
+        {
+          "id": "src-syn-gamma",
+          "sha256": "1d85e8bcd032dbf79280154fb84145e02b3f31e6ca8a628511f62515b8903366"
+        }
+      ]
+    },
+    {
+      "key": "financialCommitments",
+      "url": "/api/v1/financial-commitments",
+      "count": 2,
+      "digest": "7ed529dc6ac108422a29b88ec3fa0d8420ba6d5dc6c311600722af4aaecb635c",
+      "records": [
+        {
+          "id": "fin-syn-grant-1",
+          "sha256": "0b3872edca6bb9d5d49e98a0154d619035bd9c4407d42025cba5c1fe58abbdad"
+        },
+        {
+          "id": "fin-syn-loan-1",
+          "sha256": "de6e5db3d3cd7185d105fc0462a687ba2fdeb6a3c56c059a0d6ab1580ed333d1"
+        }
+      ]
+    },
+    {
+      "key": "controlMeasures",
+      "url": "/api/v1/control-measures",
+      "count": 2,
+      "digest": "1fb0edf833e74ee966e4268e19fa2a545b27eb6b9982cdf32b3cab6de9e6ef54",
+      "records": [
+        {
+          "id": "ctl-syn-licensing",
+          "sha256": "cf7157aab494bb4a98d27d0a448309745051386b971b7d47e58ae7508892ea7d"
+        },
+        {
+          "id": "ctl-syn-suspension",
+          "sha256": "47f3335d341d396551218e5ab6ba50a4109362ad5913abe5d0d3fd67a9b94344"
+        }
+      ]
+    },
+    {
+      "key": "organizations",
+      "url": "/api/v1/organizations",
+      "count": 5,
+      "digest": "a70ec33a327f29712ca5f50ff189444520f8b32d949f62070de07a739a2f6cb1",
+      "records": [
+        {
+          "id": "org-syn-aurora-a",
+          "sha256": "758f2c72c8e7e4e4498262434648c6fd77fa7731270a8b700c8286f3dda9590b"
+        },
+        {
+          "id": "org-syn-aurora-b",
+          "sha256": "279a9c77dea9bc145798a1abbfd41c2b71121f601646c789645349fd1045ad71"
+        },
+        {
+          "id": "org-syn-delta-holdings",
+          "sha256": "41d66f95d7a0d8362d5cef4068caa82c12b305842b0787d52a5101633a2fce26"
+        },
+        {
+          "id": "org-syn-meridian-ca",
+          "sha256": "e34bfb023855ee0eb52dd7306597c790cfcfc2e6c68bb1b9036aba383f34a8c7"
+        },
+        {
+          "id": "org-syn-meridian-us",
+          "sha256": "1d1c5b66ce05e29e7d93c5a55c3667b7ea7bbacde46735bdd88ce472b9c48cb2"
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "url": "/api/v1/projects",
+      "count": 1,
+      "digest": "b9754dab61d48a8f8cb75e2fe305225b8388a0ba472024cc038a6e020e986447",
+      "records": [
+        {
+          "id": "prj-syn-ridge",
+          "sha256": "7f98c54a04ba4cd09e02f19244dbdd2259d87dffd3b697ef679bcaa2eded700c"
+        }
+      ]
+    },
+    {
+      "key": "programmes",
+      "url": "/api/v1/programmes",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "projectDesignations",
+      "url": "/api/v1/project-designations",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    },
+    {
+      "key": "projectMilestones",
+      "url": "/api/v1/project-milestones",
+      "count": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": []
+    }
+  ],
+  "corpusDigest": "ac7e4f3192b7c0a8ed88294644eac05f2179cf4f264a6425522033eb1201e70b"
+}

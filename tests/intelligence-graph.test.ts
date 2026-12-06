@@ -24,7 +24,17 @@ import { buildPublishedIntelligenceGraph, loadPublishedGraphInputs } from "@/lib
 import { buildOrganizationSlice } from "@/lib/intelligence-graph-slice";
 import { auditEvidencePathways, PATHWAY_EDGE_KINDS } from "@/lib/evidence-pathway-contract";
 import { buildRecordIndex } from "@/lib/record-index";
-import { exposure, investmentStage, opportunities, syncPlan } from "../docs/engineering/graph/consumer.mjs";
+import { controlEndPassed, controlStatusOn } from "@/lib/capital-control";
+import { answersDigestOf, envelopeDigestOf, sliceDigestOf } from "@/lib/intelligence-digests";
+import { identityRedirects, loadLifecycleRegistry, type LifecycleRegistry } from "@/lib/lifecycle";
+import {
+  controlReadingOn,
+  financialStatusEvidenceWith,
+  publicFinancialEvidence,
+  type ControlStatusReading,
+} from "@/lib/intelligence-graph";
+import type { ControlMeasure, FinancialCommitment, Source } from "@/lib/types";
+import { exposure, investmentStage, opportunities, recomputeAnswersDigest, recomputeSliceDigest, syncPlan } from "../docs/engineering/graph/consumer.mjs";
 
 type MutableInputs = { -readonly [K in keyof GraphInputs]: GraphInputs[K][number][] };
 const corpus = (): MutableInputs => structuredClone(loadPublishedGraphInputs()) as MutableInputs;
@@ -317,7 +327,14 @@ test("lifecycle: no two organizations share a name or alias", () => {
 test("slice: verification is read from verificationStatus, and a missing date is reported apart", () => {
   assert.deepEqual(mpSlice.gaps.eventsNotVerified, []);
   assert.deepEqual(mpSlice.gaps.eventsWithoutRecordedVerificationDate.map((g) => g.event), ["event:evt-us-dod-mp-2025"]);
-  assert.ok(mpSlice.gaps.latestOwnRecordSourceDate! <= mpSlice.gaps.latestCitedSourceDate!);
+  const own = mpSlice.gaps.latestOwnRecordSourceDate!;
+  const cited = mpSlice.gaps.latestCitedSourceDate!;
+  assert.ok(own.date <= cited.date);
+  for (const d of [own, cited]) {
+    const src = loadPublishedGraphInputs().sources.find((x) => x.id === d.sourceId)!;
+    assert.equal(d.date, src.datePublished ?? src.dateAccessed, d.sourceId);
+    assert.equal(d.basis, src.datePublished ? "source_published" : "source_accessed");
+  }
   const a = corpus();
   a.events.find((e) => e.id === "evt-us-dod-mp-2025")!.verificationStatus = "provisional";
   const s = buildOrganizationSlice(build(a), a, MP, { capitalAsOf: published.corpus!.releasedOn, legalAsOf: published.corpus!.legalStatusAsOf });
@@ -349,11 +366,15 @@ test("consumer: the documented example answers all four workflows from the slice
   const opp = opportunities(mpSlice);
   assert.equal(opp.length, 4);
   assert.ok(opp.every((p: { executionEvidence: string }) => p.executionEvidence === "none recorded"));
-  assert.deepEqual(syncPlan(mpSlice, mpSlice), { unchanged: true, added: [], removed: [], changed: [] });
+  assert.deepEqual(syncPlan(mpSlice, mpSlice), { unchanged: true, added: [], removed: [], changed: [], answersChanged: false });
+  // A consumer that edits a node must also recompute the digests; one that does not is an integrity failure.
   const edited = structuredClone(mpSlice);
-  edited.sliceDigest = "x";
   edited.nodes[0] = { ...edited.nodes[0], digest: "changed" };
-  assert.deepEqual(syncPlan(mpSlice, edited).changed, [mpSlice.nodes[0].key]);
+  assert.equal(syncPlan(mpSlice, edited).integrityFailure, true);
+  edited.sliceDigest = recomputeSliceDigest(edited);
+  const plan = syncPlan(mpSlice, edited);
+  assert.deepEqual(plan.changed, [mpSlice.nodes[0].key]);
+  assert.equal(plan.answersChanged, false);
 });
 
 // --- Regressions from the adversarial review ------------------------------------------------------
@@ -406,14 +427,17 @@ test("review: supersession edges cite the successor and do not predate it", () =
   }
 });
 
-test("review: an undated control entry is counted from its source's public date", () => {
+test("review: an undated control entry follows the public control-status rule", async () => {
+  const cc = await import("@/lib/capital-control");
   const g = build(corpus(), "2025-10-20");
   const clause = node(g, "control_measure:ctl-cn-ree-2025-10-prohibited-end-uses");
   const input = loadPublishedGraphInputs();
   const m = input.controls.find((c) => c.id === "ctl-cn-ree-2025-10-prohibited-end-uses")!;
-  // The first entry is undated; its source (MOFCOM No. 61) was published 2025-10-09.
+  // The first entry is undated; its source (MOFCOM No. 61) was published 2025-10-09. The public rule
+  // counts an undated entry only after an earlier dated one, so the graph reads no status here.
   assert.equal(m.statusHistory[0].date, null);
-  assert.equal(clause?.controlStatus?.recordSaysOn, "not_stated");
+  assert.equal(clause?.controlStatus?.recordSaysOn, cc.controlStatusOn(m, "2025-10-20"));
+  assert.equal(clause?.controlStatus?.recordSaysOn, null);
 });
 
 test("review: the graph's status rule matches capital-control over the published corpus", async () => {
@@ -451,4 +475,245 @@ test("review: the consumer reads the row's unsplit count, not the slice's edges"
   const s = buildOrganizationSlice(published, input, org);
   const r = investmentStage(s).find((x: { key: string }) => x.key.endsWith(row!.id))!;
   assert.ok(r.caveats.some((c: string) => c.includes(`unsplit amount across ${row!.associatedProjectIds!.length} projects`)));
+});
+
+// --- Phase II-A: clocks, coverage, identity and digests ---------------------------------------------
+
+const sourceById = new Map(loadPublishedGraphInputs().sources.map((x) => [x.id, x]));
+const lookup = (id: string): Source | undefined => sourceById.get(id);
+const dayAfter = (d: string) => new Date(Date.parse(d + "T00:00:00Z") + 86_400_000).toISOString().slice(0, 10);
+
+test("temporal: the graph's control clock equals the public capital-control API on every day for every measure", () => {
+  const measures = loadPublishedGraphInputs().controls;
+  assert.ok(measures.length >= 54);
+  const started = performance.now();
+  let days = 0;
+  let checks = 0;
+  const mismatches: string[] = [];
+  for (let d = "2018-01-01"; d <= "2027-12-31"; d = dayAfter(d)) {
+    days++;
+    for (const m of measures) {
+      const r = controlReadingOn(m, d, lookup);
+      checks++;
+      if (r.recordSaysOn !== controlStatusOn(m, d)) mismatches.push(`${m.id} ${d} status ${r.recordSaysOn} vs ${controlStatusOn(m, d)}`);
+      if (r.endPassed.recordSaysOn !== controlEndPassed(m, d)) mismatches.push(`${m.id} ${d} endPassed ${r.endPassed.recordSaysOn} vs ${controlEndPassed(m, d)}`);
+    }
+  }
+  const ms = Math.round(performance.now() - started);
+  console.log(`# parity sweep: ${days} days x ${measures.length} measures = ${checks} readings in ${ms} ms`);
+  assert.equal(days, 3652);
+  assert.deepEqual(mismatches.slice(0, 5), []);
+});
+
+test("temporal: the as-of view carries the same control reading as controlReadingOn", () => {
+  const input = loadPublishedGraphInputs();
+  for (const date of ["2022-11-02", "2025-10-09", "2026-11-12"]) {
+    const g = build(corpus(), date);
+    let seen = 0;
+    for (const m of input.controls) {
+      const n = node(g, `control_measure:${m.id}`); // a measure whose sources were not public by the date is not in the view
+      if (!n) continue;
+      seen++;
+      assert.deepEqual(n.controlStatus, controlReadingOn(m, date, lookup), `${m.id} ${date}`);
+    }
+    assert.ok(seen > 0, date);
+  }
+});
+
+test("temporal: a stated until is inclusive, so the end has passed only the day after", () => {
+  const real = loadPublishedGraphInputs().controls.find((m) => m.statusHistory.length > 0)!;
+  const src = real.statusHistory[0].sourceId;
+  const m: ControlMeasure = {
+    ...structuredClone(real),
+    statusHistory: [{ status: "in_force", date: "2026-01-01", until: "2026-06-30", sourceId: src, note: "synthetic" }],
+  };
+  const r = (d: string): ControlStatusReading => controlReadingOn(m, d, lookup);
+  assert.equal(r("2026-06-30").endPassed.recordSaysOn, false);
+  assert.equal(r("2026-07-01").endPassed.recordSaysOn, true);
+  assert.equal(r("2026-06-30").statedUntil.recordSaysOn, "2026-06-30");
+  assert.equal(controlEndPassed(m, "2026-06-30"), false);
+  assert.equal(controlEndPassed(m, "2026-07-01"), true);
+  assert.equal(r("2025-12-31").recordSaysOn, null);
+  assert.equal(r("2025-12-31").endPassed.recordSaysOn, false);
+});
+
+test("temporal: a scheduled later entry keeps an earlier end from reading as passed", () => {
+  const real = loadPublishedGraphInputs().controls.find((m) => m.statusHistory.length > 0)!;
+  const src = real.statusHistory[0].sourceId;
+  const m: ControlMeasure = {
+    ...structuredClone(real),
+    statusHistory: [
+      { status: "suspended", date: "2026-01-01", until: "2026-06-30", sourceId: src, note: "synthetic" },
+      { status: "suspended", date: "2026-07-05", until: "2026-12-31", sourceId: src, note: "synthetic continuation" },
+    ],
+  };
+  assert.equal(controlReadingOn(m, "2026-07-02", lookup).endPassed.recordSaysOn, controlEndPassed(m, "2026-07-02"));
+  assert.equal(controlReadingOn(m, "2026-07-02", lookup).endPassed.recordSaysOn, false);
+});
+
+test("financial clock: the public clock never counts a review date; the record clock may", () => {
+  const real = loadPublishedGraphInputs().finances.find((c) => c.id === EQUITY)!;
+  const c: FinancialCommitment = { ...structuredClone(real), lifecycleReview: { ...real.lifecycleReview!, financialStatusCheckedAt: "2026-09-01" } };
+  const undated = c.financialStatusHistory.find((e) => e.date === null)!;
+  const synthetic: Source = { ...structuredClone(sourceById.get(undated.sourceId)!), datePublished: null, dateAccessed: "2026-10-03" };
+  const src = (id: string) => (id === synthetic.id ? synthetic : sourceById.get(id));
+
+  assert.deepEqual(financialStatusEvidenceWith(c, undated, src), { date: "2026-09-01", basis: "review_checked" });
+  const pub = publicFinancialEvidence(undated, src);
+  assert.deepEqual(pub, { date: "2026-10-03", basis: "source_accessed" });
+  assert.notEqual(pub?.basis, "review_checked");
+
+  // Through a build: the record clock reads the entry from the review date, the public clock not before the access date.
+  const input = corpus();
+  input.finances = input.finances.map((x) => (x.id === c.id ? c : x));
+  input.sources = input.sources.map((x) => (x.id === synthetic.id ? synthetic : x));
+  const at = (d: string) => node(build(input, d), `financial_commitment:${c.id}`)!.financialStatus!;
+  const mid = at("2026-09-15");
+  assert.equal(mid.recordSaysOn, "disbursed");
+  assert.equal(mid.evidenceBasis.recordSaysOn?.basis, "review_checked");
+  assert.equal(mid.publiclyEvidencedOn, "contracted", "the undated entry's source was not public by the review date");
+  const late = at("2026-10-03");
+  assert.equal(late.recordSaysOn, "disbursed");
+  assert.equal(late.evidenceBasis.recordSaysOn?.basis, "review_checked");
+  assert.equal(late.evidenceBasis.recordSaysOn?.date, "2026-09-01");
+  assert.equal(late.publiclyEvidencedOn, "disbursed");
+  assert.equal(late.evidenceBasis.publiclyEvidencedOn?.basis, "source_accessed");
+  assert.equal(late.evidenceBasis.publiclyEvidencedOn?.date, "2026-10-03");
+  for (const d of ["2026-09-15", "2026-10-03", "2026-12-01"]) {
+    const b = at(d).evidenceBasis.publiclyEvidencedOn;
+    assert.ok(b === null || b.basis !== "review_checked", d);
+  }
+});
+
+test("coverage: implementationStatus is not_recorded for an empty history and counts add up", () => {
+  const input = loadPublishedGraphInputs();
+  const g = build(corpus(), "2026-11-12");
+  let empty = 0;
+  for (const c of input.finances) {
+    const n = node(g, `financial_commitment:${c.id}`)!;
+    if (c.implementationStatusHistory.length === 0) {
+      empty++;
+      assert.equal(n.implementationStatus?.recordSaysOn, "not_recorded", c.id);
+      assert.equal(n.implementationStatus?.publiclyEvidencedOn, "not_recorded", c.id);
+      assert.equal(n.implementationStatus?.evidenceBasis.recordSaysOn, null);
+    } else assert.notEqual(n.implementationStatus?.recordSaysOn, "not_recorded", c.id);
+  }
+  assert.ok(empty > 0 && empty < input.finances.length);
+  for (const view of [published, g]) {
+    const f = view.coverage.financialCommitments;
+    assert.equal(f.total, input.finances.length);
+    assert.equal(f.total, view.counts.nodes.financial_commitment);
+    assert.equal(f.implementationStatusNotRecorded, empty);
+    assert.equal(f.implementationStatusNotRecorded + f.implementationStatusRecorded, f.total);
+    assert.equal(f.withUndatedFinancialStatusEntry, input.finances.filter((c) => c.financialStatusHistory.some((e) => e.date === null)).length);
+    const k = view.coverage.controlMeasures;
+    assert.equal(k.total, input.controls.length);
+    assert.equal(k.total, view.counts.nodes.control_measure);
+    assert.equal(k.withStatedUntil, input.controls.filter((m) => m.statusHistory.some((e) => e.until)).length);
+    assert.equal(k.withUndatedStatusEntry, input.controls.filter((m) => m.statusHistory.some((e) => e.date === null)).length);
+    assert.ok(k.withStatedUntil <= k.total && k.withUndatedStatusEntry <= k.total);
+  }
+});
+
+test("view: an as-of view is not a release and reports whether it is after the corpus cutoff", () => {
+  assert.equal(published.view.kind, "current");
+  assert.equal("notARelease" in published.view, false);
+  const releasedOn = published.corpus!.releasedOn;
+  const withCorpus = (asOf: string) => buildIntelligenceGraph(corpus(), { asOf, corpus: published.corpus });
+  const after = withCorpus("2027-06-01").view;
+  const before = withCorpus("2025-09-01").view;
+  const on = withCorpus(releasedOn).view;
+  assert.ok(after.kind === "source_evidence_as_of" && before.kind === "source_evidence_as_of" && on.kind === "source_evidence_as_of");
+  assert.equal(after.notARelease, true);
+  assert.equal(before.notARelease, true);
+  assert.equal(after.afterCorpusCutoff, true);
+  assert.equal(before.afterCorpusCutoff, false);
+  assert.equal(on.afterCorpusCutoff, false);
+  assert.match(after.releases, /data\/releases\//);
+  const noCorpus = build(corpus(), "2025-09-01").view;
+  assert.ok(noCorpus.kind === "source_evidence_as_of" && noCorpus.afterCorpusCutoff === null);
+});
+
+test("identity: redirects come from the lifecycle registry and a withdrawn id is not a node", () => {
+  const registry = loadLifecycleRegistry();
+  assert.deepEqual(published.identity.redirects, identityRedirects(registry));
+  const interos = published.identity.redirects.find((r) => r.fromId === "src-interos-graphite-2023");
+  assert.ok(interos);
+  assert.equal(interos.kind, "withdrawn");
+  assert.equal(interos.collection, "sources");
+  assert.deepEqual(interos.toIds, []);
+  assert.equal(interos.reviewStatus, "pending_maintainer");
+  assert.equal(node(published, "source:src-interos-graphite-2023"), undefined);
+  assert.equal(published.nodes.some((n) => n.id === "src-interos-graphite-2023"), false);
+  // A different registry gives different redirects: they are read, not hard-coded.
+  const empty: LifecycleRegistry = { schema: registry.schema, entries: [] };
+  assert.deepEqual(buildIntelligenceGraph(corpus(), { registry: empty }).identity.redirects, []);
+});
+
+test("identity: two organizations sharing a name fail unless one name_disambiguation entry lists both", () => {
+  const input = corpus();
+  const proto = input.organizations[0];
+  const mk = (id: string) => ({ ...structuredClone(proto), id, name: "Zeta Synthetic Holdings", aliases: [] });
+  const a = mk("org-test-zeta-a");
+  const b = mk("org-test-zeta-b");
+  input.organizations = [...input.organizations, a, b];
+  const none: LifecycleRegistry = { schema: "stratellar-lifecycle-registry/1", entries: [] };
+  throwsIntegrity(() => buildIntelligenceGraph(input, { registry: none }), /organization name or alias "zeta synthetic holdings" names both org-test-zeta-a and org-test-zeta-b/);
+  const entry = (ids: string[]): LifecycleRegistry => ({
+    schema: "stratellar-lifecycle-registry/1",
+    entries: [{ kind: "name_disambiguation", collection: "organizations", ids, review: { status: "pending_maintainer", basis: "maintainer_decision", preparedBy: "automated" } }],
+  });
+  assert.doesNotThrow(() => buildIntelligenceGraph(input, { registry: entry([a.id, b.id]) }));
+  // An entry for a different pair does not excuse this one, and a third namesake needs its own listing.
+  throwsIntegrity(() => buildIntelligenceGraph(input, { registry: entry([a.id, "org-other"]) }), /names both/);
+  input.organizations = [...input.organizations, mk("org-test-zeta-c")];
+  throwsIntegrity(() => buildIntelligenceGraph(input, { registry: entry([a.id, b.id]) }), /org-test-zeta-c/);
+  assert.doesNotThrow(() => buildIntelligenceGraph(input, { registry: entry([a.id, b.id, "org-test-zeta-c"]) }));
+});
+
+test("digests: the envelope digest recomputes and covers every field", () => {
+  assert.equal(envelopeDigestOf(published as unknown as Record<string, unknown>), published.envelopeDigest);
+  assert.notEqual(envelopeDigestOf({ ...published, newField: true } as unknown as Record<string, unknown>), published.envelopeDigest);
+  assert.notEqual(envelopeDigestOf({ ...published, coverage: { ...published.coverage, extra: 1 } } as unknown as Record<string, unknown>), published.envelopeDigest);
+  assert.deepEqual(Object.keys(published).at(-1), "envelopeDigest");
+});
+
+test("digests: the slice digest covers a new top-level field; answers.integration is outside both digests", () => {
+  const slice = JSON.parse(JSON.stringify(mpSlice)) as typeof mpSlice & Record<string, unknown>;
+  assert.equal(sliceDigestOf(slice), slice.sliceDigest);
+  assert.equal(answersDigestOf(slice), slice.answersDigest);
+  assert.notEqual(sliceDigestOf({ ...slice, addedLater: { x: 1 } }), slice.sliceDigest, "a new field is covered automatically");
+  assert.notEqual(sliceDigestOf({ ...slice, limitations: [...(slice.limitations as string[]), "x"] }), slice.sliceDigest);
+
+  const integration = (slice.answers as Record<string, unknown>).integration;
+  assert.ok(integration !== undefined, "the slice carries answers.integration");
+  const changed = { ...slice, answers: { ...slice.answers, integration: { changed: true } } };
+  assert.equal(sliceDigestOf(changed), slice.sliceDigest);
+  assert.equal(answersDigestOf(changed), slice.answersDigest);
+
+  const other = { ...slice, answers: { ...slice.answers, zzNewAnswer: 1 } };
+  assert.notEqual(sliceDigestOf(other), slice.sliceDigest);
+  assert.notEqual(answersDigestOf(other), slice.answersDigest);
+});
+
+test("digests: the consumer's recomputation equals the TypeScript digests for the MP Materials slice", () => {
+  const slice = JSON.parse(JSON.stringify(mpSlice));
+  assert.equal(recomputeSliceDigest(slice), sliceDigestOf(mpSlice));
+  assert.equal(recomputeAnswersDigest(slice), answersDigestOf(mpSlice));
+  assert.equal(recomputeSliceDigest(slice), slice.sliceDigest);
+  assert.equal(recomputeAnswersDigest(slice), slice.answersDigest);
+  const tampered = { ...slice, limitations: [...slice.limitations, "x"] };
+  assert.notEqual(recomputeSliceDigest(tampered), slice.sliceDigest);
+});
+
+test("slice: a control reading reports the stated until and whether that end has passed (until inclusive)", () => {
+  const read = (legalAsOf: string) => {
+    const s = buildOrganizationSlice(published, loadPublishedGraphInputs(), MP, { capitalAsOf: published.corpus!.releasedOn, legalAsOf });
+    const all = s.materialContext.materials.flatMap((m) => m.controls);
+    return all.find((c) => c.control === "control_measure:ctl-cn-56-2025-customs-declaration")!;
+  };
+  const onEnd = read("2027-01-10");
+  assert.deepEqual([onEnd.statusOnLegalCutoff, onEnd.statedUntil, onEnd.endPassed], ["suspended", "2027-01-10", false]);
+  const after = read("2027-02-15");
+  assert.deepEqual([after.statusOnLegalCutoff, after.statedUntil, after.endPassed], ["suspended", "2027-01-10", true]);
 });

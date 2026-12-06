@@ -1142,7 +1142,7 @@ test("npm run validate exits non-zero, naming record and field, when a Capital &
   // A throwaway copy of the validator's inputs, so no production seed is ever touched.
   const dir = mkdtempSync(join(tmpdir(), "smpt-validate-"));
   try {
-    for (const rel of ["scripts", "lib", "data/seed"]) cpSync(join(root, rel), join(dir, rel), { recursive: true });
+    for (const rel of ["scripts", "lib", "data/seed", "data/lifecycle"]) cpSync(join(root, rel), join(dir, rel), { recursive: true });
     for (const rel of ["package.json", "tsconfig.json"]) cpSync(join(root, rel), join(dir, rel));
     symlinkSync(join(root, "node_modules"), join(dir, "node_modules"), "dir");
     writeFileSync(
