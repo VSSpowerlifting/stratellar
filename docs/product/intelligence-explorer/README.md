@@ -54,7 +54,7 @@ Each is a real chain in the released corpus and opens from the Explorer's start 
 | --- | --- | --- |
 | Regulatory | What has modified the October 2025 re-export licensing clause? | Policy action, its clause, the suspension, the continued suspension, the November 2026 policy action. 4 steps. Found through the material record for rare-earth elements, which is context and not a step. |
 | Financing | Which project does one component of the CHIPS award to USA Rare Earth sit against? | Award, package, component, Stillwater Magnet Project, reviewed commissioning milestone. 4 steps, 1 structural and 3 evidenced. |
-| Organizational | What does the record hold between JOGMEC and a Lynas project? | JOGMEC, Japan Australia Rare Earths, an unsplit equity amount, the Lynas heavy rare earth separation project. 3 evidenced steps. The last link is nonallocative: the amount supports several projects and no part of it belongs to this one. |
+| Organizational | What documented relationships connect JOGMEC and Lynas? | JOGMEC, Japan Australia Rare Earths, an unsplit equity amount, the Lynas heavy rare earth separation project. 3 evidenced steps. The last link is nonallocative: the amount supports several projects and no part of it belongs to this one. |
 
 Working links (local server):
 
