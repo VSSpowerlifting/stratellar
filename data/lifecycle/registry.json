@@ -10,10 +10,12 @@
       "reasonCode": "source_unavailable",
       "note": "The publisher's page returned HTTP 404 when the broken-source checker first ran. The event it supported kept its official primary source.",
       "review": {
-        "status": "pending_maintainer",
+        "status": "approved",
         "basis": "repository_history",
         "preparedBy": "ai_assisted",
-        "commit": "451309f3ab367ab4d2c2d936ab3b8f64e6c57c53"
+        "commit": "451309f3ab367ab4d2c2d936ab3b8f64e6c57c53",
+        "approvedBy": "Benjamin Yang",
+        "approvedOn": "2026-12-05"
       }
     }
   ]
