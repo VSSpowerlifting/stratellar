@@ -36,6 +36,25 @@ jobs:
       - name: Validate data
         run: npm run validate
 
+      # Release governance (docs/engineering/graph/releases.md). Compares the seed and the
+      # lifecycle registry with the previous release: an undocumented removal, a reused id, a
+      # deleted or rewritten registry entry, a tombstone for a served id, a missing successor or a
+      # lifecycle entry still pending maintainer approval fails. The base is resolved by
+      # scripts/ci-release-base.sh, which fails closed when it cannot verify a commit.
+      # --strict stays off: edits made before the registry existed carry no annotation.
+      - name: Release comparison gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if ! RELEASE_BASE="$(bash scripts/ci-release-base.sh)"; then
+            echo "::error title=Release comparison gate::No verified comparison base; see the log above."
+            exit 1
+          fi
+          echo "Release comparison base: $RELEASE_BASE"
+          npm run release:check -- --base "$RELEASE_BASE" --require-approved
+
       # A pull request is compared with its merge base on the current target
       # branch, so only the PR's own changes count. github.event.pull_request.base.sha
       # is not refreshed when the target branch moves, and diffing from it counts

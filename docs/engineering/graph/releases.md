@@ -46,14 +46,26 @@ Compare consecutive releases. A comparison that spans an annotated step and a la
 | `annotation_mismatch` | Binding rule 2. |
 | `successor_missing` | A merge or split names a successor absent from head, unless the successor was withdrawn after the merge or split. |
 | `lifecycle_entry_removed` | An entry in the base registry has no entry in head for the same kind, collection and ids (and, for an annotation, the same digests). |
-| `lifecycle_entry_rewritten` | That entry exists in head but differs outside its review block. |
+| `lifecycle_entry_rewritten` | That entry exists in head but differs outside its review block, or the base entry was approved and its review block changed. |
+| `unapproved_lifecycle_entry` | Any head entry still `pending_maintainer`, with `--require-approved` only. |
 | `unclassified_modification` | Any `modified.unclassified` record, with `--strict` only. |
 
-The registry is append-only. A later release may change an entry's review block, for example from `pending_maintainer` to `approved`, and nothing else. A deleted tombstone therefore fails the release that deletes it, before the id can be reused in a later one.
+The registry is append-only. A later release may approve a `pending_maintainer` entry by changing its review block, and nothing else. An approval is final: once the base holds an approved entry, any change to its review block, including a return to `pending_maintainer` or a different approver or date, fails. A deleted tombstone therefore fails the release that deletes it, before the id can be reused in a later one.
 
-The release check exits 2 when `--base` does not name a commit.
+The release check exits 2 when `--base` is missing or does not name a commit.
 
-`--strict` is off by default because edits made before the registry existed have no annotation. The comparison warns (`pending_review`) for every `pending_maintainer` entry that is new in head or names a record the release changes.
+`--strict` is off by default because edits made before the registry existed have no annotation; requiring one would mean writing annotations for edits nobody recorded. Without `--require-approved`, the comparison warns (`pending_review`) for every `pending_maintainer` entry that is new in head or names a record the release changes. A pending entry is a candidate: `npm run validate` accepts it, and it is never a published lifecycle action.
+
+### CI gate
+
+`.github/workflows/ci.yml` runs `npm run release:check -- --base <base> --require-approved` after `npm run validate`, on every pull request to `main` and every push to `main`. `scripts/ci-release-base.sh` picks the base:
+
+- Pull request: the merge base of `origin/<target branch>` and the PR head, the same base the editorial gate uses, so only the PR's own changes count.
+- Push: the commit `main` pointed to before the push. When GitHub reports no previous commit (an all-zero or empty `before`), HEAD's first parent.
+
+The script fails closed. It exits 1, and the gate fails, when the event is neither of these, the pull request names no target branch, no merge base exists, the previous commit was force-pushed away or not fetched, the base would be read as an option, or HEAD is a root commit. The release check never runs against a guessed or empty base. The checkout uses `fetch-depth: 0` so that every base is present.
+
+In CI, a lifecycle entry pending review therefore fails the pull request that adds it, and a pending entry carried in any other way fails the next run on `main`. An entry reaches `main` with a passing gate only once it is approved. The registry and the graph are internal: no public route or export serves them, so a pending entry is not distributed whatever its status. CI does not block a merge on its own; that needs branch protection that requires the `validate` job.
 
 Against `ca0c6e52`, the Phase I base, the working tree reports 876 records unchanged and no failures. It reports no warnings. The registry's withdrawal of `sources/src-interos-graphite-2023`, new in this release, was approved on 5 December 2026; before that approval the comparison warned once (`pending_review`).
 

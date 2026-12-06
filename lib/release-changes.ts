@@ -41,7 +41,8 @@
  *
  * Failures: removed_undocumented, identifier_reused, tombstone_for_present_id, annotation_mismatch,
  * successor_missing, lifecycle_entry_removed, lifecycle_entry_rewritten (the registry is append-only
- * except for each entry's review block), and (option `strict`) unclassified_modification. `strict` is off by default
+ * except for each entry's review block, and an approved review block is final), (option `requireApproved`)
+ * unapproved_lifecycle_entry, and (option `strict`) unclassified_modification. `strict` is off by default
  * because history before the registry existed contains edits that have no annotation.
  * Warnings: lifecycle entries still `pending_maintainer` that the release touches.
  *
@@ -172,6 +173,7 @@ export const FAILURE_CODES = [
   "unclassified_modification",
   "lifecycle_entry_removed",
   "lifecycle_entry_rewritten",
+  "unapproved_lifecycle_entry",
 ] as const;
 export type FailureCode = (typeof FAILURE_CODES)[number];
 
@@ -191,6 +193,12 @@ export type CompareOptions = {
   baseRegistry?: LifecycleRegistry;
   /** Treat modified.unclassified as a failure. */
   strict?: boolean;
+  /**
+   * Release mode: every head registry entry must be approved. A pending_maintainer entry fails
+   * (unapproved_lifecycle_entry) instead of warning, so an unreviewed withdrawal, merge, split or
+   * annotation cannot reach the published branch. CI runs the release check in this mode.
+   */
+  requireApproved?: boolean;
 };
 
 const EMPTY_REGISTRY: LifecycleRegistry = { schema: "stratellar-lifecycle-registry/1", entries: [] };
@@ -360,6 +368,10 @@ export function compareReleases(base: Release, head: Release, registry: Lifecycl
     const label = `${e.kind} ${entryTargets(e).join(", ")}`;
     if (same.length === 0) fail("lifecycle_entry_removed", e.collection, entryTargets(e)[0], `the base registry's ${label} entry is missing from head`);
     else if (!same.some((h) => entryBody(h) === entryBody(e))) fail("lifecycle_entry_rewritten", e.collection, entryTargets(e)[0], `the base registry's ${label} entry changed beyond its review block`);
+    // An approval is final: an approved base entry keeps its review block exactly. Only a pending
+    // review may change, and only by being approved.
+    else if (e.review?.status === "approved" && !same.some((h) => canonicalJson(h) === canonicalJson(e)))
+      fail("lifecycle_entry_rewritten", e.collection, entryTargets(e)[0], `the base registry's ${label} entry was approved, and its review block changed`);
   }
 
   // Pending reviews the release touches: new to the registry, or naming a record that changed.
@@ -371,7 +383,9 @@ export function compareReleases(base: Release, head: Release, registry: Lifecycl
       const c = classOf.get(identityKey(e.collection, id));
       return c !== undefined && c !== "unchanged";
     });
-    if (isNew || touched)
+    if (opts.requireApproved)
+      fail("unapproved_lifecycle_entry", e.collection, entryTargets(e)[0], `entry ${i} (${e.kind} ${entryTargets(e).join(", ")}) is pending_maintainer; a release needs it approved`);
+    else if (isNew || touched)
       warnings.push({ code: "pending_review", collection: e.collection, detail: `entry ${i} (${e.kind} ${entryTargets(e).join(", ")}) is pending_maintainer${isNew ? " and new in this release" : ""}${touched ? " and names a record this release changes" : ""}` });
   });
 

@@ -2,7 +2,7 @@
  * Release check: compare the working tree with a base Git ref and classify every record
  * (lib/release-changes.ts).
  *
- *   npx tsx scripts/release-check.ts --base <git-ref> [--strict] [--json]
+ *   npx tsx scripts/release-check.ts --base <git-ref> [--require-approved] [--strict] [--json]
  *
  * Base release: `git show <ref>:data/seed/<file>.json` for every collection in the record index, and
  * `git show <ref>:data/lifecycle/registry.json` (a ref that predates the registry has an empty one).
@@ -10,6 +10,7 @@
  * Head release: the working tree. Exit status 1 when any failure is reported, and 2 when the base ref
  * does not name a commit.
  *
+ * `--require-approved` (release mode, used by CI) fails on any lifecycle entry still `pending_maintainer`.
  * `--strict` also fails on modified.unclassified. It is off by default because edits made before the
  * lifecycle registry existed have no annotation.
  */
@@ -80,8 +81,8 @@ function main() {
   const args = process.argv.slice(2);
   const i = args.indexOf("--base");
   const ref = i >= 0 ? args[i + 1] : undefined;
-  if (!ref) {
-    console.error("usage: npx tsx scripts/release-check.ts --base <git-ref> [--strict] [--json]");
+  if (!ref || ref.startsWith("--")) {
+    console.error("usage: npx tsx scripts/release-check.ts --base <git-ref> [--require-approved] [--strict] [--json]");
     process.exit(2);
   }
   if (resolveCommit(ref) === null) {
@@ -90,7 +91,11 @@ function main() {
   }
   const base = readBase(ref);
   const head = readHead();
-  const result = compareReleases(base.release, head.release, head.registry, { baseRegistry: base.registry, strict: args.includes("--strict") });
+  const result = compareReleases(base.release, head.release, head.registry, {
+    baseRegistry: base.registry,
+    strict: args.includes("--strict"),
+    requireApproved: args.includes("--require-approved"),
+  });
   console.log(args.includes("--json") ? JSON.stringify({ base: ref, missingAtBase: base.missing, ...result }, null, 2) : formatReport(ref, result, base.missing));
   process.exit(result.ok ? 0 : 1);
 }

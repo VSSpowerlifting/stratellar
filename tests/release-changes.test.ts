@@ -283,10 +283,50 @@ test("negative: the registry is append-only; a base entry removed or rewritten i
   const r2 = compareReleases(R3.release, R3.release, rewritten, { baseRegistry: R3.registry });
   assert.ok(codes(r2).includes("lifecycle_entry_rewritten"));
 
-  // A review upgrade is the one permitted edit.
-  const reviewed = clone(R3.registry);
-  reviewed.entries[0].review = { status: "approved", basis: "maintainer_decision", preparedBy: "maintainer", approvedBy: "maintainer", approvedOn: "2026-07-01" } as never;
-  assert.equal(compareReleases(R3.release, R3.release, reviewed, { baseRegistry: R3.registry }).ok, true);
+  // Approving a pending entry is the one permitted edit.
+  const pendingBase = clone(R3.registry);
+  pendingBase.entries[0].review = { status: "pending_maintainer", basis: "maintainer_decision", preparedBy: "ai_assisted" };
+  const approved = clone(R3.registry);
+  approved.entries[0].review = { status: "approved", basis: "maintainer_decision", preparedBy: "ai_assisted", approvedBy: "maintainer", approvedOn: "2026-07-01" } as never;
+  assert.equal(compareReleases(R3.release, R3.release, approved, { baseRegistry: pendingBase }).ok, true);
+});
+
+test("negative: an approved review block is final; rewriting or withdrawing an approval fails", () => {
+  const reapproved = clone(R3.registry);
+  reapproved.entries[0].review = { ...reapproved.entries[0].review, approvedBy: "someone else" } as never;
+  const r1 = compareReleases(R3.release, R3.release, reapproved, { baseRegistry: R3.registry });
+  assert.deepEqual(codes(r1), ["lifecycle_entry_rewritten"]);
+
+  const downgraded = clone(R3.registry);
+  downgraded.entries[1].review = { status: "pending_maintainer", basis: "maintainer_decision", preparedBy: "maintainer" };
+  const r2 = compareReleases(R3.release, R3.release, downgraded, { baseRegistry: R3.registry });
+  assert.deepEqual(codes(r2), ["lifecycle_entry_rewritten"]);
+});
+
+test("release mode: a pending lifecycle entry fails instead of warning; approved entries pass", () => {
+  const registry = clone(R3.registry);
+  const e = registry.entries.find((x) => x.kind === "withdrawn")!;
+  e.review = { status: "pending_maintainer", basis: "maintainer_decision", preparedBy: "automated" };
+  const baseRegistry = clone(R2.registry);
+  baseRegistry.entries.find((x) => x.kind === "withdrawn")!.review = e.review;
+
+  const review = compareReleases(R2.release, R3.release, registry, { baseRegistry });
+  assert.equal(review.ok, true);
+  assert.deepEqual(review.warnings.map((w) => w.code), []); // untouched by this release, so not reported
+
+  const release = compareReleases(R2.release, R3.release, registry, { baseRegistry, requireApproved: true });
+  assert.equal(release.ok, false);
+  assert.deepEqual(codes(release), ["unapproved_lifecycle_entry"]);
+  assert.equal(release.failures[0].id, "src-syn-gamma");
+
+  assert.equal(compareReleases(R2.release, R3.release, R3.registry, { baseRegistry: R2.registry, requireApproved: true }).ok, true);
+});
+
+test("release mode on the published seed: the registry holds no pending entry", () => {
+  const registry = JSON.parse(readFileSync(path.join("data", "lifecycle", "registry.json"), "utf8")) as LifecycleRegistry;
+  const r = compareReleases(seedRelease(), seedRelease(), registry, { baseRegistry: registry, requireApproved: true });
+  assert.equal(r.ok, true, JSON.stringify(r.failures));
+  assert.ok(registry.entries.every((e) => e.review.status === "approved"));
 });
 
 test("negative: a tombstone deleted in one release cannot clear the way for reuse in the next", () => {
