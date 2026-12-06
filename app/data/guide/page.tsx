@@ -92,6 +92,13 @@ export default function IntegrationGuidePage() {
             ones that list <C>US</C>. The manifest&apos;s <C>fieldNotes</C> record this and the optional fields that are
             absent rather than empty.
           </p>
+          <p>
+            Designated Stratellar datasets are available under CC BY 4.0 to the extent of Stratellar&apos;s applicable
+            rights. Dataset-specific licences and third-party source terms are identified in the relevant documentation
+            and release manifests. Previously granted licence rights remain unaffected. The manifest&apos;s{" "}
+            <C>license</C> block and the <a href="/data" className="link-quiet">Terms of use</a> name the exceptions:
+            quoted source text, market data and photographs.
+          </p>
         </section>
 
         <section aria-labelledby="walkthrough" className="space-y-4">

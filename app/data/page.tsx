@@ -211,6 +211,12 @@ export default function DataPage() {
           ledgers, co-investment, flows and the stage response map. Totals are per currency and per value role, with
           statuses evaluated on the data&apos;s as-of date; API outputs retain separate currencies and value roles.
         </p>
+        <p>
+          Designated Stratellar datasets are available under CC BY 4.0 to the extent of Stratellar&apos;s applicable
+          rights. Dataset-specific licences and third-party source terms are identified in the relevant documentation
+          and release manifests. Previously granted licence rights remain unaffected. The exceptions are named under
+          Terms of use below and in the <code className="font-mono text-sm">license</code> block of the manifest and the full export.
+        </p>
       </div>
 
       <div className="mt-12 max-w-prose space-y-3 text-sm leading-7 text-muted">
@@ -226,6 +232,22 @@ export default function DataPage() {
           originals under fair-use for commentary; please cite the original
           publisher as well as this database. Use the underlying official publications and qualified counsel for legal
           or compliance decisions.
+        </p>
+        <p>
+          Stratellar&apos;s CC BY 4.0 licence applies to the rights Stratellar holds in the designated material,
+          including its original contributions to compilations, analysis, and translations. Third-party material
+          remains subject to any applicable rights and source-specific terms. Previously granted licences,
+          public-domain status, and applicable legal exceptions remain unaffected.
+        </p>
+        <p>
+          Third-party material in the data includes the quoted source text in framing claims: the original-language
+          quotation (<code className="font-mono text-xs">quoteOriginal</code>) and any English quotation that is an
+          official translation or an English original (<code className="font-mono text-xs">quoteEn</code> where{" "}
+          <code className="font-mono text-xs">quoteEnSource</code> is <code className="font-mono text-xs">official</code>{" "}
+          or <code className="font-mono text-xs">na</code>). Stratellar&apos;s own translations
+          (<code className="font-mono text-xs">self</code>) are its contribution and are covered by the licence. Market
+          data on <a href="/markets" className="link-quiet">/markets</a> carries each publisher&apos;s terms in its release
+          manifest. Photographs shown on the website are not part of the data and keep their own rights.
         </p>
       </div>
     </Container>

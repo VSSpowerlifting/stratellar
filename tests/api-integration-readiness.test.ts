@@ -220,6 +220,14 @@ test("the machine-readable licence mirrors the /data terms and nothing more", as
   assert.ok(page.includes("A commercial license is a separate written agreement"));
   assert.ok(readFileSync(join(ROOT, "app/data/page.tsx"), "utf8").includes('href="/intelligence#licensing"'));
   assert.ok(page.includes("please cite the original publisher as well as this database"));
+  // The licence-scope notice (N-1) is on the page first and carried verbatim in `quotations`; each named
+  // exception appears on the page too.
+  const n1 = license.quotations.slice(0, license.quotations.indexOf(" Quotations are reproduced"));
+  assert.match(n1, /^Stratellar's CC BY 4\.0 licence applies to the rights Stratellar holds/);
+  assert.ok(page.includes(n1), "the N-1 licence-scope notice is the /data wording verbatim");
+  for (const term of ["quoteOriginal", "quoteEnSource", "/markets", "Photographs shown on the website"]) {
+    assert.ok(page.includes(term), `/data names the exception: ${term}`);
+  }
   // No prices, fees or new licence terms are introduced.
   assert.doesNotMatch(JSON.stringify(license), /\$|USD|price|fee|subscription|per seat/i);
   assert.ok(license.excludes.some((e) => e.includes("/markets")), "market data is excluded");

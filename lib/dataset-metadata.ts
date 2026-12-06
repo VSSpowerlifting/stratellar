@@ -49,7 +49,10 @@ export type DatasetCollectionKey = keyof ReturnType<typeof datasetCounts>;
 /**
  * The public-data licence statement, mirrored from the Terms of use on /data
  * (app/data/page.tsx). It restates that page; it sets no new terms. Keep the
- * two in step: change the page first, then this block.
+ * two in step: change the page first, then this block. `quotations` carries the
+ * founder-approved licence-scope notice (N-1, 6 December 2026) verbatim, followed
+ * by the original fair-use sentence; `excludes` names each exception the notice
+ * covers, as /data does. These are clarifications, not field-level licence markers.
  */
 export function datasetLicense() {
   return {
@@ -58,11 +61,13 @@ export function datasetLicense() {
     statement:
       "The public data is free to use under CC BY 4.0 with attribution, including commercially, and is provided as-is.",
     quotations:
-      "Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
+      "Stratellar's CC BY 4.0 licence applies to the rights Stratellar holds in the designated material, including its original contributions to compilations, analysis, and translations. Third-party material remains subject to any applicable rights and source-specific terms. Previously granted licences, public-domain status, and applicable legal exceptions remain unaffected. Quotations are reproduced from the linked originals under fair use for commentary; cite the original publisher as well as this database.",
     commercialLicense: "A commercial license is a separate written agreement, described at /intelligence#licensing.",
     termsUrl: "/data",
     excludes: [
       "The market-data layer (/markets and /api/export/markets.csv) is not covered by this statement; each release carries its publisher's own terms in its manifest.",
+      "This clarifies that quoted source text in framing claims is third-party material: the original-language quotation (quoteOriginal) and any English quotation that is an official translation or an English original (quoteEn where quoteEnSource is \"official\" or \"na\"). Stratellar's own translations (quoteEnSource \"self\") are its contribution and are covered by CC BY 4.0.",
+      "Photographs shown on the website are not part of the data and keep their own rights.",
     ],
   };
 }

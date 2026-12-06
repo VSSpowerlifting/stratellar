@@ -95,3 +95,12 @@ record index's `sha256`, so the two can be checked against each other.
 The public data is free to use under CC BY 4.0 with attribution, including commercially, and is provided as-is.
 The manifest's `license` block and [`/data`](https://stratellar.com/data) give the full terms. The market-data
 layer (`/markets`) carries its publishers' own terms and is not covered by this statement.
+
+Designated Stratellar datasets are available under CC BY 4.0 to the extent of Stratellar's applicable rights.
+Dataset-specific licences and third-party source terms are identified in the relevant documentation and release
+manifests. Previously granted licence rights remain unaffected.
+
+The `license` block (in the manifest, `/api/export/dataset.json` and `/api/v1/relationships`) names the
+exceptions: quoted source text in framing claims (`quoteOriginal`, and `quoteEn` where `quoteEnSource` is
+`official` or `na`; Stratellar's own `self` translations are covered), the market-data layer, and photographs on
+the website. These are documented exceptions, not field-level licence markers; no record carries one.
