@@ -54,6 +54,12 @@ test("policy: founder-review flags cover notes and review bookkeeping", () => {
     assert.ok(f.includes(k), k);
 });
 
+test("policy: the founder-review set is pinned at twenty fields over eight names", () => {
+  const f = founderReviewFields();
+  assert.equal(f.length, 20);
+  assert.deepEqual([...new Set(f.map((x) => x.field))].sort(), ["intakeMode", "lifecycle", "lifecycleReview", "note", "notes", "reviewedAt", "reviewedBy", "verificationStatus"]);
+});
+
 test("nested rules: the longest covering override wins, else the top-level key", () => {
   assert.equal(fieldRule("financial-commitments", "terms[].sourceId")?.role, "evidence");
   assert.equal(fieldRule("financial-commitments", "terms[].kind")?.role, "fact");

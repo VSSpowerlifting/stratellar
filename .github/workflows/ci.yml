@@ -83,8 +83,27 @@ jobs:
       - name: Test
         run: npm test
 
+      # Public-surface gate (docs/engineering/distribution/README.md): every public API body and
+      # CSV header against the reviewed allowlist, plus the search index, sitemap and JSON-LD,
+      # for unlisted paths, unknown ids and synthetic restricted markers.
+      - name: Public-surface gate
+        run: npm run distribution:check
+
+      # The synthetic private corpus is copied outside the checkout and named by
+      # STRATELLAR_PRIVATE_CORPUS_DIR for the build only. The scan below then shows that setting
+      # the variable puts nothing from the corpus into the build output. Production builds do not
+      # set it.
+      - name: Stage synthetic private corpus outside the checkout
+        run: |
+          mkdir -p "$RUNNER_TEMP/stratellar-private-corpus"
+          cp -R tests/fixtures/distribution/private-corpus/. "$RUNNER_TEMP/stratellar-private-corpus/"
+          echo "STRATELLAR_PRIVATE_CORPUS_DIR=$RUNNER_TEMP/stratellar-private-corpus" >> "$GITHUB_ENV"
+
       - name: Build
         run: npm run build
+
+      - name: Scan build output for restricted material
+        run: npm run scan:build -- --dir .next --corpus "$STRATELLAR_PRIVATE_CORPUS_DIR"
 
       - name: Check built markets CSV against pinned observations
         run: python3 scripts/check-markets-csv-parity.py .next/server/app/api/export/markets.csv.body
