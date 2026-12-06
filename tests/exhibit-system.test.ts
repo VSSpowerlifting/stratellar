@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -224,8 +224,11 @@ test("editability evidence covers both decks, current hashes, zero raster, Power
 });
 
 // Editorial slides: dividers and one closing statement give a synthetic deck its sequence.
+// One scratch root per run, removed on exit, so synthetic decks never accumulate in the temp directory.
+const DECKS = mkdtempSync(join(tmpdir(), "exhibit-deck-"));
+process.on("exit", () => rmSync(DECKS, { recursive: true, force: true }));
 const deckFile = (slides: unknown[]): string => {
-  const dir = mkdtempSync(join(tmpdir(), "exhibit-deck-"));
+  const dir = mkdtempSync(join(DECKS, "deck-"));
   const file = join(dir, "deck.json");
   writeFileSync(file, JSON.stringify({ title: "A synthetic deck", cover_lines: ["Synthetic demonstration"], slides }));
   return file;
