@@ -1,0 +1,324 @@
+/**
+ * The private layer: loading a private corpus, projecting it for an audience, and writing and
+ * verifying a package. Every corpus here is the synthetic fixture (tests/fixtures/distribution/),
+ * copied to a temporary directory outside the repository and edited per test.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { SYNTHETIC_CANARY } from "../lib/distribution-contract";
+import { buildPublishedIntelligenceGraph } from "../lib/intelligence-graph-data";
+import { loadLifecycleRegistry } from "../lib/lifecycle";
+import { loadPrivateCorpus, loadPublicSeed, mergeCorpus, PrivateCorpusError, reviewPermitsPackaging, type PrivateReview } from "../lib/private/corpus";
+import { FsGuardError, guardOutputDir } from "../lib/private/fs-guard";
+import { projectGraph } from "../lib/private/graph-projection";
+import { buildPackage, verifyPackage, writePackage, PackageError, validatePackageSpec } from "../lib/private/package";
+import { assertNoLeak, LeakError, normalizeScope, projectCorpus } from "../lib/private/projection";
+import { canonicalJson } from "../lib/record-index";
+
+const ROOT = process.cwd();
+/** The resolved temporary directory: on macOS tmpdir() sits behind the /var symlink, which the output guard refuses. */
+const TMP = realpathSync(tmpdir());
+const FIXTURE = path.join(ROOT, "tests", "fixtures", "distribution", "private-corpus");
+const SPECS = path.join(ROOT, "tests", "fixtures", "distribution", "specs");
+const publicSeed = loadPublicSeed(ROOT);
+const publicLifecycle = loadLifecycleRegistry(ROOT);
+
+type Json = Record<string, unknown>;
+const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8")) as Json;
+const writeJson = (p: string, v: unknown) => writeFileSync(p, JSON.stringify(v, null, 2));
+const spec = (name: string) => validatePackageSpec(readJson(path.join(SPECS, `${name}.json`)));
+
+/** A temporary copy of the fixture corpus outside the repository, optionally edited. */
+function corpusCopy(edit?: (docs: { corpus: Json; rights: Json; review: Json; lifecycle: Json }, dir: string) => void): string {
+  const dir = path.join(mkdtempSync(path.join(TMP, "stratellar-corpus-")), "corpus");
+  cpSync(FIXTURE, dir, { recursive: true });
+  if (edit) {
+    const docs = {
+      corpus: readJson(path.join(dir, "corpus.json")),
+      rights: readJson(path.join(dir, "rights.json")),
+      review: readJson(path.join(dir, "review.json")),
+      lifecycle: readJson(path.join(dir, "lifecycle.json")),
+    };
+    edit(docs, dir);
+    for (const [k, v] of Object.entries(docs)) writeJson(path.join(dir, `${k}.json`), v);
+  }
+  return dir;
+}
+
+const load = (dir: string) => loadPrivateCorpus({ dir, repoRoot: ROOT, publicSeed, publicLifecycle });
+const merged = (dir = corpusCopy()) => mergeCorpus(publicSeed, publicLifecycle, load(dir));
+const orgs = (docs: { corpus: Json }) => (docs.corpus.collections as Json).organizations as Json[];
+const privRights = (docs: { rights: Json }) => docs.rights.private as Json;
+
+function expectCorpusError(dir: string, code: string, pattern?: RegExp) {
+  assert.throws(
+    () => load(dir),
+    (e: unknown) => e instanceof PrivateCorpusError && e.code === code && (!pattern || pattern.test(e.message)),
+  );
+}
+
+// ---- loading ---------------------------------------------------------------------------------
+
+test("corpus: the synthetic fixture loads from outside the repository", () => {
+  const c = load(corpusCopy());
+  assert.equal(c.synthetic, true);
+  assert.deepEqual(Object.keys(c.collections).sort(), ["financialCommitments", "organizations", "projects", "sources"]);
+});
+
+test("corpus: a corpus inside the repository is refused unless it is the synthetic fixture and the flag is set", () => {
+  expectCorpusError(FIXTURE, "private_corpus_inside_repository");
+  const c = loadPrivateCorpus({ dir: FIXTURE, repoRoot: ROOT, allowSyntheticFixture: true, publicSeed, publicLifecycle });
+  assert.equal(c.synthetic, true);
+  // The flag does not open any other in-repository directory.
+  assert.throws(
+    () => loadPrivateCorpus({ dir: path.join(ROOT, "data", "seed"), repoRoot: ROOT, allowSyntheticFixture: true, publicSeed, publicLifecycle }),
+    (e: unknown) => e instanceof PrivateCorpusError && e.code === "private_corpus_inside_repository",
+  );
+});
+
+test("corpus: an unset, relative or missing directory fails closed", () => {
+  const saved = process.env.STRATELLAR_PRIVATE_CORPUS_DIR;
+  delete process.env.STRATELLAR_PRIVATE_CORPUS_DIR;
+  try {
+    assert.throws(() => loadPrivateCorpus({ repoRoot: ROOT }), (e: unknown) => e instanceof PrivateCorpusError && e.code === "private_corpus_not_configured");
+  } finally {
+    if (saved !== undefined) process.env.STRATELLAR_PRIVATE_CORPUS_DIR = saved;
+  }
+  expectCorpusError("relative/corpus", "private_corpus_path_not_absolute");
+  expectCorpusError(path.join(TMP, "stratellar-no-such-corpus-dir"), "private_corpus_missing_file");
+});
+
+test("corpus: a symlinked corpus file is refused", () => {
+  const dir = corpusCopy();
+  const elsewhere = mkdtempSync(path.join(TMP, "stratellar-elsewhere-"));
+  cpSync(path.join(dir, "rights.json"), path.join(elsewhere, "rights.json"));
+  rmSync(path.join(dir, "rights.json"));
+  symlinkSync(path.join(elsewhere, "rights.json"), path.join(dir, "rights.json"));
+  expectCorpusError(dir, "private_corpus_symlink");
+});
+
+test("corpus: ids that collide with public or retired public ids, or break the grammar, are refused", () => {
+  expectCorpusError(corpusCopy((d) => (orgs(d)[0].id = "org-5n-plus")), "private_corpus_invalid", /collides with public/);
+  expectCorpusError(corpusCopy((d) => (orgs(d)[0].id = "Org_Syn_Bad")), "private_corpus_invalid", /id grammar/);
+  const sources = (d: { corpus: Json }) => (d.corpus.collections as Json).sources as Json[];
+  expectCorpusError(
+    corpusCopy((d) => (sources(d)[0].id = "src-interos-graphite-2023")),
+    "private_corpus_invalid",
+    /retired in the public lifecycle registry/,
+  );
+});
+
+test("corpus: rights cannot open a private record, widen a field, rule on id, or narrow a public record", () => {
+  expectCorpusError(corpusCopy((d) => ((privRights(d)["organizations/org-syn-alpha"] as Json).category = "open")), "private_corpus_invalid", /cannot be open/);
+  expectCorpusError(
+    corpusCopy((d) => ((privRights(d)["organizations/org-syn-alpha"] as Json).fieldCategories = { notes: "public_evaluation" })),
+    "private_corpus_invalid",
+    /would widen/,
+  );
+  expectCorpusError(corpusCopy((d) => ((privRights(d)["organizations/org-syn-alpha"] as Json).fieldCategories = { id: "private_ip" })), "private_corpus_invalid", /identity field/);
+  expectCorpusError(
+    corpusCopy((d) => ((d.rights.public as Json)["sources/src-5n-germanium-2024"] = { category: "commercial", ipBasis: "third_party_source" })),
+    "private_corpus_invalid",
+    /never narrow/,
+  );
+  expectCorpusError(corpusCopy((d) => delete privRights(d)["projects/prj-syn-beta"]), "private_corpus_invalid", /no rights.json private entry/);
+});
+
+test("corpus: an unresolved reference from a private record is refused", () => {
+  expectCorpusError(
+    corpusCopy((d) => (((d.corpus.collections as Json).projects as Json[])[0].sponsorOrgIds = ["org-syn-nowhere"])),
+    "private_corpus_invalid",
+    /not a public or private organizations record/,
+  );
+});
+
+test("review: nothing admits itself", () => {
+  const approved: PrivateReview = { status: "approved", basis: "source_review", preparedBy: "maintainer", approvedBy: "a maintainer", approvedOn: "2026-11-03" };
+  assert.deepEqual(reviewPermitsPackaging(approved), { ok: true });
+  assert.equal(reviewPermitsPackaging(undefined).ok, false);
+  assert.equal(reviewPermitsPackaging({ status: "pending_maintainer", basis: "source_review", preparedBy: "maintainer" }).ok, false);
+  assert.equal(reviewPermitsPackaging({ ...approved, approvedBy: "  " }).ok, false);
+  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "ai_assisted", approvedBy: "AI assisted" }).ok, false);
+  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", approvedBy: "automated" }).ok, false);
+  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", preparerIdentity: "research-engine", approvedBy: "Research-Engine" }).ok, false);
+  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", preparerIdentity: "research-engine", approvedBy: "a maintainer" }).ok, true);
+});
+
+// ---- projection ------------------------------------------------------------------------------
+
+test("projection: the public projection with a private corpus present is the public seed (F5 parity)", () => {
+  const p = projectCorpus(merged(), spec("open").scope);
+  for (const [k, rows] of Object.entries(publicSeed)) assert.equal(canonicalJson(p.collections[k]), canonicalJson(rows), k);
+  const g = projectGraph(p);
+  const pub = buildPublishedIntelligenceGraph();
+  assert.equal(g.graphDigest, pub.graphDigest);
+  assert.equal(canonicalJson(g.nodes), canonicalJson(pub.nodes));
+  assert.equal(canonicalJson(g.edges), canonicalJson(pub.edges));
+  // The public-only projection is the same projection.
+  const q = projectCorpus(mergeCorpus(publicSeed, publicLifecycle, null), spec("open").scope);
+  assert.equal(p.digests.projectionDigest, q.digests.projectionDigest);
+});
+
+test("projection: categories, review and dependencies decide what a licensee sees", () => {
+  const p = projectCorpus(merged(), spec("commercial").scope);
+  const ids = (k: string) => new Set(p.collections[k].map((r) => r.id));
+  assert.ok(ids("organizations").has("org-syn-alpha"));
+  assert.ok(ids("organizations").has("org-syn-delta"));
+  assert.ok(ids("projects").has("prj-syn-beta"));
+  assert.ok(ids("financialCommitments").has("fin-syn-eta-loan"));
+  assert.ok(!ids("organizations").has("org-syn-epsilon"), "private_ip never leaves");
+  assert.ok(!ids("organizations").has("org-syn-zeta"), "an unapproved record never leaves");
+  const reasons = Object.fromEntries(p.operator.withheld.map((w) => [w.id, w.reason]));
+  assert.equal(reasons["org-syn-epsilon"], "category");
+  assert.equal(reasons["org-syn-zeta"], "review");
+});
+
+test("projection: an evaluation package drops a commercial field and anything that depends on commercial material", () => {
+  const p = projectCorpus(merged(), spec("evaluation").scope);
+  const delta = p.collections.organizations.find((r) => r.id === "org-syn-delta") as Json | undefined;
+  assert.ok(delta, "the public_evaluation record is present");
+  assert.equal(delta.notes, undefined, "its commercial note is not");
+  for (const k of Object.keys(p.collections)) assert.ok(!p.collections[k].some((r) => r.id.includes("-syn-") && r.id !== "org-syn-delta"), k);
+
+  // Cite the commercial source as delta's only evidence: delta then depends on withheld material.
+  const dir = corpusCopy((d) => {
+    const delta = orgs(d).find((o) => o.id === "org-syn-delta")!;
+    (delta.evidence as Json[])[0].sourceId = "src-syn-gamma-brief";
+  });
+  const q = projectCorpus(merged(dir), spec("evaluation").scope);
+  assert.ok(!q.collections.organizations.some((r) => r.id === "org-syn-delta"));
+  assert.equal(q.operator.withheld.find((w) => w.id === "org-syn-delta")?.reason, "unsupported_after_projection");
+});
+
+test("projection: the scope refuses private_ip, unreachable categories and unknown keys, collections or materials", () => {
+  const lookups = { materialIds: new Set(publicSeed.materials.map((m) => m.id)), jurisdictionCodes: new Set(["cn"]) };
+  assert.throws(() => normalizeScope({ audience: "licensee", categories: ["private_ip"] }, lookups));
+  assert.throws(() => normalizeScope({ audience: "public", categories: ["open", "commercial"] }, lookups));
+  assert.throws(() => normalizeScope({ audience: "licensee", categories: ["open"], collections: ["notACollection"] }, lookups));
+  assert.throws(() => normalizeScope({ audience: "licensee", categories: ["open"], extra: true } as never, lookups));
+  assert.throws(() => normalizeScope({ audience: "licensee", categories: ["open"], materialIds: ["unobtainium"] }, lookups));
+});
+
+test("leak sweep: canary text and withheld ids are found anywhere and never echoed", () => {
+  const tokens = { ids: ["org-syn-epsilon"], values: [`${SYNTHETIC_CANARY} private`] };
+  assert.throws(() => assertNoLeak({ a: [{ b: `xx ${SYNTHETIC_CANARY} private yy` }] }, tokens, "t"), LeakError);
+  assert.throws(() => assertNoLeak({ "org-syn-epsilon": 1 }, tokens, "t"), LeakError);
+  try {
+    assertNoLeak({ x: "see org-syn-epsilon" }, tokens, "t");
+    assert.fail("expected a leak");
+  } catch (e) {
+    assert.ok(e instanceof LeakError);
+    assert.ok(!(e as Error).message.includes("org-syn-epsilon"));
+  }
+  assertNoLeak({ x: "clean" }, tokens, "t");
+});
+
+// ---- packages --------------------------------------------------------------------------------
+
+const outRoot = () => mkdtempSync(path.join(TMP, "stratellar-pkg-"));
+
+test("package: the output guard refuses unsafe targets", () => {
+  const corpus = corpusCopy();
+  const code = (target: string, extra: Partial<Parameters<typeof guardOutputDir>[1]> = {}) => {
+    try {
+      guardOutputDir(target, { repoRoot: ROOT, corpusDir: corpus, ...extra });
+      return "ok";
+    } catch (e) {
+      assert.ok(e instanceof FsGuardError, String(e));
+      return (e as FsGuardError).code;
+    }
+  };
+  assert.equal(code("relative/out"), "path_not_absolute");
+  assert.equal(code(path.join(ROOT, "public", "pkg")), "path_inside_public_output");
+  assert.equal(code(path.join(ROOT, ".next", "pkg")), "path_inside_public_output");
+  assert.equal(code(path.join(ROOT, "tmp-pkg")), "path_inside_repository");
+  assert.equal(code(path.join(ROOT, "tests", "fixtures", "distribution", "packages", "x"), { allowFixtureOutput: true, syntheticCorpus: false }), "fixture_write_not_allowed");
+  assert.equal(code(path.join(corpus, "pkg")), "path_inside_private_corpus");
+  assert.equal(code(path.dirname(corpus)), "path_contains_private_corpus");
+
+  const base = outRoot();
+  const real = path.join(base, "real");
+  mkdirSync(real);
+  symlinkSync(real, path.join(base, "link"));
+  assert.equal(code(path.join(base, "link", "pkg")), "path_has_symlink");
+  symlinkSync(ROOT, path.join(base, "repo-link"));
+  assert.equal(code(path.join(base, "repo-link", "pkg")), "path_has_symlink");
+
+  const busy = path.join(base, "busy");
+  mkdirSync(busy);
+  writeFileSync(path.join(busy, "notes.txt"), "x");
+  assert.equal(code(busy), "target_not_empty");
+  assert.equal(code(busy, { replace: true }), "ok");
+  assert.equal(code(path.join(base, "fresh")), "ok");
+});
+
+function build(name: string, dir = corpusCopy()) {
+  const m = merged(dir);
+  const built = buildPackage({ merged: m, spec: spec(name) });
+  const out = path.join(outRoot(), name);
+  writePackage(out, built, { repoRoot: ROOT, corpusDir: dir });
+  return { out, built };
+}
+
+test("package: builds are deterministic and verify", () => {
+  const a = build("commercial");
+  const b = build("commercial");
+  assert.equal(a.built.manifestDigest, b.built.manifestDigest);
+  const files = (d: string) => readdirSync(d, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => path.relative(d, path.join(e.parentPath, e.name))).sort();
+  assert.deepEqual(files(a.out), files(b.out));
+  for (const f of files(a.out)) assert.equal(readFileSync(path.join(a.out, f), "utf8"), readFileSync(path.join(b.out, f), "utf8"), f);
+  const v = verifyPackage(a.out);
+  assert.deepEqual(v.errors, []);
+  assert.equal(v.manifestDigest, a.built.manifestDigest);
+});
+
+test("package: verification rejects tampering, unknown files and unknown licence references", () => {
+  const { out } = build("evaluation");
+  const tamper = (edit: (dir: string) => void) => {
+    const copy = path.join(outRoot(), "copy");
+    cpSync(out, copy, { recursive: true });
+    edit(copy);
+    return verifyPackage(copy);
+  };
+  assert.equal(tamper((d) => writeFileSync(path.join(d, "records", "materials.json"), readFileSync(path.join(d, "records", "materials.json"), "utf8").replace("Dysprosium", "Dysprosium "))).ok, false);
+  assert.equal(tamper((d) => writeFileSync(path.join(d, "extra.json"), "{}\n")).ok, false);
+  assert.equal(
+    tamper((d) => {
+      const m = readJson(path.join(d, "manifest.json"));
+      ((m.rights as Json).categories as Record<string, Json>).public_evaluation.licenceRef = "CC0-1.0";
+      writeJson(path.join(d, "manifest.json"), m);
+    }).ok,
+    false,
+  );
+  assert.equal(
+    tamper((d) => {
+      const m = readJson(path.join(d, "manifest.json"));
+      m.unexpected = true;
+      writeJson(path.join(d, "manifest.json"), m);
+    }).ok,
+    false,
+  );
+});
+
+test("package: no package for the public or evaluation audience holds restricted text", () => {
+  for (const name of ["open", "evaluation"]) {
+    const { out } = build(name);
+    for (const e of readdirSync(out, { recursive: true, withFileTypes: true }).filter((x) => x.isFile())) {
+      const text = readFileSync(path.join(e.parentPath, e.name), "utf8");
+      assert.ok(!text.includes(SYNTHETIC_CANARY), `${name}/${e.name} holds canary text`);
+      for (const id of ["org-syn-alpha", "org-syn-epsilon", "org-syn-zeta", "prj-syn-beta", "src-syn-gamma-brief", "fin-syn-eta-loan", "org-syn-old-alpha"])
+        assert.ok(!text.includes(id), `${name}/${e.name} names ${id}`);
+    }
+  }
+});
+
+test("package: a spec naming a previous package needs that package, and a spec cannot name itself", () => {
+  const s = readJson(path.join(SPECS, "commercial-v2.json"));
+  assert.throws(() => validatePackageSpec({ ...s, previousPackage: { packageId: s.packageId, projectionDigest: "0".repeat(64) } }), PackageError);
+  const withPrev = validatePackageSpec({ ...s, previousPackage: { packageId: "pkg-syn-commercial", projectionDigest: "0".repeat(64) } });
+  assert.throws(() => buildPackage({ merged: merged(), spec: withPrev }), PackageError);
+  assert.throws(() => validatePackageSpec({ ...s, agreementRef: "Agreement with Customer Ltd" }), PackageError);
+});

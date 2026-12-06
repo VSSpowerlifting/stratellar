@@ -1,0 +1,53 @@
+{
+  "schema": "stratellar-private-review/1",
+  "records": {
+    "organizations/org-syn-alpha": {
+      "status": "approved",
+      "basis": "source_review",
+      "preparedBy": "maintainer",
+      "approvedBy": "synthetic-fixture-approver",
+      "approvedOn": "2026-11-03"
+    },
+    "organizations/org-syn-delta": {
+      "status": "approved",
+      "basis": "source_review",
+      "preparedBy": "maintainer",
+      "approvedBy": "synthetic-fixture-approver",
+      "approvedOn": "2026-11-03"
+    },
+    "organizations/org-syn-epsilon": {
+      "status": "approved",
+      "basis": "source_review",
+      "preparedBy": "maintainer",
+      "approvedBy": "synthetic-fixture-approver",
+      "approvedOn": "2026-11-03"
+    },
+    "organizations/org-syn-zeta": {
+      "status": "pending_maintainer",
+      "basis": "source_review",
+      "preparedBy": "automated",
+      "preparerIdentity": "synthetic-research-engine"
+    },
+    "projects/prj-syn-beta": {
+      "status": "approved",
+      "basis": "source_review",
+      "preparedBy": "maintainer",
+      "approvedBy": "synthetic-fixture-approver",
+      "approvedOn": "2026-11-03"
+    },
+    "sources/src-syn-gamma-brief": {
+      "status": "approved",
+      "basis": "source_review",
+      "preparedBy": "maintainer",
+      "approvedBy": "synthetic-fixture-approver",
+      "approvedOn": "2026-11-03"
+    },
+    "financialCommitments/fin-syn-eta-loan": {
+      "status": "approved",
+      "basis": "source_review",
+      "preparedBy": "maintainer",
+      "approvedBy": "synthetic-fixture-approver",
+      "approvedOn": "2026-11-03"
+    }
+  }
+}

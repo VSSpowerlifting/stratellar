@@ -1,0 +1,16 @@
+{
+  "agreementRef": "agr-syn-0001",
+  "packageId": "pkg-syn-commercial-2",
+  "packageVersion": "1.1.0",
+  "recipientRef": "rcp-syn-0001",
+  "releasedOn": "2026-11-20",
+  "schema": "stratellar-package-spec/1",
+  "scope": {
+    "audience": "licensee",
+    "categories": [
+      "open",
+      "public_evaluation",
+      "commercial"
+    ]
+  }
+}
