@@ -10,7 +10,7 @@ const atlasSans = Archivo({ subsets: ["latin"], variable: "--font-atlas", displa
 export const metadata: Metadata = {
   title: "Intelligence Atlas",
   description:
-    "An interactive atlas of recorded relationships between policy actions, control clauses, financing, projects and organizations in strategic materials. Each line is a served relationship with its sources and the release it was read on.",
+    "An interactive atlas of recorded relationships between policy actions, control clauses, financing, projects and organizations in strategic materials. Each line is one recorded relationship, shown with its cited sources and its data release.",
   alternates: { canonical: "/intelligence/explorer" },
 };
 

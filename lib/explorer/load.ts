@@ -74,7 +74,7 @@ export async function loadBundle(fetcher: Fetcher = (url) => fetch(url), now: ()
     getJson<ControlStatusReading>(fetcher, CONTROL_STATUS_URL, sizes),
   ]);
   if (doc?.schema !== RELATIONSHIPS_SCHEMA || !Array.isArray(doc.nodes) || !Array.isArray(doc.edges) || !Array.isArray(doc.nodeTypes)) {
-    throw new ExplorerLoadError("The relationship document is not in the format this Explorer reads.", RELATIONSHIPS_URL);
+    throw new ExplorerLoadError("The relationship document is not in the format the Atlas reads.", RELATIONSHIPS_URL);
   }
   const lists = await Promise.all(
     doc.nodeTypes.map(async (t) => {

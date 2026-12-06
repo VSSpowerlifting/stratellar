@@ -1,3 +1,15 @@
+## 2026-12-06 — Phase IV: Intelligence Atlas release candidate (local branch, unpublished)
+
+**Verified local release candidate. Awaiting founder publication authorization. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base and current `origin/main` `3ffe33a4` (main has not advanced; nothing inherited), approved product checkpoint `45bb6c4a` (kept as local branch `atlas-approved-45bb6c4a`). The candidate SHA is the commit that carries this entry.
+
+- Scope: bounded release preparation. No design, architecture or feature change.
+- Corrections: (1) a linked record's card and canvas label worded a same-kind relationship from the wrong side (JARE read "Helped establish · JOGMEC"); the phrase now follows the record the card names. (2) "Report an error" pointed to `/corrections`, which does not exist; it now goes to `/contact`. (3) An integrity check that throws now fails closed in place of "not run". (4) A malformed `trail` key is no longer echoed into the notice. (5) The inspector tablist holds only tabs (the one automated accessibility violation). (6) The no-match note is announced. (7) Copy: "Explorer" in a load error, the integrity-unavailable note, the legal-status line, the coverage sentence, the third investigation's question and the page description.
+- Verified on the production build (`next start`): three investigations restore from their URLs with the integrity check passing, trail sheets render, keyboard-only investigation completes, loading, empty, retrieval-failure and integrity-failure states behave, axe-core reports no WCAG A/AA violation on the opening, record, evidence, sheet and mobile views.
+- Gates on the final tree: validate, typecheck, lint (0 errors, 32 baseline warnings), 1,676 tests, build, distribution check (959 responses), build scan, release check and editorial gate all pass. `scripts/public-response-baseline.ts` at `3ffe33a4` and at the candidate: 959 response hashes, identical.
+- Deferred, nonblocking: label crowding on a long trail at phone width; small text-link touch targets; focus returns to the page body after a few self-closing controls; focus rings clipped in three toolbars; no layout fallback for very short viewports; no route error boundary or fetch timeout; no screen-reader pass; no cold-cache, throttled or real-device performance measurement.
+- Stated limits: no full accessibility conformance claim. The Phase III customer-validation gate was waived, not satisfied; all evaluation here is internal.
+- Next action: founder publication authorization, then push, pull request, merge pinned to the reviewed head, deployment and the production checklist in `docs/product/intelligence-explorer/README.md`.
+
 ## 2026-12-06 — Phase IV: Intelligence Atlas, spatial network and precision drawing (local branch, unpublished)
 
 **Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on checkpoint `21f2cb9c`.

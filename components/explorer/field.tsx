@@ -367,7 +367,7 @@ export function Field(props: FieldProps) {
         spaced(0.07);
         kw = ctx.measureText(K).width;
         spaced(0);
-        const phrase = n.role === "neighbor" && edge && n.anchor ? `${relationshipPhrase(edge.type, edge.from === n.anchor ? "out" : "in")}${n.edges.length > 1 ? ` +${n.edges.length - 1}` : ""}` : n.role === "via" ? nodeTypeLabel(n.type).toLowerCase() : "";
+        const phrase = n.role === "neighbor" && edge && n.anchor ? `${relationshipPhrase(edge.type, edge.from === n.key ? "out" : "in")}${n.edges.length > 1 ? ` +${n.edges.length - 1}` : ""}` : n.role === "via" ? nodeTypeLabel(n.type).toLowerCase() : "";
         // The relationship is named whole or left to the card: a clipped phrase says nothing.
         ctx.font = relFont;
         rel = phrase && ctx.measureText(`·  ${phrase}`).width <= max - kw - 7 ? `·  ${phrase}` : "";
@@ -998,7 +998,7 @@ export function Field(props: FieldProps) {
               return (
                 <li key={id}>
                   <ClassMark evidenceClass={ed.evidenceClass} />
-                  {relationshipPhrase(ed.type, ed.from === node.anchor ? "out" : "in")}
+                  {relationshipPhrase(ed.type, ed.from === node.key ? "out" : "in")}
                   <span className="at-card-of"> · {anchorTitle}</span>
                 </li>
               );

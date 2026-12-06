@@ -87,7 +87,16 @@ export function Atlas() {
         window.setTimeout(() => {
           verifyBundle(bundle.index.doc, bundle.recordIndex, bundle.records)
             .then((result) => live && setIntegrity({ s: "done", result, ms: Math.round(performance.now() - t0) }))
-            .catch(() => live && setIntegrity({ s: "unavailable" }));
+            // A check that cannot finish has not passed: the Atlas shows nothing from the files.
+            .catch(
+              () =>
+                live &&
+                setIntegrity({
+                  s: "done",
+                  ms: Math.round(performance.now() - t0),
+                  result: { ok: false, checks: [{ id: "run", label: "Integrity check", ok: false, detail: "The check stopped before it finished." }], failures: ["The integrity check stopped before it finished."] },
+                }),
+            );
         }, 0);
       })
       .catch((err: unknown) => {
@@ -312,7 +321,7 @@ export function Atlas() {
             <button type="button" className="at-btn" data-primary onClick={() => window.location.reload()}>
               Reload
             </button>
-            <a href="/corrections">Report an error</a>
+            <a href="/contact">Report an error</a>
           </p>
         </div>
       </div>
@@ -447,8 +456,8 @@ export function Atlas() {
       {searchOpen && found ? (
         <div className="at-results" id="at-results" role="listbox" aria-label="Matching records">
           {found.total === 0 ? (
-            <p className="at-results-note">
-              No record matches. Every word must appear in a record’s title, names, document number, quotation or id. Coverage is selective. A record missing from the Atlas has not yet been coded.{" "}
+            <p className="at-results-note" role="status">
+              No record matches. Every word must appear in a record’s title, names, document number, quotation or id. Coverage is selective, and the Atlas holds only the records coded for this release.{" "}
               <a href="/coverage">Coverage and limits</a>
             </p>
           ) : (
@@ -498,7 +507,7 @@ export function Atlas() {
             </ul>
           </>
         ) : integrity.s === "unavailable" ? (
-          <p>This browser context does not expose the hashing interface the check needs, which requires a secure connection. The records are shown as served, unchecked.</p>
+          <p>This browser could not run the integrity check, which needs a secure (HTTPS) connection. The records are shown as served, unchecked.</p>
         ) : (
           <p>Recomputing every record digest, relationship fingerprint and the graph digest.</p>
         )}
@@ -535,7 +544,7 @@ export function Atlas() {
           <a href="/data">Download the public snapshot</a>
           <a href="/data/guide">API integration guide</a>
           <a href="/intelligence#licensing">Commercial licensing</a>
-          <a href="/corrections">Report an error</a>
+          <a href="/contact">Report an error</a>
           <a href="/explore">Record pages</a>
         </nav>
       </details>
@@ -618,7 +627,7 @@ export function Atlas() {
         ))}
       </ol>
       <p className="at-fine">
-        Coverage is selective. A record missing from the Atlas has not yet been coded. <a href="/coverage">Coverage and limits</a>
+        Coverage is selective, and the Atlas holds only the records coded for this release. <a href="/coverage">Coverage and limits</a>
       </p>
     </section>
   );
@@ -701,13 +710,15 @@ export function Atlas() {
 
   const inspector = here ? (
     <aside className="at-inspector" aria-label="Inspector" data-bed={bedOf(typeOfKey(here))}>
-      <div className="at-tabs" role="tablist" aria-label="Inspector">
-        {tabs.map((t) => (
-          <button key={t.id} type="button" role="tab" id={`at-tab-${t.id}`} aria-selected={tab === t.id} aria-controls="at-tabpanel" onClick={() => setTab(t.id)}>
-            {t.label}
-            {t.count !== undefined ? <span className="at-tab-n tnum"> {num(t.count)}</span> : null}
-          </button>
-        ))}
+      <div className="at-tabs">
+        <div className="at-tablist" role="tablist" aria-label="Inspector">
+          {tabs.map((t) => (
+            <button key={t.id} type="button" role="tab" id={`at-tab-${t.id}`} aria-selected={tab === t.id} aria-controls="at-tabpanel" onClick={() => setTab(t.id)}>
+              {t.label}
+              {t.count !== undefined ? <span className="at-tab-n tnum"> {num(t.count)}</span> : null}
+            </button>
+          ))}
+        </div>
         {!compact ? (
           <button type="button" className="at-tabs-close" aria-label="Hide the inspector" title="Hide the inspector" onClick={() => setPanel(false)}>
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">

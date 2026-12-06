@@ -195,7 +195,7 @@ export const EXAMPLES: readonly Example[] = [
   {
     id: "organizational",
     kind: "Organizational",
-    question: "How does JOGMEC reach the Lynas projects?",
+    question: "What does the record hold between JOGMEC and a Lynas project?",
     path: "Organization, joint vehicle, unsplit equity amount, project",
     via: null,
     keys: ["organization:org-jp-jogmec", "organization:org-jare", "financial_commitment:fin-jp-jare-lynas-2023-equity", "project:prj-lynas-hre-separation"],

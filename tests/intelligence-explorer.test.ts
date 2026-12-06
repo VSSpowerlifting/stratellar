@@ -352,3 +352,13 @@ test("a focused view draws served links only, states what it leaves out, and kee
   const structural = (index.adjacency.get("organization:org-jp-jogmec") ?? []).filter((c) => c.edge.evidenceClass !== "evidenced_relationship").length;
   assert.equal(evidenced.hiddenByClass, structural);
 });
+
+test("a link naming an unknown record echoes the key only when it has the shape of one", async () => {
+  const { index } = await bundle();
+  assert.match(parseTrail(index, "event:not-a-record", null).problems[0], /the key event:not-a-record /);
+  for (const hostile of ["<script>alert(1)</script>", "event:" + "a".repeat(4000), "event:x y"]) {
+    const { trail, problems } = parseTrail(index, hostile, null);
+    assert.equal(trail.keys.length, 0);
+    assert.equal(problems[0], "No record with that key is in this release.");
+  }
+});

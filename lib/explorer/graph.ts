@@ -303,12 +303,15 @@ export type ParsedTrail = { trail: Trail; problems: string[] };
  * step that is a served edge between served records, and everything after it is dropped with a stated reason.
  * A trail that would pass through a context record is cut at that record.
  */
+/** A key is echoed into a notice only when it has the shape of one. */
+const KEY_SHAPE = /^[a-z_]+:[A-Za-z0-9._-]{1,80}$/;
+
 export function parseTrail(index: GraphIndex, text: string | null, viaText: string | null): ParsedTrail {
   const problems: string[] = [];
   if (!text) return { trail: EMPTY_TRAIL, problems };
   const parts = text.split("~");
   const first = parts[0];
-  if (!index.nodes.has(first)) return { trail: EMPTY_TRAIL, problems: [`No record with the key ${first} is in this release.`] };
+  if (!index.nodes.has(first)) return { trail: EMPTY_TRAIL, problems: [`No record with ${KEY_SHAPE.test(first) ? `the key ${first}` : "that key"} is in this release.`] };
   const keys = [first];
   const hops: string[] = [];
   for (let i = 1; i < parts.length; i += 2) {

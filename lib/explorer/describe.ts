@@ -304,7 +304,7 @@ export function describe(b: Bundle, key: string): Description {
       base.statuses.push({
         heading: "Legal status",
         reading: reading
-          ? `Evaluated on ${formatDate(b.statusAsOf)}, the date the legal status is read through. ${reading.inEffect ? "" : "No entry was in effect on that date. "}Entries are as the instrument states them.`
+          ? `As of ${formatDate(b.statusAsOf)}, the date this release evaluates legal status. ${reading.inEffect ? "" : "No entry was in effect on that date. "}Entries are as the instrument states them.`
           : "As the instrument states it, oldest first.",
         lines: history(r.statusHistory, controlStatusLabels, (e) =>
           same(reading?.inEffect, e) ? `In effect on ${formatDate(b.statusAsOf)}` : same(reading?.scheduled, e) ? "Scheduled" : null,

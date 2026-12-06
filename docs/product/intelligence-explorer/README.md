@@ -54,7 +54,7 @@ Each is a real chain in the released corpus and opens from the Explorer's start 
 | --- | --- | --- |
 | Regulatory | What has modified the October 2025 re-export licensing clause? | Policy action, its clause, the suspension, the continued suspension, the November 2026 policy action. 4 steps. Found through the material record for rare-earth elements, which is context and not a step. |
 | Financing | Which project does one component of the CHIPS award to USA Rare Earth sit against? | Award, package, component, Stillwater Magnet Project, reviewed commissioning milestone. 4 steps, 1 structural and 3 evidenced. |
-| Organizational | How does JOGMEC reach the Lynas projects? | JOGMEC, Japan Australia Rare Earths, an unsplit equity amount, the Lynas heavy rare earth separation project. 3 evidenced steps. The last link is nonallocative: the amount supports several projects and no part of it belongs to this one. |
+| Organizational | What does the record hold between JOGMEC and a Lynas project? | JOGMEC, Japan Australia Rare Earths, an unsplit equity amount, the Lynas heavy rare earth separation project. 3 evidenced steps. The last link is nonallocative: the amount supports several projects and no part of it belongs to this one. |
 
 Working links (local server):
 
@@ -168,6 +168,41 @@ Not measured: the production JavaScript bundle for the route. The repository den
 **Accessibility, as checked in the browser.** Focus moves to the record title after a step, to the evidence title when evidence opens, and to the sheet title when the sheet opens; Escape closes the evidence overlay and returns focus to the control that opened it. Evidence class is always written in words beside the rule. Buttons, filters and text actions are set to a 44 px minimum height; trail contacts and inline record links are smaller. No horizontal overflow at 375 px. Transitions run only when the reader has not asked for reduced motion. Copy actions announce their result. Colours are the site's existing tokens. Not done: a screen-reader pass, an automated accessibility audit, and a measured contrast check of the new components.
 
 **States exercised.** Loading, load failure with retry, empty search, an invalid link, a link from another corpus version, a relationship with no cited source (worded as such), and integrity failure (by test).
+
+## Release candidate (2026-12-06)
+
+Bounded release preparation on top of the approved checkpoint `45bb6c4a`. `origin/main` is `3ffe33a4`, unchanged since the branch was cut.
+
+**Corrections**
+
+| Correction | Why |
+| --- | --- |
+| Card and canvas label for a linked record word the relationship from that record's side | Same-kind pairs read inverted: JARE's card said "Helped establish · JOGMEC" |
+| "Report an error" links to `/contact` | `/corrections` returned 404 |
+| An integrity check that throws is a failed check | It previously showed "Integrity check not run" and kept the records on screen |
+| A `trail` key is echoed in a notice only when it has the shape of a key | An arbitrary URL string was repeated in the page, unbounded |
+| Inspector tablist contains only tabs | The one automated accessibility violation (`aria-required-children`) |
+| No-match note is announced to assistive technology | Search gave no spoken feedback when nothing matched |
+| Six short copy edits | "Explorer" in an error, hashing jargon, an awkward legal-status line, a coverage sentence implying pending coding, a question presupposing a JOGMEC to Lynas relationship, "served relationship" in the page description |
+
+**Verification on the production build** (`next build`, `next start`, Chromium at 1296×810 and 351×760): the three investigations restore from their URLs, the integrity check passes, each trail sheet renders with its source links, a keyboard-only investigation completes, the loading, empty, retrieval-failure and integrity-failure states behave, and no console error appears. axe-core 4.12 (WCAG 2.0/2.1/2.2 A and AA rules) reports no violation on the opening, record, evidence, trail-sheet and phone views. That is an automated result and is not a conformance claim.
+
+**Public API**: `scripts/public-response-baseline.ts` run at `3ffe33a4` and at the candidate gives 959 response hashes with no difference.
+
+**Measured** (local production server): route JavaScript 229 kB gzip (Markets: 214 kB), fifteen data files 534 kB gzip (3.86 MB decoded), first contentful paint about 0.2 s and canvas ready about 0.5 s on a warm local connection. Cold-cache, throttled-network and real-device figures were not measured.
+
+**Deferred, nonblocking**: label crowding at the top of a five-record trail on a phone (every record is listed in the Trail tab); small touch targets on three text links; focus returns to the page body after a few self-closing controls; focus rings clipped in the zoom, tab and narrow filter bars; no layout fallback below roughly 34 rem of viewport height; no route error boundary or fetch timeout; no screen-reader pass.
+
+**Production verification checklist**
+
+1. Deployment identity: the production deployment's commit is the merged candidate, and its build completed.
+2. `/intelligence/explorer` returns 200, opens on the JOGMEC record and shows "Integrity check passed".
+3. Each of the three investigation links restores its trail (5, 5 and 4 records), opens Record, Relationships, Evidence and Trail, and renders its trail sheet.
+4. Search, follow one relationship, open its evidence and a cited source, then use back, forward and reload.
+5. API compatibility: the 959 public responses match the pre-release hashes; `/api/v1/relationships`, `/api/v1/record-index` and `/api/v1/control-status` return 200 with their existing schemas.
+6. Evidence integrity: an evidenced and a structural relationship are each worded as such; a context record is described as context; no total and no reviewer name appears.
+7. Phone width: no horizontal scroll, the record sheet scrolls, the trail sheet reads.
+8. Distribution boundary: page source, search results and error states show only published records.
 
 ## Limitations
 
