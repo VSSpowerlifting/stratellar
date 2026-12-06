@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { SYNTHETIC_CANARY, SYNTHETIC_ID_MARK } from "../lib/distribution-contract";
@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 const TMP = realpathSync(tmpdir());
 const OUT = mkdtempSync(path.join(TMP, "stratellar-consumer-"));
 process.on("exit", () => rmSync(OUT, { recursive: true, force: true }));
-buildFixtures(OUT, ROOT);
+const DIGESTS = buildFixtures(OUT, ROOT);
 const dir = (name: string) => path.join(OUT, name);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- package JSON is read untyped, as a consumer would
@@ -118,6 +118,38 @@ test("7 determinism and integrity: a rebuild is byte-identical, and any tamperin
   const r = consumer.report(t);
   assert.equal(r.integrity.ok, false);
   assert.ok(r.integrity.errors.some((e: string) => e.startsWith("records/organizations.json")));
+
+  // The delivered manifest digest anchors the package; without it, a consistent rewrite would pass.
+  assert.equal(consumer.report(dir("open"), null, { expectManifestDigest: DIGESTS.open }).ok, true);
+  assert.equal(consumer.report(dir("open"), null, { expectManifestDigest: DIGESTS.evaluation }).ok, false);
+
+  const errs = (edit: (d: string) => void) => {
+    const d = copyOf("commercial");
+    edit(d);
+    const rr = consumer.report(d);
+    return rr.ok ? "" : JSON.stringify(rr);
+  };
+  // A rewrite that updates the file's own hash still fails the row order and rights-count checks.
+  const rewrite = (d: string, rel: string, edit: (v: Json) => Json) => {
+    const f = path.join(d, rel);
+    const text = JSON.stringify(edit(readJson(f)), null, 2) + "\n";
+    writeFileSync(f, text);
+    const m = readJson(path.join(d, "manifest.json"));
+    m.files[rel] = { ...m.files[rel], sha256: consumer.sha256(text), bytes: Buffer.byteLength(text) };
+    writeFileSync(path.join(d, "manifest.json"), JSON.stringify(m, null, 2) + "\n");
+  };
+  assert.match(errs((d) => rewrite(d, "records/organizations.json", (v) => [...(v as unknown as Json[])].reverse() as unknown as Json)), /not sorted by id/);
+  assert.match(errs((d) => rewrite(d, "records/organizations.json", (v) => ((v as unknown as Json[])[0]._rights.ipBasis = "stratellar_analysis", v))), /ipBasisCounts/);
+  assert.match(errs((d) => {
+    unlinkSync(path.join(d, "lifecycle.json"));
+    const m = readJson(path.join(d, "manifest.json"));
+    delete m.files["lifecycle.json"];
+    writeFileSync(path.join(d, "manifest.json"), JSON.stringify(m, null, 2) + "\n");
+  }), /required file lifecycle.json/);
+  assert.match(errs((d) => {
+    unlinkSync(path.join(d, "graph.json"));
+    symlinkSync(path.join(dir("commercial"), "graph.json"), path.join(d, "graph.json"));
+  }), /symlink/);
 });
 
 test("8 rejection of unknown data: unknown schema, keys, categories, licences and files are refused", () => {

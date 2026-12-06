@@ -123,12 +123,12 @@ export const COVERAGE_LIMITATIONS: Record<(typeof PACKAGE_AUDIENCES)[number], st
   evaluation: [
     "The package is a selection made by its scope and by each record's distribution category. It is not a complete account of any subject.",
     "Material not cleared for this audience is left out without a count or a placeholder. A field missing from a record may have been left out for this reason.",
-    "References to records outside the selection are listed in externalReferences and resolve from the public API or an earlier package.",
+    "References to records outside the selection are listed in externalReferences. A public id resolves from the public API; any other id is outside this package's scope and is not supplied with it.",
   ],
   licensee: [
     "The package is a selection made by its scope and by each record's distribution category. It is not a complete account of any subject.",
     "Material not cleared for this audience is left out without a count or a placeholder. A field missing from a record may have been left out for this reason.",
-    "References to records outside the selection are listed in externalReferences and resolve from the public API or an earlier package.",
+    "References to records outside the selection are listed in externalReferences. A public id resolves from the public API; any other id is outside this package's scope and is not supplied with it.",
   ],
 };
 
@@ -208,6 +208,9 @@ export function buildPackage(opts: { merged: MergedCorpus; spec: PackageSpec; pr
     if (previous.manifest.packageId !== spec.previousPackage.packageId) throw new PackageError("previous package id does not match the spec");
     if (previous.manifest.projectionDigest !== spec.previousPackage.projectionDigest) throw new PackageError("previous package projectionDigest does not match the spec");
     if (previous.manifest.audience !== spec.scope.audience) throw new PackageError("previous package was built for a different audience");
+    // changes.json names ids from the previous package: it must be this recipient's own, under the same agreement.
+    if (previous.manifest.recipientRef !== spec.recipientRef) throw new PackageError("previous package was built for a different recipient");
+    if (previous.manifest.agreementRef !== spec.agreementRef) throw new PackageError("previous package was built under a different agreement");
   }
 
   const projection = projectCorpus(opts.merged, spec.scope);
@@ -345,7 +348,13 @@ function checkKeys(value: unknown, allowed: readonly string[], where: string, er
  * Verify a package directory: file inventory and digests, manifest keys, categories and licence
  * references, record rights, the record index, projectionDigest and graphDigest.
  */
-export function verifyPackage(dir: string): VerifyResult {
+/**
+ * Verify a package directory. Every check recomputes from the files themselves, so a consistent
+ * rewrite of the whole package (files, digests and manifest together) would still pass. Pass
+ * `expectManifestDigest`, the digest the builder printed and the operator recorded at delivery, to
+ * bind the package to what was delivered: it is the trust anchor.
+ */
+export function verifyPackage(dir: string, opts: { expectManifestDigest?: string } = {}): VerifyResult {
   const errors: string[] = [];
   let manifestText: string;
   try {
@@ -355,6 +364,8 @@ export function verifyPackage(dir: string): VerifyResult {
     return { ok: false, errors: ["manifest.json is missing or unreadable"], manifestDigest: null };
   }
   const manifestDigest = sha256(manifestText);
+  if (opts.expectManifestDigest !== undefined && opts.expectManifestDigest !== manifestDigest)
+    errors.push("manifest.json digest does not match the digest recorded at delivery");
   let m: Record<string, unknown>;
   try {
     m = JSON.parse(manifestText);
@@ -396,6 +407,8 @@ export function verifyPackage(dir: string): VerifyResult {
         const ref = (v as Record<string, unknown>).licenceRef;
         if (typeof ref !== "string" || !(LICENCE_REFS as readonly string[]).includes(ref)) errors.push(`unknown licence ref for ${c}`);
         else if (ref !== CATEGORY_LICENCE[c]) errors.push(`licence ref for ${c} does not match the distribution contract`);
+        const want = CATEGORY_AUDIENCES[c].filter((a) => (PACKAGE_AUDIENCES as readonly string[]).includes(a));
+        if (stableJson((v as Record<string, unknown>).audiences) !== stableJson(want)) errors.push(`audiences for ${c} do not match the distribution contract`);
       }
     } else errors.push("manifest.rights.categories is not an object");
   }
@@ -452,6 +465,8 @@ export function verifyPackage(dir: string): VerifyResult {
   // Records, rights and the record index.
   const byCollection: Record<string, ReleaseRecord[]> = Object.fromEntries(COLLECTION_KEYS.map((k) => [k, [] as ReleaseRecord[]]));
   const ids = new Set<string>();
+  const ipCounts: Record<string, number> = {};
+  const termsCounts: Record<string, number> = {};
   for (const k of scope.collections) {
     const rows = parsed.get(`records/${k}.json`);
     if (!Array.isArray(rows)) {
@@ -475,8 +490,17 @@ export function verifyPackage(dir: string): VerifyResult {
       else if (!scope.categories.includes(r.category)) errors.push(`${k}/${row.id} carries a category outside the package`);
       if (!(IP_BASES as readonly unknown[]).includes(r.ipBasis)) errors.push(`unknown ipBasis on ${k}/${row.id}`);
       if (r.sourceTerms !== undefined && (k !== "sources" || !(SOURCE_TERMS as readonly unknown[]).includes(r.sourceTerms))) errors.push(`invalid sourceTerms on ${k}/${row.id}`);
+      if (scope.audience === "public" && stableJson(r) !== stableJson({ category: "open", ipBasis: "not_assessed" }))
+        errors.push(`${k}/${row.id} carries a rights annotation the public audience does not receive`);
+      ipCounts[String(r.ipBasis)] = (ipCounts[String(r.ipBasis)] ?? 0) + 1;
+      if (k === "sources" && r.sourceTerms !== undefined) termsCounts[String(r.sourceTerms)] = (termsCounts[String(r.sourceTerms)] ?? 0) + 1;
       byCollection[k].push(record as ReleaseRecord);
     }
+  }
+  if (isObj(m.rights)) {
+    const mr = m.rights as Record<string, unknown>;
+    if (stableJson(mr.ipBasisCounts) !== stableJson(ipCounts)) errors.push("manifest.rights.ipBasisCounts do not match the records' _rights");
+    if (stableJson(mr.sourceTermsCounts) !== stableJson(termsCounts)) errors.push("manifest.rights.sourceTermsCounts do not match the records' _rights");
   }
   const ri = parsed.get("record-index.json");
   if (isObj(ri)) {
@@ -525,6 +549,23 @@ export function verifyPackage(dir: string): VerifyResult {
     if (lc.schema !== LIFECYCLE_SCHEMA) errors.push("lifecycle.json schema is not the lifecycle registry schema");
     const n = Array.isArray(lc.entries) ? lc.entries.length : -1;
     if (!isObj(m.lifecycle) || (m.lifecycle as Record<string, unknown>).entries !== n) errors.push("manifest lifecycle entry count does not match lifecycle.json");
+  }
+
+  // changes.json: names the manifest's previous package, and agrees with the current record index.
+  const ch = parsed.get("changes.json");
+  if (ch !== undefined) {
+    if (!checkKeys(ch, ["schema", "previousPackage", "added", "removed", "modified"], "changes.json", errors)) return { ok: false, errors, manifestDigest };
+    const c = ch as Record<string, unknown>;
+    if (c.schema !== "stratellar-package-changes/1") errors.push("changes.json schema is not the changes schema");
+    if (stableJson(c.previousPackage) !== stableJson(previousPackage)) errors.push("changes.json previousPackage differs from manifest.lifecycle.previousPackage");
+    const index = isObj(ri) ? (ri as Record<string, Record<string, string>>) : {};
+    const has = (k: unknown, id: unknown) => typeof k === "string" && typeof id === "string" && isObj(index[k]) && id in index[k];
+    const list = (v: unknown) => (Array.isArray(v) ? (v as Record<string, unknown>[]) : (errors.push("changes.json lists are arrays"), []));
+    for (const e of list(c.added)) if (!has(e?.collection, e?.id)) errors.push(`changes.json adds ${e?.collection}/${e?.id}, which the package does not carry`);
+    for (const e of list(c.removed)) if (has(e?.collection, e?.id)) errors.push(`changes.json removes ${e?.collection}/${e?.id}, which the package still carries`);
+    for (const e of list(c.modified))
+      if (!has(e?.collection, e?.id) || index[e.collection as string][e.id as string] !== e.toDigest)
+        errors.push(`changes.json modifies ${e?.collection}/${e?.id} to a digest the package does not carry`);
   }
   return { ok: errors.length === 0, errors, manifestDigest };
 }

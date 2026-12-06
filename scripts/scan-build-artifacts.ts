@@ -13,6 +13,7 @@
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { SYNTHETIC_CANARY, SYNTHETIC_ID_MARK } from "../lib/distribution-contract";
+import { retiredIds, type LifecycleEntry } from "../lib/lifecycle";
 
 export type ScanFinding = { file: string; needle: string };
 
@@ -33,6 +34,12 @@ export function corpusIds(corpusDir: string): string[] {
   const corpus = JSON.parse(readFileSync(file, "utf8")) as { collections?: Record<string, { id?: unknown }[]> };
   const ids = new Set<string>();
   for (const rows of Object.values(corpus.collections ?? {})) for (const r of rows ?? []) if (typeof r?.id === "string") ids.add(r.id);
+  // Retired private ids (merged, split or withdrawn) are restricted too: take every id the lifecycle names.
+  const life = join(corpusDir, "lifecycle.json");
+  if (existsSync(life)) {
+    const doc = JSON.parse(readFileSync(life, "utf8")) as { entries?: LifecycleEntry[] };
+    for (const e of doc.entries ?? []) for (const id of retiredIds(e)) ids.add(id);
+  }
   return [...ids].sort();
 }
 

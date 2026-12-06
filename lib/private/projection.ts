@@ -165,6 +165,9 @@ export function projectionDigestOf(audience: string, scopeDigest: string, collec
   return sha256(`${PROJECTION_DOMAIN}|${audience}|${scopeDigest}\n` + COLLECTION_KEYS.map((k) => `${k}\t${collectionDigests[k]}\n`).join(""));
 }
 
+/** Rights a public record carries in a public package: the public build's default, never a private annotation. */
+const PUBLIC_RECORD_RIGHTS: RightsAssignment = { category: "open", ipBasis: "not_assessed" };
+
 const canaryValues = (v: unknown): string[] =>
   leaves(v)
     .map((l) => l.value)
@@ -341,7 +344,8 @@ export function projectCorpus(merged: MergedCorpus, scopeIn: PackageScope): Proj
     eligible[m.collection].push(r);
     if (!selects(m, r)) continue;
     collections[m.collection].push(r);
-    rights.set(r.id, m.rights);
+    // The public audience sees only what the public build states: no private annotation of a public record.
+    rights.set(r.id, scope.audience === "public" && m.origin === "public" ? PUBLIC_RECORD_RIGHTS : m.rights);
     selected.add(r.id);
   }
 
@@ -368,7 +372,10 @@ export function projectCorpus(merged: MergedCorpus, scopeIn: PackageScope): Proj
     if (!retiredIds(e).includes(id)) return false;
     if (!privateEntries.has(e)) return true; // a public tombstone is open
     const rr = merged.retiredRights.get(id);
-    return !!rr && categoryQualifies(rr.rights.category, scope);
+    if (!rr || !categoryQualifies(rr.rights.category, scope)) return false;
+    // A retired id has no record left to filter by material or jurisdiction: a private tombstone ships
+    // only to a package whose scope takes its whole collection.
+    return scope.collections.includes(rr.collection) && !scope.materialIds && !scope.jurisdictionCodes;
   };
   const entryIncluded = (e: LifecycleEntry, inSet: (id: string) => boolean) => {
     if (privateEntries.has(e) && !reviewPermitsPackaging(e.review as PrivateReview).ok) return false;

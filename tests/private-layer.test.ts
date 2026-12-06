@@ -5,18 +5,21 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { SYNTHETIC_CANARY } from "../lib/distribution-contract";
 import { buildPublishedIntelligenceGraph } from "../lib/intelligence-graph-data";
 import { loadLifecycleRegistry } from "../lib/lifecycle";
 import { loadPrivateCorpus, loadPublicSeed, mergeCorpus, PrivateCorpusError, reviewPermitsPackaging, type PrivateReview } from "../lib/private/corpus";
-import { FsGuardError, guardOutputDir } from "../lib/private/fs-guard";
+import { FsGuardError, guardOutputDir, PACKAGE_MANIFEST_SCHEMA } from "../lib/private/fs-guard";
 import { projectGraph } from "../lib/private/graph-projection";
-import { buildPackage, verifyPackage, writePackage, PackageError, validatePackageSpec } from "../lib/private/package";
+import { buildPackage, readPreviousPackage, stableJson, verifyPackage, writePackage, PackageError, validatePackageSpec } from "../lib/private/package";
 import { assertNoLeak, LeakError, normalizeScope, projectCorpus } from "../lib/private/projection";
 import { canonicalJson } from "../lib/record-index";
+import { createHash } from "node:crypto";
+
+const sha256 = (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
 
 const ROOT = process.cwd();
 /** The resolved temporary directory: on macOS tmpdir() sits behind the /var symlink, which the output guard refuses. */
@@ -125,6 +128,19 @@ test("corpus: rights cannot open a private record, widen a field, rule on id, or
     /never narrow/,
   );
   expectCorpusError(corpusCopy((d) => delete privRights(d)["projects/prj-syn-beta"]), "private_corpus_invalid", /no rights.json private entry/);
+  // A field rule must be a field path that covers a field of the record; otherwise the field would ship.
+  for (const key of ["Notes", "notes[0]", "notes ", "note", "notes.x"])
+    expectCorpusError(
+      corpusCopy((d) => ((privRights(d)["organizations/org-syn-delta"] as Json).fieldCategories = { [key]: "commercial" })),
+      "private_corpus_invalid",
+      /not a field path|covers no field/,
+    );
+  // A public source is published openly: an annotation cannot call its terms confidential.
+  expectCorpusError(
+    corpusCopy((d) => (((d.rights.public as Json)["sources/src-5n-germanium-2024"] as Json).sourceTerms = "confidential_source")),
+    "private_corpus_invalid",
+    /public_web or not_assessed/,
+  );
 });
 
 test("corpus: an unresolved reference from a private record is refused", () => {
@@ -141,7 +157,14 @@ test("review: nothing admits itself", () => {
   assert.equal(reviewPermitsPackaging(undefined).ok, false);
   assert.equal(reviewPermitsPackaging({ status: "pending_maintainer", basis: "source_review", preparedBy: "maintainer" }).ok, false);
   assert.equal(reviewPermitsPackaging({ ...approved, approvedBy: "  " }).ok, false);
-  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "ai_assisted", approvedBy: "AI assisted" }).ok, false);
+  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "ai_assisted", preparerIdentity: "drafting-model", approvedBy: "AI assisted" }).ok, false);
+  // Near copies of a preparer label or identity are refused, and a non-maintainer preparer must be named.
+  const ai = { ...approved, preparedBy: "ai_assisted" as const, preparerIdentity: "Claude" };
+  for (const approvedBy of ["AI-assisted", "AI\u2011assisted", "ai_assisted", "Claude Opus", "claude", "the assistant", "research bot"])
+    assert.equal(reviewPermitsPackaging({ ...ai, approvedBy }).ok, false, approvedBy);
+  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", preparerIdentity: "x-engine", approvedBy: "automation" }).ok, false);
+  assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", approvedBy: "a maintainer" }).ok, false, "no preparerIdentity");
+  assert.equal(reviewPermitsPackaging({ ...ai, approvedBy: "a maintainer" }).ok, true);
   assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", approvedBy: "automated" }).ok, false);
   assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", preparerIdentity: "research-engine", approvedBy: "Research-Engine" }).ok, false);
   assert.equal(reviewPermitsPackaging({ ...approved, preparedBy: "automated", preparerIdentity: "research-engine", approvedBy: "a maintainer" }).ok, true);
@@ -160,6 +183,11 @@ test("projection: the public projection with a private corpus present is the pub
   // The public-only projection is the same projection.
   const q = projectCorpus(mergeCorpus(publicSeed, publicLifecycle, null), spec("open").scope);
   assert.equal(p.digests.projectionDigest, q.digests.projectionDigest);
+  // A private annotation of a public record (ipBasis, sourceTerms) never reaches the public audience.
+  for (const r of p.rights.values()) assert.deepEqual(r, { category: "open", ipBasis: "not_assessed" });
+  const open = buildPackage({ merged: merged(), spec: spec("open") });
+  const openPublicOnly = buildPackage({ merged: mergeCorpus(publicSeed, publicLifecycle, null), spec: spec("open") });
+  for (const [f, text] of open.files) assert.equal(text, openPublicOnly.files.get(f), f);
 });
 
 test("projection: categories, review and dependencies decide what a licensee sees", () => {
@@ -204,6 +232,29 @@ test("projection: an out-of-scope reference stays unchanged and is listed as ext
   assert.ok(p.externalReferences.organizations?.includes("org-syn-alpha"), "an eligible private sponsor outside the scope is external");
   assert.equal(p.collections.organizations?.length ?? 0, 0);
   for (const r of p.collections.projects) assert.ok(!("materialIds" in r) || (r.materialIds as string[]).includes("neodymium"), r.id as string);
+});
+
+test("projection: a private withdrawal tombstone ships only to a package that takes its whole collection", () => {
+  const dir = corpusCopy((d) => {
+    (d.lifecycle.entries as Json[]).push({
+      kind: "withdrawn",
+      collection: "organizations",
+      id: "org-syn-gone",
+      reasonCode: "out_of_scope",
+      publicationActionOn: "2026-11-03",
+      note: `Synthetic withdrawal. ${SYNTHETIC_CANARY}`,
+      review: { status: "approved", basis: "source_review", preparedBy: "maintainer", approvedBy: "synthetic-fixture-approver", approvedOn: "2026-11-03" },
+    });
+    privRights(d)["organizations/org-syn-gone"] = { category: "commercial", ipBasis: "stratellar_compilation" };
+  });
+  const m = merged(dir);
+  const has = (scope: Parameters<typeof projectCorpus>[1]) => projectCorpus(m, scope).lifecycle.some((e) => (e as { id?: string }).id === "org-syn-gone");
+  const commercial = spec("commercial").scope;
+  assert.equal(has(commercial), true);
+  assert.equal(has({ ...commercial, collections: ["organizations"] }), true);
+  assert.equal(has({ ...commercial, collections: ["sources"] }), false);
+  assert.equal(has({ ...commercial, materialIds: ["neodymium"] }), false);
+  assert.equal(has(spec("evaluation").scope), false, "a commercial tombstone never reaches evaluation");
 });
 
 test("projection: the scope refuses private_ip, unreachable categories and unknown keys, collections or materials", () => {
@@ -263,9 +314,25 @@ test("package: the output guard refuses unsafe targets", () => {
   const busy = path.join(base, "busy");
   mkdirSync(busy);
   writeFileSync(path.join(busy, "notes.txt"), "x");
-  assert.equal(code(busy), "target_not_empty");
-  assert.equal(code(busy, { replace: true }), "ok");
+  assert.equal(code(busy), "target_not_a_package");
+  assert.equal(code(busy, { replace: true }), "target_not_a_package", "--replace never replaces a directory that is not a package");
   assert.equal(code(path.join(base, "fresh")), "ok");
+
+  // A previous package is replaced only with --replace, and only while it holds nothing it does not list.
+  const prev = path.join(base, "prev");
+  mkdirSync(prev);
+  writeFileSync(path.join(prev, "manifest.json"), JSON.stringify({ schema: PACKAGE_MANIFEST_SCHEMA, files: { "a.json": {} } }));
+  writeFileSync(path.join(prev, "a.json"), "{}");
+  assert.equal(code(prev), "target_not_empty");
+  assert.equal(code(prev, { replace: true }), "ok");
+  writeFileSync(path.join(prev, "notes.txt"), "x");
+  assert.equal(code(prev, { replace: true }), "target_not_a_package");
+
+  // A target that contains the repository is refused outright.
+  assert.equal(code(path.dirname(ROOT), { replace: true }), "path_contains_repository");
+  // A case variant of the repository path is still the repository (case-insensitive volumes only).
+  const variant = ROOT.replace(/\/Users\//, "/users/");
+  if (variant !== ROOT && existsSync(variant)) assert.equal(code(path.join(variant, "tmp-pkg")), "path_inside_repository");
 });
 
 function build(name: string, dir = corpusCopy()) {
@@ -314,6 +381,74 @@ test("package: verification rejects tampering, unknown files and unknown licence
     }).ok,
     false,
   );
+
+  // Edits that update the file's own sha256 in the manifest: the cross-checks still catch them.
+  const rehashed = (dir: string, rel: string, edit: (v: Json) => void) => {
+    const f = path.join(dir, rel);
+    const v = readJson(f);
+    edit(v);
+    const text = stableJson(v);
+    writeFileSync(f, text);
+    const m = readJson(path.join(dir, "manifest.json"));
+    (m.files as Record<string, Json>)[rel] = { ...(m.files as Record<string, Json>)[rel], sha256: sha256(text), bytes: Buffer.byteLength(text) };
+    writeFileSync(path.join(dir, "manifest.json"), stableJson(m));
+  };
+  const errorsOf = (edit: (d: string) => void) => tamper(edit).errors.join("\n");
+  assert.match(
+    errorsOf((d) => rehashed(d, "records/organizations.json", (v) => (((v as unknown as Json[])[0]._rights as Json).ipBasis = "stratellar_analysis"))),
+    /ipBasisCounts/,
+  );
+  assert.match(
+    errorsOf((d) => {
+      const m = readJson(path.join(d, "manifest.json"));
+      ((m.rights as Json).categories as Record<string, Json>).public_evaluation.audiences = ["public", "evaluation", "licensee"];
+      writeFileSync(path.join(d, "manifest.json"), stableJson(m));
+    }),
+    /audiences for public_evaluation/,
+  );
+
+  // The delivered manifest digest is the trust anchor: a consistent rewrite of the manifest fails against it.
+  const delivered = verifyPackage(out).manifestDigest!;
+  assert.equal(verifyPackage(out, { expectManifestDigest: delivered }).ok, true);
+  const rewritten = tamper((d) => {
+    const m = readJson(path.join(d, "manifest.json"));
+    m.releasedOn = "2026-12-31";
+    writeFileSync(path.join(d, "manifest.json"), stableJson(m));
+  });
+  assert.equal(rewritten.ok, true, "a self-consistent manifest edit passes without the anchor");
+  const copy = path.join(outRoot(), "anchored");
+  cpSync(out, copy, { recursive: true });
+  const m = readJson(path.join(copy, "manifest.json"));
+  m.releasedOn = "2026-12-31";
+  writeFileSync(path.join(copy, "manifest.json"), stableJson(m));
+  assert.match(verifyPackage(copy, { expectManifestDigest: delivered }).errors.join(), /recorded at delivery/);
+});
+
+test("package: changes.json must name the manifest's previous package and agree with the record index", () => {
+  const first = build("commercial");
+  const s = readJson(path.join(SPECS, "commercial-v2.json"));
+  const prev = readPreviousPackage(first.out);
+  const v2 = validatePackageSpec({ ...s, previousPackage: { packageId: prev.manifest.packageId, projectionDigest: prev.manifest.projectionDigest } });
+  const built = buildPackage({ merged: merged(), spec: v2, previous: prev });
+  const out = path.join(outRoot(), "v2");
+  writePackage(out, built, { repoRoot: ROOT, corpusDir: corpusCopy() });
+  assert.deepEqual(verifyPackage(out).errors, []);
+  const edited = (edit: (c: Json) => void) => {
+    const copy = path.join(outRoot(), "v2-copy");
+    cpSync(out, copy, { recursive: true });
+    const f = path.join(copy, "changes.json");
+    const c = readJson(f);
+    edit(c);
+    const text = stableJson(c);
+    writeFileSync(f, text);
+    const m = readJson(path.join(copy, "manifest.json"));
+    (m.files as Record<string, Json>)["changes.json"] = { sha256: sha256(text), bytes: Buffer.byteLength(text) };
+    writeFileSync(path.join(copy, "manifest.json"), stableJson(m));
+    return verifyPackage(copy).errors.join("\n");
+  };
+  assert.match(edited((c) => ((c.previousPackage as Json).packageId = "pkg-syn-other")), /previousPackage differs/);
+  assert.match(edited((c) => (c.removed as Json[]).push({ collection: "materials", id: "neodymium", lifecycle: null })), /still carries/);
+  assert.match(edited((c) => (c.added as Json[]).push({ collection: "organizations", id: "org-syn-nowhere" })), /does not carry/);
 });
 
 test("package: no package for the public or evaluation audience holds restricted text", () => {
@@ -334,4 +469,11 @@ test("package: a spec naming a previous package needs that package, and a spec c
   const withPrev = validatePackageSpec({ ...s, previousPackage: { packageId: "pkg-syn-commercial", projectionDigest: "0".repeat(64) } });
   assert.throws(() => buildPackage({ merged: merged(), spec: withPrev }), PackageError);
   assert.throws(() => validatePackageSpec({ ...s, agreementRef: "Agreement with Customer Ltd" }), PackageError);
+  // changes.json is built only against the same recipient's own package under the same agreement.
+  const first = build("commercial");
+  const prev = readPreviousPackage(first.out);
+  const next = (edit: Json) => validatePackageSpec({ ...s, ...edit, previousPackage: { packageId: prev.manifest.packageId, projectionDigest: prev.manifest.projectionDigest } });
+  assert.doesNotThrow(() => buildPackage({ merged: merged(), spec: next({}), previous: prev }));
+  assert.throws(() => buildPackage({ merged: merged(), spec: next({ recipientRef: "rcp-syn-0002" }), previous: prev }), /different recipient/);
+  assert.throws(() => buildPackage({ merged: merged(), spec: next({ agreementRef: "agr-syn-0002" }), previous: prev }), /different agreement/);
 });

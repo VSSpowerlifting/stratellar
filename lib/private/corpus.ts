@@ -28,13 +28,15 @@ import {
   type DistributionCategory,
   type RightsAssignment,
 } from "../distribution-contract";
-import { pathCovers } from "../field-paths";
+import { leaves, pathCovers } from "../field-paths";
+
+/** A field-rule path: dot-separated keys, each optionally followed by "[]" markers. No indices, no spaces. */
+const FIELD_RULE_PATH = /^[A-Za-z_][A-Za-z0-9_]*(?:\[\])*(?:\.[A-Za-z_][A-Za-z0-9_]*(?:\[\])*)*$/;
 import { referenceFields, type GraphNodeType } from "../intelligence-graph";
 import {
   ENTRY_KINDS,
   LIFECYCLE_SCHEMA,
   loadLifecycleRegistry,
-  normName,
   PREPARERS,
   presentIdsOf,
   retiredIds,
@@ -134,18 +136,41 @@ export function recordReferences(collection: string, record: ReleaseRecord) {
   return referenceFields(nodeTypeOf(collection), record).map(([field, id, want, refPath]) => ({ field, id, collection: collectionOfType(want), path: refPath }));
 }
 
+/** Lower-case NFKC words: every run of whitespace, underscores, hyphens, dashes and punctuation is one break. */
+function nameWords(s: string): string[] {
+  return s
+    .normalize("NFKC")
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+/**
+ * Words that mark an approver label as a preparer, a model or a process rather than a person.
+ * A heuristic against an AI or automated preparer approving its own record; approval authenticity
+ * itself rests on the operating procedure for the private corpus (phase-ii-c-decisions.md).
+ */
+const NON_PERSON_APPROVER_WORDS = new Set([
+  "ai", "assisted", "assistant", "automated", "automation", "automatic", "auto", "bot", "robot", "agent",
+  "model", "llm", "gpt", "claude", "engine", "pipeline", "script", "system", "machine", "generated",
+]);
+
 /** Whether a review lets the record into a package (invariant 6). */
 export function reviewPermitsPackaging(review: PrivateReview | undefined | null): { ok: true } | { ok: false; reason: string } {
   if (!review) return { ok: false, reason: "no review entry" };
   if (review.status !== "approved") return { ok: false, reason: `review status is ${String(review.status)}` };
   const approver = typeof review.approvedBy === "string" ? review.approvedBy.trim() : "";
-  if (!approver) return { ok: false, reason: "approved without a named approvedBy" };
+  const words = nameWords(approver);
+  if (!words.length) return { ok: false, reason: "approved without a named approvedBy" };
   if (review.preparedBy === "ai_assisted" || review.preparedBy === "automated") {
-    const a = normName(approver);
-    if (a === normName(review.preparedBy) || a === normName(review.preparedBy.replace(/_/g, " ")))
-      return { ok: false, reason: `approvedBy repeats the preparer label ${review.preparedBy}` };
-    if (review.preparerIdentity && a === normName(review.preparerIdentity))
-      return { ok: false, reason: "approvedBy is the recorded preparer identity" };
+    const identity = typeof review.preparerIdentity === "string" ? nameWords(review.preparerIdentity) : [];
+    if (!identity.length) return { ok: false, reason: `a record prepared by ${review.preparedBy} needs a preparerIdentity` };
+    if (words.some((w) => NON_PERSON_APPROVER_WORDS.has(w)))
+      return { ok: false, reason: `approvedBy reads as a preparer, model or process, not a person` };
+    const a = words.join(" ");
+    const id = identity.join(" ");
+    if (a === id || ` ${a} `.includes(` ${id} `) || ` ${id} `.includes(` ${a} `))
+      return { ok: false, reason: "approvedBy names the recorded preparer identity" };
   }
   return { ok: true };
 }
@@ -180,7 +205,8 @@ function checkRights(where: string, r: unknown, collection: string, problems: st
         if (!isCategory(c)) problems.push(`${where}: unknown distribution category ${JSON.stringify(c)} at ${p}`);
         else if (isCategory(r.category) && CATEGORY_ORDER.indexOf(c) < CATEGORY_ORDER.indexOf(r.category))
           problems.push(`${where}: field rule ${p} (${c}) would widen the record category ${r.category}`);
-        if (!p || pathCovers(p, "id") || p === "id") problems.push(`${where}: the identity field id cannot carry a field rule`);
+        if (!FIELD_RULE_PATH.test(p)) problems.push(`${where}: field rule ${JSON.stringify(p)} is not a field path (keys joined by ".", arrays written "[]")`);
+        else if (pathCovers(p, "id") || p === "id") problems.push(`${where}: the identity field id cannot carry a field rule`);
       }
   }
   return r as unknown as RightsAssignment;
@@ -220,12 +246,12 @@ export function resolveCorpusDir(opts: Pick<LoadOptions, "dir" | "repoRoot">): {
   if (!path.isAbsolute(raw)) throw new PrivateCorpusError("private_corpus_path_not_absolute", [`corpus directory must be an absolute path: ${raw}`]);
   let dir: string;
   try {
-    dir = realpathSync(raw);
+    dir = realpathSync.native(raw);
   } catch {
     throw new PrivateCorpusError("private_corpus_missing_file", [`corpus directory does not exist: ${raw}`]);
   }
   const roots = repositoryRoots(opts.repoRoot);
-  const inRepository = isWithin(dir, roots.workTree) || isWithin(dir, roots.mainCheckout) || isWithin(dir, realpathSync(opts.repoRoot));
+  const inRepository = isWithin(dir, roots.workTree) || isWithin(dir, roots.mainCheckout) || isWithin(dir, realpathSync.native(opts.repoRoot));
   const inFixtureDir = isWithin(dir, path.join(roots.workTree, SYNTHETIC_FIXTURE_DIR));
   return { dir, inRepository, inFixtureDir };
 }
@@ -246,7 +272,7 @@ export function loadPrivateCorpus(opts: LoadOptions): PrivateCorpus {
   for (const name of readdirSync(dir)) {
     const p = path.join(dir, name);
     if (lstatSync(p).isSymbolicLink()) throw new PrivateCorpusError("private_corpus_symlink", [`${name} in the corpus directory is a symlink`]);
-    if (!isWithin(realpathSync(p), dir)) throw new PrivateCorpusError("private_corpus_escape", [`${name} resolves outside the corpus directory`]);
+    if (!isWithin(realpathSync.native(p), dir)) throw new PrivateCorpusError("private_corpus_escape", [`${name} resolves outside the corpus directory`]);
   }
   const need = (name: string) => {
     const p = path.join(dir, name);
@@ -361,6 +387,13 @@ export function loadPrivateCorpus(opts: LoadOptions): PrivateCorpus {
     }
     const r = checkRights(`rights.json private ${k}`, v, collection, problems);
     if (r && r.category === "open") bad(`rights.json private ${k}: a private record cannot be open (open material belongs in the public seed)`);
+    // A field rule must cover a field of the record as written; a rule that matches nothing would let the field ship.
+    if (r?.fieldCategories) {
+      const row = privateIds.get(id) === collection ? collections[collection]?.find((x) => x.id === id) : undefined;
+      const paths = row ? leaves(row).map((l) => l.path) : [];
+      // A retired id keeps the rights it had; with no record left, its field rules have nothing to ship.
+      if (row) for (const p of Object.keys(r.fieldCategories)) if (!paths.some((x) => pathCovers(p, x))) bad(`rights.json private ${k}: field rule ${JSON.stringify(p)} covers no field of the record`);
+    }
     if (r) rightsPrivate[k] = r;
   }
   for (const [k, v] of Object.entries(rDoc.public as Record<string, unknown>)) {
@@ -373,6 +406,8 @@ export function loadPrivateCorpus(opts: LoadOptions): PrivateCorpus {
     if (!r) continue;
     if (r.category !== "open") bad(`rights.json public ${k}: a public record is open; an annotation can add ipBasis or sourceTerms but never narrow it`);
     if (r.fieldCategories !== undefined) bad(`rights.json public ${k}: a public record takes no field rules`);
+    if (r.sourceTerms !== undefined && r.sourceTerms !== "public_web" && r.sourceTerms !== "not_assessed")
+      bad(`rights.json public ${k}: a public source is published openly; its sourceTerms can only be public_web or not_assessed`);
     rightsPublic[k] = r;
   }
   for (const [id, c] of privateIds) if (!rightsPrivate[recordKey(c, id)]) bad(`${c}/${id}: no rights.json private entry`);

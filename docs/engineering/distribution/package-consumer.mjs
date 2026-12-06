@@ -4,7 +4,7 @@
  * `node:` built-ins and no import from the repository: it recomputes canonical JSON and SHA-256
  * itself, so any disagreement with the publisher shows up as a failure here.
  *
- *   node docs/engineering/distribution/package-consumer.mjs <packageDir> [<nextPackageDir>]
+ *   node docs/engineering/distribution/package-consumer.mjs <packageDir> [<nextPackageDir>] [--expect-manifest-digest <sha256>]
  *
  * A package directory holds manifest.json, records/<collection>.json, graph.json, lifecycle.json,
  * record-index.json and, for a later version, changes.json. The report has one section per check:
@@ -17,11 +17,16 @@
  *   identities  stable ids resolve through the package's lifecycle entries
  *   sync        (two packages) applying changes.json to the first gives the second's record index
  *
+ * Every check recomputes from the package's own files, so a consistent rewrite of the whole package
+ * would pass them. The manifest digest the publisher records at delivery is the trust anchor: pass
+ * it with --expect-manifest-digest to bind the package to what was delivered. The publisher's own
+ * verifier (scripts/verify-package.ts) also recomputes projectionDigest; this consumer does not.
+ *
  * The consumer refuses what it does not know rather than guessing. tests/package-consumer.test.ts
  * runs it on packages built from the synthetic fixtures.
  */
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { lstatSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -59,20 +64,28 @@ export const KNOWN = {
 
 // ---- loading --------------------------------------------------------------------------------
 
-function listFiles(dir, rel = "") {
+/** Regular files under `dir`; symlinks and other special files go to `links`, never followed. */
+function listFiles(dir, rel = "", links = []) {
   const out = [];
   for (const name of readdirSync(path.join(dir, rel)).sort()) {
     const r = rel ? `${rel}/${name}` : name;
-    if (statSync(path.join(dir, r)).isDirectory()) out.push(...listFiles(dir, r));
+    const st = lstatSync(path.join(dir, r));
+    if (st.isSymbolicLink() || (!st.isDirectory() && !st.isFile())) links.push(r);
+    else if (st.isDirectory()) out.push(...listFiles(dir, r, links));
     else out.push(r);
   }
   return out;
 }
 
 export function loadPackage(dir) {
-  const text = (rel) => readFileSync(path.join(dir, rel), "utf8");
+  const links = [];
+  const files = listFiles(dir, "", links);
+  if (lstatSync(dir).isSymbolicLink() || links.includes("manifest.json")) throw new Error("the package or its manifest is a symlink");
+  const text = (rel) => {
+    if (!files.includes(rel)) throw new Error(`${rel} is not a regular file in the package`);
+    return readFileSync(path.join(dir, rel), "utf8");
+  };
   const manifest = JSON.parse(text("manifest.json"));
-  const files = listFiles(dir);
   const records = {};
   for (const f of files) {
     const m = /^records\/([A-Za-z]+)\.json$/.exec(f);
@@ -82,7 +95,9 @@ export function loadPackage(dir) {
   return {
     dir,
     manifest,
+    manifestDigest: sha256(text("manifest.json")),
     files,
+    links,
     text,
     records,
     graph: optional("graph.json"),
@@ -114,6 +129,8 @@ export function accepted(pkg) {
     else {
       if (m.rights?.categories?.[c]?.licenceRef !== known.licenceRef) errors.push(`category ${c} carries licence reference ${JSON.stringify(m.rights?.categories?.[c]?.licenceRef)}`);
       if (!known.audiences.includes(m.audience)) errors.push(`category ${c} may not reach audience ${m.audience}`);
+      if (canonicalJson(m.rights?.categories?.[c]?.audiences) !== canonicalJson(known.audiences.filter((a) => KNOWN.audiences.includes(a))))
+        errors.push(`category ${c} states audiences ${JSON.stringify(m.rights?.categories?.[c]?.audiences)}`);
     }
   }
   for (const c of Object.keys(m.rights?.categories ?? {})) if (!(m.categories ?? []).includes(c)) errors.push(`rights name category ${c} the package does not hold`);
@@ -124,9 +141,14 @@ export function accepted(pkg) {
 export const graphDigestOf = (graph) =>
   sha256(graph.nodes.map((n) => `N\t${n.key}\t${recordDigest(n)}\n`).join("") + graph.edges.map((e) => `E\t${e.id}\t${e.fingerprint}\n`).join(""));
 
-export function integrity(pkg) {
+export function integrity(pkg, { expectManifestDigest } = {}) {
   const m = pkg.manifest;
   const errors = [];
+  if (expectManifestDigest !== undefined && expectManifestDigest !== pkg.manifestDigest) errors.push("manifest.json digest differs from the digest recorded at delivery");
+  for (const l of pkg.links ?? []) errors.push(`${l} is a symlink or special file`);
+  const required = ["graph.json", "lifecycle.json", "record-index.json", ...(m.lifecycle?.previousPackage ? ["changes.json"] : [])];
+  for (const f of required) if (!pkg.files.includes(f)) errors.push(`required file ${f} is missing`);
+  if (!m.lifecycle?.previousPackage && pkg.files.includes("changes.json")) errors.push("changes.json is present but the manifest names no earlier package");
   const listed = Object.keys(m.files ?? {}).sort();
   const present = pkg.files.filter((f) => f !== "manifest.json");
   for (const f of present) if (!listed.includes(f)) errors.push(`unlisted file ${f}`);
@@ -148,11 +170,21 @@ export function integrity(pkg) {
     const index = pkg.recordIndex?.[k] ?? {};
     if (rows.length !== Object.keys(index).length) errors.push(`${k}: record index lists ${Object.keys(index).length} records, file holds ${rows.length}`);
     for (const r of rows) if (index[r.id] !== recordDigest(bare(r))) errors.push(`${k}/${r.id}: record digest differs from the record index`);
+    for (let i = 1; i < rows.length; i++) if (!(String(rows[i - 1].id) < String(rows[i].id))) errors.push(`records/${k}.json is not sorted by id`);
   }
   if (!pkg.graph) errors.push("graph.json is missing");
   else {
     const d = graphDigestOf(pkg.graph);
     if (d !== pkg.graph.graphDigest || d !== m.graphDigest) errors.push("graphDigest does not match the graph's nodes and edges");
+  }
+  if (pkg.lifecycle && m.lifecycle?.entries !== (pkg.lifecycle.entries ?? []).length) errors.push("lifecycle entry count differs from the manifest");
+  if (pkg.changes) {
+    if (canonicalJson(pkg.changes.previousPackage) !== canonicalJson(m.lifecycle?.previousPackage)) errors.push("changes.json names a different earlier package from the manifest");
+    const index = pkg.recordIndex ?? {};
+    const has = (r) => Object.prototype.hasOwnProperty.call(index[r.collection] ?? {}, r.id);
+    for (const r of pkg.changes.added ?? []) if (!has(r)) errors.push(`changes.json adds ${r.collection}/${r.id}, which the package does not hold`);
+    for (const r of pkg.changes.removed ?? []) if (has(r)) errors.push(`changes.json removes ${r.collection}/${r.id}, which the package still holds`);
+    for (const r of pkg.changes.modified ?? []) if (index[r.collection]?.[r.id] !== r.toDigest) errors.push(`changes.json modifies ${r.collection}/${r.id} to a digest the package does not hold`);
   }
   return { ok: errors.length === 0, errors };
 }
@@ -162,13 +194,19 @@ export function rights(pkg) {
   const m = pkg.manifest;
   const errors = [];
   const byCategory = {};
+  const ipBasis = {};
+  const sourceTerms = {};
   for (const [k, rows] of Object.entries(pkg.records))
     for (const r of rows) {
       const c = r._rights?.category;
+      ipBasis[r._rights?.ipBasis] = (ipBasis[r._rights?.ipBasis] ?? 0) + 1;
+      if (k === "sources" && r._rights?.sourceTerms !== undefined) sourceTerms[r._rights.sourceTerms] = (sourceTerms[r._rights.sourceTerms] ?? 0) + 1;
       byCategory[c] = (byCategory[c] ?? 0) + 1;
       if (!(m.categories ?? []).includes(c)) errors.push(`${k}/${r.id}: category ${JSON.stringify(c)} is not one of the package's`);
       else if (!KNOWN.categories[c]?.audiences.includes(m.audience)) errors.push(`${k}/${r.id}: category ${c} may not reach ${m.audience}`);
     }
+  if (canonicalJson(m.rights?.ipBasisCounts) !== canonicalJson(ipBasis)) errors.push("ipBasisCounts differ from the records' _rights");
+  if (canonicalJson(m.rights?.sourceTermsCounts) !== canonicalJson(sourceTerms)) errors.push("sourceTermsCounts differ from the records' _rights");
   const licences = Object.fromEntries(Object.entries(m.rights?.categories ?? {}).map(([c, v]) => [c, v.licenceRef]));
   return { ok: errors.length === 0, errors, byCategory, licences };
 }
@@ -249,29 +287,43 @@ export function sync(prev, next) {
   return { ok: errors.length === 0, errors, added: c.added.length, removed: removedFollow, modified: c.modified.length };
 }
 
-export function report(dir, nextDir = null) {
-  const pkg = loadPackage(dir);
+export function report(dir, nextDir = null, { expectManifestDigest } = {}) {
+  let pkg;
+  try {
+    pkg = loadPackage(dir);
+  } catch (e) {
+    return { ok: false, error: `package cannot be read: ${e.message}` };
+  }
   const out = {
     package: { packageId: pkg.manifest.packageId, packageVersion: pkg.manifest.packageVersion, audience: pkg.manifest.audience },
     accepted: accepted(pkg),
-    integrity: integrity(pkg),
+    integrity: integrity(pkg, { expectManifestDigest }),
     rights: rights(pkg),
     coverage: coverage(pkg),
     references: references(pkg),
     identities: identities(pkg),
   };
-  if (nextDir) out.sync = sync(pkg, loadPackage(nextDir));
+  if (nextDir) {
+    try {
+      out.sync = sync(pkg, loadPackage(nextDir));
+    } catch (e) {
+      out.sync = { ok: false, errors: [`the later package cannot be read: ${e.message}`] };
+    }
+  }
   out.ok = ["accepted", "integrity", "rights", "coverage", "references", "sync"].every((k) => !out[k] || out[k].ok);
   return out;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const [dir, next] = process.argv.slice(2);
-  if (!dir) {
-    console.error("usage: package-consumer <packageDir> [<nextPackageDir>]");
+  const args = process.argv.slice(2);
+  const flag = args.indexOf("--expect-manifest-digest");
+  const expectManifestDigest = flag >= 0 ? args[flag + 1] : undefined;
+  const [dir, next, extra] = flag >= 0 ? args.filter((_, i) => i !== flag && i !== flag + 1) : args;
+  if (!dir || extra !== undefined || (flag >= 0 && !/^[0-9a-f]{64}$/.test(expectManifestDigest ?? ""))) {
+    console.error("usage: package-consumer <packageDir> [<nextPackageDir>] [--expect-manifest-digest <sha256>]");
     process.exit(2);
   }
-  const r = report(path.resolve(dir), next ? path.resolve(next) : null);
+  const r = report(path.resolve(dir), next ? path.resolve(next) : null, { expectManifestDigest });
   console.log(JSON.stringify(r, null, 2));
   process.exit(r.ok ? 0 : 1);
 }
