@@ -308,7 +308,16 @@ body:has(.at-root) :is(.site-header, footer):not(.at-root *) { display: none; }
   .at-root .at-chip { padding: 0 .625rem; }
   .at-notice { left: .5rem; right: .5rem; top: 3.25rem; }
   .at-sheet { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--hair-strong); background: var(--plate); }
-  .at-sheet .at-start { padding: 1.125rem 1rem .5rem; }
+  .at-sheet .at-start { padding: 1.125rem 1rem .5rem; display: flex; flex-direction: column; }
+  /* On a phone the instruction follows the statement, so it shows before the sheet is scrolled. */
+  .at-sheet .at-start > * { order: 2; }
+  .at-sheet .at-start > .at-eyebrow, .at-sheet .at-start > .at-h2, .at-sheet .at-start > .at-lede { order: 0; }
+  .at-sheet .at-start > .at-guide { order: 1; }
+}
+/* Short phones: the opening network takes less height so the statement and instruction fit below it. */
+@media (max-width: 68.74rem) and (max-height: 50rem) { .at-root[data-mode="opening"] .at-stage { flex-basis: 40dvh; } }
+@media (max-width: 68.74rem) and (max-height: 42rem) { .at-root[data-mode="opening"] .at-stage { flex-basis: 30dvh; } }
+@media (max-width: 68.74rem) {
   .at-sheet .at-inspector { position: static; width: auto; border: 0; border-radius: 0; background: transparent; display: block; box-shadow: none; backdrop-filter: none; overflow: visible; }
   .at-sheet .at-tabs { position: sticky; top: 0; z-index: 2; background: var(--plate); }
   .at-sheet .at-tabpanel { overflow: visible; padding: 1rem 1rem 1.5rem; }

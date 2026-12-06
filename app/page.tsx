@@ -97,7 +97,7 @@ export default function Home() {
           </div>
           <div className="bed-atlas">
             <Link href="/intelligence/explorer" className="bed-atlas-shot" prefetch={false} aria-hidden tabIndex={-1}>
-              <Image src="/home/atlas-capture.jpg" alt="" width={1152} height={720} sizes="(max-width: 960px) 100vw, 34vw" />
+              <Image src="/home/atlas-capture.jpg" alt="" width={768} height={480} sizes="(max-width: 960px) 100vw, 34vw" />
             </Link>
             <div className="bed-atlas-text">
               <h3>Intelligence Atlas</h3>
