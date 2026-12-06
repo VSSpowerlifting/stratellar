@@ -101,7 +101,7 @@ const RULES = {
   granularities: {
     link: "The link names its own source and locator.",
     field_group: "The cited sources support the field group the link is read from. When a field lists several targets, a source supports the group, not necessarily each target.",
-    record: "The citations are the record's own source list; the link has no field-level evidence.",
+    record: "The citations are one record's whole source list; the link has no field-level evidence. For event_jurisdiction and event_affects_material it is the event's sourceIds. For event_finance, event_control and event_designation it is the child row's evidence entries, with their locators. For event_superseded_by it is the successor event's sourceIds, because the superseded event's own documents predate the change.",
   },
   attestations: {
     recorded_field: "A coded field of a published record, cited to its sources.",
@@ -119,7 +119,7 @@ const RULES = {
   nodeFields: {
     digest: "sha256 of the record's canonical JSON as its list endpoint serves it. It equals the record's digest in /api/v1/record-index.",
     label: "A short display label built from the record. Use the record itself for its content.",
-    firstEvidenced: "The earliest public date among the record's own sources; null for materials and jurisdictions, which are reference records without sources.",
+    firstEvidenced: "The earliest public date (publication, else access; basis says which) among a record's sources. For events, framing claims, organizations, projects, programmes and milestones these are the record's own sources, and for a source node it is its own date. For a child row (financial commitment, control clause, designation) they are the sources of its status history (its evidence sources if the history is empty), and the date is never earlier than its parent event's firstEvidenced. Evidence for peripheral fields does not date a row. Null for materials and jurisdictions, which are reference records without sources.",
   },
   exclusions: [
     "A shared material, stage, date or jurisdiction never creates an edge. Reaching a control clause through a material node is a material-level path, not exposure of an entity or a transaction.",

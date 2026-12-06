@@ -58,6 +58,8 @@ Each phase names its workflow, what it depends on, how it is accepted, where it 
 | V. More slices | B and C for projects, materials or programmes | Phase I gathering rules | Same digests, gaps and "does not mean" coverage as the organization slice | No cross-slice totals | Useful extension |
 | VI. Explorer | All, for internal analysts | Phase IV or an internal file; a design brief from [`explorer-contract.md`](explorer-contract.md) | Built to the contract, with gaps visible and no implied exposure | No public release without editorial approval | Useful extension |
 
+**Status, 6 December 2026.** The relationships endpoint (row IV, which the Phase III brief numbers as Phase III) is implemented on branch `claude/phase-iii-connected-api` and unpublished. It meets the row's technical acceptance: read-only, additive under manifest 1.x (the manifest is unchanged at 1.2.0; a 1.3.0 listing is proposed separately), structural and evidenced edges only, node digests equal to the record index, passing the public-surface gate. Its precondition, a validated customer use, is not recorded as met, so publication waits for a founder decision. See [`relationships-api.md`](relationships-api.md). The row numbering here is unchanged until the founder approves a renumbering.
+
 Anything that would add scores, rankings, inferred exposure, a graph database or a hosted query service stays speculative and is not scheduled.
 
 ## Backlog, classified

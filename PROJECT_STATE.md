@@ -1,3 +1,32 @@
+## 2026-12-06 — Phase III: connected Intelligence API (local branch, unpublished)
+
+**Implemented and verified locally; not pushed, merged, deployed or linked.** Branch `claude/phase-iii-connected-api` from `5ca7a679`. Founder review is required before publication. The roadmap lists this work as row IV ("Relationships endpoint"). Renumbering the roadmap needs founder approval.
+
+- `/api/v1/relationships` (`force-static`) serves `stratellar-relationships/1`, contract 1.0.0. It is a field-by-field projection of `buildPublishedIntelligenceGraph(null)` with 876 nodes and 1,862 edges (1,498 evidenced, 364 structural). It covers citations, evidence boundaries and served rules text, plus corpus, graph and response digests. Every node digest equals the record index. No record, relationship or claim type is added.
+- Boundary:
+  - Nothing reads `lib/private/**`, candidates or the corpus variable.
+  - The served bytes are identical with and without a configured synthetic corpus.
+  - No lifecycle, review, notes, internal paths or redirects are served.
+  - One allowlist key (93 paths) is added. `distribution:check` reports 959 responses. CC BY 4.0 is unchanged.
+- The 958 existing responses are byte-identical. The baseline diff is one added line. `MANIFEST_VERSION` stays 1.2.0; manifest 1.3.0 is proposed in the docs, not applied.
+- Docs:
+  - `docs/engineering/graph/relationships-api.md`: contract, boundary, measurements and review record.
+  - `relationships-phase-iv.md`: Phase IV compatibility and open decisions.
+  - `relationships-consumer.mjs`: an independent consumer built on Node built-ins only.
+- Adversarial review (3 lenses, refuting verifiers) confirmed two misstatements in the served rules text: the child-row `firstEvidenced` rule and the citations behind `record`-granularity edges. Both are corrected, and a new test recomputes every value from the served text. It also confirmed a Node 20 pipe truncation in the consumer CLI, which is fixed.
+- Verification:
+  - validate, typecheck and lint (0 errors) pass.
+  - Tests pass 1,661/1,661 on Node 20, 22 and 24.
+  - `npm run build` with the synthetic corpus staged outside the checkout succeeds, and `scan:build` finds no restricted needles.
+  - Markets parity shows 0 differences, and `distribution:check` passes.
+- Before publication:
+  - founder decision and customer-use validation;
+  - Phase II-C notices and third-party rights exceptions;
+  - review of the before/after diff;
+  - roadmap renumbering;
+  - manifest 1.3.0 as its own diff;
+  - a final boundary check on the merge head.
+
 ## 2026-12-05 — Phase II-B: commercial distribution infrastructure (internal)
 
 **Released and closed, 2026-12-06.** Founder approved in substance, subject to final CI. PR #339 (branch `claude/phase-ii-b-distribution` from `c80da7e3`) squash-merged at reviewed head `fa168855` as `4ecf13c8` (2026-12-06T02:43:10Z), with the merge pinned to that head and all 16 checks passing on it, including CI `validate` and Search research experience branch QA. Spec and deviations: `docs/engineering/distribution/implementation-contract.md`; reader docs: `docs/engineering/distribution/README.md`; open rights decisions: `docs/engineering/distribution/phase-ii-c-decisions.md`; shared vocabulary: `lib/distribution-contract.ts`.

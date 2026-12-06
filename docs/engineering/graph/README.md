@@ -1,6 +1,6 @@
 # Intelligence graph (internal)
 
-The intelligence graph is a typed view of the published corpus. Records become nodes, and fields that point at another record become edges. Every edge cites the source that supports it. The graph is built in memory from the same loaders the public API uses. It is **internal**: no route serves it, it adds no field to any public response, and it does not read `data/candidates` or `data/markets`.
+The intelligence graph is a typed view of the published corpus. Records become nodes, and fields that point at another record become edges. Every edge cites the source that supports it. The graph is built in memory from the same loaders the public API uses. It is **internal**: no route serves it, it adds no field to any public response, and it does not read `data/candidates` or `data/markets`. A public projection of its nodes and structural and evidenced edges, `/api/v1/relationships`, is implemented on a branch and **unpublished** pending founder review; see [`relationships-api.md`](relationships-api.md). The graph object itself is never served.
 
 | File | Role |
 | --- | --- |
@@ -25,6 +25,10 @@ The intelligence graph is a typed view of the published corpus. Records become n
 | [`worked-example.md`](worked-example.md) | An illustrative MP Materials question answered from the slice, with its gaps. |
 | [`roadmap.md`](roadmap.md) | The API position, static-site capabilities, defensibility and the licence boundary, phases and a classified backlog. |
 | [`explorer-contract.md`](explorer-contract.md) | The data contract and handoff for a future Intelligence Explorer. No UI is built. |
+| `lib/public-relationships.ts`, `app/api/v1/relationships/route.ts` | The connected Intelligence API: a static, field-by-field public projection of the graph (unpublished). |
+| [`relationships-api.md`](relationships-api.md) | Its response contract, distribution boundary, compatibility evidence, measurements and publication prerequisites. |
+| [`relationships-consumer.mjs`](relationships-consumer.mjs) | A dependency-free consumer that verifies the document against the record index and runs a project workflow. |
+| [`relationships-phase-iv.md`](relationships-phase-iv.md) | What Phase IV can build on: entities, navigation, evidence display, coverage limits and open decisions. |
 
 ```bash
 npm run graph:intel

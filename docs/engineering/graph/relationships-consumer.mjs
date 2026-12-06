@@ -300,11 +300,15 @@ async function main(argv) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  // Set exitCode rather than calling process.exit(): exiting at once can cut off a large report
+  // still being written to a pipe (Node 20 writes to pipes asynchronously).
   main(process.argv).then(
-    (code) => process.exit(code),
+    (code) => {
+      process.exitCode = code;
+    },
     (e) => {
       process.stderr.write(`${e.stack ?? e}\n`);
-      process.exit(1);
+      process.exitCode = 1;
     },
   );
 }

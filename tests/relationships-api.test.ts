@@ -19,6 +19,18 @@ import {
   publicRelationships,
   responseDigestOf,
 } from "../lib/public-relationships";
+import {
+  getAllControlMeasures,
+  getAllEvents,
+  getAllFinancialCommitments,
+  getAllFramingClaims,
+  getAllOrganizations,
+  getAllProgrammes,
+  getAllProjectDesignations,
+  getAllProjectMilestones,
+  getAllProjects,
+  getAllSources,
+} from "../lib/data";
 import { SYNTHETIC_CANARY, SYNTHETIC_ID_MARK } from "../lib/distribution-contract";
 import { checkPublicSurface, knownPublicIds, type PublicResponse, type SurfaceAllowlist } from "../lib/public-surface";
 import { ALLOWLIST_PATH, publicDataValues } from "../scripts/distribution-check";
@@ -89,6 +101,54 @@ test("relationships: only structural and evidenced classes, no validity window, 
   for (const t of body.relationshipTypes) assert.equal(t.count, body.edges.filter((e) => e.type === t.type).length, t.type);
   assert.equal(body.reading.kind, "current_corpus");
   assert.equal(body.reading.notAHistoricalReconstruction, true);
+});
+
+test("relationships: firstEvidenced and record-level citations follow the served rules", () => {
+  // Recomputed from the seed using only the wording of rules.nodeFields.firstEvidenced and
+  // rules.granularities.record, so the served text and the served values cannot drift apart.
+  const sources = new Map(getAllSources().map((s) => [s.id, s]));
+  const dateOf = (id: string) => {
+    const s = sources.get(id)!;
+    return s.datePublished ? { date: s.datePublished, basis: "source_published" } : { date: s.dateAccessed, basis: "source_accessed" };
+  };
+  type D = { date: string; basis: string } | null;
+  const earliest = (ids: readonly string[]): D =>
+    ids.map(dateOf).reduce<D>((m, d) => (m === null || d.date < m.date ? d : m), null);
+  const later = (a: D, b: D): D => (a === null ? b : b === null ? a : b.date > a.date ? b : a);
+  const events = new Map(getAllEvents().map((e) => [e.id, e]));
+  const expected = new Map<string, D>();
+  for (const s of sources.values()) expected.set(`source:${s.id}`, dateOf(s.id));
+  for (const e of events.values()) expected.set(`event:${e.id}`, earliest(e.sourceIds));
+  for (const f of getAllFramingClaims()) expected.set(`framing_claim:${f.id}`, earliest([f.sourceId]));
+  for (const m of getAllProjectMilestones()) expected.set(`project_milestone:${m.id}`, earliest([m.sourceId]));
+  for (const [type, rows] of [["organization", getAllOrganizations()], ["project", getAllProjects()], ["programme", getAllProgrammes()]] as const)
+    for (const r of rows) expected.set(`${type}:${r.id}`, earliest(r.evidence.map((x) => x.sourceId)));
+  const child = (type: string, r: { id: string; eventId: string; evidence: readonly { sourceId: string }[] }, history: readonly { sourceId: string }[]) =>
+    expected.set(`${type}:${r.id}`, later(earliest((history.length ? history : r.evidence).map((x) => x.sourceId)), earliest(events.get(r.eventId)!.sourceIds)));
+  for (const r of getAllFinancialCommitments()) child("financial_commitment", r, r.financialStatusHistory);
+  for (const r of getAllControlMeasures()) child("control_measure", r, r.statusHistory);
+  for (const r of getAllProjectDesignations()) child("project_designation", r, r.statusHistory);
+  for (const n of body.nodes) {
+    if (n.type === "material" || n.type === "jurisdiction") assert.equal(n.firstEvidenced, null, n.key);
+    else assert.deepEqual(n.firstEvidenced, expected.get(n.key), n.key);
+  }
+  const ids = (e: { citations: readonly { sourceId: string }[] }) => [...new Set(e.citations.map((c) => c.sourceId))].sort();
+  const rows = new Map<string, readonly { sourceId: string }[]>([
+    ...getAllFinancialCommitments().map((r) => [`financial_commitment:${r.id}`, r.evidence] as const),
+    ...getAllControlMeasures().map((r) => [`control_measure:${r.id}`, r.evidence] as const),
+    ...getAllProjectDesignations().map((r) => [`project_designation:${r.id}`, r.evidence] as const),
+  ]);
+  const idOf = (key: string) => key.slice(key.indexOf(":") + 1);
+  const recordEdges = body.edges.filter((x) => x.granularity === "record");
+  assert.ok(recordEdges.length > 0);
+  for (const e of recordEdges) {
+    const listed =
+      e.type === "event_superseded_by" ? events.get(idOf(e.to))!.sourceIds
+      : e.type === "event_jurisdiction" || e.type === "event_affects_material" ? events.get(idOf(e.from))!.sourceIds
+      : rows.get(e.to)?.map((x) => x.sourceId);
+    assert.ok(listed, `${e.id}: a record-level type the served rule does not name`);
+    assert.deepEqual(ids(e), [...new Set(listed)].sort(), e.id);
+  }
 });
 
 test("relationships: no restricted marker, candidate, internal path, lifecycle or founder-review text is served", () => {
