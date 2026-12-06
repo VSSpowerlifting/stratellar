@@ -60,8 +60,11 @@ const PUBLIC_OFFER = [
   "Selected regulatory records",
   "Published dataset snapshot, with status histories and a data dictionary",
   "Source citations and methodology",
-  "CC BY 4.0 reuse, including commercial use",
+  "Reuse under applicable dataset licences",
 ] as const;
+
+/** The public-offer line that links to /data, where the applicable terms are set out. */
+const PUBLIC_TERMS_LINE: (typeof PUBLIC_OFFER)[number] = "Reuse under applicable dataset licences";
 
 const COMMERCIAL_OFFER = [
   "Source-linked regulatory intelligence",
@@ -435,7 +438,9 @@ export default function IntelligencePage() {
               <h3 id="offer-public-heading" className="row-title mt-2">Public Controls</h3>
               <ul className="m-0 mt-6 list-none border-t border-border-strong p-0 font-display text-base leading-6 text-foreground">
                 {PUBLIC_OFFER.map((line) => (
-                  <li key={line} className="border-b border-border py-3">{line}</li>
+                  <li key={line} className="border-b border-border py-3">
+                    {line === PUBLIC_TERMS_LINE ? <Link href="/data" className="link-quiet">{line}</Link> : line}
+                  </li>
                 ))}
               </ul>
               <p className="mt-auto pt-8">
@@ -466,14 +471,19 @@ export default function IntelligencePage() {
           <div className="mt-10 max-w-[44rem] font-display">
             <p className="text-base leading-7 text-foreground">
               Commercial arrangements are individually scoped according to each institution&rsquo;s coverage,
-              delivery, and integration requirements. Previously released public datasets remain available under
-              their existing open licences.
+              delivery, and integration requirements. Previously granted licence rights remain unaffected.
             </p>
             <p className="mt-4 text-sm leading-6 text-muted">
-              A commercial license is a written agreement with Stratellar LLC. The public snapshot is licensed
-              under{" "}
-              <a href="https://creativecommons.org/licenses/by/4.0/" className="link-quiet text-foreground">CC BY 4.0</a>,
-              which requires attribution, a link to the license, and a note of any changes.
+              A commercial license is a written agreement with Stratellar LLC. Designated Stratellar datasets are
+              available under{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/" className="link-quiet text-foreground">CC BY 4.0</a>{" "}
+              to the extent of Stratellar&rsquo;s applicable rights. CC BY 4.0 requires attribution, a link to the
+              license, and a note of any changes.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              The historical Controls snapshot remains available as originally issued. Its manifest predates
+              dataset-specific licence statements. Previously granted licence rights remain unaffected. See{" "}
+              <Link href="/data" className="link-quiet text-foreground">Data and API</Link> for applicable terms.
             </p>
             <p className="mt-3 text-sm leading-6 text-muted">
               Stratellar&rsquo;s CC BY 4.0 licence applies to the rights Stratellar holds in the designated material,

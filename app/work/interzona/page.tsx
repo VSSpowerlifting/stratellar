@@ -46,7 +46,7 @@ export default function InterzonaWorkPage() {
           <div className="mt-6 max-w-[40rem] space-y-5 font-display text-[1.0625rem] leading-8">
             <p>A platform using these records can trace the restrictions applicable to a material within the dataset’s coverage, reconstruct their status on a particular date, and direct a reader to the underlying government notices. Stable record identifiers allow the records to be linked to other research without reconstructing the regulatory history for each inquiry.</p>
             <p>The scope of this case study is the dataset as delivered in November 2026. Subsequent platform integration and use have not been assessed. The records are intended for research rather than legal advice.</p>
-            <p>The public Controls snapshot remains available under CC BY 4.0. Commercial licenses can be scoped to the requirements of individual organizations.</p>
+            <p>The historical Controls snapshot remains available as originally issued. Its manifest predates dataset-specific licence statements. Previously granted licence rights remain unaffected. See <Link href="/data" className="link-quiet">Data and API</Link> for applicable terms. Commercial licenses can be scoped to the requirements of individual organizations.</p>
           </div>
           <p className="mt-6 flex flex-wrap gap-x-6 font-display text-sm"><Link href="/intelligence#licensing" className="link-quiet inline-flex min-h-11 items-center">Commercial Controls</Link><Link href="/data/guide" className="link-quiet inline-flex min-h-11 items-center">Data guide</Link><Link href="/work" className="link-quiet inline-flex min-h-11 items-center">All selected work</Link></p>
         </Container>
