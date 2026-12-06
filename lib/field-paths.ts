@@ -39,3 +39,22 @@ export const topLevelKey = (path: string) => path.split(/[.[]/, 1)[0];
 export function stringLeaves(value: unknown): { path: string; value: string }[] {
   return leaves(value).filter((l): l is { path: string; value: string } => typeof l.value === "string");
 }
+
+/**
+ * Whether `prefix` covers `path`: equal, or `path` continues it with `.` or `[]`.
+ * `a.b` covers `a.b`, `a.b.c`, `a.b[]` and `a.b[].c`, but not `a.bc`.
+ */
+export function pathCovers(prefix: string, path: string): boolean {
+  if (path === prefix) return true;
+  if (!path.startsWith(prefix)) return false;
+  const next = path.slice(prefix.length);
+  return next.startsWith(".") || next.startsWith("[]");
+}
+
+/** The value of the longest key in `rules` that covers `path`, or undefined. */
+export function longestPrefixRule<T>(rules: Readonly<Record<string, T>> | undefined, path: string): T | undefined {
+  if (!rules) return undefined;
+  let best: string | undefined;
+  for (const key of Object.keys(rules)) if (pathCovers(key, path) && (best === undefined || key.length > best.length)) best = key;
+  return best === undefined ? undefined : rules[best];
+}

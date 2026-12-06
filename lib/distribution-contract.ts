@@ -14,9 +14,10 @@
  * The IpBasis and SourceTerms values are working codes. Their legal meaning, and any terms a
  * written agreement attaches to them, are Phase II-C decisions.
  */
+import { longestPrefixRule, pathCovers } from "./field-paths";
 import { AUDIENCES, CATEGORY_AUDIENCES, DISTRIBUTION_CATEGORIES, mayReach, type Audience, type DistributionCategory } from "./distribution-policy";
 
-export { AUDIENCES, CATEGORY_AUDIENCES, DISTRIBUTION_CATEGORIES, mayReach };
+export { AUDIENCES, CATEGORY_AUDIENCES, DISTRIBUTION_CATEGORIES, mayReach, longestPrefixRule, pathCovers };
 export type { Audience, DistributionCategory };
 
 /** Least to most restrictive. Every category's audience set contains the next one's. */
@@ -68,25 +69,6 @@ export type PackageScope = {
   materialIds?: string[];
   jurisdictionCodes?: string[];
 };
-
-/**
- * Whether `prefix` covers `path`: equal, or `path` continues it with `.` or `[]`.
- * `a.b` covers `a.b`, `a.b.c`, `a.b[]` and `a.b[].c`, but not `a.bc`.
- */
-export function pathCovers(prefix: string, path: string): boolean {
-  if (path === prefix) return true;
-  if (!path.startsWith(prefix)) return false;
-  const next = path.slice(prefix.length);
-  return next.startsWith(".") || next.startsWith("[]");
-}
-
-/** The value of the longest key in `rules` that covers `path`, or undefined. */
-export function longestPrefixRule<T>(rules: Readonly<Record<string, T>> | undefined, path: string): T | undefined {
-  if (!rules) return undefined;
-  let best: string | undefined;
-  for (const key of Object.keys(rules)) if (pathCovers(key, path) && (best === undefined || key.length > best.length)) best = key;
-  return best === undefined ? undefined : rules[best];
-}
 
 /**
  * The effective category of one field of a record: the longest field rule that covers the path,
