@@ -35,10 +35,11 @@ export type FieldProps = {
 type P = { x: number; y: number };
 type View = { k: number; x: number; y: number };
 type Rect = { x0: number; y0: number; x1: number; y1: number };
-type Card = { scene: string; kind: "node"; key: string; x: number; y: number; pinned: boolean } | { scene: string; kind: "edge"; id: string; x: number; y: number };
+type Card = { scene: string; x: number; y: number; up: boolean } & ({ kind: "node"; key: string; pinned: boolean } | { kind: "edge"; id: string });
 
-const INK = { ground: "#0b1011", text: "#eef2f0", muted: "#aab6b3", faint: "#76837f", line: "#cdd9d5", accent: "#46c79b" };
-export const BED_TONE: Record<BedId, string> = { policy: "#8ea6dc", capital: "#d8ab68", execution: "#9bbf7c", context: "#a8a3c0" };
+// The site's plaster ground, graphite ink and malachite accent (app/globals.css); the stage background in atlas.css matches `ground`.
+const INK = { ground: "#f6f5f1", text: "#1b1e21", soft: "#3a3f44", muted: "#555b61", note: "#555b61", faint: "#61666c", line: "#1b1e21", accent: "#1f5c4d", hot: "#143f35" };
+export const BED_TONE: Record<BedId, string> = { policy: "#3562ad", capital: "#8a5e0e", execution: "#7d3d83", context: "#5f656b" };
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -89,6 +90,7 @@ type Mutable = {
   cursor: string | null;
   raf: number;
   text: string;
+  serif: string;
   cut: Map<string, string[]>;
   pointers: Map<number, P>;
   down: { x: number; y: number; drag: boolean; pinch: number } | null;
@@ -114,21 +116,75 @@ const fresh = (): Mutable => ({
   cursor: null,
   raf: 0,
   text: "sans-serif",
+  serif: "serif",
   cut: new Map(),
   pointers: new Map(),
   down: null,
 });
 
-/** Where the view rests for a scene: what the scene asks to be framed, in the room the panels leave. */
-function rest(scene: Scene, w: number, h: number, pad: FieldPad, compact: boolean): View {
+/**
+ * The room a record's name is expected to take around its mark, in screen units. An estimate from the length of
+ * the name: names are measured when they are drawn, and the view is framed before that.
+ */
+function reach(n: SceneNode, len: number, compact: boolean): { l: number; r: number; t: number; b: number } {
+  const head = n.role === "head";
+  const widest = head ? (compact ? 190 : 260) : n.role === "outer" ? (compact ? 120 : 210) : compact ? 132 : 260;
+  const w = n.label === "none" ? 0 : Math.min(widest, Math.max(head ? 120 : 104, len * (head ? 8.8 : 7))) * 1.06;
+  const gap = n.r + (head ? 17 : 8);
+  const tall = head ? 58 : 34;
+  if (n.label === "right") return { l: n.r + 4, r: gap + w, t: tall / 2, b: tall / 2 };
+  if (n.label === "left") return { l: gap + w, r: n.r + 4, t: tall / 2, b: tall / 2 };
+  if (n.label === "below") return { l: w / 2, r: w / 2, t: n.r + 4, b: gap + tall };
+  if (n.label === "above") return { l: w / 2, r: w / 2, t: gap + tall, b: n.r + 4 };
+  return { l: n.r + 4, r: n.r + 4, t: n.r + 4, b: n.r + 4 };
+}
+
+/**
+ * Where the view rests for a scene. The scale is the largest at which the records and their names fill the room
+ * the panels leave. A trail short enough to read whole is framed whole; a longer one is framed on the current
+ * record and what is drawn around it.
+ */
+function rest(scene: Scene, w: number, h: number, pad: FieldPad, compact: boolean, nameLength: (key: string) => number): View {
   const [aw, ah] = [Math.max(80, w - pad.l - pad.r), Math.max(80, h - pad.t - pad.b)];
-  const f = scene.frame;
-  const [bw, bh] = [f.x1 - f.x0, f.y1 - f.y0];
-  // Names reach past the marks they belong to, so the frame keeps a margin for them.
-  // Names are set at a near-constant size on screen, so the margin is measured there too.
-  const [mx, my] = compact ? [70, 40] : [Math.min(150, aw * 0.17), 52];
-  const k = clamp(Math.min((aw - mx * 2) / Math.max(1, bw), (ah - my * 2) / Math.max(1, bh)), compact ? 0.62 : 0.5, 2);
-  return { k, x: pad.l + aw / 2 - ((f.x0 + f.x1) / 2) * k, y: pad.t + ah / 2 - ((f.y0 + f.y1) / 2) * k };
+  const edge = compact ? 6 : 14;
+  const [least, most] = compact ? [0.62, 1.3] : [0.5, 1.45];
+  const frameOn = (box: Scene["frame"]): View => {
+    const within = (x: number, y: number) => x >= box.x0 && x <= box.x1 && y >= box.y0 && y <= box.y1;
+    const marks = scene.nodes.filter((n) => within(n.x, n.y)).map((n) => ({ n, e: reach(n, nameLength(n.key), compact) }));
+    const counts = scene.more.filter((m) => within(m.x, m.y));
+    const span = (k: number): Rect => {
+      const r = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      for (const { n, e } of marks) {
+        r.x0 = Math.min(r.x0, n.x * k - e.l);
+        r.x1 = Math.max(r.x1, n.x * k + e.r);
+        r.y0 = Math.min(r.y0, n.y * k - e.t);
+        r.y1 = Math.max(r.y1, n.y * k + e.b);
+      }
+      for (const m of counts) {
+        r.x0 = Math.min(r.x0, m.x * k - (m.label === "left" ? 96 : 8));
+        r.x1 = Math.max(r.x1, m.x * k + (m.label === "left" ? 8 : 96));
+        r.y0 = Math.min(r.y0, m.y * k - 12);
+        r.y1 = Math.max(r.y1, m.y * k + 12);
+      }
+      return r;
+    };
+    if (!marks.length) return { k: 1, x: pad.l + aw / 2 - ((box.x0 + box.x1) / 2), y: pad.t + ah / 2 - ((box.y0 + box.y1) / 2) };
+    const fits = (k: number) => {
+      const r = span(k);
+      return r.x1 - r.x0 <= aw - edge * 2 && r.y1 - r.y0 <= ah - edge * 2;
+    };
+    let [lo, hi] = [least, most];
+    if (fits(hi)) lo = hi;
+    else for (let i = 0; i < 16; i++) {
+      const mid = (lo + hi) / 2;
+      if (fits(mid)) lo = mid;
+      else hi = mid;
+    }
+    const r = span(lo);
+    return { k: lo, x: pad.l + aw / 2 - (r.x0 + r.x1) / 2, y: pad.t + ah / 2 - (r.y0 + r.y1) / 2 };
+  };
+  const whole = frameOn(scene.bounds);
+  return whole.k >= 0.8 ? whole : frameOn(scene.frame);
 }
 
 export function Field(props: FieldProps) {
@@ -141,6 +197,7 @@ export function Field(props: FieldProps) {
   const [card, setCard] = useState<Card | null>(null);
 
   const M = () => (mut.current ??= fresh());
+  const nameLength = (key: string) => summarize(live.current.bundle, key).title.length;
 
   const drawRef = useRef<(now: number) => void>(() => {});
   const draw = useCallback((now: number) => {
@@ -174,6 +231,8 @@ export function Field(props: FieldProps) {
     const rk = clamp(k, 0.72, 1.2);
 
     const F = (px: number, weight = 400) => `${weight} ${(px * ts).toFixed(2)}px ${s.text}`;
+    // Record names are set in the publication serif; kinds, relationships and counts stay in the compact interface face.
+    const N = (px: number, weight = 400) => `${weight} ${(px * ts).toFixed(2)}px ${s.serif}`;
     const spaced = (em: number) => {
       (ctx as unknown as { letterSpacing?: string }).letterSpacing = `${em}em`;
     };
@@ -229,7 +288,7 @@ export function Field(props: FieldProps) {
     // A fine lattice that moves with the records, so panning and zooming read as movement through one space.
     let step = 56 * k;
     while (step < 30) step *= 2;
-    ctx.fillStyle = "rgba(205,217,213,.08)";
+    ctx.fillStyle = "rgba(27,30,33,.13)";
     for (let gx = ((vx % step) + step) % step; gx < W; gx += step) for (let gy = ((vy % step) + step) % step; gy < H; gy += step) ctx.fillRect(gx - 0.5, gy - 0.5, 1, 1);
 
     /* ---- where each record is this frame ---- */
@@ -265,8 +324,8 @@ export function Field(props: FieldProps) {
     type Label = { lines: string[]; font: string; color: string; K: string; rel: string; kw: number; align: CanvasTextAlign; x: number; y: number; ky: number; lh: number; w: number; box: Rect };
     const labels = new Map<string, Label>();
     const boxes = new Map<string, Rect>();
-    const kindFont = F(9, 600);
-    const relFont = F(10.5);
+    const kindFont = F(10, 600);
+    const relFont = F(11.5);
     for (const n of sc.nodes) {
       const q = scr.get(n.key) as P;
       const r = R(n) + 5;
@@ -289,13 +348,15 @@ export function Field(props: FieldProps) {
       }
       return true;
     };
-    const compose = (n: SceneNode, side: "right" | "left" | "below" | "above", tight = false): Label => {
+    // A name is set in full on two lines where there is room, then on one line, then short.
+    const compose = (n: SceneNode, side: "right" | "left" | "below" | "above", cut: 0 | 1 | 2 = 0): Label => {
+      const tight = cut === 2;
       const q = scr.get(n.key) as P;
       const strong = n.role === "head";
       const small = n.role === "outer";
-      const font = strong ? F(15, 600) : small ? F(11.5, 400) : F(12.5, 500);
-      const max = (strong ? (p.compact ? 176 : 230) : small ? (p.compact ? 108 : 190) : p.compact ? 116 : 236) * ts * (tight ? 0.58 : 1);
-      const lines = fit(tight ? `${n.key}|tight` : n.key, summarize(p.bundle, n.key).title, font, max, strong ? 2 : 1);
+      const font = strong ? N(p.compact ? 16 : 18, 500) : small ? N(p.compact ? 12.5 : 13.5, 400) : N(p.compact ? 13.5 : 14.5, 500);
+      const max = (strong ? (p.compact ? 190 : 260) : small ? (p.compact ? 120 : 250) : p.compact ? 132 : 260) * ts * (tight ? 0.58 : 1);
+      const lines = fit(tight ? `${n.key}|tight` : n.key, summarize(p.bundle, n.key).title, font, max, strong || (cut === 0 && !small && !p.compact) ? 2 : 1);
       ctx.font = font;
       let w = Math.max(...lines.map((l) => ctx.measureText(l).width), 24);
       const edge = n.edges[0] ? idx.edges.get(n.edges[0]) : undefined;
@@ -312,8 +373,8 @@ export function Field(props: FieldProps) {
         rel = phrase && ctx.measureText(`·  ${phrase}`).width <= max - kw - 7 ? `·  ${phrase}` : "";
         w = Math.max(w, kw + (rel ? ctx.measureText(rel).width + 7 : 0));
       }
-      const lh = (strong ? 18.5 : 15.5) * ts;
-      const tall = lines.length * lh + (K ? 13 * ts : 0);
+      const lh = (strong ? (p.compact ? 19.5 : 21.5) : p.compact ? 16.5 : 17.5) * ts;
+      const tall = lines.length * lh + (K ? 14 * ts : 0);
       const gap = R(n) + (strong ? 17 : 8);
       const align: CanvasTextAlign = side === "right" ? "left" : side === "left" ? "right" : "center";
       const x = side === "right" ? q.x + gap : side === "left" ? q.x - gap : q.x;
@@ -322,7 +383,7 @@ export function Field(props: FieldProps) {
       return {
         lines,
         font,
-        color: strong ? "#ffffff" : n.role === "neighbor" ? INK.text : INK.muted,
+        color: strong ? INK.text : n.role === "outer" || n.role === "via" ? INK.soft : INK.text,
         K,
         rel,
         kw,
@@ -349,10 +410,11 @@ export function Field(props: FieldProps) {
           break;
         }
       }
-      // A linked record with no clear place for its full name takes a shorter one before it goes unnamed.
-      if (!pick && n.role === "neighbor") {
+      // A record with no clear place for its full name takes one line, then a shorter one, before it goes unnamed.
+      for (const cut of [1, 2] as const) {
+        if (pick || (cut === 1 ? (first?.lines.length ?? 1) < 2 || n.role === "head" : n.role !== "neighbor")) continue;
         for (const side of sides) {
-          const l = compose(n, side, true);
+          const l = compose(n, side, cut);
           if (clear(l.box, n.key)) {
             pick = l;
             break;
@@ -414,8 +476,8 @@ export function Field(props: FieldProps) {
       const hot = ed.id === s.hoverEdge || (hover !== null && (ed.a === hover || ed.b === hover));
       if (open) paint(pts, ed.evidenceClass, 2, fade, INK.accent, part);
       else if (ed.role === "trail") paint(pts, ed.evidenceClass, 1.6, fade, INK.accent, part);
-      else if (hot) paint(pts, ed.evidenceClass, 1.3, 0.95 * fade, "#ffffff", part);
-      else paint(pts, ed.evidenceClass, ed.role === "link" ? 1 : 0.9, (ed.role === "link" ? 0.4 : ed.role === "outer" ? 0.3 : ed.role === "via" ? 0.34 : 0.22) * Math.min(quiet(na), quiet(nb)) * fade, INK.line, part);
+      else if (hot) paint(pts, ed.evidenceClass, 1.3, 0.95 * fade, INK.hot, part);
+      else paint(pts, ed.evidenceClass, ed.role === "link" ? 1 : 0.9, (ed.role === "link" ? 0.72 : ed.role === "outer" ? 0.5 : ed.role === "via" ? 0.55 : 0.42) * Math.min(quiet(na), quiet(nb)) * fade, INK.line, part);
     }
 
     /* ---- records ---- */
@@ -441,7 +503,7 @@ export function Field(props: FieldProps) {
       if (n.role === "head") {
         // The one soft light on the field. It marks the record everything around it is read from.
         const halo = ctx.createRadialGradient(q.x, q.y, r, q.x, q.y, r + 30);
-        halo.addColorStop(0, rgba(INK.accent, 0.16));
+        halo.addColorStop(0, rgba(INK.accent, 0.13));
         halo.addColorStop(1, rgba(INK.accent, 0));
         disc(q.x, q.y, r + 30, halo as unknown as string);
       }
@@ -463,7 +525,7 @@ export function Field(props: FieldProps) {
         ctx.stroke();
       } else if (n.role === "trail") ring(q.x, q.y, r + 4, INK.accent, 1);
       else if (expanded.has(n.key)) ring(q.x, q.y, r + 4, rgba(INK.line, 0.5), 1);
-      if (n.key === hover) ring(q.x, q.y, r + (n.role === "head" ? 15 : 4.5), "#ffffff", 1);
+      if (n.key === hover) ring(q.x, q.y, r + (n.role === "head" ? 15 : 4.5), INK.text, 1);
       ctx.globalAlpha = 1;
     }
 
@@ -473,19 +535,19 @@ export function Field(props: FieldProps) {
       if (!l || l.box.x1 < 0 || l.box.x0 > W || l.box.y1 < 0 || l.box.y0 > H) continue;
       const a = (alpha.get(n.key) ?? 1) * quiet(n);
       // A flat plate in the ground colour, so a line passing behind a name never crosses the letters.
-      ctx.globalAlpha = 0.82 * a;
+      ctx.globalAlpha = 0.9 * a;
       ctx.fillStyle = INK.ground;
       ctx.fillRect(l.box.x0, l.box.y0, l.box.x1 - l.box.x0, l.box.y1 - l.box.y0);
       ctx.globalAlpha = 1;
-      l.lines.forEach((t, i) => write(t, l.x, l.y + i * l.lh, l.font, n.key === hover ? "#ffffff" : l.color, l.align, a));
+      l.lines.forEach((t, i) => write(t, l.x, l.y + i * l.lh, l.font, n.key === hover ? INK.hot : l.color, l.align, a));
       if (!l.K) continue;
       ctx.font = relFont;
       const rw = l.rel ? ctx.measureText(l.rel).width + 7 : 0;
       const x0 = l.align === "left" ? l.x : l.align === "right" ? l.x - l.kw - rw : l.x - (l.kw + rw) / 2;
       spaced(0.07);
-      write(l.K, x0, l.ky, kindFont, n.role === "via" ? INK.faint : BED_TONE[n.bed], "left", a * 0.95);
+      write(l.K, x0, l.ky, kindFont, n.role === "via" ? INK.note : BED_TONE[n.bed], "left", a);
       spaced(0);
-      if (l.rel) write(l.rel, x0 + l.kw + 7, l.ky, relFont, INK.faint, "left", a * 0.95);
+      if (l.rel) write(l.rel, x0 + l.kw + 7, l.ky, relFont, INK.note, "left", a);
     }
 
     // Linked records left undrawn, as an exact count. No line joins a count: it is not a relationship.
@@ -493,24 +555,24 @@ export function Field(props: FieldProps) {
     for (const m of sc.more) {
       const [mx, my] = [X(m.x), Y(m.y)];
       const text = m.bed ? `+${m.count} ${m.bed}` : `+${m.count} more`;
-      const font = F(11, 500);
+      const font = F(12, 500);
       ctx.font = font;
       const w = ctx.measureText(text).width;
       const left = m.label === "left";
       const box = left ? { x0: mx - 12 - w - 4, y0: my - 11, x1: mx + 7, y1: my + 11 } : { x0: mx - 7, y0: my - 11, x1: mx + 12 + w + 4, y1: my + 11 };
       s.mores.push({ more: m, box });
       ctx.globalAlpha = e;
-      ctx.strokeStyle = m.bed ? BED_TONE[m.bed] : INK.faint;
+      ctx.strokeStyle = m.bed ? BED_TONE[m.bed] : INK.muted;
       ctx.lineWidth = 1;
       ctx.strokeRect(Math.round(mx) - 3.5, Math.round(my) - 3.5, 7, 7);
       ctx.globalAlpha = 1;
-      write(text, left ? mx - 12 : mx + 12, my + 0.5, font, INK.muted, left ? "right" : "left", e);
+      write(text, left ? mx - 12 : mx + 12, my + 0.5, font, INK.soft, left ? "right" : "left", e);
     }
 
     // The keyboard cursor.
     if (s.cursor && scr.has(s.cursor)) {
       const b = boxes.get(s.cursor) as Rect;
-      ctx.strokeStyle = "#ffffff";
+      ctx.strokeStyle = INK.text;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(b.x0 - 3, b.y0 - 3, b.x1 - b.x0 + 6, b.y1 - b.y0 + 6);
     }
@@ -559,7 +621,7 @@ export function Field(props: FieldProps) {
     s.moved = false;
     if (s.cursor && !s.pos.has(s.cursor)) s.cursor = p.scene.nodes.find((n) => n.role === "head")?.key ?? null;
     if (!s.w) return;
-    const to = rest(p.scene, s.w, s.h, p.pad, p.compact);
+    const to = rest(p.scene, s.w, s.h, p.pad, p.compact, nameLength);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       s.view = to;
       s.from = s.to = null;
@@ -580,6 +642,7 @@ export function Field(props: FieldProps) {
     if (!el || !cv) return;
     const s = M();
     s.text = getComputedStyle(el).fontFamily || "sans-serif";
+    s.serif = getComputedStyle(el).getPropertyValue("--at-serif").trim() || "serif";
     const size = () => {
       const r = el.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
@@ -588,7 +651,7 @@ export function Field(props: FieldProps) {
       cv.width = Math.round(r.width * dpr);
       cv.height = Math.round(r.height * dpr);
       if (first || !s.moved) {
-        s.view = rest(live.current.scene, s.w, s.h, live.current.pad, live.current.compact);
+        s.view = rest(live.current.scene, s.w, s.h, live.current.pad, live.current.compact, nameLength);
         s.from = s.to = null;
         if (first && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           // The first paint draws the relationships in.
@@ -606,6 +669,7 @@ export function Field(props: FieldProps) {
     size();
     document.fonts?.ready.then(() => {
       s.text = getComputedStyle(el).fontFamily || s.text;
+      s.serif = getComputedStyle(el).getPropertyValue("--at-serif").trim() || s.serif;
       s.cut.clear();
       paint();
     });
@@ -634,7 +698,7 @@ export function Field(props: FieldProps) {
   useEffect(() => {
     const s = M();
     if (!s.w || s.moved) return;
-    glide(rest(live.current.scene, s.w, s.h, live.current.pad, live.current.compact), 280);
+    glide(rest(live.current.scene, s.w, s.h, live.current.pad, live.current.compact, nameLength), 280);
   }, [pad.l, pad.r, pad.t, pad.b, glide]);
 
   useEffect(paint, [paint, evidence]);
@@ -667,10 +731,42 @@ export function Field(props: FieldProps) {
     return edge ? { edge } : {};
   };
 
-  const place = (q: P): P => {
+  /**
+   * Where a card opens for the point `q`: beside it, on the side where it covers the fewest records and names.
+   * `up` anchors the card by its lower edge, so a card set above a record sits against it whatever its height.
+   */
+  const place = (q: P, self: string | null = null): { x: number; y: number; up: boolean } => {
     const s = M();
+    const pd = live.current.pad;
     const w = Math.min(304, s.w - 24);
-    return { x: clamp(q.x + 18 + w > s.w - live.current.pad.r ? q.x - 18 - w : q.x + 18, 8, Math.max(8, s.w - w - 8)), y: clamp(q.y + 16, 8, Math.max(8, s.h - live.current.pad.b - 300)) };
+    const tall = self ? 236 : 168;
+    const [fx0, fx1] = [Math.min(pd.l + 8, Math.max(8, s.w - w - 8)), Math.max(8, s.w - pd.r - w - 8)];
+    const [fy0, fy1] = [pd.t + 4, Math.max(pd.t + 4, s.h - pd.b - 8)];
+    const options: { x: number; y: number; up: boolean }[] = [
+      { x: q.x + 20, y: q.y - 28, up: false },
+      { x: q.x - 20 - w, y: q.y - 28, up: false },
+      { x: q.x + 20, y: q.y + 28, up: true },
+      { x: q.x - 20 - w, y: q.y + 28, up: true },
+      { x: q.x - w / 2, y: q.y + 22, up: false },
+      { x: q.x - w / 2, y: q.y - 22, up: true },
+    ];
+    let best = options[0];
+    let least = Infinity;
+    for (const o of options) {
+      const x = clamp(o.x, Math.min(fx0, fx1), Math.max(fx0, fx1));
+      const y = o.up ? clamp(o.y, Math.min(fy0 + tall, fy1), fy1) : clamp(o.y, fy0, Math.max(fy0, fy1 - tall));
+      const box = o.up ? { x0: x, y0: y - tall, x1: x + w, y1: y } : { x0: x, y0: y, x1: x + w, y1: y + tall };
+      // A card over the point it describes hides it, and one moved far from that point reads as detached.
+      let cost = q.x > box.x0 - 6 && q.x < box.x1 + 6 && q.y > box.y0 - 6 && q.y < box.y1 + 6 ? 40 : 0;
+      cost += (Math.abs(x - o.x) + Math.abs(y - o.y)) / 60;
+      for (const [key, b] of s.boxes) {
+        if (b.x0 >= box.x1 || b.x1 <= box.x0 || b.y0 >= box.y1 || b.y1 <= box.y0) continue;
+        const at = s.scr.get(key);
+        cost += key === self ? 3 : at && at.x > box.x0 && at.x < box.x1 && at.y > box.y0 && at.y < box.y1 ? 2 : 1;
+      }
+      if (cost < least) [least, best] = [cost, { x, y, up: o.up }];
+    }
+    return best;
   };
 
   const local = (ev: { clientX: number; clientY: number }): P => {
@@ -739,7 +835,7 @@ export function Field(props: FieldProps) {
     s.hover = hn;
     s.hoverEdge = he;
     window.clearTimeout(hideTimer.current);
-    if (hit.node) setCard({ scene: live.current.scene.id, kind: "node", key: hit.node.key, ...place(s.scr.get(hit.node.key) as P), pinned: false });
+    if (hit.node) setCard({ scene: live.current.scene.id, kind: "node", key: hit.node.key, ...place(s.scr.get(hit.node.key) as P, hit.node.key), pinned: false });
     else if (hit.edge) setCard({ scene: live.current.scene.id, kind: "edge", id: hit.edge.id, ...place(q) });
     else hideTimer.current = window.setTimeout(() => setCard((c) => (c && c.kind === "node" && c.pinned ? c : null)), 220);
     paint();
@@ -764,7 +860,7 @@ export function Field(props: FieldProps) {
       } else if (ev.pointerType === "mouse" && n.role === "neighbor" && canExpand) onExpand(n.key);
       else {
         s.hover = n.key;
-        setCard({ scene: live.current.scene.id, kind: "node", key: n.key, ...place(s.scr.get(n.key) as P), pinned: true });
+        setCard({ scene: live.current.scene.id, kind: "node", key: n.key, ...place(s.scr.get(n.key) as P, n.key), pinned: true });
         paint();
       }
     } else if (hit.more) onMore(hit.more);
@@ -801,7 +897,7 @@ export function Field(props: FieldProps) {
   const fitView = () => {
     const s = M();
     s.moved = false;
-    glide(rest(scene, s.w, s.h, pad, compact), 360);
+    glide(rest(scene, s.w, s.h, pad, compact, nameLength), 360);
   };
 
   const moveCursor = (to: SceneNode) => {
@@ -819,7 +915,7 @@ export function Field(props: FieldProps) {
       glide(v, 180);
     }
     const q = { x: w.x * v.k + v.x, y: w.y * v.k + v.y };
-    setCard({ scene: scene.id, kind: "node", key: to.key, ...place(q), pinned: true });
+    setCard({ scene: scene.id, kind: "node", key: to.key, ...place(q, to.key), pinned: true });
     say(describeNode(to));
     paint();
   };
@@ -966,7 +1062,7 @@ export function Field(props: FieldProps) {
       className="at-field"
       tabIndex={0}
       role="application"
-      aria-label="Atlas: a record and the records it has a recorded relationship with"
+      aria-label="Atlas graph: the selected record and the records linked to it by a recorded relationship"
       aria-describedby="at-field-help"
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
@@ -984,6 +1080,7 @@ export function Field(props: FieldProps) {
         <div
           className="at-card"
           data-pinned={shown.kind === "node" && shown.pinned ? "yes" : "no"}
+          data-up={shown.up ? "yes" : "no"}
           style={{ left: shown.x, top: shown.y }}
           onPointerEnter={keep}
           onPointerLeave={onPointerLeave}

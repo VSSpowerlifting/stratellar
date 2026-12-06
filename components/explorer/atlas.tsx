@@ -448,7 +448,7 @@ export function Atlas() {
         <div className="at-results" id="at-results" role="listbox" aria-label="Matching records">
           {found.total === 0 ? (
             <p className="at-results-note">
-              No record matches. Every word must appear in a record’s title, names, document number, quotation or id. Coverage is selective, and a record absent here has not been coded.{" "}
+              No record matches. Every word must appear in a record’s title, names, document number, quotation or id. Coverage is selective. A record missing from the Atlas has not yet been coded.{" "}
               <a href="/coverage">Coverage and limits</a>
             </p>
           ) : (
@@ -512,7 +512,7 @@ export function Atlas() {
     <header className="at-top">
       <a className="at-brand" href="/intelligence" aria-label="Stratellar Intelligence">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/stratellar-lockup-reversed.svg" alt="Stratellar" height={22} />
+        <img src="/brand/stratellar-lockup.svg" alt="Stratellar" height={28} />
       </a>
       <h1 className="at-title">
         <a
@@ -587,11 +587,11 @@ export function Atlas() {
     <section className="at-start" aria-labelledby="at-start-title">
       <p className="at-eyebrow">Public record · {corpus.version}</p>
       <h2 id="at-start-title" className="at-h2">
-        Policy, capital and projects in strategic materials, connected by recorded relationships
+        Explore the strategic materials economy.
       </h2>
-      <p className="at-lede">
-        {num(b.index.doc.counts.nodes)} records and {num(b.index.doc.counts.edges)} relationships in the current release. The view opens on {focal ? title(focal) : "one record"}. Select any record to continue
-        from it, or search by name.
+      <p className="at-lede">Trace the documented relationships connecting policy, capital, and industrial development.</p>
+      <p className="at-fine">
+        The current release holds {num(b.index.doc.counts.nodes)} records and {num(b.index.doc.counts.edges)} relationships. Select a record to continue from it, or search by name.
       </p>
       <h3 className="at-h3">Investigations</h3>
       <ol className="at-routes">
@@ -618,7 +618,7 @@ export function Atlas() {
         ))}
       </ol>
       <p className="at-fine">
-        Coverage is selective, and a record absent here has not been coded. <a href="/coverage">Coverage and limits</a>
+        Coverage is selective. A record missing from the Atlas has not yet been coded. <a href="/coverage">Coverage and limits</a>
       </p>
     </section>
   );

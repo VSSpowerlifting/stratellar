@@ -11,6 +11,20 @@
 - Stated limits: internal evaluation only; Phase III validation gate remains waived and is not evidence of demand; production bundle size unmeasured; no screen-reader pass.
 - Next action: founder product review. Push, pull request and deployment each need separate authorization.
 
+## 2026-12-06 — Phase IV: Intelligence Atlas, institutional design alignment (local branch, unpublished)
+
+**Release candidate for founder review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on `31a3074d`.
+
+- Founder directive: the Atlas and the Markets tool read as two institutions; align the Atlas to the site's information design without changing the graph architecture, renderer or functions. Combined with the earlier polish items (graph scale, label legibility, card placement, opening copy, copy review, accessibility, lint attribution).
+- Palette and components (`app/intelligence/explorer/atlas.css`, `components/explorer/field.tsx`): plaster ground, white plates, hairline rules, square corners, graphite ink, malachite as the one accent; selected controls marked as in Markets. Category inks are the Markets series inks deepened for 4.5:1 text contrast: Policy `#3562ad`, Capital `#8a5e0e`, Execution `#7d3d83` (was green; moved so no category reads as malachite), Context `#5f656b`. The top bar uses the standard lockup.
+- Type: Newsreader for headings, record names, quotations and reading text; Archivo kept for compact interface text; JetBrains Mono for ids. Spectral was rendered side by side and not chosen (Markets and the site are Newsreader; Spectral is loaded at 400/500 only and sets wider). One token, `--at-serif`, switches it.
+- Framing: `rest()` in `field.tsx` fits the largest scale at which marks and names clear the panels and shows the whole trail when legible. Names are larger, darker and wrap to two lines; cards choose the least-obstructing of six positions. Relationship lines were darkened for the light ground.
+- Copy: opening statement replaced with the founder's two lines; the coverage note and the graph's accessible name reworded. Evidence wording (evidenced/structural, context, position carries no meaning) unchanged.
+- Lint: the six warnings above the 32-warning baseline were all in untracked local screenshot scripts under `.playwright-mcp/` (git-ignored), none in committed code; the scripts were removed and lint is back at 32.
+- Gates on the final tree: validate, release-check, editorial gate, typecheck, lint (0 errors, 32 pre-existing warnings), 1,675 tests, build, distribution check (959 responses), build scan (10,047 files). Chromium renders at 1440×900 and 390×844 compared with `/markets`: no console errors, no horizontal overflow.
+- Known limits: on a phone-width stage, names along a long trail can still overlap; contrast was computed for the palette pairs, with no automated audit tool and no screen-reader pass; the Phase III validation gate remains waived and evaluation is internal only.
+- Next action: founder review. Push, pull request and deployment each need separate authorization.
+
 ## 2026-12-06 — Phase IV: Intelligence Atlas, constellation direction (local branch, unpublished)
 
 **Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on checkpoint `18473b32`.
