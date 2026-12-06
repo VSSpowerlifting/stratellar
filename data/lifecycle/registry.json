@@ -1,0 +1,22 @@
+{
+  "schema": "stratellar-lifecycle-registry/1",
+  "note": "Identity lifecycle of released Stratellar identifiers. See lib/lifecycle.ts and docs/engineering/graph/lifecycle.md. Dates are Stratellar publication action dates, not real-world dates. Entries hold no record content.",
+  "entries": [
+    {
+      "kind": "withdrawn",
+      "collection": "sources",
+      "id": "src-interos-graphite-2023",
+      "publicationActionOn": "2026-07-09",
+      "reasonCode": "source_unavailable",
+      "note": "The publisher's page returned HTTP 404 when the broken-source checker first ran. The event it supported kept its official primary source.",
+      "review": {
+        "status": "approved",
+        "basis": "repository_history",
+        "preparedBy": "ai_assisted",
+        "commit": "451309f3ab367ab4d2c2d936ab3b8f64e6c57c53",
+        "approvedBy": "Benjamin Yang",
+        "approvedOn": "2026-12-05"
+      }
+    }
+  ]
+}

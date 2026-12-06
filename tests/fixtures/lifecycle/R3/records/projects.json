@@ -1,0 +1,43 @@
+[
+  {
+    "id": "prj-syn-ford",
+    "name": "Synthetic Ford Project",
+    "sponsorOrgIds": [
+      "org-syn-aurora-a"
+    ],
+    "materialIds": [
+      "syn-material"
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-syn-beta",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "prj-syn-ridge",
+    "name": "Synthetic Ridge Project",
+    "sponsorOrgIds": [
+      "org-syn-delta-north",
+      "org-syn-delta-south"
+    ],
+    "materialIds": [
+      "syn-material"
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-syn-beta",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  }
+]

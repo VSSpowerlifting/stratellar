@@ -1,0 +1,70 @@
+[
+  {
+    "id": "fin-syn-grant-1",
+    "eventId": "evt-syn-2025-measure",
+    "providerOrgIds": [
+      "org-syn-meridian-us"
+    ],
+    "recipientOrgIds": [
+      "org-syn-aurora-b"
+    ],
+    "projectId": "prj-syn-ridge",
+    "amount": {
+      "value": "1000000",
+      "currency": "ZZD",
+      "amountAsStated": "ZZD 1,000,000"
+    },
+    "financialStatusHistory": [
+      {
+        "status": "announced",
+        "date": "2025-03-05",
+        "sourceId": "src-syn-beta",
+        "note": null
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-syn-beta",
+        "supports": [
+          "amount",
+          "status"
+        ],
+        "evidence": "explicit"
+      }
+    ]
+  },
+  {
+    "id": "fin-syn-loan-1",
+    "eventId": "evt-syn-2025-measure",
+    "providerOrgIds": [
+      "org-syn-meridian-ca"
+    ],
+    "recipientOrgIds": [
+      "org-syn-aurora-a"
+    ],
+    "projectId": "prj-syn-ridge",
+    "amount": {
+      "value": "250000",
+      "currency": "ZZD",
+      "amountAsStated": "ZZD 250,000"
+    },
+    "financialStatusHistory": [
+      {
+        "status": "contracted",
+        "date": "2025-06-01",
+        "sourceId": "src-syn-beta",
+        "note": null
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-syn-beta",
+        "supports": [
+          "amount",
+          "status"
+        ],
+        "evidence": "explicit"
+      }
+    ]
+  }
+]

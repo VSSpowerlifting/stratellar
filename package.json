@@ -28,6 +28,7 @@
     "audit:f4": "tsx scripts/audit-f4-amount-coverage.ts",
     "audit:pathways": "tsx scripts/audit-evidence-pathways.ts",
     "graph:intel": "tsx scripts/intelligence-graph.ts",
+    "release:check": "tsx scripts/release-check.ts",
     "audit:f5-pilots": "tsx scripts/audit-f5-pilots.ts",
     "audit:f5-casefiles": "tsx scripts/audit-f5-casefiles.ts",
     "audit:f5-observatory": "tsx scripts/audit-f5-observatory.ts",

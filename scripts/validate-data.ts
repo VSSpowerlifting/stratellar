@@ -15,6 +15,7 @@
  */
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { loadLifecycleRegistry, presentIdsOf, validateLifecycleRegistry } from "../lib/lifecycle";
 import { dirname, join } from "node:path";
 
 import {
@@ -51,8 +52,11 @@ import { MARKET_DATASET_IDS, validateMarketData } from "../lib/markets";
 import type { MarketCoverageFile, MarketDataset, MarketManifest, MarketSeries, ObservationsFile } from "../lib/markets";
 import { formatCapitalControlIssue, parseCapitalControlSeed, validateCapitalControl } from "./validate-capital-control";
 import type { CapitalControlCollection } from "./validate-capital-control";
+import { checkSeedPolicy } from "../lib/distribution-policy";
+import { checkGraphIntegrity } from "../lib/graph-integrity";
 
-const seedDir = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "seed");
+const projectRootDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const seedDir = join(projectRootDir, "data", "seed");
 const read = <T>(name: string): T => JSON.parse(readFileSync(join(seedDir, `${name}.json`), "utf8")) as T;
 
 const events = read<PolicyEvent[]>("events");
@@ -628,6 +632,60 @@ for (const issue of [
   err(formatCapitalControlIssue(issue));
 for (const issue of capitalControl.warnings) warn(formatCapitalControlIssue(issue));
 
+// --- Distribution policy: every public seed field is classified, fail closed ----
+//
+// lib/distribution-policy.ts classes each seed field. A field with no class, or a seed field
+// classed as anything but "open" (data/seed is in a public repository), fails validation.
+{
+  const seedCollections: Record<string, unknown[]> = {};
+  for (const name of readdirSync(seedDir).filter((f) => f.endsWith(".json")).sort()) {
+    const parsed = JSON.parse(readFileSync(join(seedDir, name), "utf8")) as unknown;
+    const rows = Array.isArray(parsed) ? parsed : Object.values(parsed as Record<string, unknown>).find(Array.isArray);
+    seedCollections[name.replace(/\.json$/, "")] = (rows as unknown[] | undefined) ?? [];
+  }
+  const policy = checkSeedPolicy(seedCollections);
+  for (const i of policy.errors) err(`distribution policy: ${i.collection}.${i.path}: ${i.problem}`);
+  for (const i of policy.warnings) warn(`distribution policy: ${i.collection}.${i.path}: ${i.problem}`);
+
+  // --- Identity lifecycle: retired ids stay retired; successors resolve ------
+  //
+  // data/lifecycle/registry.json records withdrawals, merges, splits, correction and development
+  // annotations and name disambiguations (lib/lifecycle.ts). Collections are keyed as the record
+  // index keys them (financial-commitments.json -> financialCommitments).
+  const camel = (s: string) => s.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+  const byCollection = Object.fromEntries(
+    Object.entries(seedCollections).map(([k, rows]) => [camel(k), rows as { id: string; name?: string }[]]),
+  );
+  const lifecycle = validateLifecycleRegistry(loadLifecycleRegistry(projectRootDir), presentIdsOf(byCollection), {
+    namesOf: (c, id) => {
+      const r = byCollection[c]?.find((x) => x.id === id) as { name?: string; aliases?: string[] } | undefined;
+      return r ? [r.name ?? "", ...(r.aliases ?? [])] : [];
+    },
+  });
+  for (const i of lifecycle.errors) err(`lifecycle registry entry ${i.entry}: ${i.problem}`);
+  for (const i of lifecycle.pending) warn(`lifecycle registry entry ${i.entry}: ${i.problem}`);
+}
+
+// --- Graph integrity and reference coverage --------------------------------
+//
+// lib/graph-integrity.ts builds the internal intelligence graph from the published corpus and
+// fails on a build error, on any difference from the F5 evidence pathways, on a reference field
+// with no declared treatment (lib/reference-coverage.ts) and on an envelope digest that does not
+// recompute. It needs a structurally valid corpus, so it runs only when every earlier check passed;
+// otherwise validation has already failed and the graph check is reported as not run.
+let graphIntegrity: ReturnType<typeof checkGraphIntegrity> | null = null;
+if (errors.length === 0) {
+  try {
+    graphIntegrity = checkGraphIntegrity();
+    for (const m of graphIntegrity.errors) err(m);
+    for (const m of graphIntegrity.warnings) warn(m);
+  } catch (e) {
+    err(`graph integrity: the check could not run: ${(e as Error).message}`);
+  }
+} else {
+  warn("graph integrity: not run, because earlier checks failed; fix those errors and validate again");
+}
+
 // --- Leak proof: the build graph must not import candidate data -------------
 //
 // app/, components/ and lib/ are the only inputs to the production build. If any
@@ -707,4 +765,8 @@ if (errors.length) {
   process.exit(1);
 }
 
+const gi = graphIntegrity!.stats;
+console.log(
+  `Graph integrity: ${gi.nodes} nodes · ${gi.edges} edges · ${gi.pathwayParity?.edges ?? 0} F5 pathway edges matched · built in ${gi.buildMs.toFixed(1)} ms`,
+);
 console.log(`\n✓ Validation passed. ${counts}\n`);

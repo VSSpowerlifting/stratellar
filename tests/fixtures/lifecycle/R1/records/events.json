@@ -1,0 +1,33 @@
+[
+  {
+    "id": "evt-syn-2023-old",
+    "date": "2023-05-01",
+    "titleEn": "Synthetic Archived Measure",
+    "policyStatus": "superseded",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-syn-gamma",
+      "src-syn-beta"
+    ]
+  },
+  {
+    "id": "evt-syn-2024-measure",
+    "date": "2024-04-01",
+    "titleEn": "Synthetic Licensing Measure",
+    "policyStatus": "in_force",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-syn-alpha"
+    ]
+  },
+  {
+    "id": "evt-syn-2025-measure",
+    "date": "2025-03-01",
+    "titleEn": "Synthetic Replacement Measure",
+    "policyStatus": "in_force",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-syn-beta"
+    ]
+  }
+]

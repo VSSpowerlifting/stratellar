@@ -1,0 +1,23 @@
+[
+  {
+    "id": "prj-syn-ridge",
+    "name": "Synthetic Ridge Project",
+    "sponsorOrgIds": [
+      "org-syn-delta-north",
+      "org-syn-delta-south"
+    ],
+    "materialIds": [
+      "syn-material"
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-syn-beta",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  }
+]

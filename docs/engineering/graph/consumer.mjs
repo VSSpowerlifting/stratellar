@@ -12,6 +12,7 @@
  * tests/intelligence-graph.test.ts runs these functions against a freshly built
  * slice, so the example breaks the suite if the slice contract changes under it.
  */
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -80,18 +81,68 @@ export function opportunities(slice) {
   }));
 }
 
-/** D. What changed between two slices, by stable key and content digest. */
+/**
+ * Canonical JSON: object keys sorted by UTF-16 code unit at every depth, array order kept, no
+ * whitespace, scalars written by JSON.stringify. An undefined object value is dropped and an
+ * undefined array element becomes null, as JSON.stringify does.
+ */
+export function canonicalJson(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
+  if (Array.isArray(value)) return `[${value.map((v) => (v === undefined ? "null" : canonicalJson(v))).join(",")}]`;
+  const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(",")}}`;
+}
+
+const digest = (value) => createHash("sha256").update(canonicalJson(value), "utf8").digest("hex");
+const without = (object, keys) => Object.fromEntries(Object.entries(object).filter(([k]) => !keys.includes(k)));
+
+/** answersDigest: {clocks, parentContext, materialContext, gaps, answers} with answers.integration removed. */
+export const recomputeAnswersDigest = (slice) =>
+  digest({
+    clocks: slice.clocks,
+    parentContext: slice.parentContext,
+    materialContext: slice.materialContext,
+    gaps: slice.gaps,
+    answers: without(slice.answers, ["integration"]),
+  });
+
+/** sliceDigest: the whole slice except sliceDigest and answers.integration. */
+export const recomputeSliceDigest = (slice) => digest({ ...without(slice, ["sliceDigest"]), answers: without(slice.answers, ["integration"]) });
+
+/** Recompute both digests from the slice's own content. An empty list means the stored digests hold. */
+export function verifyIntegrity(slice) {
+  const failures = [];
+  if (recomputeAnswersDigest(slice) !== slice.answersDigest) failures.push("answersDigest does not match the slice content");
+  if (recomputeSliceDigest(slice) !== slice.sliceDigest) failures.push("sliceDigest does not match the slice content");
+  return failures;
+}
+
+/**
+ * D. What changed between two slices, by stable key and content digest. Both slices are verified
+ * first: a slice whose stored digests do not match its content is reported as an integrity
+ * failure and no plan is made from it. answersChanged is true when answersDigest differs. With
+ * unchanged nodes and edges it means a status or gap reading changed, or that parentContext or
+ * materialContext changed: those list records outside the slice's nodes, so a change to one of them
+ * moves answersDigest without moving any key below.
+ */
 export function syncPlan(previous, current) {
-  if (previous.sliceDigest === current.sliceDigest) return { unchanged: true, added: [], removed: [], changed: [] };
+  const failures = [
+    ...verifyIntegrity(previous).map((f) => `previous: ${f}`),
+    ...verifyIntegrity(current).map((f) => `current: ${f}`),
+  ];
+  if (failures.length) return { integrityFailure: true, failures, unchanged: false, added: [], removed: [], changed: [], answersChanged: false };
+  if (previous.sliceDigest === current.sliceDigest) return { unchanged: true, added: [], removed: [], changed: [], answersChanged: false };
   const index = (s) => new Map([...s.nodes.map((n) => [n.key, n.digest]), ...s.edges.map((e) => [e.id, e.fingerprint])]);
   const before = index(previous);
   const after = index(current);
+  const answersChanged = previous.answersDigest !== current.answersDigest;
   return {
     unchanged: false,
     added: [...after.keys()].filter((k) => !before.has(k)).sort(),
     removed: [...before.keys()].filter((k) => !after.has(k)).sort(),
     changed: [...after.keys()].filter((k) => before.has(k) && before.get(k) !== after.get(k)).sort(),
-    note: "A removed key is no longer served; the slice does not say why. A change may be a correction or a real-world development.",
+    answersChanged,
+    note: "A removed key is no longer served; the slice does not say why. A change may be a correction or a real-world development. answersChanged with no added, removed or changed key means a status or gap reading changed on its clock, or that a record listed in parentContext or materialContext, outside the slice's nodes, changed.",
   };
 }
 

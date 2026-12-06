@@ -11,21 +11,23 @@
  * The slice never totals money. Amounts are copied as stated, one row at a
  * time; totals come only from totalCommitments in lib/capital-control.ts.
  */
-import { BINDING_FINANCIAL_STATUSES, controlEntryOn, LISTED_NOT_SUMMED_ROLES } from "./capital-control";
+import { BINDING_FINANCIAL_STATUSES, controlEndPassed, controlEntryOn, LISTED_NOT_SUMMED_ROLES } from "./capital-control";
 import {
   financialStatusEntryOnWith,
   financialStatusEvidenceWith,
   legalStandingOf,
   nodeKey,
+  sourcePublicDate,
   type GraphEdge,
   type GraphInputs,
   type GraphNode,
   type IntelligenceGraph,
 } from "./intelligence-graph";
-import { recordDigest, sha256 } from "./record-index";
+import { answersDigestOf, sliceDigestOf } from "./intelligence-digests";
+import { recordDigest } from "./record-index";
 import type { ControlMeasure, FinancialCommitment, Organization, Project, Source } from "./types";
 
-export const ORGANIZATION_SLICE_SCHEMA = "stratellar-intelligence-graph-slice/0.1";
+export const ORGANIZATION_SLICE_SCHEMA = "stratellar-intelligence-graph-slice/0.2";
 
 /** Statuses that settle a funding option. The taxonomy has no "exercised" status, so a payment, a withdrawal or a lapse is the recorded outcome. */
 const OPTION_OUTCOMES: readonly string[] = ["partially_disbursed", "disbursed", "withdrawn", "lapsed"];
@@ -134,7 +136,7 @@ export function buildOrganizationSlice(
     ...programmes.flatMap((g) => g.administeringOrgIds),
   ]);
   // Reference nodes reached from the records above (never used to gather records).
-  const refEdgeTypes = new Set(["finance_covers_material", "project_covers_material", "control_covers_material", "event_affects_material", "designation_covers_material", "event_jurisdiction", "framing_stated_by"]);
+  const refEdgeTypes = new Set(["finance_covers_material", "project_covers_material", "control_covers_material", "event_affects_material", "event_jurisdiction", "framing_stated_by"]);
   for (const e of graph.edges) if (refEdgeTypes.has(e.type) && keys.has(e.from)) keys.add(e.to);
 
   const edges = graph.edges.filter((e) => keys.has(e.from) && keys.has(e.to));
@@ -178,7 +180,7 @@ export function buildOrganizationSlice(
       corpus: graph.corpus,
       graphDigest: graph.graphDigest,
       howToSync:
-        "Store the slice. On the next build compare sliceDigest, which covers nodes, edges, both clocks and every computed answer. If it changed, compare node digests (each equals the record's /api/v1/record-index sha256) and edge fingerprints by key, then answersDigest: a changed answersDigest with no record change means a status was read on a new clock date. An absent key is no longer served; the slice does not say why, and a change may be a correction or a real-world development.",
+        "Store the slice. On the next build compare sliceDigest, which covers every field of the slice except sliceDigest itself and answers.integration: nodes, edges, records, both clocks, gaps, limitations and every computed answer. If it changed, compare node digests (each equals the record's /api/v1/record-index sha256) and edge fingerprints by key, then answersDigest, which covers the clocks, parentContext, materialContext, gaps and every answer except answers.integration. A changed answersDigest with unchanged node digests and edge fingerprints means a status or gap reading changed, for example on a new clock date, or that parentContext or materialContext changed: they list records outside the slice's nodes. Recompute both digests from the stored slice before trusting them (lib/intelligence-digests.ts; docs/engineering/graph/consumer.mjs does so in plain JavaScript). An absent key is no longer served; the slice does not say why, and a change may be a correction or a real-world development.",
     },
   };
 
@@ -211,20 +213,11 @@ export function buildOrganizationSlice(
       "Records are served as the public list endpoints serve them; the slice adds no unpublished field.",
     ],
   };
-  // The answers depend on the clocks as well as the records, so both go into the digest. The
-  // integration block is left out: it carries the whole-corpus graphDigest, which changes with
-  // records outside the slice. A new workflow view must be added to `computed` by name, or the digest will not cover it.
-  const computed = { supplyChainExposure: answers.supplyChainExposure, investmentStage: answers.investmentStage, opportunity: answers.opportunity };
-  const answersDigest = recordDigest({ clocks: body.clocks, parentContext, materialContext: matContext, answers: computed, gaps });
-  return {
-    ...body,
-    answersDigest,
-    sliceDigest: sha256(
-      nodes.map((n) => `N\t${n.key}\t${n.digest}\n`).join("") +
-        edges.map((e) => `E\t${e.id}\t${e.fingerprint}\n`).join("") +
-        `A\t${answersDigest}\n`,
-    ),
-  };
+  // Digest rules: lib/intelligence-digests.ts. Both cover everything in the slice except the
+  // fields the rule names, so a field added later is covered without a code change here.
+  const answersDigest = answersDigestOf(body);
+  const withAnswers = { ...body, answersDigest };
+  return { ...withAnswers, sliceDigest: sliceDigestOf(withAnswers) };
 }
 
 export type OrganizationSlice = ReturnType<typeof buildOrganizationSlice>;
@@ -272,7 +265,7 @@ function supplyChainExposure(
         targetScopes: m.targetScopes,
         targetEntitiesAsStated: m.targetEntities,
         targetEndUsersAsStated: m.targetEndUsersAsStated,
-        statusOnLegalCutoff: controlEntryOn(m, legalAsOf)?.status ?? null,
+        ...controlReading(m, legalAsOf),
       };
     }),
     controlsSharingATrackedMaterialOnly: materialLevel.length,
@@ -283,6 +276,17 @@ function supplyChainExposure(
     doesNotEstablish:
       "Shipment, licence or transaction exposure, or that a clause binds a party its own targets do not name. Stated targets are free text and are not resolved to organization records; a shared material establishes nothing about the organization.",
   };
+}
+
+/**
+ * A clause's status on the legal clock, read with the public API's rule. The selected entry's stated
+ * `until` is reported, and `endPassed` is true only when that end is earlier than the date (`until`
+ * is inclusive) and nothing later is recorded. A passed end records no operative status; it is not
+ * a renewal or an expiry.
+ */
+function controlReading(m: ControlMeasure, legalAsOf: string) {
+  const entry = controlEntryOn(m, legalAsOf);
+  return { statusOnLegalCutoff: entry?.status ?? null, statedUntil: entry?.until ?? null, endPassed: controlEndPassed(m, legalAsOf) };
 }
 
 function materialContext(edges: readonly GraphEdge[], sliceKeys: Set<string>, scopeKeys: Set<string>, input: GraphInputs, legalAsOf: string) {
@@ -305,7 +309,7 @@ function materialContext(edges: readonly GraphEdge[], sliceKeys: Set<string>, sc
         controls: clauses.map((m) => ({
           control: nodeKey("control_measure", m.id),
           pathEdge: `control_covers_material|${nodeKey("control_measure", m.id)}|${materialKey}`,
-          statusOnLegalCutoff: controlEntryOn(m, legalAsOf)?.status ?? null,
+          ...controlReading(m, legalAsOf),
         })),
       };
     }),
@@ -401,7 +405,14 @@ function sliceGaps(x: {
     ...x.projects.flatMap((p) => p.sponsorOrgIds),
   ]).filter((o) => !x.family.has(o));
   const cited = uniqSorted(x.edges.flatMap((e) => e.citations.map((c) => c.sourceId)));
-  const latest = cited.map((id) => sources.get(id)!).map((s) => s.datePublished ?? s.dateAccessed).sort(lex).pop() ?? null;
+  // The latest public date among cited sources, with its basis: a source without a publication date
+  // counts from its access date and says so. Ties go to the last source id, so the choice is stable.
+  const latestOf = (ids: string[]) =>
+    ids
+      .map((id) => ({ sourceId: id, ...sourcePublicDate(sources.get(id)!) }))
+      .sort((a, b) => lex(a.date, b.date) || lex(a.sourceId, b.sourceId))
+      .pop() ?? null;
+  const latest = latestOf(cited);
   const ownCited = uniqSorted([
     ...[...x.family].flatMap((o) => (x.orgs.get(o)?.evidence ?? []).map((e) => e.sourceId)),
     ...x.rows.flatMap((c) => [
@@ -410,7 +421,7 @@ function sliceGaps(x: {
     ].map((e) => e.sourceId)),
     ...x.projects.flatMap((p) => p.evidence.map((e) => e.sourceId)),
   ]);
-  const ownLatest = ownCited.map((id) => sources.get(id)!).map((s) => s.datePublished ?? s.dateAccessed).sort(lex).pop() ?? null;
+  const ownLatest = latestOf(ownCited);
   return {
     organizationsWithoutRecordedParent: uniqSorted(outside.filter((o) => !x.orgs.get(o)?.parents.length)).map((o) => ({
       organization: nodeKey("organization", o),
@@ -435,9 +446,9 @@ function sliceGaps(x: {
       .filter((e) => x.eventIds.includes(e.id) && e.verificationStatus === "verified" && !e.lifecycle.verifiedAt)
       .map((e) => ({ event: nodeKey("event", e.id), note: "Verified, but the record gives no verification date." })),
     framingSourceConfidence: x.framing.map((f) => ({ framing: nodeKey("framing_claim", f.id), sourceId: f.sourceId, confidence: sources.get(f.sourceId)?.confidence ?? null })),
-    /** Latest source date cited anywhere in the slice, including control clauses and material context. */
+    /** Latest public source date cited anywhere in the slice, including control clauses and material context: `{ date, basis, sourceId }`. */
     latestCitedSourceDate: latest,
-    /** Latest source date cited by the organization family's own records: the organizations, their financing rows and their projects. */
+    /** The same, for the sources cited by the organization family's own records: the organizations, their financing rows and their projects. */
     latestOwnRecordSourceDate: ownLatest,
   };
 }

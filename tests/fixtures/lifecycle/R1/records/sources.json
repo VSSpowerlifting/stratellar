@@ -1,0 +1,38 @@
+[
+  {
+    "id": "src-syn-alpha",
+    "title": "Synthetic Measure Notice Number 1",
+    "publisher": "Example Registry Office",
+    "url": "https://example.org/src-syn-alpha",
+    "language": "en",
+    "datePublished": "2025-01-10",
+    "dateAccessed": "2025-12-01",
+    "sourceType": "official_document",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "id": "src-syn-beta",
+    "title": "Synthetic Measure Notice Number 2",
+    "publisher": "Example Registry Office",
+    "url": "https://example.org/src-syn-beta",
+    "language": "en",
+    "datePublished": "2025-01-10",
+    "dateAccessed": "2025-12-01",
+    "sourceType": "official_document",
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "id": "src-syn-gamma",
+    "title": "Synthetic Archived Circular",
+    "publisher": "Example Registry Office",
+    "url": "https://example.org/src-syn-gamma",
+    "language": "en",
+    "datePublished": "2025-01-10",
+    "dateAccessed": "2025-12-01",
+    "sourceType": "official_document",
+    "confidence": "high",
+    "notes": null
+  }
+]

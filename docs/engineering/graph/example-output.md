@@ -5,10 +5,13 @@ Captured on 5 December 2026 from the worktree build against corpus `7d37caae…`
 ## `npm run graph:intel`
 
 ```text
-Intelligence graph (internal, read-only) — stratellar-intelligence-graph/0.1
+Intelligence graph (internal, read-only) — stratellar-intelligence-graph/0.2
 View: current corpus
 Corpus digest: 7d37caae9156a6a44344b7b96afa88c605231f6a8c60949e4b00748918f441d5
 Graph digest: 03b5fe48c08f4914376d3a767cbe592ff4d32462706522dfb09ce8840a4380da
+Envelope digest: 9e0516afbc895099ba37a7324f91ac7f45eec2b90f4f41947867c316eed6a12a
+Identity redirects: 1
+Coverage: financial commitments 109 (implementation status not recorded 75, recorded 34, with an undated financial-status entry 21); control measures 54 (stated until 38, with an undated status entry 3)
 Nodes: 876
   event: 82
   framing_claim: 60
@@ -243,8 +246,8 @@ The slice was written with `npm run graph:intel -- --slice org-mp-materials --ou
 
 ```json
 {
-  "sliceDigest": "66dbfe2224b76af493abc2663cf2a42cbe24bee92a42550a02631283dec6b3ea",
-  "answersDigest": "2c4f3e75372dee73d0ce2d665f28249dea3ae5b31db434aea86eb3292424c268",
+  "sliceDigest": "7ee38d357d9d603a1952d3f612a06c1ac87553812b551019b12fbaef673b2f62",
+  "answersDigest": "e0a63868a6a67437f480903d0f30b1c66f75ae08bb527e470745c34a05047c78",
   "counts": {
     "nodes": 37,
     "edges": 67
@@ -328,8 +331,16 @@ The slice was written with `npm run graph:intel -- --slice org-mp-materials --ou
         "confidence": "secondary"
       }
     ],
-    "latestCitedSourceDate": "2026-09-23",
-    "latestOwnRecordSourceDate": "2026-08-07"
+    "latestCitedSourceDate": {
+      "sourceId": "src-dow-osc-about",
+      "date": "2026-09-23",
+      "basis": "source_accessed"
+    },
+    "latestOwnRecordSourceDate": {
+      "sourceId": "src-mp-10q-2026-q2",
+      "date": "2026-08-07",
+      "basis": "source_published"
+    }
   }
 }
 ```

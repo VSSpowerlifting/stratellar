@@ -1,0 +1,104 @@
+[
+  {
+    "id": "org-syn-aurora-a",
+    "name": "Aurora Synthetic Minerals Ltd",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "company",
+    "countryCode": "ZZ",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-syn-alpha",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-syn-delta-north",
+    "name": "Delta Synthetic North",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "company",
+    "countryCode": "ZZ",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-syn-alpha",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-syn-delta-south",
+    "name": "Delta Synthetic South",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "company",
+    "countryCode": "ZZ",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-syn-alpha",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-syn-meridian-ca",
+    "name": "Meridian Resources",
+    "nameOriginal": null,
+    "aliases": [
+      "Meridian Canada"
+    ],
+    "kind": "company",
+    "countryCode": "CA",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-syn-alpha",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-syn-meridian-us",
+    "name": "Meridian Resources",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "company",
+    "countryCode": "US",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-syn-alpha",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit"
+      }
+    ],
+    "notes": null
+  }
+]
