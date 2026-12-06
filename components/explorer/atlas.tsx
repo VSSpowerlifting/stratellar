@@ -6,13 +6,14 @@
  * It is a browser client of the public API files and nothing else. Investigation state lives in the URL exactly
  * as it did for the record ledger, so every link made before the atlas still opens.
  */
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { BEDS, bedOf, focusScene, openingScene, type BedId, type SceneEdge, type SceneMore, type SceneNode } from "@/lib/explorer/atlas";
 import { connectionGroups, currentKey, isContextType, nodeTypeLabel, startTrail, stepTrail, truncateTrail, typeOfKey, type Trail } from "@/lib/explorer/graph";
 import { ExplorerLoadError, loadBundle, type Bundle } from "@/lib/explorer/load";
 import { buildSearchEntries, searchEntries, type SearchEntry } from "@/lib/explorer/search";
-import { EXAMPLES, resolveKeys } from "@/lib/explorer/sheet";
-import { EMPTY_STATE, EXPLORER_PATH, queryToState, stateToHref, type ClassFilter, type ExplorerState } from "@/lib/explorer/url";
+import { ACTION_HINTS, EXAMPLES, resolveKeys } from "@/lib/explorer/sheet";
+import { EMPTY_STATE, queryToState, stateToHref, type ClassFilter, type ExplorerState } from "@/lib/explorer/url";
 import { canHash, verifyBundle, type IntegrityResult } from "@/lib/explorer/verify";
 import { formatDate } from "@/lib/format";
 import { Field } from "./field";
@@ -32,6 +33,37 @@ const subscribeNarrow = (cb: () => void) => {
 };
 const trailId = (t: Trail) => `${t.via ?? ""}|${t.keys.join(">")}`;
 
+/** Suggested searches on the opening view. Each runs the ordinary search over the loaded records. */
+// Each suggestion runs the ordinary search. "Rare earths" searches the singular, which is how the material records are named.
+const SUGGESTIONS = [
+  { label: "Copper", query: "Copper" },
+  { label: "Rare earths", query: "Rare earth" },
+  { label: "China", query: "China" },
+] as const;
+// The header menus, and "How to explore" where it floats over the graph.
+const MENUS = ".at-top details, .at-filters > details.at-how";
+/** The main website, as the Atlas menu lists it. */
+const SITE_LINKS = [
+  { href: "/intelligence", label: "Intelligence" },
+  { href: "/research", label: "Research" },
+  { href: "/advisory", label: "Advisory" },
+  { href: "/explore", label: "Records" },
+  { href: "/markets", label: "Markets" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+const DATA_LINKS = [
+  { href: "/coverage", label: "Coverage and limits" },
+  { href: "/data", label: "Download the public snapshot" },
+  { href: "/data/guide", label: "API integration guide" },
+  { href: "/intelligence#licensing", label: "Commercial licensing" },
+  { href: "/contact", label: "Report an error" },
+  { href: "/explore", label: "Record pages" },
+] as const;
+const closeMenus = (except: Element | null = null) => {
+  for (const d of document.querySelectorAll<HTMLDetailsElement>(MENUS)) if (d.open && d !== except) d.open = false;
+};
+
 const CATEGORY_NOTE: Record<BedId, string> = {
   policy: "Policy actions, control clauses and framing claims",
   capital: "Financial commitments and programmes",
@@ -46,6 +78,8 @@ export function Atlas() {
   const [notices, setNotices] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  /** The results close shortly after the field loses focus; returning to the field cancels that. */
+  const blurTimer = useRef(0);
   const [cursor, setCursor] = useState(0);
   const [category, setCategory] = useState<{ trail: string; bed: BedId } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -197,7 +231,7 @@ export function Atlas() {
     setQuery("");
     setSearchOpen(false);
     setNotices([]);
-    go(EMPTY_STATE, "push", null, "Back to the opening view.");
+    go(EMPTY_STATE, "push", "at-start-title", "Back to the opening view.");
   }, [go]);
 
   const routes = useMemo(() => {
@@ -226,9 +260,21 @@ export function Atlas() {
   const found = useMemo(() => (load.s === "ready" && q ? searchEntries(load.entries, q, null, 8) : null), [load, q]);
 
   const showPanel = Boolean(here) && panel;
+  // The filter row grows when it wraps or carries a guided investigation's question: the view is fitted below it.
+  const [filtersH, setFiltersH] = useState(0);
+  const ready = load.s === "ready";
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>(".at-filters");
+    if (!el || compact || typeof ResizeObserver === "undefined") return;
+    const measure = () => setFiltersH(Math.round(el.getBoundingClientRect().height));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [compact, here, ready]);
   const pad = useMemo(
-    () => (compact ? { l: 6, r: 6, t: 54, b: 6 } : here ? { l: 28, r: showPanel ? 416 : 28, t: 84, b: 100 } : { l: 392, r: 28, t: 64, b: 32 }),
-    [compact, showPanel, here],
+    () => (compact ? { l: 6, r: 6, t: 54, b: 6 } : here ? { l: 28, r: showPanel ? 416 : 28, t: Math.max(84, filtersH + 36), b: 100 } : { l: 392, r: 28, t: 64, b: 32 }),
+    [compact, showPanel, here, filtersH],
   );
 
   // The trail bar keeps the current step in view.
@@ -253,6 +299,24 @@ export function Atlas() {
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
+  }, []);
+
+  // The header menus are disclosures: a press outside one, or Escape, closes it.
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => closeMenus((e.target as Element | null)?.closest?.(MENUS) ?? null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const open = [...document.querySelectorAll<HTMLDetailsElement>(MENUS)].find((d) => d.open);
+      if (!open) return;
+      open.open = false;
+      if (open.contains(document.activeElement)) open.querySelector<HTMLElement>("summary")?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   if (load.s === "loading") {
@@ -291,6 +355,7 @@ export function Atlas() {
               Try again
             </button>
             <a href="/data">Data and API</a>
+            <Link href="/">Home</Link>
           </p>
         </div>
       </div>
@@ -322,6 +387,7 @@ export function Atlas() {
               Reload
             </button>
             <a href="/contact">Report an error</a>
+            <Link href="/">Home</Link>
           </p>
         </div>
       </div>
@@ -429,8 +495,13 @@ export function Atlas() {
           setSearchOpen(true);
           setCursor(0);
         }}
-        onFocus={() => setSearchOpen(true)}
-        onBlur={() => window.setTimeout(() => setSearchOpen(false), 160)}
+        onFocus={() => {
+          window.clearTimeout(blurTimer.current);
+          setSearchOpen(true);
+        }}
+        onBlur={() => {
+          blurTimer.current = window.setTimeout(() => setSearchOpen(false), 160);
+        }}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             setSearchOpen(false);
@@ -446,7 +517,7 @@ export function Atlas() {
             setCursor((c) => Math.max(0, c - 1));
           }
         }}
-        placeholder="Search organizations, projects, measures or record ids"
+        placeholder="Search materials, companies, projects, or policies"
         autoComplete="off"
         spellCheck={false}
       />
@@ -485,8 +556,8 @@ export function Atlas() {
   );
 
   const integrityChip = (
-    <details className="ex-integrity at-integrity" data-state={integrity.s === "done" ? "passed" : integrity.s}>
-      <summary>
+    <details className="ex-integrity at-integrity" name="at-nav" data-state={integrity.s === "done" ? "passed" : integrity.s}>
+      <summary title={integrityLabel}>
         <span className="ex-integrity-mark" aria-hidden="true" />
         <span className="at-integrity-label">{integrityLabel}</span>
       </summary>
@@ -517,35 +588,89 @@ export function Atlas() {
     </details>
   );
 
+  // A guided investigation stays named while the trail is still on its route (its first two records or more).
+  const guided =
+    st.trail.keys.length > 1 ? (routes.find((r) => r.trail.via === st.trail.via && st.trail.keys.every((k, n) => r.trail.keys[n] === k)) ?? null) : null;
+  const routeName = (r: (typeof routes)[number]) => `${String(routes.indexOf(r) + 1).padStart(2, "0")} — ${r.ex.label}`;
+  const routeLinks = routes.map((r) => (
+    <a
+      key={r.ex.id}
+      className="at-menu-route"
+      href={stateToHref(b.index, { trail: r.trail, evidence: null, show: "all", view: "explore" })}
+      aria-current={guided === r ? "true" : undefined}
+      onClick={(e) => {
+        closeMenus();
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        openTrail(r.trail, null, "ex-record-title");
+      }}
+    >
+      <span className="at-route-kind">{routeName(r)}</span>
+      <span className="at-menu-q">{r.ex.intro}</span>
+    </a>
+  ));
+  const newInvestigation = here ? (
+    <button
+      type="button"
+      className="at-menu-action"
+      title={ACTION_HINTS.reset}
+      onClick={() => {
+        closeMenus();
+        reset();
+      }}
+    >
+      New investigation
+    </button>
+  ) : null;
+  const dataLinks = DATA_LINKS.map((l) => (
+    <a key={l.label} href={l.href}>
+      {l.label}
+    </a>
+  ));
+
   const top = (
     <header className="at-top">
-      <a className="at-brand" href="/intelligence" aria-label="Stratellar Intelligence">
+      <Link className="at-brand" href="/" aria-label="Stratellar home">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/stratellar-lockup.svg" alt="Stratellar" height={28} />
-      </a>
-      <h1 className="at-title">
-        <a
-          href={EXPLORER_PATH}
-          onClick={(e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-            e.preventDefault();
-            reset();
-          }}
-        >
-          Intelligence Atlas
-        </a>
-      </h1>
+        <img className="at-brand-full" src="/brand/stratellar-lockup.svg" alt="Stratellar" height={28} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="at-brand-mark" src="/brand/stratellar-mark.svg" alt="" height={26} />
+      </Link>
+      <Link className="at-home" href="/">
+        Home
+      </Link>
+      <h1 className="at-title">Intelligence Atlas</h1>
       {st.view === "sheet" ? <span className="at-grow" /> : search}
+      <details className="at-menu at-inv" name="at-nav">
+        <summary>Investigations</summary>
+        <nav aria-label="Guided investigations">
+          <p className="at-menu-h">Guided investigations</p>
+          {routeLinks}
+          {newInvestigation}
+        </nav>
+      </details>
       {integrityChip}
-      <details className="at-menu">
+      <details className="at-menu at-data" name="at-nav">
         <summary>Data</summary>
-        <nav aria-label="Using this data">
-          <a href="/coverage">Coverage and limits</a>
-          <a href="/data">Download the public snapshot</a>
-          <a href="/data/guide">API integration guide</a>
-          <a href="/intelligence#licensing">Commercial licensing</a>
-          <a href="/contact">Report an error</a>
-          <a href="/explore">Record pages</a>
+        <nav aria-label="Using this data">{dataLinks}</nav>
+      </details>
+      <details className="at-menu at-site" name="at-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Stratellar">
+          <Link href="/">Home</Link>
+          {SITE_LINKS.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
+          ))}
+          {/* On a phone the bar keeps the title, the integrity indicator and this menu; the investigations and the Data links move in here. */}
+          <div className="at-menu-small">
+            <p className="at-menu-h">Guided investigations</p>
+            {routeLinks}
+            {newInvestigation}
+            <p className="at-menu-h">Data</p>
+            {dataLinks}
+          </div>
         </nav>
       </details>
     </header>
@@ -592,19 +717,57 @@ export function Atlas() {
     );
   }
 
+  const how = (
+    <details
+      className="at-how"
+      onToggle={(e) => {
+        const d = e.currentTarget;
+        if (d.open && d.closest(".at-left")) d.scrollIntoView({ block: "nearest" });
+      }}
+    >
+      <summary>How to explore</summary>
+      <div className="at-how-body">
+        <p>
+          Select a record to learn more about it. Follow its connections to explore related policies, investments, companies, and projects. Expand a connected record to discover further relationships,
+          or inspect the evidence to examine the sources behind a connection. Use the Evidence Trail to revisit your investigation.
+        </p>
+        <p className="at-how-keys">
+          <b>Keyboard</b> Slash moves to search. In the graph, arrow keys move between records, Enter opens a record or follows its relationship, E inspects the evidence, X expands or collapses a linked
+          record’s relationships, plus and minus zoom, zero fits to view and Escape clears.
+        </p>
+      </div>
+    </details>
+  );
+
+  const suggest = (word: string) => {
+    setQuery(word);
+    setCursor(0);
+    setSearchOpen(true);
+    document.getElementById("at-q")?.focus();
+  };
+
   const start = (
     <section className="at-start" aria-labelledby="at-start-title">
       <p className="at-eyebrow">Public record · {corpus.version}</p>
-      <h2 id="at-start-title" className="at-h2">
+      <h2 id="at-start-title" className="at-h2" tabIndex={-1}>
         Explore the strategic materials economy.
       </h2>
-      <p className="at-lede">Trace the documented relationships connecting policy, capital, and industrial development.</p>
+      <p className="at-lede">Discover how government policies, investment, and industrial projects shape the supply chains behind modern industry.</p>
       <p className="at-fine">
-        The current release holds {num(b.index.doc.counts.nodes)} records and {num(b.index.doc.counts.edges)} relationships. Select a record to continue from it, or search by name.
+        The current release contains {num(b.index.doc.counts.nodes)} records and {num(b.index.doc.counts.edges)} documented relationships.
       </p>
-      <h3 className="at-h3">Investigations</h3>
+      <p className="at-try">
+        <span>Try exploring:</span>
+        {SUGGESTIONS.map((s) => (
+          <button key={s.label} type="button" className="at-try-chip" onClick={() => suggest(s.query)}>
+            {s.label}
+          </button>
+        ))}
+      </p>
+      <p className="at-guide">Select a record to discover its connections and examine the evidence behind them.</p>
+      <h3 className="at-h3">Guided investigations</h3>
       <ol className="at-routes">
-        {routes.map((r, i) => (
+        {routes.map((r) => (
           <li key={r.ex.id}>
             <a
               href={stateToHref(b.index, { trail: r.trail, evidence: null, show: "all", view: "explore" })}
@@ -614,23 +777,26 @@ export function Atlas() {
                 openTrail(r.trail);
               }}
             >
-              <span className="at-route-n tnum" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="at-route-kind">
-                {r.ex.kind} · {r.trail.hops.length} steps
-              </span>
-              <span className="at-route-q">{r.ex.question}</span>
-              <span className="at-route-path">{r.ex.path}</span>
+              <span className="at-route-kind">{routeName(r)}</span>
+              <span className="at-route-q">{r.ex.intro}</span>
+              <span className="at-route-steps tnum">{r.trail.hops.length} steps</span>
             </a>
           </li>
         ))}
       </ol>
+      {how}
       <p className="at-fine">
         Coverage is selective, and the Atlas holds only the records coded for this release. <a href="/coverage">Coverage and limits</a>
       </p>
     </section>
   );
+
+  const question = guided ? (
+    <p className="at-question">
+      <span className="at-route-kind">Guided investigation · {routeName(guided)}</span>
+      <span className="at-question-text">{guided.ex.question}</span>
+    </p>
+  ) : null;
 
   const legend = (
     <div className="at-legend" role="note" aria-label="Key">
@@ -769,7 +935,7 @@ export function Atlas() {
         </span>
       ) : null}
       {expand.length ? (
-        <button type="button" className="at-chip" data-on onClick={() => setOpen(null)}>
+        <button type="button" className="at-chip" data-on title={ACTION_HINTS.collapse} onClick={() => setOpen(null)}>
           Collapse {expand.length === 1 ? "1 expanded record" : `${expand.length} expanded records`}
         </button>
       ) : null}
@@ -778,6 +944,8 @@ export function Atlas() {
           Inspector
         </button>
       ) : null}
+      {compact ? null : how}
+      {compact ? null : question}
     </div>
   );
 
@@ -840,7 +1008,7 @@ export function Atlas() {
           >
             {copied ? "Link copied" : "Copy link"}
           </button>
-          <button type="button" className="at-btn" onClick={reset}>
+          <button type="button" className="at-btn" title={ACTION_HINTS.reset} onClick={reset}>
             New investigation
           </button>
         </span>
@@ -878,13 +1046,15 @@ export function Atlas() {
       </div>
       {compact ? (
         <div className="at-sheet">
+          {here ? question : null}
           {here ? inspector : start}
           {here ? (
-            <p className="at-sheet-actions">
-              <button type="button" className="at-btn" onClick={reset}>
+            <div className="at-sheet-actions">
+              <button type="button" className="at-btn" title={ACTION_HINTS.reset} onClick={reset}>
                 New investigation
               </button>
-            </p>
+              {how}
+            </div>
           ) : null}
           {legend}
         </div>

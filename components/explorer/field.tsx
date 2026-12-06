@@ -11,6 +11,7 @@ import type { BedId, Scene, SceneEdge, SceneMore, SceneNode } from "@/lib/explor
 import { summarize } from "@/lib/explorer/describe";
 import { EVIDENCE_CLASS_LABELS, nodeTypeLabel, relationshipPhrase } from "@/lib/explorer/graph";
 import type { Bundle } from "@/lib/explorer/load";
+import { ACTION_HINTS } from "@/lib/explorer/sheet";
 import { formatDate } from "@/lib/format";
 import { ClassMark } from "./panels";
 
@@ -780,7 +781,7 @@ export function Field(props: FieldProps) {
     if (n.role === "neighbor" || n.role === "outer") {
       const edge = bundle.index.edges.get(n.edges[0]);
       const anchor = n.anchor ? summarize(bundle, n.anchor).title : "";
-      return `${kind}: ${t}. Linked to ${anchor}${edge ? `, ${EVIDENCE_CLASS_LABELS[edge.evidenceClass].toLowerCase()}` : ""}. Enter to step here.`;
+      return `${kind}: ${t}. Linked to ${anchor}${edge ? `, ${EVIDENCE_CLASS_LABELS[edge.evidenceClass].toLowerCase()}` : ""}. Enter to follow this relationship.`;
     }
     if (n.role === "head") return `${kind}: ${t}. The current record${n.step ? `, step ${n.step}` : ""}. Enter to open it.`;
     if (n.role === "trail") return `${kind}: ${t}. Step ${n.step} on the trail. Enter to return here.`;
@@ -1015,25 +1016,32 @@ export function Field(props: FieldProps) {
         ) : null}
         {node.bed === "context" && node.role !== "head" ? <p className="at-card-note">A shared classification is context. It does not link the records that carry it.</p> : null}
         <p className="at-card-actions">
-          <button type="button" className="at-btn" data-primary onClick={() => { drop(); onActivate(node); }}>
-            {node.role === "neighbor" || node.role === "outer" ? "Step here" : node.role === "trail" ? "Return here" : "Open record"}
+          <button
+            type="button"
+            className="at-btn"
+            data-primary
+            title={node.role === "neighbor" || node.role === "outer" ? ACTION_HINTS.follow : undefined}
+            onClick={() => { drop(); onActivate(node); }}
+          >
+            {node.role === "neighbor" || node.role === "outer" ? "Follow relationship" : node.role === "trail" ? "Return here" : "Open record"}
           </button>
           {node.role === "neighbor" && canExpand && !compact ? (
-            <button type="button" className="at-btn" onClick={() => onExpand(node.key)}>
-              {scene.expanded.includes(node.key) ? "Collapse" : "Expand"}
+            <button type="button" className="at-btn" title={scene.expanded.includes(node.key) ? ACTION_HINTS.collapse : ACTION_HINTS.expand} onClick={() => onExpand(node.key)}>
+              {scene.expanded.includes(node.key) ? "Collapse relationships" : "Expand relationships"}
             </button>
           ) : null}
           {node.edges[0] ? (
             <button
               type="button"
               className="at-btn"
+              title={ACTION_HINTS.evidence}
               onClick={() => {
                 const edge = scene.edges.find((x) => x.id === node.edges[0]);
                 drop();
                 if (edge) onEdge(edge);
               }}
             >
-              Evidence
+              Inspect evidence
             </button>
           ) : null}
         </p>
@@ -1073,8 +1081,8 @@ export function Field(props: FieldProps) {
     >
       <canvas ref={canvas} aria-hidden="true" />
       <p id="at-field-help" className="sr-only">
-        Arrow keys move between records. Enter opens a record or steps to it. E reads the evidence for its relationship. X expands or collapses a linked record. Plus and minus zoom, zero fits
-        the view, Escape clears. The Relationships tab lists the same records as text.
+        Arrow keys move between records. Enter opens a record or follows its relationship. E inspects the evidence for its relationship. X expands or collapses a linked record’s relationships. Plus and
+        minus zoom, zero fits to view, Escape clears. The Relationships tab lists the same records as text.
       </p>
       {body && shown ? (
         <div
@@ -1098,7 +1106,7 @@ export function Field(props: FieldProps) {
         <button type="button" className="at-icon" aria-label="Zoom out" onClick={() => zoom(1 / 1.35)}>
           −
         </button>
-        <button type="button" className="at-icon" aria-label="Fit the view" title="Fit the view" onClick={fitView}>
+        <button type="button" className="at-icon" aria-label="Fit to view" title={ACTION_HINTS.fit} onClick={fitView}>
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
             <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
           </svg>

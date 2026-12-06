@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { describe, summarize } from "@/lib/explorer/describe";
 import { EVIDENCE_CLASS_LABELS, isContextType, nodeTypeLabel, trailCountLine, trailCounts, typeOfKey, type Trail } from "@/lib/explorer/graph";
 import type { Bundle } from "@/lib/explorer/load";
-import { releaseLines, sheetSteps, sheetText, TRAIL_LIMITS } from "@/lib/explorer/sheet";
+import { ACTION_HINTS, releaseLines, sheetSteps, sheetText, TRAIL_LIMITS } from "@/lib/explorer/sheet";
 import { formatDate } from "@/lib/format";
 import { ClassMark } from "./panels";
 
@@ -99,7 +99,7 @@ export function TrailColumn({
                   data-class={cls}
                   aria-pressed={evidence === step.view.edge.id}
                   onClick={(e) => onEvidence(step.view.edge.id, e.currentTarget)}
-                  title="Show the evidence for this step"
+                  title={ACTION_HINTS.evidence}
                 >
                   <span className="ex-contact-rule" aria-hidden="true" />
                   <span className="ex-contact-text">
@@ -142,14 +142,14 @@ export function TrailColumn({
       <div className="ex-trail-actions">
         {trail.hops.length ? (
           <button type="button" className="research-button" onClick={onSheet}>
-            Open the trail sheet
+            Trail sheet
           </button>
         ) : null}
         <button type="button" className="ex-text-button" onClick={() => copy("link", absolute(href))}>
           {done === "link" ? "Link copied" : done === "link-failed" ? "Copy failed. Use the address bar." : "Copy link"}
         </button>
-        <button type="button" className="ex-text-button" onClick={onReset}>
-          Clear the trail
+        <button type="button" className="ex-text-button" title={ACTION_HINTS.reset} onClick={onReset}>
+          New investigation
         </button>
       </div>
       <span className="sr-only" role="status">

@@ -131,6 +131,7 @@ export function SiteHeader() {
             </nav>
             <nav className="site-nav-utilities" aria-label="Records and information">
               <Link className="site-nav-link" href="/explore" aria-current={ariaCurrent(pathname, "/explore", section === "/explore")}>Records</Link>
+              <Link className="site-nav-link" href="/intelligence/explorer" aria-current={ariaCurrent(pathname, "/intelligence/explorer", isActive(pathname, "/intelligence/explorer"))}>Atlas</Link>
               <Link className="site-nav-link" href="/markets" aria-current={ariaCurrent(pathname, "/markets", section === "/markets")}>Markets</Link>
               <Link className="site-nav-link" href="/about" aria-current={ariaCurrent(pathname, "/about", section === "/about")}>About</Link>
               <Link className="site-nav-link" href="/search" aria-current={pathname === "/search" ? "page" : undefined}>Search</Link>
@@ -242,7 +243,8 @@ export function SiteHeader() {
           </div>
         ) : null}
 
-        {/* The menu: a plain list of links under the bar and seam. Below 48rem the three capabilities join it. */}
+        {/* The menu: a plain list of links under the bar and seam. Below 48rem the three capabilities join it. Records, Atlas
+            and Markets are the working tools. */}
         <nav id={menuId} aria-label="Menu" hidden={!menuOpen} className="site-menu">
           <ul>
             <li className="site-menu-narrow">{menuLink("/intelligence", "Intelligence", section === "/intelligence")}</li>
@@ -254,6 +256,7 @@ export function SiteHeader() {
             <li className="site-menu-narrow">{menuLink("/advisory", "Advisory", section === "/advisory")}</li>
             <li>{menuLink("/about", "About", section === "/about")}</li>
             <li>{menuLink("/explore", "Records", section === "/explore")}</li>
+            <li>{menuLink("/intelligence/explorer", "Atlas", isActive(pathname, "/intelligence/explorer"))}</li>
             <li>{menuLink("/markets", "Markets", section === "/markets")}</li>
             <li>{menuLink("/search", "Search", false)}</li>
           </ul>
