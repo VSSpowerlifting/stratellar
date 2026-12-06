@@ -49,8 +49,7 @@ export function Atlas() {
   const [cursor, setCursor] = useState(0);
   const [category, setCategory] = useState<{ trail: string; bed: BedId } | null>(null);
   const [copied, setCopied] = useState(false);
-  const [activeRoute, setActiveRoute] = useState<number | null>(null);
-  const [peekAt, setPeekAt] = useState<{ trail: string; key: string } | null>(null);
+  const [open, setOpen] = useState<{ trail: string; keys: string[] } | null>(null);
   const [tab, setTab] = useState<Tab>("record");
   const [panel, setPanel] = useState(true);
   const [announcement, setAnnouncement] = useState("");
@@ -169,7 +168,6 @@ export function Atlas() {
       setSearchOpen(false);
       setNotices([]);
       setTab(evidence ? "evidence" : "record");
-      setActiveRoute(null);
       go({ trail, evidence, show: "all", view: "explore" }, "push", focus, `Opened a trail of ${trail.hops.length} steps.`);
     },
     [go],
@@ -190,9 +188,8 @@ export function Atlas() {
     setQuery("");
     setSearchOpen(false);
     setNotices([]);
-    go(EMPTY_STATE, "push", null, "Back to the three investigations.");
+    go(EMPTY_STATE, "push", null, "Back to the opening view.");
   }, [go]);
-
 
   const routes = useMemo(() => {
     if (!bundle) return [];
@@ -201,25 +198,27 @@ export function Atlas() {
       return trail ? [{ ex, trail }] : [];
     });
   }, [bundle]);
-  const routeCaptions = useMemo(() => routes.map((r) => ({ kind: r.ex.kind, question: r.ex.question })), [routes]);
+  // The opening is drawn around the first record of the organizational investigation: an organization whose
+  // recorded relationships reach commitments, a programme, a joint vehicle and a project.
+  const focal = (routes.find((r) => r.ex.id === "organizational") ?? routes[0])?.trail.keys[0] ?? null;
 
   const here = currentKey(st.trail);
   const tid = trailId(st.trail);
-  const peek = peekAt && peekAt.trail === tid ? peekAt.key : null;
+  const expand = useMemo(() => (open && open.trail === tid ? open.keys : []), [open, tid]);
   const bed = category && category.trail === tid ? category.bed : null;
 
   const scene = useMemo(() => {
     if (!bundle) return null;
-    if (!here) return openingScene(bundle.index, routes.map((r) => r.trail), { compact });
-    return focusScene(bundle.index, st.trail, { show: st.show, bed, peek, compact });
-  }, [bundle, here, routes, st.trail, st.show, bed, peek, compact]);
+    if (!here) return focal ? openingScene(bundle.index, focal, { compact }) : null;
+    return focusScene(bundle.index, st.trail, { show: st.show, bed, expand, compact });
+  }, [bundle, here, focal, st.trail, st.show, bed, expand, compact]);
 
   const q = query.trim();
   const found = useMemo(() => (load.s === "ready" && q ? searchEntries(load.entries, q, null, 8) : null), [load, q]);
 
   const showPanel = Boolean(here) && panel;
   const pad = useMemo(
-    () => (compact ? { l: 6, r: 6, t: 54, b: 6 } : here ? { l: 28, r: showPanel ? 416 : 28, t: 78, b: 104 } : { l: 384, r: 28, t: 78, b: 40 }),
+    () => (compact ? { l: 6, r: 6, t: 54, b: 6 } : here ? { l: 28, r: showPanel ? 416 : 28, t: 84, b: 100 } : { l: 392, r: 28, t: 64, b: 32 }),
     [compact, showPanel, here],
   );
 
@@ -333,19 +332,27 @@ export function Atlas() {
 
   /* ---- what the field asks for ---- */
 
+  // Before an investigation begins, a step is taken from the record the opening is drawn around.
+  const base = here ? st.trail : focal ? startTrail(focal) : null;
+  const stepTo = (edges: string[], say: string) => {
+    let t: Trail | null = base;
+    for (const id of edges) t = t ? stepTrail(b.index, t, id) : null;
+    if (!t) return;
+    setNotices([]);
+    setTab("record");
+    go({ trail: t, evidence: t.hops.length ? edges[edges.length - 1] : null, show: here ? st.show : "all", view: "explore" }, "push", null, say);
+  };
+  const edgeOf = (key: string | null) => scene?.nodes.find((x) => x.key === key)?.edges[0];
+
   const onActivate = (n: SceneNode) => {
-    if (n.role === "figure" && n.route !== null && n.step && routes[n.route]) openTrail(truncateTrail(routes[n.route].trail, n.step - 1));
-    else if (n.role === "satellite" || n.role === "via") openRecord(n.key);
-    else if (n.role === "neighbor" && n.edges[0]) follow(n.edges[0]);
+    if (n.role === "via") openRecord(n.key);
+    else if (n.role === "neighbor" && n.edges[0]) stepTo([n.edges[0]], `Now at ${title(n.key)}.`);
     else if (n.role === "trail" && n.step) cutTo(n.step - 1);
     else if (n.role === "outer" && n.anchor && n.edges[0]) {
-      const anchor = scene?.nodes.find((x) => x.key === n.anchor);
-      const first = anchor?.edges[0] ? stepTrail(b.index, st.trail, anchor.edges[0]) : null;
-      const second = first ? stepTrail(b.index, first, n.edges[0]) : null;
-      if (!second) return;
-      setTab("record");
-      go({ trail: second, evidence: n.edges[0], show: st.show, view: "explore" }, "push", null, `Now at ${title(n.key)}, through ${title(n.anchor)}.`);
-    } else {
+      const first = edgeOf(n.anchor);
+      if (first) stepTo([first, n.edges[0]], `Now at ${title(n.key)}, through ${title(n.anchor)}.`);
+    } else if (!here) openRecord(n.key);
+    else {
       setTab("record");
       setPanel(true);
     }
@@ -353,17 +360,17 @@ export function Atlas() {
   const onEdge = (e: SceneEdge) => {
     if (here) return showEvidence(e.id, false);
     // On the opening view a relationship opens with the two records it joins, so its evidence has somewhere to be read.
-    const route = e.route !== null ? routes[e.route] : undefined;
-    const at = route ? Math.max(route.trail.keys.indexOf(e.a), route.trail.keys.indexOf(e.b)) : -1;
-    if (route && e.role === "figure" && at > 0) return openTrail(truncateTrail(route.trail, at), e.id);
-    const t = stepTrail(b.index, startTrail(e.a), e.id);
+    const t = stepTrail(b.index, startTrail(e.a === focal || e.b === focal ? (focal as string) : e.a), e.id);
     if (t) openTrail(t, t.hops.length ? e.id : null);
   };
   const onMore = (m: SceneMore) => {
-    if (m.anchor !== here) {
-      // The undrawn records belong to the linked record whose relationships are shown: step to it to read them all.
-      const anchor = scene?.nodes.find((x) => x.key === m.anchor);
-      if (anchor?.edges[0]) follow(anchor.edges[0]);
+    if (m.anchor !== (here ?? focal)) {
+      // The undrawn records belong to an expanded record: step to it to read them all.
+      const first = edgeOf(m.anchor);
+      if (first) stepTo([first], `Now at ${title(m.anchor)}.`);
+    } else if (!here) {
+      openRecord(m.anchor);
+      setTab("links");
     } else if (m.bed && !bed && !compact) {
       setBed(m.bed);
       setAnnouncement(`Showing ${m.bed} records only.`);
@@ -372,6 +379,11 @@ export function Atlas() {
       setPanel(true);
       setAnnouncement(`${m.count} more linked records are listed under Relationships.`);
     }
+  };
+  const onExpand = (key: string) => {
+    const on = expand.includes(key);
+    setOpen({ trail: tid, keys: on ? expand.filter((k) => k !== key) : [...expand, key] });
+    setAnnouncement(on ? `Collapsed ${title(key)}.` : `Expanded ${title(key)}.`);
   };
 
   /* ---- pieces ---- */
@@ -575,22 +587,18 @@ export function Atlas() {
     <section className="at-start" aria-labelledby="at-start-title">
       <p className="at-eyebrow">Public record · {corpus.version}</p>
       <h2 id="at-start-title" className="at-h2">
-        Policy, capital and projects in strategic materials, joined by their recorded relationships
+        Policy, capital and projects in strategic materials, connected by recorded relationships
       </h2>
       <p className="at-lede">
-        The current release holds {num(b.index.doc.counts.nodes)} records and {num(b.index.doc.counts.edges)} relationships. Three investigations drawn from it are open here. Select any record to continue from
-        it, or search by name.
+        {num(b.index.doc.counts.nodes)} records and {num(b.index.doc.counts.edges)} relationships in the current release. The view opens on {focal ? title(focal) : "one record"}. Select any record to continue
+        from it, or search by name.
       </p>
+      <h3 className="at-h3">Investigations</h3>
       <ol className="at-routes">
         {routes.map((r, i) => (
           <li key={r.ex.id}>
             <a
               href={stateToHref(b.index, { trail: r.trail, evidence: null, show: "all", view: "explore" })}
-              data-active={activeRoute === i}
-              onMouseEnter={() => setActiveRoute(i)}
-              onMouseLeave={() => setActiveRoute(null)}
-              onFocus={() => setActiveRoute(i)}
-              onBlur={() => setActiveRoute(null)}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                 e.preventDefault();
@@ -625,7 +633,15 @@ export function Atlas() {
         <ClassMark evidenceClass="structural_reference" />
         Structural reference between records
       </p>
-      <p className="at-legend-note">A line is a recorded relationship. Position groups records by category; distance carries no meaning.</p>
+      <p className="at-legend-beds">
+        {BEDS.map((c) => (
+          <span key={c.id} data-bed={c.id} title={CATEGORY_NOTE[c.id]}>
+            <i aria-hidden="true" />
+            {c.label}
+          </span>
+        ))}
+      </p>
+      <p className="at-legend-note">Each line is one recorded relationship. Position and distance carry no meaning.</p>
     </div>
   );
 
@@ -713,8 +729,7 @@ export function Atlas() {
     </aside>
   ) : null;
 
-  const peekTitle = peek ? title(peek) : "";
-  const filters = (
+  const filters = !here ? null : (
     <div className="at-filters" role="group" aria-label="What the Atlas draws">
       <span className="at-chips" role="group" aria-label="Category">
         <button type="button" className="at-chip" aria-pressed={bed === null} onClick={() => setBed(null)}>
@@ -742,9 +757,9 @@ export function Atlas() {
           {num(scene.hiddenByClass)} {scene.hiddenByClass === 1 ? "relationship is" : "relationships are"} outside this class
         </span>
       ) : null}
-      {peek ? (
-        <button type="button" className="at-chip" data-on onClick={() => setPeekAt(null)}>
-          Hide relationships of {peekTitle.length > 34 ? `${peekTitle.slice(0, 32).trimEnd()}…` : peekTitle}
+      {expand.length ? (
+        <button type="button" className="at-chip" data-on onClick={() => setOpen(null)}>
+          Collapse {expand.length === 1 ? "1 expanded record" : `${expand.length} expanded records`}
         </button>
       ) : null}
       {here && !compact && !panel ? (
@@ -835,15 +850,11 @@ export function Atlas() {
             compact={compact}
             pad={pad}
             evidence={st.evidence}
-            peek={peek}
-            emphasis={here ? null : bed}
-            routes={routeCaptions}
-            activeRoute={here ? null : activeRoute}
+            canExpand={Boolean(here) && !compact}
             onActivate={onActivate}
             onEdge={onEdge}
-            onPeek={(key) => setPeekAt(key ? { trail: tid, key } : null)}
+            onExpand={onExpand}
             onMore={onMore}
-            onRoute={(i) => routes[i] && openTrail(routes[i].trail)}
             say={setAnnouncement}
           />
         ) : null}

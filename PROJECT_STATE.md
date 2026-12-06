@@ -1,3 +1,16 @@
+## 2026-12-06 — Phase IV: Intelligence Atlas, spatial network and precision drawing (local branch, unpublished)
+
+**Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on checkpoint `21f2cb9c`.
+
+- The founder approved the `21f2cb9c` shell, palette, typography, category colours, inspector and Evidence Trail in principle and directed two refinements: a multidirectional network in place of the three opening pathways and category columns, and a restrained "precision" drawing style.
+- `/intelligence/explorer` now opens on one record (JOGMEC, first step of the organizational investigation) with its recorded relationships around it and up to six linked records expanded. A focused record keeps earlier steps in place and opens new relationships outward; several linked records can be expanded at once. The three investigations stay as entry points.
+- Drawing: straight fine lines (arcs only for two relationships between one pair), ring-and-centre marks, one halo with tick marks on the current record, flat opaque panels, 3 px corners; blur, glow and decorative gradients removed.
+- Changed: `lib/explorer/atlas.ts` (`openingScene(index, focal, …)`, `focusScene(…, { expand })`, `FOCUS_CAP`), `components/explorer/field.tsx`, `components/explorer/atlas.tsx`, `app/intelligence/explorer/atlas.css`, the two scene tests. Loader, integrity check, graph semantics, search, URL state, evidence, trail and trail sheet unchanged. No dependency, API response, export or schema changed.
+- Semantics held: every drawn line is a served relationship between two drawn records; no line joins two records through a shared context record; evidenced solid, structural dashed, both worded; position carries no meaning and the legend says so; omitted relationships are counted; no totals; no verified badge.
+- Review package: `docs/product/intelligence-explorer/README.md`, section "Intelligence Atlas (current build)", with eleven regenerated screenshots.
+- Stated limits: internal evaluation only; Phase III validation gate remains waived and is not evidence of demand; production bundle size unmeasured; no screen-reader pass.
+- Next action: founder product review. Push, pull request and deployment each need separate authorization.
+
 ## 2026-12-06 — Phase IV: Intelligence Atlas, constellation direction (local branch, unpublished)
 
 **Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on checkpoint `18473b32`.
