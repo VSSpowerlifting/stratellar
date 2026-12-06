@@ -211,8 +211,8 @@ test("10 downstream consumption: the consumer runs as a separate Node process wi
 test("public record index and dataset manifest are identical with the private corpus configured", () => {
   const corpus = mkdtempSync(path.join(OUT, "corpus-"));
   cpSync(path.join(ROOT, "tests/fixtures/distribution/private-corpus"), corpus, { recursive: true });
-  const script = 'import { buildRecordIndex } from "./lib/record-index"; import { buildDatasetManifest } from "./lib/dataset-manifest"; process.stdout.write(JSON.stringify([buildRecordIndex(), buildDatasetManifest()]));';
-  const run = (env: NodeJS.ProcessEnv) => execFileSync(process.execPath, ["--import", "tsx", "--input-type=module", "-e", script], { cwd: ROOT, encoding: "utf8", env, maxBuffer: 64 * 1024 * 1024 });
+  const run = (env: NodeJS.ProcessEnv) =>
+    execFileSync(process.execPath, ["--import", "tsx", "tests/print-public-index-and-manifest.ts"], { cwd: ROOT, encoding: "utf8", env, maxBuffer: 64 * 1024 * 1024 });
   const env = { ...process.env };
   delete env.STRATELLAR_PRIVATE_CORPUS_DIR;
   const without = run(env);
