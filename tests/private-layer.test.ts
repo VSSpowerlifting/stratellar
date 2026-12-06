@@ -24,6 +24,9 @@ const sha256 = (t: string) => createHash("sha256").update(t, "utf8").digest("hex
 const ROOT = process.cwd();
 /** The resolved temporary directory: on macOS tmpdir() sits behind the /var symlink, which the output guard refuses. */
 const TMP = realpathSync(tmpdir());
+/** One scratch root per run under TMP, removed on exit, so corpus copies and packages never accumulate. */
+const SCRATCH = mkdtempSync(path.join(TMP, "stratellar-private-layer-"));
+process.on("exit", () => rmSync(SCRATCH, { recursive: true, force: true }));
 const FIXTURE = path.join(ROOT, "tests", "fixtures", "distribution", "private-corpus");
 const SPECS = path.join(ROOT, "tests", "fixtures", "distribution", "specs");
 const publicSeed = loadPublicSeed(ROOT);
@@ -36,7 +39,7 @@ const spec = (name: string) => validatePackageSpec(readJson(path.join(SPECS, `${
 
 /** A temporary copy of the fixture corpus outside the repository, optionally edited. */
 function corpusCopy(edit?: (docs: { corpus: Json; rights: Json; review: Json; lifecycle: Json }, dir: string) => void): string {
-  const dir = path.join(mkdtempSync(path.join(TMP, "stratellar-corpus-")), "corpus");
+  const dir = path.join(mkdtempSync(path.join(SCRATCH, "stratellar-corpus-")), "corpus");
   cpSync(FIXTURE, dir, { recursive: true });
   if (edit) {
     const docs = {
@@ -96,7 +99,7 @@ test("corpus: an unset, relative or missing directory fails closed", () => {
 
 test("corpus: a symlinked corpus file is refused", () => {
   const dir = corpusCopy();
-  const elsewhere = mkdtempSync(path.join(TMP, "stratellar-elsewhere-"));
+  const elsewhere = mkdtempSync(path.join(SCRATCH, "stratellar-elsewhere-"));
   cpSync(path.join(dir, "rights.json"), path.join(elsewhere, "rights.json"));
   rmSync(path.join(dir, "rights.json"));
   symlinkSync(path.join(elsewhere, "rights.json"), path.join(dir, "rights.json"));
@@ -282,7 +285,7 @@ test("leak sweep: canary text and withheld ids are found anywhere and never echo
 
 // ---- packages --------------------------------------------------------------------------------
 
-const outRoot = () => mkdtempSync(path.join(TMP, "stratellar-pkg-"));
+const outRoot = () => mkdtempSync(path.join(SCRATCH, "stratellar-pkg-"));
 
 test("package: the output guard refuses unsafe targets", () => {
   const corpus = corpusCopy();
