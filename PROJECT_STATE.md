@@ -1,3 +1,11 @@
+## 2026-12-06 — Market Monitor data refresh (World Bank December 2026, IMF PCPS November 2026)
+
+- World Bank Pink Sheet: December 2, 2026 workbook (SHA-256 `d7a05495…ecc4e14`, 588,632 bytes), release `wb-pink-sheet-monthly-2026-12`, all seven series through **November 2026** (263 months each). Seven observations added, no back revisions. November values match the December Pink Sheet PDF (aluminium 3,093; copper 13,109; nickel 15,646; tin 44,151; zinc 3,735; lead 1,837; platinum 1,421). Next scheduled update stated as January 5, 2027.
+- IMF PCPS: SDMX response published 2026-11-10 (landing page "Excel Database: November 2026"), release `imf-pcps-2026-11`, cobalt, palladium and rare-earth carbonate through **October 2026**. Three observations added; one revision, cobalt September 2026 42,212.619… → 42,052.909… US$/t (−0.38%). Raw XML replaced in `data/markets/imf-pcps/raw/`.
+- USGS MCS 2026: re-downloaded CSV matches the pinned SHA-256 and the ScienceBase item is unchanged since 2026-05-27; no update, files byte-identical.
+- Only pinned constants in `scripts/ingest-markets.ts` and `scripts/ingest-markets-imf.ts` changed, plus the data-tied fixture in `tests/markets.test.ts` (263 months, last period 2026-11). Ingests are deterministic (two runs, identical output).
+- Checks: validate (35 market series), typecheck, lint (0 errors, 32 baseline warnings), 1,676 tests, distribution check (959 responses), build with staged synthetic corpus, build scan, markets CSV parity (0 differences across 2,663 observations, up from 2,653). Public response baseline against `origin/main`: only `/api/export/markets.csv` changed.
+
 ## 2026-12-06 — Atlas discoverability, navigation and first-time experience (local branch, unpublished)
 
 **Local release candidate on `claude/atlas-discoverability`, cut from `main` `3873f9c4`. Not pushed, no pull request, not deployed.** A bounded navigation and wording assignment; the public wording was prescribed by the founder. No renderer, data, API or dependency change.

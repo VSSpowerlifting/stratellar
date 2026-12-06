@@ -31,13 +31,13 @@ import JSZip from "jszip";
 const DATASET_ID = "wb-pink-sheet";
 const WORKBOOK_URL =
   "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx";
-const WORKBOOK_SHA256 = "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2";
-const WORKBOOK_BYTES = 587760;
-const UPDATED_ROW_TEXT = "Updated on November 03, 2026";
-const RELEASE_DATE = "2026-11-03";
-const RETRIEVED_ON = "2026-11-09";
+const WORKBOOK_SHA256 = "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14";
+const WORKBOOK_BYTES = 588632;
+const UPDATED_ROW_TEXT = "Updated on December 02, 2026";
+const RELEASE_DATE = "2026-12-02";
+const RETRIEVED_ON = "2026-12-06";
 /** Last monthly observation this release is expected to contain. */
-const OBSERVATION_CUTOFF = "2026-10";
+const OBSERVATION_CUTOFF = "2026-11";
 /**
  * First stored month. The World Bank describes the aluminum and nickel series
  * as LME settlement prices "beginning 2005; previously cash price". Starting
@@ -424,7 +424,7 @@ async function main() {
   const manifest = {
     schemaVersion: 2,
     datasetId: DATASET_ID,
-    releaseId: "wb-pink-sheet-monthly-2026-11",
+    releaseId: "wb-pink-sheet-monthly-2026-12",
     title: "World Bank Commodity Price Data (The Pink Sheet), monthly prices",
     shortName: "World Bank Pink Sheet",
     publisher: "World Bank",
@@ -440,7 +440,7 @@ async function main() {
         sheetSubtitle,
         updatedText: UPDATED_ROW_TEXT,
         pinkSheetPdfUrl:
-          "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-November-2026.pdf",
+          "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
       },
     },
     landingPageUrl: "https://www.worldbank.org/en/research/commodity-markets",
@@ -451,8 +451,8 @@ async function main() {
     windowStart: WINDOW_START,
     observationCutoff: OBSERVATION_CUTOFF,
     nextScheduledRelease: {
-      date: "2026-12-02",
-      statedAs: "Next update: December 2, 2026.",
+      date: "2027-01-05",
+      statedAs: "Next update: January 5, 2027.",
       sourceUrl: "https://www.worldbank.org/en/research/commodity-markets",
     },
     updateFrequency: {
@@ -461,9 +461,9 @@ async function main() {
     },
     aggregationBasis: {
       statedAs: "Monthly Averages",
-      note: "Column heading used for monthly figures in the November 2026 Pink Sheet.",
+      note: "Column heading used for monthly figures in the December 2026 Pink Sheet.",
       sourceUrl:
-        "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-November-2026.pdf",
+        "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
     },
     license: {
       kind: "cc-by-4.0",
@@ -474,9 +474,9 @@ async function main() {
       statedText: "This dataset is licensed under Creative Commons Attribution 4.0",
     },
     attribution:
-      "Source: World Bank, Commodity Price Data (The Pink Sheet), monthly prices, updated November 3, 2026. Licensed under CC BY 4.0.",
+      "Source: World Bank, Commodity Price Data (The Pink Sheet), monthly prices, updated December 2, 2026. Licensed under CC BY 4.0.",
     changesMade:
-      "SMPT extracted aluminum, copper, nickel, tin, zinc, lead and platinum from the November 3, 2026 Monthly Prices workbook for January 2005 to October 2026. Periods are normalized from YYYYMmm to YYYY-MM; published values are otherwise preserved. Platinum's June 2025 quotation change is marked explicitly. Percentage changes, indexed values and rankings are SMPT calculations.",
+      "SMPT extracted aluminum, copper, nickel, tin, zinc, lead and platinum from the December 2, 2026 Monthly Prices workbook for January 2005 to November 2026. Periods are normalized from YYYYMmm to YYYY-MM; published values are otherwise preserved. Platinum's June 2025 quotation change is marked explicitly. Percentage changes, indexed values and rankings are SMPT calculations.",
     thirdPartyNote:
       "The World Bank lists Bloomberg, Platts Metals Week, Thomson Reuters Datastream and others as sources for these series. SMPT republishes only the World Bank's monthly figures, not the underlying daily exchange or vendor data.",
     seriesIds: SERIES.map((s) => s.id),
