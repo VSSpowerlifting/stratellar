@@ -263,6 +263,7 @@ export const primaryNav = nav.filter((i) =>
 /** Pages reachable from the footer and sitemap but kept out of the crowded header. */
 export const secondaryNav = [
   { href: "/intelligence", label: "Intelligence" },
+  { href: "/intelligence/explorer", label: "Atlas" },
   { href: "/research", label: "Research" },
   { href: "/advisory", label: "Advisory" },
   { href: "/saved", label: "Saved" },

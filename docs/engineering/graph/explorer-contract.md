@@ -1,5 +1,7 @@
 # Intelligence Explorer: data contract and design handoff
 
+> **Superseded for the public product, 6 December 2026.** The Intelligence Explorer built in Phase IV (`/intelligence/explorer`) is a browser client of the public contract: `/api/v1/relationships`, `/api/v1/record-index`, `/api/v1/control-status` and the list endpoints. It does not read the organization slice described below. The interpretation rules in this document still hold and the built product applies them. See [the founder review package](../../product/intelligence-explorer/README.md).
+
 This is a contract for a future internal Intelligence Explorer. **No interface is built in Phase I** and no website file changes. It tells a designer (the Fable handoff) what data exists, what each element means and what the interface must never imply.
 
 ## Input

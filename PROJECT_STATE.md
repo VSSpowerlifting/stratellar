@@ -1,3 +1,66 @@
+## 2026-12-06 — Phase IV: Intelligence Atlas release candidate (local branch, unpublished)
+
+**Verified local release candidate. Awaiting founder publication authorization. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base and current `origin/main` `3ffe33a4` (main has not advanced; nothing inherited), approved product checkpoint `45bb6c4a` (kept as local branch `atlas-approved-45bb6c4a`). The candidate SHA is the commit that carries this entry.
+
+- Scope: bounded release preparation. No design, architecture or feature change.
+- Corrections: (1) a linked record's card and canvas label worded a same-kind relationship from the wrong side (JARE read "Helped establish · JOGMEC"); the phrase now follows the record the card names. (2) "Report an error" pointed to `/corrections`, which does not exist; it now goes to `/contact`. (3) An integrity check that throws now fails closed in place of "not run". (4) A malformed `trail` key is no longer echoed into the notice. (5) The inspector tablist holds only tabs (the one automated accessibility violation). (6) The no-match note is announced. (7) Copy: "Explorer" in a load error, the integrity-unavailable note, the legal-status line, the coverage sentence, the third investigation's question and the page description.
+- Verified on the production build (`next start`): three investigations restore from their URLs with the integrity check passing, trail sheets render, keyboard-only investigation completes, loading, empty, retrieval-failure and integrity-failure states behave, axe-core reports no WCAG A/AA violation on the opening, record, evidence, sheet and mobile views.
+- Gates on the final tree: validate, typecheck, lint (0 errors, 32 baseline warnings), 1,676 tests, build, distribution check (959 responses), build scan, release check and editorial gate all pass. `scripts/public-response-baseline.ts` at `3ffe33a4` and at the candidate: 959 response hashes, identical.
+- Deferred, nonblocking: label crowding on a long trail at phone width; small text-link touch targets; focus returns to the page body after a few self-closing controls; focus rings clipped in three toolbars; no layout fallback for very short viewports; no route error boundary or fetch timeout; no screen-reader pass; no cold-cache, throttled or real-device performance measurement.
+- Stated limits: no full accessibility conformance claim. The Phase III customer-validation gate was waived, not satisfied; all evaluation here is internal.
+- Next action: founder publication authorization, then push, pull request, merge pinned to the reviewed head, deployment and the production checklist in `docs/product/intelligence-explorer/README.md`.
+
+## 2026-12-06 — Phase IV: Intelligence Atlas, spatial network and precision drawing (local branch, unpublished)
+
+**Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on checkpoint `21f2cb9c`.
+
+- The founder approved the `21f2cb9c` shell, palette, typography, category colours, inspector and Evidence Trail in principle and directed two refinements: a multidirectional network in place of the three opening pathways and category columns, and a restrained "precision" drawing style.
+- `/intelligence/explorer` now opens on one record (JOGMEC, first step of the organizational investigation) with its recorded relationships around it and up to six linked records expanded. A focused record keeps earlier steps in place and opens new relationships outward; several linked records can be expanded at once. The three investigations stay as entry points.
+- Drawing: straight fine lines (arcs only for two relationships between one pair), ring-and-centre marks, one halo with tick marks on the current record, flat opaque panels, 3 px corners; blur, glow and decorative gradients removed.
+- Changed: `lib/explorer/atlas.ts` (`openingScene(index, focal, …)`, `focusScene(…, { expand })`, `FOCUS_CAP`), `components/explorer/field.tsx`, `components/explorer/atlas.tsx`, `app/intelligence/explorer/atlas.css`, the two scene tests. Loader, integrity check, graph semantics, search, URL state, evidence, trail and trail sheet unchanged. No dependency, API response, export or schema changed.
+- Semantics held: every drawn line is a served relationship between two drawn records; no line joins two records through a shared context record; evidenced solid, structural dashed, both worded; position carries no meaning and the legend says so; omitted relationships are counted; no totals; no verified badge.
+- Review package: `docs/product/intelligence-explorer/README.md`, section "Intelligence Atlas (current build)", with eleven regenerated screenshots.
+- Stated limits: internal evaluation only; Phase III validation gate remains waived and is not evidence of demand; production bundle size unmeasured; no screen-reader pass.
+- Next action: founder product review. Push, pull request and deployment each need separate authorization.
+
+## 2026-12-06 — Phase IV: Intelligence Atlas, institutional design alignment (local branch, unpublished)
+
+**Release candidate for founder review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on `31a3074d`.
+
+- Founder directive: the Atlas and the Markets tool read as two institutions; align the Atlas to the site's information design without changing the graph architecture, renderer or functions. Combined with the earlier polish items (graph scale, label legibility, card placement, opening copy, copy review, accessibility, lint attribution).
+- Palette and components (`app/intelligence/explorer/atlas.css`, `components/explorer/field.tsx`): plaster ground, white plates, hairline rules, square corners, graphite ink, malachite as the one accent; selected controls marked as in Markets. Category inks are the Markets series inks deepened for 4.5:1 text contrast: Policy `#3562ad`, Capital `#8a5e0e`, Execution `#7d3d83` (was green; moved so no category reads as malachite), Context `#5f656b`. The top bar uses the standard lockup.
+- Type: Newsreader for headings, record names, quotations and reading text; Archivo kept for compact interface text; JetBrains Mono for ids. Spectral was rendered side by side and not chosen (Markets and the site are Newsreader; Spectral is loaded at 400/500 only and sets wider). One token, `--at-serif`, switches it.
+- Framing: `rest()` in `field.tsx` fits the largest scale at which marks and names clear the panels and shows the whole trail when legible. Names are larger, darker and wrap to two lines; cards choose the least-obstructing of six positions. Relationship lines were darkened for the light ground.
+- Copy: opening statement replaced with the founder's two lines; the coverage note and the graph's accessible name reworded. Evidence wording (evidenced/structural, context, position carries no meaning) unchanged.
+- Lint: the six warnings above the 32-warning baseline were all in untracked local screenshot scripts under `.playwright-mcp/` (git-ignored), none in committed code; the scripts were removed and lint is back at 32.
+- Gates on the final tree: validate, release-check, editorial gate, typecheck, lint (0 errors, 32 pre-existing warnings), 1,675 tests, build, distribution check (959 responses), build scan (10,047 files). Chromium renders at 1440×900 and 390×844 compared with `/markets`: no console errors, no horizontal overflow.
+- Known limits: on a phone-width stage, names along a long trail can still overlap; contrast was computed for the palette pairs, with no automated audit tool and no screen-reader pass; the Phase III validation gate remains waived and evaluation is internal only.
+- Next action: founder review. Push, pull request and deployment each need separate authorization.
+
+## 2026-12-06 — Phase IV: Intelligence Atlas, constellation direction (local branch, unpublished)
+
+**Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`, built on checkpoint `18473b32`.
+
+- The founder's "Definitive Creative Direction" selected the Intelligence Constellation territory and marked the stratified, timeline-led Atlas (`18473b32`) visually unapproved. `/intelligence/explorer` now opens on three named investigation figures and focuses on one record with its recorded relationships in category columns. Public name stays "Stratellar Intelligence Atlas".
+- Rewritten: `lib/explorer/atlas.ts` (`openingScene`, `focusScene`, `FOCUS_CAP`), `components/explorer/field.tsx`, `components/explorer/atlas.tsx`, `app/intelligence/explorer/atlas.css`; `page.tsx` loads Archivo for this route only (a departure from the single-family rule, for the founder to confirm). Loader, integrity check, graph semantics, search, URL state, evidence, trail and trail sheet unchanged. No dependency, API response, export or schema changed.
+- Semantics held: every drawn line is a served relationship; evidenced solid, structural dashed, both worded; position carries no meaning beyond grouping and the legend says so; context records are never passed through; omitted relationships are counted; no totals; no verified badge.
+- Tests: 12 in `tests/intelligence-explorer.test.ts` (the two scene tests rewritten for the new scenes).
+- Review package: `docs/product/intelligence-explorer/README.md`, section "Intelligence Atlas (current build)", with eleven regenerated screenshots.
+- Stated limits: internal evaluation only; Phase III validation gate remains waived and is not evidence of demand; production bundle size unmeasured; no screen-reader pass.
+- Next action: founder product review. Push, pull request and deployment each need separate authorization.
+
+## 2026-12-06 — Phase IV: Intelligence Explorer (local branch, unpublished)
+
+**Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`.
+
+- `/intelligence/explorer` is a static page whose client reads fifteen public paths (`/api/v1/relationships`, `/api/v1/record-index`, `/api/v1/control-status`, twelve list endpoints) and nothing else. No API response, export, schema or dependency changed; `distribution:check` still reports 959 responses.
+- Design selected from three concepts: a record ledger with an evidence trail. The trail records each step with its evidence class (solid malachite rule for evidenced, broken grey rule for structural, always with words); material, jurisdiction and source records start or end a trail and are never passed through. The trail sheet writes the trail out with served meanings and limits, sources, release digests and licence, for print or plain text. Links carry the whole state and fail closed. The browser recomputes the release digests and reports "Integrity check passed", stating that this does not authenticate the publisher.
+- Entry points: footer and sitemap (`secondaryNav`), `/intelligence`, `/explore`, `/data`.
+- Gates on the final tree: validate, release-check, editorial gate, typecheck, lint (0 errors, 32 pre-existing warnings), 1,673 tests (10 new in `tests/intelligence-explorer.test.ts`), distribution check, build, build scan.
+- Review package: `docs/product/intelligence-explorer/README.md` (primary user, three investigations, three concepts and scores, signature capability, screenshots, verification, limitations, commercial validation guide).
+- Stated limits: internal evaluation only, no external usability testing; the Phase III validation gate remains waived and is not evidence of demand; production bundle size and deployed network timings not measured; no screen-reader pass or automated accessibility audit.
+- Next action: founder product review of the local branch. Push, pull request and deployment each need separate authorization.
+
 ## 2026-12-06 — Phase III released: `/api/v1/relationships` in production
 
 **Released and verified in production.** Pull request #341 merged `claude/phase-iii-release-candidate` (head `30fbf27d`) into `main` as merge commit `1de21051`, whose parents are `5ca7a679` and `30fbf27d`. The merge was pinned to that head after CI (`validate`) and the Vercel checks passed on it, with `main` unchanged at `5ca7a679`. The reviewed implementation commits (`23217d84`, `a9375c1b`, `e83bb483`) are preserved in the merge, and the local review tag was not pushed. Production deployment `G7fRCuYkBRrwh3mjKtZKLPPjo8Xw` (Vercel status on `1de21051`).
