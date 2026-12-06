@@ -139,6 +139,8 @@ export default function DataPage() {
           <code className="font-mono text-sm">{RELATIONSHIPS_URL}</code> serves every published record as a node and
           every recorded link between two records as an edge, with the sources behind each edge. The manifest&apos;s{" "}
           <code className="font-mono text-sm">relationships</code> entry gives its schema, contract version and limits.
+          The <Link href="/intelligence/explorer" className="link-quiet">Intelligence Explorer</Link> reads this
+          document in the browser.
         </p>
       </section>
 
