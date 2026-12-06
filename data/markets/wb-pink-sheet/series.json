@@ -25,8 +25,8 @@
     "sourceNotes": null,
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-10",
-    "observationCount": 262,
+    "lastPeriod": "2026-11",
+    "observationCount": 263,
     "estimatedCount": 0,
     "missingValueHandling": "Every month in the stored window has a published value. The ingest fails on a missing or non-numeric cell rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -61,8 +61,8 @@
     "sourceNotes": null,
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-10",
-    "observationCount": 262,
+    "lastPeriod": "2026-11",
+    "observationCount": 263,
     "estimatedCount": 0,
     "missingValueHandling": "Every month in the stored window has a published value. The ingest fails on a missing or non-numeric cell rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -97,8 +97,8 @@
     "sourceNotes": null,
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-10",
-    "observationCount": 262,
+    "lastPeriod": "2026-11",
+    "observationCount": 263,
     "estimatedCount": 0,
     "missingValueHandling": "Every month in the stored window has a published value. The ingest fails on a missing or non-numeric cell rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -134,8 +134,8 @@
     "sourceNotes": null,
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-10",
-    "observationCount": 262,
+    "lastPeriod": "2026-11",
+    "observationCount": 263,
     "estimatedCount": 0,
     "missingValueHandling": "Every month in the stored window has a published value. The ingest fails on a missing or non-numeric cell rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -170,8 +170,8 @@
     "sourceNotes": null,
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-10",
-    "observationCount": 262,
+    "lastPeriod": "2026-11",
+    "observationCount": 263,
     "estimatedCount": 0,
     "missingValueHandling": "Every month in the stored window has a published value. The ingest fails on a missing or non-numeric cell rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -207,8 +207,8 @@
     "sourceNotes": null,
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-10",
-    "observationCount": 262,
+    "lastPeriod": "2026-11",
+    "observationCount": 263,
     "estimatedCount": 0,
     "missingValueHandling": "Every month in the stored window has a published value. The ingest fails on a missing or non-numeric cell rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -248,8 +248,8 @@
       }
     ],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-10",
-    "observationCount": 262,
+    "lastPeriod": "2026-11",
+    "observationCount": 263,
     "estimatedCount": 0,
     "missingValueHandling": "Every month in the stored window has a published value. The ingest fails on a missing or non-numeric cell rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
