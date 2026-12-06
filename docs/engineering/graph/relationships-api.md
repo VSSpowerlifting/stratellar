@@ -1,6 +1,6 @@
 # Connected Intelligence API: `/api/v1/relationships`
 
-**Status: local release candidate, unpublished.** The route is integrated on the release-candidate branch with dataset manifest 1.3.0, which lists it, and the `/data` page, the integration guide and the API README describe it. Nothing has been pushed, merged or deployed. Publication needs final founder authorization and the prerequisites listed at the end. It is Phase III in [`roadmap.md`](roadmap.md), renumbered to the founder's phase sequence on this branch.
+**Status: released 6 December 2026.** Served at `https://stratellar.com/api/v1/relationships` and listed in dataset manifest 1.3.0. The `/data` page, the integration guide and the API README describe it. Merged in pull request #341 (merge commit `1de21051`) and deployed to production. It is Phase III in [`roadmap.md`](roadmap.md).
 
 The endpoint serves one static JSON document. Every published record appears in it as a node, and every structural or evidenced relationship between two records appears as an edge with its citations. A consumer can check every node against `/api/v1/record-index`, recompute every fingerprint and both digests, and follow any edge back to its sources. It adds no record, no relationship and no new kind of claim. The same 876 records and 1,862 relationships already sit in the internal graph, and every value on a node or edge comes from fields the list endpoints already publish.
 
@@ -118,13 +118,12 @@ A three-lens review (leakage, contract correctness, consumer and tests) ran agai
 
 Not confirmed (refuted as speculative or not a defect in this change): broader import-regex coverage in the built-ins test, substring matching in the working-note test, `verify()` warnings for unknown top-level fields, and financing providers listed for non-allocative links (the workflow output labels each link and its `moneyAllocation`). The leakage lens found nothing. The rules-text fixes changed only the new endpoint's bytes: `graphDigest` and every node and edge are unchanged.
 
-## Before publication
+## Publication
 
-Status on the release candidate (6 December 2026):
+Released 6 December 2026 under the founder's authorization:
 
-1. Founder decision to publish. The customer-validation precondition is waived by the founder (D-2) and recorded as not met; pushing, a pull request, a preview, merging and deployment still need founder authorization.
-2. The Phase II-C rights items that bear on public output: the rights notices and documented exceptions are applied (WP-1); N-2, N-7 and N-8 are deferred.
-3. Founder review of this document and of the before/after response comparison: [`phase-iii-rc-compatibility.md`](phase-iii-rc-compatibility.md).
-4. The roadmap renumbering (decision D-3) is on this branch.
-5. Manifest 1.3.0: applied as its own commit.
-6. Boundary check on the release-candidate head: `distribution:check`, `scan:build` with the synthetic corpus and the response baseline (959 responses) pass. Repeat on the merge head if `main` moves.
+1. The customer-validation precondition was waived by the founder (D-2) and is recorded as not met. Commercial validation continues through Phases IV and V.
+2. The Phase II-C rights notices and documented exceptions are live (WP-1); N-2, N-7 and N-8 remain deferred.
+3. The before/after comparison is [`phase-iii-rc-compatibility.md`](phase-iii-rc-compatibility.md). `main` did not move before the merge, so it applies to the merged head.
+4. CI passed on the pull request head `30fbf27d` before the merge.
+5. After deployment, all 959 public responses on `stratellar.com` matched the verified build byte for byte, and the reference consumer verified the live relationships response against the live record index (876/876 nodes).
