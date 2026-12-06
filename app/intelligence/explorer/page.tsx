@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
 import { Atlas } from "@/components/explorer/atlas";
 import "./explorer.css";
 import "./atlas.css";
+
+// The Atlas has its own product typography, loaded for this route only.
+const atlasSans = Archivo({ subsets: ["latin"], variable: "--font-atlas", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Intelligence Atlas",
@@ -16,5 +20,9 @@ export const metadata: Metadata = {
  * `/api/v1/control-status`). Nothing is bundled into the page and no other data source is read.
  */
 export default function IntelligenceAtlasPage() {
-  return <Atlas />;
+  return (
+    <div className={atlasSans.variable}>
+      <Atlas />
+    </div>
+  );
 }
