@@ -16,12 +16,20 @@
 import { datasetCounts, datasetIdentity, datasetLicense, type DatasetCollectionKey } from "./dataset-metadata";
 import { site } from "./site";
 
-export const MANIFEST_VERSION = "1.2.0";
+export const MANIFEST_VERSION = "1.3.0";
 export const MANIFEST_PATH = "/api/v1/dataset-manifest";
 export const INTEGRATION_GUIDE_PATH = "/data/guide";
 /** Paths of the 1.1.0 endpoints (record index, control status). Literal here so the manifest imports no derived-data module. */
 export const RECORD_INDEX_URL = "/api/v1/record-index";
 export const CONTROL_STATUS_URL = "/api/v1/control-status";
+/**
+ * The connected Intelligence API (added in manifest 1.3.0). Literal here, like the 1.1.0 paths,
+ * so the manifest imports no derived-data module; a test holds these equal to the constants in
+ * lib/public-relationships.ts.
+ */
+export const RELATIONSHIPS_URL = "/api/v1/relationships";
+export const RELATIONSHIPS_SCHEMA_ID = "stratellar-relationships/1";
+export const RELATIONSHIPS_CONTRACT = "1.0.0";
 
 type Csv = { url: string; filename: string };
 
@@ -319,6 +327,37 @@ export function buildDatasetManifest() {
         reason: "ProjectDesignation.projectId is typed as a string and all 59 designation records carry one, so the join is never null.",
       },
     ],
+    // Added in 1.3.0. Keys above are unchanged.
+    relationships: {
+      url: RELATIONSHIPS_URL,
+      schema: RELATIONSHIPS_SCHEMA_ID,
+      contractVersion: RELATIONSHIPS_CONTRACT,
+      description: "The connected Intelligence API: one static JSON file that serves every published record as a node and every structural or evidenced relationship between records as an edge, with the sources behind each edge and the rules for reading it.",
+      nodeTypes: [
+        { type: "event", collection: "events" },
+        { type: "framing_claim", collection: "framing" },
+        { type: "material", collection: "materials" },
+        { type: "jurisdiction", collection: "jurisdictions" },
+        { type: "source", collection: "sources" },
+        { type: "financial_commitment", collection: "financialCommitments" },
+        { type: "control_measure", collection: "controlMeasures" },
+        { type: "organization", collection: "organizations" },
+        { type: "project", collection: "projects" },
+        { type: "programme", collection: "programmes" },
+        { type: "project_designation", collection: "projectDesignations" },
+        { type: "project_milestone", collection: "projectMilestones" },
+      ],
+      evidenceClasses: ["structural_reference", "evidenced_relationship"],
+      integrity: "Each node digest equals the record's sha256 in /api/v1/record-index. The file carries corpus.corpusDigest, a graphDigest over its nodes and edges, a fingerprint on every edge and a responseDigest over the whole body; its rules state how each is computed.",
+      changeDetection: "Compare corpus.corpusDigest or graphDigest with the values from your last fetch; the record index remains the per-record change signal.",
+      limitations: [
+        "No derived association (stacks, roll-ups, co-occurrence) and no analytical hypothesis is served; every edge is one recorded field of one published record.",
+        "No legal, financial, implementation or designation status and no money amount or total is served; read them from the record endpoints, /api/v1/control-status and /api/v1/capital-control/summary.",
+        "It describes the current published corpus only. Edge dates say when evidence became public; they are not a reconstruction of an earlier release, and edges carry no validity window or causal claim.",
+        "The absence of an edge is not evidence that no relationship exists. Coverage is selective and uneven across jurisdictions, materials and instruments.",
+        "One static file: no query parameters, filters or pagination. Market series, the watchlist and unpublished records are outside it.",
+      ],
+    },
   };
 }
 

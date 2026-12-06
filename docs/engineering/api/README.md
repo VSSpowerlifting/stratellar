@@ -84,11 +84,18 @@ nothing changed.
   returns `404` plain text; an unknown path returns the site's HTML 404 page.
 - Stability: fields and endpoints are added, never repurposed. Ignore keys you do not recognise.
 
-## Internal relationship graph
+## Connected Intelligence API
 
-[`docs/engineering/graph/`](../graph/README.md) describes an internal, read-only relationship graph built from
-the same records. It is not part of the public API and adds no endpoint or field. Its node digests equal the
-record index's `sha256`, so the two can be checked against each other.
+`/api/v1/relationships` (schema `stratellar-relationships/1`, contract 1.0.0) serves every published record as a
+node and every structural or evidenced relationship between two records as an edge, with the citations behind
+each edge and the rules for reading it. The manifest lists it under `relationships` from `manifestVersion` 1.3.0.
+Its node digests equal the record index's `sha256`, so the two can be checked against each other. It serves no
+status, amount, total or derived association. [`relationships-api.md`](../graph/relationships-api.md) is the
+contract, and [`relationships-consumer.mjs`](../graph/relationships-consumer.mjs) is an independent consumer
+whose `discover(manifest)` finds the endpoint from the manifest.
+
+The internal relationship graph it is projected from ([`docs/engineering/graph/`](../graph/README.md)) is not
+served.
 
 ## Licence
 

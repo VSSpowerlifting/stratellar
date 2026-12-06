@@ -34,6 +34,18 @@ export const sha256 = (text) => createHash("sha256").update(text, "utf8").digest
 export const digest = (v) => sha256(canonical(v));
 const without = (obj, key) => Object.fromEntries(Object.entries(obj).filter(([k]) => k !== key));
 
+/**
+ * Find the endpoint from the dataset manifest (/api/v1/dataset-manifest, 1.3.0 or later), which
+ * lists it under `relationships`. Returns the URL and the contract version, or an error when the
+ * manifest predates the entry or names a schema this consumer does not read.
+ */
+export function discover(manifest) {
+  const entry = manifest?.relationships;
+  if (!entry || typeof entry.url !== "string") return { ok: false, error: "manifest has no relationships entry (manifestVersion 1.3.0 or later lists it)" };
+  if (entry.schema !== SCHEMA) return { ok: false, error: `manifest names schema ${entry.schema}; this consumer reads ${SCHEMA}` };
+  return { ok: true, url: entry.url, contractVersion: entry.contractVersion };
+}
+
 /** Read a JSON document from a file path or an http(s) URL. */
 export async function load(target) {
   if (/^https?:\/\//.test(target)) {

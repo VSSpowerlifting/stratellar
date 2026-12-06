@@ -16,6 +16,13 @@ import { inflateRawSync } from "node:zlib";
 
 import { buildDatasetManifest, CONTROL_STATUS_URL, MANIFEST_VERSION, RECORD_INDEX_URL } from "@/lib/dataset-manifest";
 import { datasetLicense } from "@/lib/dataset-metadata";
+import {
+  NODE_COLLECTIONS,
+  RELATIONSHIPS_CONTRACT_VERSION,
+  RELATIONSHIPS_PATH,
+  RELATIONSHIPS_SCHEMA,
+  SERVED_EVIDENCE_CLASSES,
+} from "@/lib/public-relationships";
 import { buildDataset, controlMeasuresCsv } from "@/lib/export";
 import { buildRecordIndex, canonicalJson, recordDigest, sha256 } from "@/lib/record-index";
 import { buildControlStatusReport, controlStatusOn } from "@/lib/control-status";
@@ -52,8 +59,8 @@ const getJson = async (path: string, id?: string) => (await call(path, id)).json
 
 // --- Manifest 1.1.0 ----------------------------------------------------------
 
-test("manifest 1.2.0 keeps every 1.0.0 and 1.1.0 key in place and appends the corrections key", () => {
-  assert.equal(MANIFEST_VERSION, "1.2.0");
+test("manifest 1.3.0 keeps every 1.0.0, 1.1.0 and 1.2.0 key in place and appends the corrections and relationships keys", () => {
+  assert.equal(MANIFEST_VERSION, "1.3.0");
   assert.deepEqual(Object.keys(manifest), [
     "manifestVersion", "manifestUrl", "corpus", "dates", "coverage", "counts", "fullExport", "formats", "collections",
     "histories", "summaries", "projectPackets", "joins", "outOfCorpusFields", "controlStatus", "financialCounting",
@@ -61,6 +68,8 @@ test("manifest 1.2.0 keeps every 1.0.0 and 1.1.0 key in place and appends the co
     "license", "changeDetection", "http", "citations", "fieldNotes", "stability",
     // Appended in 1.2.0.
     "corrections",
+    // Appended in 1.3.0.
+    "relationships",
   ]);
   const join = manifest.joins.find((x) => x.from === "projectDesignations" && x.field === "projectId");
   assert.equal(join?.nullable, false);
@@ -86,6 +95,33 @@ test("manifest 1.2.0 keeps every 1.0.0 and 1.1.0 key in place and appends the co
 
 // --- Record index ------------------------------------------------------------
 
+
+test("manifest 1.3.0: the relationships key identifies /api/v1/relationships exactly as it serves itself", async () => {
+  const r = manifest.relationships;
+  assert.equal(r.url, RELATIONSHIPS_PATH);
+  assert.equal(r.schema, RELATIONSHIPS_SCHEMA);
+  assert.equal(r.contractVersion, RELATIONSHIPS_CONTRACT_VERSION);
+  assert.deepEqual(r.evidenceClasses, [...SERVED_EVIDENCE_CLASSES]);
+  assert.deepEqual(
+    r.nodeTypes,
+    Object.entries(NODE_COLLECTIONS).map(([type, v]) => ({ type, collection: v.collection })),
+  );
+  const body = await getJson(RELATIONSHIPS_PATH);
+  assert.equal(body.schema, r.schema);
+  assert.equal(body.contractVersion, r.contractVersion);
+  assert.deepEqual(body.nodeTypes.map((n: { type: string }) => n.type), r.nodeTypes.map((n) => n.type));
+  assert.ok(r.limitations.length > 0);
+  // The 1.3.0 corrections array is unchanged: 1.3.0 adds, it corrects nothing.
+  assert.equal(manifest.corrections.length, 1);
+});
+
+test("manifest 1.3.0: the independent relationships consumer discovers the endpoint from the served manifest", async () => {
+  const consumer = await import(pathToFileURL(join(ROOT, "docs/engineering/graph/relationships-consumer.mjs")).href);
+  const served = await getJson("/api/v1/dataset-manifest");
+  assert.deepEqual(consumer.discover(served), { ok: true, url: RELATIONSHIPS_PATH, contractVersion: RELATIONSHIPS_CONTRACT_VERSION });
+  assert.equal(consumer.discover({ ...served, relationships: undefined }).ok, false);
+  assert.equal(consumer.discover({ ...served, relationships: { ...served.relationships, schema: "stratellar-relationships/2" } }).ok, false);
+});
 test("record index digests are recomputable from the list endpoints", async () => {
   const index = await getJson(RECORD_INDEX_URL);
   assert.deepEqual(index, JSON.parse(JSON.stringify(buildRecordIndex())));

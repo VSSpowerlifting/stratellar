@@ -75,6 +75,12 @@ Against `ca0c6e52`, the Phase I base, the working tree reports 876 records uncha
 
 This is the only change to a public response in Phase II-A. The 958-response baseline (`scripts/public-response-baseline.ts`) differs from the Phase I baseline in that endpoint only.
 
+## Dataset manifest 1.3.0
+
+`/api/v1/dataset-manifest` moved from 1.2.0 to 1.3.0 in the Phase III release candidate. The change is additive: one top-level key, `relationships`, appended after `corrections`. It identifies `/api/v1/relationships` with its URL, schema (`stratellar-relationships/1`), contract version (1.0.0), a description, the twelve node types and the collection each is read from, the two served evidence classes, how its digests tie to the record index, how to detect change, and its limitations. No 1.2.0 key moves or changes, and the `corrections` array is unchanged because 1.3.0 corrects nothing. The values are literals in `lib/dataset-manifest.ts`, so the manifest still imports no derived-data module; `tests/api-integration-readiness.test.ts` holds them equal to `lib/public-relationships.ts` and to the served body. `lib/public-surface-allowlist.json` gains the ten `relationships.*` paths for the manifest only.
+
+The same release candidate revised the shared licence block before the version change (founder-approved rights statement in `quotations`, two clarifications in `excludes`). That revision changes the manifest, `/api/export/dataset.json` and `/api/v1/relationships`; it adds no field-level licence marker and narrows no granted right.
+
 ## Acceptance fixtures
 
 `tests/fixtures/lifecycle/` holds three synthetic releases, R1 to R3, built by `scripts/build-lifecycle-fixtures.ts`. Each release holds `lifecycle.json`, `record-index.json` and one file per collection under `records/`. The records are synthetic and describe no real measure.

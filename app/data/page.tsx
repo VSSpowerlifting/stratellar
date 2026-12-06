@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container, PageHeading } from "@/components/ui/container";
 import Link from "next/link";
 import { getDatasetSummary } from "@/lib/data";
-import { CONTROL_STATUS_URL, INTEGRATION_GUIDE_PATH, MANIFEST_PATH, RECORD_INDEX_URL } from "@/lib/dataset-manifest";
+import { CONTROL_STATUS_URL, INTEGRATION_GUIDE_PATH, MANIFEST_PATH, RECORD_INDEX_URL, RELATIONSHIPS_URL } from "@/lib/dataset-manifest";
 import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 import { PUBLIC_CONTROLS_DOWNLOAD_AS_OF, PUBLIC_CONTROLS_DOWNLOAD_CLAUSES } from "@/lib/published-controls-download";
@@ -134,6 +134,11 @@ export default function DataPage() {
           <code className="font-mono text-sm">{RECORD_INDEX_URL}</code> gives a digest for every record, so a downstream
           copy can fetch only what changed. <code className="font-mono text-sm">{CONTROL_STATUS_URL}</code> gives each
           control clause&apos;s status on the legal-status cutoff, copied from its sourced status history.
+        </p>
+        <p className="mt-3 text-muted">
+          <code className="font-mono text-sm">{RELATIONSHIPS_URL}</code> serves every published record as a node and
+          every recorded link between two records as an edge, with the sources behind each edge. The manifest&apos;s{" "}
+          <code className="font-mono text-sm">relationships</code> entry gives its schema, contract version and limits.
         </p>
       </section>
 
