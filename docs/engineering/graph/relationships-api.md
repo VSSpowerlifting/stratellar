@@ -1,6 +1,6 @@
 # Connected Intelligence API: `/api/v1/relationships`
 
-**Status: implemented on a local branch and unpublished.** The route is built and tested but has not been merged, deployed or linked from any page, navigation item or public document. Publication needs founder approval and the prerequisites listed at the end. This is the brief's Phase III; [`roadmap.md`](roadmap.md) lists the same work as row IV ("Relationships endpoint").
+**Status: implemented on a local branch and unpublished.** The route is built and tested but has not been merged, deployed or linked from any page, navigation item or public document. Publication needs founder approval and the prerequisites listed at the end. It is Phase III in [`roadmap.md`](roadmap.md), renumbered to the founder's phase sequence on this branch.
 
 The endpoint serves one static JSON document. Every published record appears in it as a node, and every structural or evidenced relationship between two records appears as an edge with its citations. A consumer can check every node against `/api/v1/record-index`, recompute every fingerprint and both digests, and follow any edge back to its sources. It adds no record, no relationship and no new kind of claim. The same 876 records and 1,862 relationships already sit in the internal graph, and every value on a node or edge comes from fields the list endpoints already publish.
 
@@ -123,6 +123,6 @@ Not confirmed (refuted as speculative or not a defect in this change): broader i
 1. Founder decision to publish. The roadmap made publication conditional on a validated customer use, and that condition is not recorded as met.
 2. The Phase II-C rights items that bear on public output: the public-notices implementation and the third-party rights exceptions.
 3. Founder review of this document and of the before/after response diff (one added route).
-4. Renumbering the roadmap so its phase numbers match the brief's.
+4. Merging the roadmap renumbering (decision D-3), applied on this branch.
 5. Manifest 1.3.0, as above, as its own reviewed diff.
 6. A final boundary check on the merge head: `distribution:check`, `scan:build` with the synthetic corpus configured, and the 958-response baseline.

@@ -1,6 +1,6 @@
 ## 2026-12-06 — Phase III: connected Intelligence API (local branch, unpublished)
 
-**Implemented and verified locally; not pushed, merged, deployed or linked.** Branch `claude/phase-iii-connected-api` from `5ca7a679`. Founder review is required before publication. The roadmap lists this work as row IV ("Relationships endpoint"). Renumbering the roadmap needs founder approval.
+**Implemented and verified locally; not pushed, merged, deployed or linked.** Branch `claude/phase-iii-connected-api` from `5ca7a679`. Founder review is required before publication. The roadmap is renumbered on this branch to the founder's phase sequence (D-3: III API, IV Explorer, V commercial launch), and records that the graph may continue past Phase I.
 
 - `/api/v1/relationships` (`force-static`) serves `stratellar-relationships/1`, contract 1.0.0. It is a field-by-field projection of `buildPublishedIntelligenceGraph(null)` with 876 nodes and 1,862 edges (1,498 evidenced, 364 structural). It covers citations, evidence boundaries and served rules text, plus corpus, graph and response digests. Every node digest equals the record index. No record, relationship or claim type is added.
 - Boundary:
@@ -23,7 +23,7 @@
   - founder decision and customer-use validation;
   - Phase II-C notices and third-party rights exceptions;
   - review of the before/after diff;
-  - roadmap renumbering;
+  - merging the roadmap renumbering (applied on this branch);
   - manifest 1.3.0 as its own diff;
   - a final boundary check on the merge head.
 
