@@ -51,7 +51,7 @@ Public records are never narrowed. Every public record in any package carries th
 
 After projection, a sweep checks every string in the output against the ids and canary text of everything withheld, and fails on a match. The manifest's coverage limitations are fixed statements for each audience and are never computed from the withheld set, so no package reveals how much was held back.
 
-The graph is built from the projection, never filtered afterwards. Edges, adjacency, counts, citations and digests therefore derive only from material the audience may see. The public projection of the public seed plus any private corpus equals the public seed, and its graph digest equals the public graph digest, so the evidence-pathway parity established in Phase I holds unchanged.
+The graph is built from the projection, never filtered afterwards. Edges, adjacency, counts, citations and digests therefore derive only from material the audience may see. The public projection of the public seed plus any private corpus equals the public seed, and its graph digest, nodes and edges equal the public graph's, so the evidence-pathway parity established in Phase I holds unchanged. Only the envelope digest differs: a package graph names no public corpus envelope (`corpus: null`), because the package's own manifest carries the release digests.
 
 ## Packages
 
@@ -61,7 +61,13 @@ Synchronisation follows the public record index. A recipient compares record dig
 
 ## Demonstration
 
-The fixtures in `tests/fixtures/distribution/` are synthetic. Every restricted id contains `-syn-`, every restricted string carries `SYNTHETIC-RESTRICTED-CANARY`, and the approver is `synthetic-fixture-approver`. They describe no real organization, project, source, customer or agreement. From one synthetic private corpus the fixture script builds an open package, a commercial package and a second commercial release.
+The fixtures in `tests/fixtures/distribution/` are synthetic. Every restricted id contains `-syn-`, every restricted string carries `SYNTHETIC-RESTRICTED-CANARY`, and the approver is `synthetic-fixture-approver`. They describe no real organization, project, source, customer or agreement. From two synthetic corpora, a first state and a later one, the fixture script builds four packages: open, evaluation, commercial and the commercial package's next release, which carries a change file against the first.
+
+```bash
+npm run fixtures:distribution -- --out /absolute/directory/outside/the/repository
+```
+
+The packages are not committed. Each holds a full copy of the public corpus, and its digests change with every seed edit, so the tests build them in a temporary directory instead.
 
 `package-consumer.mjs` reads those packages without importing any repository code. Its tests show an open projection beside a commercial one with additional synthetic intelligence, the rights and coverage metadata, ids and digests that agree with the public record index, relationship and evidence filtering, a lifecycle-driven update from the first commercial release to the second, deterministic regeneration, integrity verification with tamper rejection, rejection of unknown material and the absence of any restricted id or canary text in the open package. The demonstration proves the contract can be consumed. It is not evidence of any recipient's adoption.
 

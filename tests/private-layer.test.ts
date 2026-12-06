@@ -193,6 +193,19 @@ test("projection: an evaluation package drops a commercial field and anything th
   assert.equal(q.operator.withheld.find((w) => w.id === "org-syn-delta")?.reason, "unsupported_after_projection");
 });
 
+test("projection: an out-of-scope reference stays unchanged and is listed as external", () => {
+  const scope = { ...spec("commercial").scope, collections: ["projects"], materialIds: ["neodymium"] };
+  const p = projectCorpus(merged(), scope);
+  const beta = p.collections.projects.find((r) => r.id === "prj-syn-beta") as Record<string, unknown> | undefined;
+  assert.ok(beta, "the commercial project is in scope");
+  const full = projectCorpus(merged(), spec("commercial").scope).collections.projects.find((r) => r.id === "prj-syn-beta");
+  assert.equal(canonicalJson(beta), canonicalJson(full), "scoping never edits a record");
+  assert.ok(p.externalReferences.organizations?.includes("org-5n-plus"), "a public sponsor outside the scope is external");
+  assert.ok(p.externalReferences.organizations?.includes("org-syn-alpha"), "an eligible private sponsor outside the scope is external");
+  assert.equal(p.collections.organizations?.length ?? 0, 0);
+  for (const r of p.collections.projects) assert.ok(!("materialIds" in r) || (r.materialIds as string[]).includes("neodymium"), r.id as string);
+});
+
 test("projection: the scope refuses private_ip, unreachable categories and unknown keys, collections or materials", () => {
   const lookups = { materialIds: new Set(publicSeed.materials.map((m) => m.id)), jurisdictionCodes: new Set(["cn"]) };
   assert.throws(() => normalizeScope({ audience: "licensee", categories: ["private_ip"] }, lookups));
