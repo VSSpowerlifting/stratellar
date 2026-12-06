@@ -1,0 +1,185 @@
+# Intelligence Explorer: founder review package
+
+Phase IV, prepared 6 December 2026. Local branch only: nothing here is pushed, deployed or published.
+
+- **Route:** `/intelligence/explorer`
+- **Review locally:** `npm run dev`, then open `http://localhost:3000/intelligence/explorer`
+- **Corpus read:** `v0.6-capital-intelligence`, released 12 November 2026 (876 records, 1,862 relationships, 29 relationship types)
+
+Two statements apply to everything below.
+
+1. The Phase III customer-validation gate was waived by the founder. The waiver is recorded as not met. It is not evidence of demand, and nothing in this package supplies such evidence.
+2. Every evaluation here was internal: one builder working through the product in a browser. It is not external usability testing, and no customer or outside analyst has used the Explorer.
+
+## Primary user and product thesis
+
+**Primary user.** An analyst at an institution with exposure to strategic materials (a trade-compliance team, a project-finance or credit desk, an industrial-strategy or procurement group, a policy research unit) who has to write one sentence about how two things are connected, and whose colleague will check it before it is used.
+
+That user's problem is the checking. A relationship statement such as "this award funds that plant" hides four questions: which record says so, in what sense, on what source, and what the statement does not cover. The Explorer answers those four for every step and hands the result to the checker in a form that can be read without the Explorer open.
+
+**Product thesis.** The Explorer applies the [Institutional Intelligence Product Thesis](../../institution/practice.md#institutional-product-thesis), which is the canonical text and is not restated here. Within it, the Explorer's own claim is narrow: a reader can follow recorded relationships one step at a time, see the evidence class and sources of each step, and leave with a trail that another person can verify against the public release.
+
+## Three representative investigations
+
+Each is a real chain in the released corpus and opens from the Explorer's start page.
+
+| Kind | Question | Trail |
+| --- | --- | --- |
+| Regulatory | What has modified the October 2025 re-export licensing clause? | Policy action, its clause, the suspension, the continued suspension, the November 2026 policy action. 4 steps. Found through the material record for rare-earth elements, which is context and not a step. |
+| Financing | Which project does one component of the CHIPS award to USA Rare Earth sit against? | Award, package, component, Stillwater Magnet Project, reviewed commissioning milestone. 4 steps, 1 structural and 3 evidenced. |
+| Organizational | How does JOGMEC reach the Lynas projects? | JOGMEC, Japan Australia Rare Earths, an unsplit equity amount, the Lynas heavy rare earth separation project. 3 evidenced steps. The last link is nonallocative: the amount supports several projects and no part of it belongs to this one. |
+
+Working links (local server):
+
+- Regulatory: `/intelligence/explorer?trail=event:china-rare-earth-expansion-2025-10~event_control~control_measure:ctl-cn-ree-2025-10-origin-reexport-licensing~-control_modifies_control~control_measure:ctl-cn-ree-2025-11-suspension~-control_modifies_control~control_measure:ctl-cn-ree-2026-11-suspension-continuation~-event_control~event:china-rare-earth-suspension-extension-2026-11&via=material:rare-earth-elements&r=v0.6-capital-intelligence`
+- Financing: `/intelligence/explorer?trail=event:evt-us-chips-usar-2026~event_finance~financial_commitment:fin-us-chips-usar-2026-direct-funding~-finance_part_of~financial_commitment:fin-us-chips-usar-2026-stillwater-magnet-direct-funding~allocative_finance_project~project:prj-us-usar-stillwater-magnet~reviewed_project_milestone~project_milestone:mil-us-usar-stillwater-phase1a-commissioning-started&r=v0.6-capital-intelligence`
+- Organizational: `/intelligence/explorer?trail=organization:org-jp-jogmec~-organization_established_by~organization:org-jare~-finance_provided_by~financial_commitment:fin-jp-jare-lynas-2023-equity~nonallocative_finance_project_association~project:prj-lynas-hre-separation&r=v0.6-capital-intelligence`
+
+## Three concepts
+
+| | A · Record ledger with an evidence trail | B · Column traverse | C · Question-led workbench |
+| --- | --- | --- | --- |
+| Composition | [a-record-ledger-trail.svg](concepts/a-record-ledger-trail.svg) | [b-column-traverse.svg](concepts/b-column-traverse.svg) | [c-question-workbench.svg](concepts/c-question-workbench.svg) |
+| Idea | One record at a time, its relationships grouped by meaning, and a running trail of the steps taken. | Side-by-side columns; choosing a row fills the next column. | A set of prepared questions; the reader picks one and a starting record and receives a fixed sequence. |
+| Strength | Each step is read with its class, meaning and sources before the next is taken. | Fast lateral movement across many records. | The clearest first minute. |
+| Weakness | Slower than columns for broad scanning. | Columns read as one path, and a material or jurisdiction column becomes a bridge between unrelated records. | Only prepared questions can be asked. Most of the corpus stays out of reach. |
+
+Scores are the builder's judgement on a ten-point scale, weighted as the brief sets out.
+
+| Criterion | Weight | A | B | C |
+| --- | --- | --- | --- | --- |
+| Analytical usefulness | 25% | 8 | 7 | 6 |
+| Evidence integrity (mandatory gate) | 20% | 9 | 6 | 8 |
+| First-time comprehension | 15% | 8 | 6 | 9 |
+| Distinctiveness | 15% | 8 | 6 | 5 |
+| Sustained investigation | 10% | 8 | 8 | 5 |
+| Technical feasibility and performance | 10% | 9 | 7 | 8 |
+| Commercial discovery | 5% | 7 | 5 | 8 |
+| **Weighted total** | | **8.25** | **6.50** | **6.90** |
+
+**Selected: A.** B does not clear the evidence-integrity gate without removing the property that makes it fast: a row of columns presents a chain as a route, and the corpus rule is that a navigational path establishes no direct relationship. C clears the gate and loses on usefulness. Its best property, a legible first minute, was taken into A as the three worked questions on the start page.
+
+## Signature capability: the evidence trail and the trail sheet
+
+**The trail.** A column of beds, one per record, in the order read. The contact between two beds is the relationship used for that step. An evidenced contact is a solid malachite rule; a structural one is a broken grey rule; each carries its class in words and the date its evidence became public. Selecting a contact opens the evidence for that step: the served meaning, the served statement of what it does not mean, the basis, the money-allocation rule where one applies, and every cited source with publisher, dates, locator and original link.
+
+**Rules the trail enforces.**
+
+- A material, jurisdiction or source record can start or end a trail. A trail never passes through one. Stepping onward from a context record starts a new trail and notes the context record as "found through".
+- The trail states under its last bed that it is the order of reading and does not link its first record to its last.
+- No amounts are summed anywhere. A nonallocative link says so beside the amount.
+- Attributes shown for a record come from that record's canonical public endpoint, never from the relationship document's projection.
+
+**The trail sheet.** The same trail written out for a checker: each record with its identifier, each step with meaning, limit, basis, evidence date and sources, a "Reading this trail" list of five limits, the release version and both digests, the result of the integrity check, the licence statement, and the link. It prints, and it copies as plain text.
+
+**Links.** The address bar holds the whole state: trail, open evidence, filter and view. A link that names an unknown record, a relationship the release does not contain, or a path through a context record is cut at the last valid step and the reader is told. A link made on another corpus version says the Explorer reads the current release and does not reconstruct an archived one.
+
+**Integrity check.** On load the browser recomputes the record and relationship digests and compares them with those the release declares. The interface reports "Integrity check passed" and states that the check does not authenticate the publisher. A failed check withholds the data.
+
+## Screens
+
+| Desktop, 1440 × 900 | Mobile, 375 × 812 |
+| --- | --- |
+| ![Start page](screenshots/desktop-start.jpg) | ![Record with folded trail](screenshots/mobile-record.jpg) |
+| ![Trail, record and evidence](screenshots/desktop-trail-evidence.jpg) | ![Trail opened](screenshots/mobile-trail.jpg) |
+| ![Trail sheet](screenshots/desktop-trail-sheet.jpg) | ![Evidence overlay](screenshots/mobile-evidence.jpg) |
+
+## Website entry points
+
+- Footer and sitemap: "Explorer" after "Intelligence" (`lib/site.ts`, `secondaryNav`).
+- `/intelligence`: onward links in the controls and records sections.
+- `/explore`: one line under the search form.
+- `/data`: one sentence in the relationships paragraph, stating that the Explorer reads that document in the browser.
+
+From the Explorer, each record links to its full page and API address, and the page foot leads to coverage and limits, the public snapshot, the API integration guide, a licensing inquiry and error reporting. Nothing asks for registration.
+
+## Critique and refinement
+
+One pass, on the running product at both widths.
+
+| Finding | Change |
+| --- | --- |
+| "Open the trail sheet" rendered with background-coloured text on a transparent ground, so the signature action was invisible. The same fault affected "Try again" in the error state. | The Explorer's button reset no longer overrides the site's primary button. |
+| On a phone the open trail (about 1,040 px) and the record (about 1,530 px) put the next step near 3,400 px. | Below 68.75 rem the trail starts folded to its count line with its actions visible, and the record carries a link to its relationships. The relationships now begin near 2,050 px, one tap away. |
+| Record titles wrapped to four lines on a phone. | Smaller title at or below 40 rem. |
+| A lint error: state reset inside the load effect. | Reset moved to the retry handler. |
+
+## Verification
+
+**Repository gates**, all on the final tree:
+
+| Gate | Result |
+| --- | --- |
+| `npm run validate` | Passed |
+| `release-check --base 3ffe33a4` | Passed |
+| `editorial:check` (base `3ffe33a4`) | Passed; no published research page or review record changed |
+| `npm run typecheck` | Passed |
+| `npm run lint` | 0 errors, 32 warnings, the pre-existing count |
+| `npm test` | 1,673 passed, 0 failed (1,663 before, plus 10 for the Explorer) |
+| `npm run distribution:check` | 959 responses checked, the Phase III count; no unlisted path, unknown id or restricted marker |
+| `npm run build` | Passed; `/intelligence/explorer` is static |
+| `npm run scan:build` | 9,863 build files scanned for the restricted needles; none found |
+
+**Compatibility and leakage.** No API route, export or schema changed, and no dependency was added. The Explorer imports no seed file, private module or graph builder; a test scans its imports. It fetches fifteen public paths: the relationship document, the record index, the control-status reading and twelve list endpoints. Reviewer names on milestone records are never rendered; a test checks every record.
+
+**Graph integrity.** Tests confirm that the digest check passes on the release and fails on an altered record and on an altered relationship; that each worked example resolves and survives a link round trip; that no walk leaves a context record inside a trail; and that malformed links fail closed.
+
+**Performance.**
+
+| Measure | Value | Method |
+| --- | --- | --- |
+| Data payload | 15 requests, 3.86 MB uncompressed, about 0.53 MB gzip | Browser resource timings on the local server |
+| Parse and index | 6 ms | Node, bodies in memory |
+| Integrity check | 58 ms | Node, SHA-256 over records and relationships |
+| Search index build | 3 ms | Node |
+| One search | under 1 ms in Node; about 16 ms in the browser including render | |
+| Describe and group all 876 records | 4 ms | Node |
+| Navigation step | No network request; state change and render only | |
+
+Not measured: the production JavaScript bundle for the route. The repository denies reads of the build directory, so the figure could not be taken from the build output. The Explorer's source is about 139 KB unminified across twelve files and adds no library. Network timings on a deployed host were not taken because nothing is deployed.
+
+**Accessibility, as checked in the browser.** Focus moves to the record title after a step, to the evidence title when evidence opens, and to the sheet title when the sheet opens; Escape closes the evidence overlay and returns focus to the control that opened it. Evidence class is always written in words beside the rule. Buttons, filters and text actions are set to a 44 px minimum height; trail contacts and inline record links are smaller. No horizontal overflow at 375 px. Transitions run only when the reader has not asked for reduced motion. Copy actions announce their result. Colours are the site's existing tokens. Not done: a screen-reader pass, an automated accessibility audit, and a measured contrast check of the new components.
+
+**States exercised.** Loading, load failure with retry, empty search, an invalid link, a link from another corpus version, a relationship with no cited source (worded as such), and integrity failure (by test).
+
+## Limitations
+
+- The Explorer reads the current release only. It does not reconstruct an archived release or show how a record read on an earlier date.
+- Evidence dates are publication dates of cited sources. They are not validity periods.
+- Coverage is selective and uneven across jurisdictions. An absent link is not evidence that no relationship exists.
+- Search matches names, document numbers and identifiers. It is not full-text search over source documents.
+- A trail is linear. Branching comparisons and saved workspaces are not built.
+- The first load fetches the full public corpus, 3.86 MB uncompressed. That suits the present corpus size and will need revisiting as it grows.
+- The integrity check confirms the files match the digests the release declares. It does not authenticate the publisher.
+- In development mode React runs the load twice, so the network panel shows thirty requests locally.
+- `docs/engineering/graph/explorer-contract.md` describes an earlier internal design that read an organization slice. A note at its head points here.
+
+## Commercial validation guide
+
+The purpose is to learn whether the Explorer is useful and whether it creates demand for integration. No institution has been contacted, and none should be named as a customer or prospect on the strength of this document.
+
+**Which institutions.** Those whose staff already write relationship statements about strategic materials and have them checked: export-control and trade-compliance teams at manufacturers and trading houses; project-finance, credit and export-credit desks that assess mine, separation and magnet projects; industrial-strategy and procurement groups at magnet, motor and defence suppliers; policy research units and government analytical offices; specialist law and advisory firms.
+
+**Which tasks to put in front of them.** Ask for one of their own recent questions first. If none is offered, use the three worked investigations: which later measures modified a given control clause and what is in force; which project a component of a public award is recorded against and what has been reported since; which public bodies stand behind a project and through what vehicle.
+
+**What to observe.**
+
+| Signal | Observable behaviour |
+| --- | --- |
+| Comprehension | Without prompting, the reader says what a broken grey rule means, and says that a trail does not connect its ends. |
+| Utility | The reader reaches a record they did not start from, opens the evidence for a step, and follows a source link. The reader opens the trail sheet and sends, prints or copies it. |
+| Trust | The reader checks one step against the original source and reports agreement or a discrepancy. A reported discrepancy is a useful result. |
+| Return | The reader comes back with a second question, or a colleague opens a link the reader sent. |
+| Integration demand | The reader asks how to obtain the same relationships in their own system: opens the data and API page, requests the relationship document, asks about update frequency, licence terms, identifiers or stability, or asks to join the records to internal data. |
+| Coverage demand | The reader names a jurisdiction, material or project they expected and did not find. |
+| Absence of demand | The reader completes the task and asks nothing further; or prefers to receive a written answer. Record this as plainly as the positive signals. |
+
+Record what was observed, in the reader's words where possible, and keep observation apart from interpretation. Three to five sessions with different institution types would show whether the signals repeat.
+
+## Change record
+
+- **Branch:** `claude/priceless-solomon-0e2f64` (local; not pushed)
+- **Base:** `3ffe33a46966d02dd2296e4cf5de121e8fc98f39`
+- **Final head:** stated in the handoff message and in `PROJECT_STATE.md`
+- **New:** `app/intelligence/explorer/` (page, stylesheet); `components/explorer/` (explorer, panels, trail); `lib/explorer/` (graph, verify, load, describe, search, url, sheet); `tests/intelligence-explorer.test.ts`; this folder
+- **Changed:** `lib/site.ts`, `app/intelligence/page.tsx`, `app/explore/page.tsx`, `app/data/page.tsx`, `docs/engineering/graph/explorer-contract.md`, `PROJECT_STATE.md`

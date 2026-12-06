@@ -1,3 +1,15 @@
+## 2026-12-06 — Phase IV: Intelligence Explorer (local branch, unpublished)
+
+**Ready for founder product review. Not pushed, not deployed.** Branch `claude/priceless-solomon-0e2f64`, base `3ffe33a4`.
+
+- `/intelligence/explorer` is a static page whose client reads fifteen public paths (`/api/v1/relationships`, `/api/v1/record-index`, `/api/v1/control-status`, twelve list endpoints) and nothing else. No API response, export, schema or dependency changed; `distribution:check` still reports 959 responses.
+- Design selected from three concepts: a record ledger with an evidence trail. The trail records each step with its evidence class (solid malachite rule for evidenced, broken grey rule for structural, always with words); material, jurisdiction and source records start or end a trail and are never passed through. The trail sheet writes the trail out with served meanings and limits, sources, release digests and licence, for print or plain text. Links carry the whole state and fail closed. The browser recomputes the release digests and reports "Integrity check passed", stating that this does not authenticate the publisher.
+- Entry points: footer and sitemap (`secondaryNav`), `/intelligence`, `/explore`, `/data`.
+- Gates on the final tree: validate, release-check, editorial gate, typecheck, lint (0 errors, 32 pre-existing warnings), 1,673 tests (10 new in `tests/intelligence-explorer.test.ts`), distribution check, build, build scan.
+- Review package: `docs/product/intelligence-explorer/README.md` (primary user, three investigations, three concepts and scores, signature capability, screenshots, verification, limitations, commercial validation guide).
+- Stated limits: internal evaluation only, no external usability testing; the Phase III validation gate remains waived and is not evidence of demand; production bundle size and deployed network timings not measured; no screen-reader pass or automated accessibility audit.
+- Next action: founder product review of the local branch. Push, pull request and deployment each need separate authorization.
+
 ## 2026-12-06 — Phase III released: `/api/v1/relationships` in production
 
 **Released and verified in production.** Pull request #341 merged `claude/phase-iii-release-candidate` (head `30fbf27d`) into `main` as merge commit `1de21051`, whose parents are `5ca7a679` and `30fbf27d`. The merge was pinned to that head after CI (`validate`) and the Vercel checks passed on it, with `main` unchanged at `5ca7a679`. The reviewed implementation commits (`23217d84`, `a9375c1b`, `e83bb483`) are preserved in the merge, and the local review tag was not pushed. Production deployment `G7fRCuYkBRrwh3mjKtZKLPPjo8Xw` (Vercel status on `1de21051`).
