@@ -25,8 +25,8 @@
     "sourceNotes": "The PCPS technical documentation (Table 3) gives the specification and unit above. The SDMX codelist names the indicator \"Cobalt, US dollars per pound\" and \"Cobalt, U.S. cathodes, spot\"; the stored values are on the per-tonne basis the documentation states.",
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-09",
-    "observationCount": 261,
+    "lastPeriod": "2026-10",
+    "observationCount": 262,
     "estimatedCount": 0,
     "missingValueHandling": "Every month from the first published value to the cutoff has a value. The ingest fails on a gap rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -63,8 +63,8 @@
     "sourceNotes": "Specification and unit from the PCPS technical documentation (Table 3). The SDMX codelist labels the unit \"US dollars per troy ounce of gold\"; SMPT reads this as a codelist error and uses the documented unit.",
     "sourceBreaks": [],
     "firstPeriod": "2005-01",
-    "lastPeriod": "2026-09",
-    "observationCount": 261,
+    "lastPeriod": "2026-10",
+    "observationCount": 262,
     "estimatedCount": 0,
     "missingValueHandling": "Every month from the first published value to the cutoff has a value. The ingest fails on a gap rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [
@@ -99,8 +99,8 @@
     "sourceNotes": "Specification from the PCPS technical documentation (Table 3). The SDMX codelist name is \"Rare earth carbonate REO 42-45 Dom\".",
     "sourceBreaks": [],
     "firstPeriod": "2012-06",
-    "lastPeriod": "2026-09",
-    "observationCount": 172,
+    "lastPeriod": "2026-10",
+    "observationCount": 173,
     "estimatedCount": 0,
     "missingValueHandling": "Every month from the first published value to the cutoff has a value. The ingest fails on a gap rather than interpolating; calculations that need an absent month return no value.",
     "limitations": [

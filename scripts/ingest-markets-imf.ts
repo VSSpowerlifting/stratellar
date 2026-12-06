@@ -24,13 +24,13 @@ const DATASET_ID = "imf-pcps";
 const RAW_FILE = "raw/pcps-PCOBA-PPALLA-PREODOM-USD-M.xml";
 const QUERY_URL =
   "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,PCPS,latest/G001.PCOBA+PPALLA+PREODOM.USD.M?startPeriod=2005-01&detail=full";
-const RAW_SHA256 = "3f005120ad83924285cc548a1a1c6503e953ba9477c79d65c3071c11220ee7dd";
-const RAW_BYTES = 102066;
+const RAW_SHA256 = "61b6267e175abfd35826be3c0fc9e3947d5ac58dfa17d7b3544e59746852daad";
+const RAW_BYTES = 102501;
 const STRUCTURE_REF = "IMF.RES_PCPS_9_0_0";
-const PUBLICATION_DATE_ATTR = "2026-10-06T17:27:04.304001Z";
-const RELEASE_DATE = "2026-10-06";
-const RETRIEVED_ON = "2026-11-09";
-const OBSERVATION_CUTOFF = "2026-09";
+const PUBLICATION_DATE_ATTR = "2026-11-10T18:30:55.224342300Z";
+const RELEASE_DATE = "2026-11-10";
+const RETRIEVED_ON = "2026-12-06";
+const OBSERVATION_CUTOFF = "2026-10";
 const WINDOW_START = "2005-01";
 const TECH_DOC_URL = "https://www.imf.org/-/media/files/research/commodityprices/monthly/pcps-technical-documentation.pdf";
 const LANDING_URL = "https://www.imf.org/en/research/commodity-prices";
@@ -225,7 +225,7 @@ function main() {
   const manifest = {
     schemaVersion: 2,
     datasetId: DATASET_ID,
-    releaseId: "imf-pcps-2026-10",
+    releaseId: "imf-pcps-2026-11",
     title: "IMF Primary Commodity Price System (PCPS), monthly prices",
     shortName: "IMF PCPS",
     publisher: "International Monetary Fund",
@@ -241,7 +241,7 @@ function main() {
         publicationDate: PUBLICATION_DATE_ATTR,
         updateDate: attr(dataSet, "UPDATE_DATE") ?? "",
         prepared: xml.match(/<message:Prepared>([^<]+)</)?.[1] ?? "",
-        landingPageEdition: "Excel Database: October 2026",
+        landingPageEdition: "Excel Database: November 2026",
         technicalDocumentation: TECH_DOC_URL,
       },
     },
@@ -271,7 +271,7 @@ function main() {
       statedText:
         "You may download, extract, copy, create derivative works, publish, distribute, and use Data obtained from IMF Sites, subject to the following conditions: … it must appear accurately with attribution to the IMF as the source … If the Data is materially transformed by the User, this must be stated explicitly along with the required source citation.",
     },
-    attribution: `Source: International Monetary Fund, Primary Commodity Price System (PCPS), ${CATALOG_URL}, published October 6, 2026.`,
+    attribution: `Source: International Monetary Fund, Primary Commodity Price System (PCPS), ${CATALOG_URL}, published November 10, 2026.`,
     changesMade:
       "SMPT stored the IMF's published monthly values for indicators PCOBA, PPALLA and PREODOM unchanged and converted period labels from YYYY-Mmm to YYYY-MM. Percentage changes, indexed values and rankings shown with them are SMPT calculations from the IMF data, not IMF figures.",
     thirdPartyNote:

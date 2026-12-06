@@ -392,8 +392,8 @@ test("market-only metals have real World Bank histories without invented policy 
   const wb = buildMonitorSeries().filter((s) => ["wb-tin", "wb-zinc", "wb-lead", "wb-platinum"].includes(s.id));
   assert.equal(wb.length, 4);
   for (const s of wb) {
-    assert.equal(s.obs.length, 262);
-    assert.equal(s.lastPeriod, "2026-10");
+    assert.equal(s.obs.length, 263);
+    assert.equal(s.lastPeriod, "2026-11");
     assert.equal(materialLink(s.materialId).href, null);
     assert.equal(MARKET_ONLY_MATERIALS[s.materialId].symbol, symbols[s.materialId as keyof typeof symbols]);
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "datasetId": "imf-pcps",
-  "releaseId": "imf-pcps-2026-10",
+  "releaseId": "imf-pcps-2026-11",
   "title": "IMF Primary Commodity Price System (PCPS), monthly prices",
   "shortName": "IMF PCPS",
   "publisher": "International Monetary Fund",
@@ -9,25 +9,25 @@
   "sourceFile": {
     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,PCPS,latest/G001.PCOBA+PPALLA+PREODOM.USD.M?startPeriod=2005-01&detail=full",
     "fileName": "raw/pcps-PCOBA-PPALLA-PREODOM-USD-M.xml",
-    "sha256": "3f005120ad83924285cc548a1a1c6503e953ba9477c79d65c3071c11220ee7dd",
-    "bytes": 102066,
+    "sha256": "61b6267e175abfd35826be3c0fc9e3947d5ac58dfa17d7b3544e59746852daad",
+    "bytes": 102501,
     "format": "SDMX 2.1 structure-specific XML (committed in the repository)",
     "details": {
       "structureRef": "IMF.RES_PCPS_9_0_0",
-      "publicationDate": "2026-10-06T17:27:04.304001Z",
-      "updateDate": "2026-10-06T17:27:04.357538500Z",
-      "prepared": "2026-11-09T23:04:21Z",
-      "landingPageEdition": "Excel Database: October 2026",
+      "publicationDate": "2026-11-10T18:30:55.224342300Z",
+      "updateDate": "2026-11-10T18:30:55.319378200Z",
+      "prepared": "2026-12-06T21:39:21Z",
+      "landingPageEdition": "Excel Database: November 2026",
       "technicalDocumentation": "https://www.imf.org/-/media/files/research/commodityprices/monthly/pcps-technical-documentation.pdf"
     }
   },
   "landingPageUrl": "https://www.imf.org/en/research/commodity-prices",
   "catalogUrl": "https://data.imf.org/en/datasets/IMF.RES:PCPS",
   "doi": null,
-  "releaseDate": "2026-10-06",
-  "retrievedOn": "2026-11-09",
+  "releaseDate": "2026-11-10",
+  "retrievedOn": "2026-12-06",
   "windowStart": "2005-01",
-  "observationCutoff": "2026-09",
+  "observationCutoff": "2026-10",
   "nextScheduledRelease": null,
   "updateFrequency": {
     "statedAs": "Primary Commodity Prices data are updated monthly based on the IMF’s Primary Commodity Prices System.",
@@ -46,7 +46,7 @@
     "termsUrl": "https://www.imf.org/en/about/copyright-and-terms",
     "statedText": "You may download, extract, copy, create derivative works, publish, distribute, and use Data obtained from IMF Sites, subject to the following conditions: … it must appear accurately with attribution to the IMF as the source … If the Data is materially transformed by the User, this must be stated explicitly along with the required source citation."
   },
-  "attribution": "Source: International Monetary Fund, Primary Commodity Price System (PCPS), https://data.imf.org/en/datasets/IMF.RES:PCPS, published October 6, 2026.",
+  "attribution": "Source: International Monetary Fund, Primary Commodity Price System (PCPS), https://data.imf.org/en/datasets/IMF.RES:PCPS, published November 10, 2026.",
   "changesMade": "SMPT stored the IMF's published monthly values for indicators PCOBA, PPALLA and PREODOM unchanged and converted period labels from YYYY-Mmm to YYYY-MM. Percentage changes, indexed values and rankings shown with them are SMPT calculations from the IMF data, not IMF figures.",
   "thirdPartyNote": "The IMF names the London Metal Exchange (cobalt, palladium) and Shanghai Metal Market (rare-earth carbonate) as its sources. SMPT republishes only the IMF's monthly averages, not the underlying exchange or vendor data.",
   "seriesIds": [
