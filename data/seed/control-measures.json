@@ -1899,6 +1899,13 @@
         "sourceId": "src-mofcom-33",
         "until": null,
         "note": "本公告自2024年9月15日起正式实施。"
+      },
+      {
+        "status": "revoked",
+        "date": "2024-12-01",
+        "until": null,
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "note": null
       }
     ],
     "evidence": [
@@ -1927,6 +1934,15 @@
         "evidence": "ambiguous",
         "locator": "Preamble; Items 1(1) and 8",
         "note": "Stages read from the item list, which names items, not stages: ore and raw materials (锑矿及原料) sit at mining; metal, high-purity oxides, organic compounds, hydrides and indium antimonide at refining and processing; gold-antimony smelting and separation technology (金锑冶炼分离技术) at refining."
+      },
+      {
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 2, item XI (p. 2)",
+        "note": null
       }
     ],
     "notes": "Item 1(1)6 introduces the indium-antimonide criteria with 具有以下所有特性 (\"having all of the following characteristics\") and then gives a dislocation-density limit for single crystal and a purity limit for polycrystal. The announcement does not state how the two criteria combine; productScopeAsStated gives the text as stated."
@@ -2003,6 +2019,13 @@
         "sourceId": "src-mofcom-33",
         "until": null,
         "note": "本公告自2024年9月15日起正式实施。"
+      },
+      {
+        "status": "revoked",
+        "date": "2024-12-01",
+        "until": null,
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "note": null
       }
     ],
     "evidence": [
@@ -2031,6 +2054,15 @@
         "evidence": "explicit",
         "locator": "Items 1(2) and 8",
         "note": "Press equipment and its key parts, MPCVD equipment, diamond window material and synthesis technology. The items are superhard materials outside the tracked set, so no supply-chain stage is coded."
+      },
+      {
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 2, item XI (p. 2)",
+        "note": null
       }
     ],
     "notes": "Equipment, diamond window material and technology for making synthetic diamond and cubic boron nitride; outside the tracked materials, recorded because Announcement No. 46 of 2024 later names superhard materials alongside gallium, germanium and antimony."
@@ -2318,6 +2350,13 @@
         "sourceId": "src-mofcom-23",
         "until": null,
         "note": "本公告自2023年8月1日起正式实施。"
+      },
+      {
+        "status": "revoked",
+        "date": "2024-12-01",
+        "until": null,
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "note": null
       }
     ],
     "evidence": [
@@ -2346,6 +2385,15 @@
         "evidence": "ambiguous",
         "locator": "Preamble; Items 1, 2 and 8",
         "note": "Stages read from the item list: the metals and zone-refined germanium ingots sit at refining; the compounds, oxides, tetrachloride and epitaxial substrates at processing. The announcement names items, not stages."
+      },
+      {
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 2, item VII (p. 1)",
+        "note": null
       }
     ],
     "notes": "Every listed customs code is printed as a reference code (参考海关商品编号); the item descriptions govern. Items 2–7 set out the licensing procedure. The announcement names no destination, so it applies to exports to every jurisdiction."
@@ -2568,6 +2616,192 @@
     "notes": "Replaces the 2006 temporary graphite measure, which Item 9 repeals from the same date."
   },
   {
+    "id": "ctl-cn-list-2024-antimony-licensing",
+    "eventId": "evt-cn-dual-use-list-2024",
+    "measureType": "export_licensing",
+    "direction": "export",
+    "clause": "3C003 and 3E003",
+    "targetScopes": [
+      "all_jurisdictions"
+    ],
+    "targetJurisdictions": [],
+    "targetEntities": [],
+    "targetEndUsersAsStated": [],
+    "targetEndUsesAsStated": [],
+    "materialIds": [
+      "antimony"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "productScopeAsStated": "Antimony-related items in 3C003.a-f (ore and raw materials, metal and products, oxides of 99.99% purity or more, organic antimony compounds and hydrides above 99.999%, and indium antimonide meeting the stated criteria) and gold-antimony smelting and separation technology in 3E003.",
+    "productCodes": [
+      {
+        "system": "cn_control_number",
+        "code": "3C003",
+        "role": "legal_scope"
+      },
+      {
+        "system": "cn_control_number",
+        "code": "3E003",
+        "role": "legal_scope"
+      }
+    ],
+    "controlledItemTypes": [
+      "goods",
+      "technology"
+    ],
+    "controlledStages": [],
+    "legalBasisEventIds": [
+      "evt-cn-ecl-2020",
+      "evt-cn-decree-792-2024"
+    ],
+    "legalBasisAsStated": "《中华人民共和国出口管制法》《中华人民共和国两用物项出口管制条例》",
+    "modifiesMeasureIds": [
+      "ctl-cn-antimony-2024-export-licensing"
+    ],
+    "modifiesExternalInstruments": [],
+    "evidence": [
+      {
+        "sourceId": "src-mofcom-2024-51-annex-1",
+        "supports": [
+          "measure_type",
+          "direction",
+          "clause",
+          "targets",
+          "materials",
+          "product_scope",
+          "product_codes",
+          "item_scope"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 1, entries 3C003 (printed pp. 69–70; PDF pp. 107–108) and 3E003 (printed p. 70; PDF p. 108)",
+        "note": null
+      },
+      {
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "supports": [
+          "modified_measures"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 2, item XI (p. 2)",
+        "note": null
+      },
+      {
+        "sourceId": "src-mofcom-2024-51",
+        "supports": [
+          "legal_basis",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Operative paragraph: legal-basis sentence and commencement date",
+        "note": null
+      }
+    ],
+    "notes": "Entries 3C003.a–f and 3E003 cover Item 1(1)1–7 of Announcement No. 33 of 2024 in the same order; the wording of 3C003.a–f is restructured. 3C003.f still introduces the indium-antimonide criteria with 具有以下所有特性 followed by a single-crystal and a polycrystal criterion, so the predecessor's reading question remains open. Annex 1 prints no customs commodity codes.",
+    "statusHistory": [
+      {
+        "status": "in_force",
+        "date": "2024-12-01",
+        "until": null,
+        "sourceId": "src-mofcom-2024-51",
+        "note": "自2024年12月1日起实施。"
+      }
+    ]
+  },
+  {
+    "id": "ctl-cn-list-2024-gallium-germanium-licensing",
+    "eventId": "evt-cn-dual-use-list-2024",
+    "measureType": "export_licensing",
+    "direction": "export",
+    "clause": "3C001 and 3C002",
+    "targetScopes": [
+      "all_jurisdictions"
+    ],
+    "targetJurisdictions": [],
+    "targetEntities": [],
+    "targetEndUsersAsStated": [],
+    "targetEndUsesAsStated": [],
+    "materialIds": [
+      "gallium",
+      "germanium"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "productScopeAsStated": "Gallium-related items in 3C001.a-h (gallium metal, gallium nitride, oxide, phosphide, arsenide, indium gallium arsenide, selenide and antimonide) and germanium-related items in 3C002.a-f (germanium metal, zone-refined ingot, zinc germanium phosphide, epitaxial-growth substrate, germanium dioxide and germanium tetrachloride).",
+    "productCodes": [
+      {
+        "system": "cn_control_number",
+        "code": "3C001",
+        "role": "legal_scope"
+      },
+      {
+        "system": "cn_control_number",
+        "code": "3C002",
+        "role": "legal_scope"
+      }
+    ],
+    "controlledItemTypes": [
+      "goods"
+    ],
+    "controlledStages": [],
+    "legalBasisEventIds": [
+      "evt-cn-ecl-2020",
+      "evt-cn-decree-792-2024"
+    ],
+    "legalBasisAsStated": "《中华人民共和国出口管制法》《中华人民共和国两用物项出口管制条例》",
+    "modifiesMeasureIds": [
+      "ctl-cn-gage-2023-export-licensing"
+    ],
+    "modifiesExternalInstruments": [],
+    "evidence": [
+      {
+        "sourceId": "src-mofcom-2024-51-annex-1",
+        "supports": [
+          "measure_type",
+          "direction",
+          "clause",
+          "targets",
+          "materials",
+          "product_scope",
+          "product_codes",
+          "item_scope"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 1, entries 3C001 and 3C002 (printed pp. 68–69; PDF pp. 106–107)",
+        "note": null
+      },
+      {
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "supports": [
+          "modified_measures"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 2, item VII (p. 1)",
+        "note": null
+      },
+      {
+        "sourceId": "src-mofcom-2024-51",
+        "supports": [
+          "legal_basis",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Operative paragraph: legal-basis sentence and commencement date",
+        "note": null
+      }
+    ],
+    "notes": "Entries 3C001.a–h and 3C002.a–f correspond item for item to Item 1(1)–(2) of Announcement No. 23 of 2023, in the same order and with the same form lists. 3C002.d places 衬底 in quotation marks, and Annex 1 defines “衬底” for Category 3; whether that narrows the 2023 term is not resolved here. Annex 1 prints no customs commodity codes; the reference codes of the repealed announcement stay on the predecessor row.",
+    "statusHistory": [
+      {
+        "status": "in_force",
+        "date": "2024-12-01",
+        "until": null,
+        "sourceId": "src-mofcom-2024-51",
+        "note": "自2024年12月1日起实施。"
+      }
+    ]
+  },
+  {
     "id": "ctl-cn-list-2024-graphite-licensing",
     "eventId": "evt-cn-dual-use-list-2024",
     "measureType": "export_licensing",
@@ -2603,9 +2837,10 @@
     ],
     "controlledStages": [],
     "legalBasisEventIds": [
-      "evt-cn-ecl-2020"
+      "evt-cn-ecl-2020",
+      "evt-cn-decree-792-2024"
     ],
-    "legalBasisAsStated": null,
+    "legalBasisAsStated": "《中华人民共和国出口管制法》《中华人民共和国两用物项出口管制条例》",
     "modifiesMeasureIds": [
       "ctl-cn-graphite-2023-export-licensing"
     ],
@@ -2655,6 +2890,117 @@
         "until": null,
         "sourceId": "src-mofcom-2024-51-annex-1",
         "note": null
+      }
+    ]
+  },
+  {
+    "id": "ctl-cn-list-2024-superhard-licensing",
+    "eventId": "evt-cn-dual-use-list-2024",
+    "measureType": "export_licensing",
+    "direction": "export",
+    "clause": "2A901, 2B005, 2B901, 2C901 and 2E901",
+    "targetScopes": [
+      "all_jurisdictions"
+    ],
+    "targetJurisdictions": [],
+    "targetEntities": [],
+    "targetEndUsersAsStated": [],
+    "targetEndUsesAsStated": [],
+    "materialIds": [],
+    "materialAttribution": "includes_untracked",
+    "untrackedMaterialsAsStated": [
+      "金刚石窗口材料 (diamond window material)",
+      "人造金刚石单晶 (synthetic diamond single crystal)",
+      "立方氮化硼单晶 (cubic boron nitride single crystal)"
+    ],
+    "productScopeAsStated": "Key parts for six-sided presses in 2A901; MPCVD equipment with microwave power above 10 kW at 915 or 2450 MHz in 2B005; six-sided press equipment with cylinder bore of 500 mm or more or design pressure of 5 GPa or more in 2B901; curved and specified flat diamond window material in 2C901; and technology for the production (生产, defined in the List as all production stages) of six-sided press equipment, and process technology for synthesising synthetic-diamond or cubic-boron-nitride single crystals on six-sided presses, in 2E901.",
+    "productCodes": [
+      {
+        "system": "cn_control_number",
+        "code": "2A901",
+        "role": "legal_scope"
+      },
+      {
+        "system": "cn_control_number",
+        "code": "2B005",
+        "role": "legal_scope"
+      },
+      {
+        "system": "cn_control_number",
+        "code": "2B901",
+        "role": "legal_scope"
+      },
+      {
+        "system": "cn_control_number",
+        "code": "2C901",
+        "role": "legal_scope"
+      },
+      {
+        "system": "cn_control_number",
+        "code": "2E901",
+        "role": "legal_scope"
+      }
+    ],
+    "controlledItemTypes": [
+      "equipment",
+      "goods",
+      "technology"
+    ],
+    "controlledStages": [],
+    "legalBasisEventIds": [
+      "evt-cn-ecl-2020",
+      "evt-cn-decree-792-2024"
+    ],
+    "legalBasisAsStated": "《中华人民共和国出口管制法》《中华人民共和国两用物项出口管制条例》",
+    "modifiesMeasureIds": [
+      "ctl-cn-antimony-2024-superhard-licensing"
+    ],
+    "modifiesExternalInstruments": [],
+    "evidence": [
+      {
+        "sourceId": "src-mofcom-2024-51-annex-1",
+        "supports": [
+          "measure_type",
+          "direction",
+          "clause",
+          "targets",
+          "materials",
+          "product_scope",
+          "product_codes",
+          "item_scope"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 1, entries 2A901 and 2B005 (printed p. 36; PDF p. 74), 2B901 and 2C901 (printed p. 58; PDF p. 96) and 2E901 (printed p. 60; PDF p. 98)",
+        "note": null
+      },
+      {
+        "sourceId": "src-mofcom-2024-51-annex-2",
+        "supports": [
+          "modified_measures"
+        ],
+        "evidence": "explicit",
+        "locator": "Annex 2, item XI (p. 2)",
+        "note": null
+      },
+      {
+        "sourceId": "src-mofcom-2024-51",
+        "supports": [
+          "legal_basis",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Operative paragraph: legal-basis sentence and commencement date",
+        "note": null
+      }
+    ],
+    "notes": "Entries 2B901, 2A901, 2B005, 2C901 and 2E901 correspond to Item 1(2)1–6 of Announcement No. 33 of 2024, with wording changes that include the following. 2B901 applies where either criterion is met (具有以下任一特性) and describes the press as six-sided press equipment with X/Y/Z three-axis synchronous pressing rather than as a large hydraulic press (大型液压机); No. 33 already joined the two thresholds with 或, so the 任一特性 wording does not on its face change the threshold logic. 2B005 states the power threshold as 大于 10 kW where No. 33 read 10千瓦以上. 2E901.a omits No. 33's 已列管的 qualifier and replaces 制造 with the defined term 生产 (all production stages). Whether these changes alter scope is not resolved here. 2B005 is cited as printed in the 2024 List, where a and b are cumulative criteria; it is not the 2B005.b code used by the suspended 2025 superhard record. Annex 1 prints no customs commodity codes.",
+    "statusHistory": [
+      {
+        "status": "in_force",
+        "date": "2024-12-01",
+        "until": null,
+        "sourceId": "src-mofcom-2024-51",
+        "note": "自2024年12月1日起实施。"
       }
     ]
   },
@@ -5185,7 +5531,7 @@
         "date": "2025-11-09",
         "sourceId": "src-mofcom-72",
         "until": "2026-11-27",
-        "note": "自即日起至2026年11月27日，商务部公告2024年第46号第二款暂停实施。"
+        "note": "经批准，自即日起至2026年11月27日，商务部公告2024年第46号（《关于加强相关两用物项对美国出口管制的公告》）第二款暂停实施。"
       },
       {
         "status": "suspended",
@@ -5231,7 +5577,7 @@
         "note": null
       }
     ],
-    "notes": "\"In principle not licensed\" (原则上不予许可): a presumption of denial, coded as a prohibition because licences are not expected to issue. Item 2 also warns that any organisation or individual anywhere that transfers China-origin items to the United States in breach will be held liable; that sentence is not coded as a separate clause."
+    "notes": "\"In principle not licensed\" (原则上不予许可): a presumption of denial, coded as a prohibition because licences are not expected to issue. A separate unnumbered paragraph after the two numbered items, referring to the provisions above (上述规定), warns that any organisation or individual anywhere that transfers China-origin items to the United States in breach will be held liable; that paragraph is not coded as a separate clause."
   },
   {
     "id": "ctl-cn-us-2024-graphite-end-use-review",
@@ -5276,7 +5622,7 @@
         "date": "2025-11-09",
         "sourceId": "src-mofcom-72",
         "until": "2026-11-27",
-        "note": "自即日起至2026年11月27日，商务部公告2024年第46号第二款暂停实施。"
+        "note": "经批准，自即日起至2026年11月27日，商务部公告2024年第46号（《关于加强相关两用物项对美国出口管制的公告》）第二款暂停实施。"
       },
       {
         "status": "suspended",

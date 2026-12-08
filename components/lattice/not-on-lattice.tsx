@@ -15,7 +15,15 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1)
  * two cases the record distinguishes: clauses that define no items of their own (no stage by rule) and clauses
  * that could carry a stage and record none. Every number is derived from the record.
  */
-export function ControlGapNotice({ gaps, className, tone = "dark", id = "control-gap-heading" }: { gaps: Gaps; className?: string; tone?: "dark" | "light"; id?: string }) {
+/** China's 2024 List licensing clauses: in force but coded without a stage, so the lattice holds only the clauses they replaced. */
+export const CN_LIST_2024_UNSTAGED_IDS = [
+  "ctl-cn-list-2024-antimony-licensing",
+  "ctl-cn-list-2024-gallium-germanium-licensing",
+  "ctl-cn-list-2024-graphite-licensing",
+  "ctl-cn-list-2024-superhard-licensing",
+] as const;
+
+export function ControlGapNotice({ gaps, className, tone = "dark", id = "control-gap-heading", listInForce = false }: { gaps: Gaps; className?: string; tone?: "dark" | "light"; id?: string; listInForce?: boolean }) {
   const c = gaps.controls;
   return (
     <aside
@@ -39,6 +47,13 @@ export function ControlGapNotice({ gaps, className, tone = "dark", id = "control
           at the stage its covered items belong to; that is not a claim that the clause restricts that stage.
           {c.noMaterialOnly > 0 ? ` ${c.noMaterialOnly} more record a stage but no tracked material.` : ""}
         </p>
+        {listInForce ? (
+          <p>
+            China&apos;s current licensing controls on gallium, germanium, antimony, graphite and superhard materials are among the clauses with no
+            stage. They are set out in its 2024 Dual-Use Items Export Control List, so the lattice shows only the earlier controls they replaced, as
+            revoked from 1 December 2024. Select a material to see its controls with no stage.
+          </p>
+        ) : null}
       </div>
     </aside>
   );

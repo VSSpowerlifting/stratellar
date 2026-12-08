@@ -20,9 +20,9 @@ const json = (url: string, template: string, value: unknown): PublicResponse => 
 let real: PublicResponse[] | undefined;
 const responses = async () => (real ??= await collectPublicResponses());
 
-test("public surface: every public response passes the gate (958 existing bodies plus /api/v1/relationships, search, sitemap, JSON-LD)", async () => {
+test("public surface: every public response passes the gate (961 existing bodies plus /api/v1/relationships, search, sitemap, JSON-LD)", async () => {
   const { responses: n, findings } = await runDistributionCheck();
-  assert.equal(n, 959);
+  assert.equal(n, 962);
   assert.deepEqual(findings, []);
 });
 

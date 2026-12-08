@@ -26,8 +26,8 @@ test("integrity: the published corpus has no errors, and the F5 parity is exact"
   assert.deepEqual(p.extraInGraph, []);
   assert.deepEqual(p.citationMismatches, []);
   assert.ok(p.edges > 0);
-  assert.equal(p.edges, 399, "the published corpus holds 399 F5 pathway edges");
-  assert.equal(r.stats.nodes, 876);
+  assert.equal(p.edges, 402, "the published corpus holds 402 F5 pathway edges");
+  assert.equal(r.stats.nodes, 879);
   assert.ok(r.stats.edges > p.edges);
   assert.ok(r.stats.buildMs >= 0);
 });

@@ -1,3 +1,14 @@
+## 2026-12-08 — Controls Release II: A10 correction (feature branch, pull request for merge approval)
+
+**On `claude/controls-release-ii-a10-correction`, cut from `main` `4b0ff84a`. Not merged, not deployed.** Founder decisions and editorial approval of 8 December applied; record in `docs/analysis/controls-release-ii-a10-correction-decision-2026-12-08.md`.
+
+- Data: the gallium–germanium, antimony and superhard-materials announcements' licensing clauses now carry a revoked status from 1 December 2024 (Annex 2 of Announcement No. 51 of 2024). Three new successor clauses under the 2024 Dual-Use Items Export Control List event record the List entries, with no stage (option A). The graphite clause cites both legal instruments. The List event discloses the gazette date. Release I archive (`data/releases/controls/2026-11-12/`) unchanged; `PUBLIC_CONTROLS_DOWNLOAD_CLAUSES` stays 53.
+- Public method: at the founder's direction `/methodology` carries one sentence on the research method (language-model-assisted research, primary-source verification, human editorial oversight); the examination procedure and the founder's approval statement stay in the private release record. RUNBOOK step 5 points to the internal procedure. The integration feed and its register are unchanged, so feed release ids stay pinned (deferral accepted by the founder).
+- Tests: new `tests/controls-a10-correction.test.ts`; counts moved only where the three new clauses add graph nodes/edges and response bodies (879 nodes, 402 F5 edges, 962 bodies, cutoff impact +11), each traced before the pin was changed.
+- Interface: clause pages head the scope with "Scope of control" and say plainly when no supply-chain stage is recorded; `/compare` explains that China's current List licensing controls record no stage, so the lattice shows only the revoked earlier controls.
+- Checks: validate, typecheck, lint, 1,694 tests (the cutoff-impact test included), build, distribution check (962 responses). Public responses against `4b0ff84a`: 3 added (the successor clauses), 33 changed, none removed; `/api/export/controls-snapshot.zip` byte-identical.
+- Revision date 2026-12-08 is the founder's admission date. Open: merge approval.
+
 ## 2026-12-06 — Atlas discoverability released to production
 
 **Released and verified in production.** Pull request [#345](https://github.com/VSSpowerlifting/stratellar/pull/345) merged into `main` as merge commit `5c250813fd09879e9d5718276b844fa7c90d7aef` (base `3873f9c4`, reviewed head `8adf0d86`; merge pinned to that head). Production deployment `dpl_E67KeyRS91SerQw13V9VEWGcRkAK` built from `5c250813`. Live at <https://stratellar.com> and <https://stratellar.com/intelligence/explorer>.

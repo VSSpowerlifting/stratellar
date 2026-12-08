@@ -503,7 +503,7 @@
     "titleEn": "MOFCOM/GACC Announcement No. 23 of 2023 on export controls on gallium- and germanium-related items",
     "titleEnSource": "self",
     "documentNumber": "MOFCOM/GACC Announcement No. 23 (2023)",
-    "policyStatus": "active",
+    "policyStatus": "superseded",
     "mechanism": [
       "export_control",
       "dual_use_license"
@@ -517,13 +517,15 @@
       "energy",
       "defense"
     ],
-    "summary": "Effective 1 August 2023, eight gallium-related and six germanium-related items require a dual-use export license from provincial MOFCOM (not a ban). First major Chinese critical-material control of this cycle, days after expanded US/allied semiconductor controls.",
+    "summary": "Effective 1 August 2023, eight gallium-related and six germanium-related items require a dual-use export license from provincial MOFCOM (not a ban). First major Chinese critical-material control of this cycle, days after expanded US/allied semiconductor controls. Repealed from 1 December 2024 by Announcement No. 51 of 2024; the listed gallium and germanium items are now controlled under entries 3C001 and 3C002 of the Dual-Use Items Export Control List.",
     "analyticalSignificance": "Established the licensing template (end-use/end-user disclosure, roughly 60-day review) reused in later controls; exports to the US fell to near zero.",
-    "supersededByEventId": null,
+    "supersededByEventId": "evt-cn-dual-use-list-2024",
     "sourceIds": [
       "src-mofcom-23",
       "src-iea-gage-2023",
-      "src-globaltimes-gage-2023"
+      "src-globaltimes-gage-2023",
+      "src-mofcom-2024-51-annex-2",
+      "src-mofcom-2024-51-annex-1"
     ],
     "verificationStatus": "verified",
     "intakeMode": "backfill",
@@ -671,7 +673,7 @@
     "titleEn": "MOFCOM/GACC Announcement No. 33 of 2024 on export controls on antimony and related items",
     "titleEnSource": "self",
     "documentNumber": "MOFCOM/GACC Announcement No. 33 (2024)",
-    "policyStatus": "active",
+    "policyStatus": "superseded",
     "mechanism": [
       "export_control",
       "dual_use_license"
@@ -684,12 +686,14 @@
       "semiconductor",
       "industrial"
     ],
-    "summary": "Announced 15 August 2024 and effective 15 September 2024, the measure placed antimony-related items — ore and raw materials, metal and products, oxides (99.99% and above), organic antimony compounds, hydrides, indium antimonide, and gold-antimony refining/separation technology — onto the dual-use export-control list, alongside superhard-materials equipment (six-sided presses with cylinder diameter of at least 500 mm or design pressure of at least 5 GPa, MPCVD equipment, and diamond window materials). Exporters must obtain MOFCOM licenses; it is a licensing regime, not an outright ban, and the announcement text names no specific country.",
+    "summary": "Announced 15 August 2024 and effective 15 September 2024, the measure placed antimony-related items — ore and raw materials, metal and products, oxides (99.99% and above), organic antimony compounds, hydrides, indium antimonide, and gold-antimony refining/separation technology — onto the dual-use export-control list, alongside superhard-materials equipment (six-sided presses with cylinder diameter of at least 500 mm or design pressure of at least 5 GPa, MPCVD equipment, and diamond window materials). Exporters must obtain MOFCOM licenses; it is a licensing regime, not an outright ban, and the announcement text names no specific country. Repealed from 1 December 2024 by Announcement No. 51 of 2024; the antimony items are now controlled under entries 3C003 and 3E003 of the Dual-Use Items Export Control List, and the superhard-materials items, with some changes in wording, under 2A901, 2B005, 2B901, 2C901 and 2E901.",
     "analyticalSignificance": "Extended China's dual-use licensing architecture to antimony — a metal critical to munitions, flame retardants and photovoltaics, where China holds a dominant mine-and-refining share — roughly four months before the 3 December 2024 measure singled out antimony (with gallium and germanium) for a ban on exports to the United States. USGS reporting attributes a near-doubling of the antimony metal price (July–November 2024) to the announcement. The announcement's justification clause is coded as a framing claim from the primary.",
-    "supersededByEventId": null,
+    "supersededByEventId": "evt-cn-dual-use-list-2024",
     "sourceIds": [
       "src-mofcom-33",
-      "src-usgs-mcs2025-antimony"
+      "src-usgs-mcs2025-antimony",
+      "src-mofcom-2024-51-annex-2",
+      "src-mofcom-2024-51-annex-1"
     ],
     "verificationStatus": "verified",
     "intakeMode": "backfill",
@@ -3346,14 +3350,17 @@
       "export_control"
     ],
     "affectedMaterialIds": [
+      "antimony",
+      "gallium",
+      "germanium",
       "graphite"
     ],
     "affectedSectors": [
       "battery",
       "industrial"
     ],
-    "summary": "The unified dual-use export control list takes effect on 1 December 2024. Annex 2 item VIII repeals Announcement No. 39 of 2023. Annex 1 entries 1C108.b and 1C108.c carry forward the specified artificial and natural flake graphite licensing families.",
-    "analyticalSignificance": "Targeted graphite legal-basis crosswalk only, not comprehensive coverage or a newly restricted product family. Official versions show 12 and 15 November document dates; use 15 November conservatively for publication; signature date unresolved.",
+    "summary": "The unified Dual-Use Items Export Control List takes effect on 1 December 2024. Annex 2 repeals Announcement No. 23 of 2023 (item VII), No. 39 of 2023 (item VIII) and No. 33 of 2024 (item XI). Annex 1 carries their licensing controls forward: graphite under 1C108.b and 1C108.c, gallium and germanium under 3C001 and 3C002, antimony under 3C003 and 3E003, and superhard-materials equipment and technology under 2A901, 2B005, 2B901, 2C901 and 2E901.",
+    "analyticalSignificance": "Only the List entries that replaced these four announcements are coded; the rest of the List is not. The Ministry of Commerce edition is dated 15 November 2024 and the edition in the gazette 中国对外经济贸易文告 12 November 2024; the record uses 15 November.",
     "supersededByEventId": null,
     "sourceIds": [
       "src-mofcom-2024-51",

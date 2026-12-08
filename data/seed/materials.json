@@ -229,7 +229,8 @@
       "evt-ca-trail-strategic-metals-2026",
       "evt-eu-crma-strategic-projects-2026-10",
       "evt-cn-mofcom-72-2025",
-      "evt-cn-mofcom-59-2026"
+      "evt-cn-mofcom-59-2026",
+      "evt-cn-dual-use-list-2024"
     ],
     "sourceIds": [
       "src-iea-critical-minerals",
@@ -271,7 +272,8 @@
       "evt-ca-trail-strategic-metals-2026",
       "evt-eu-crma-strategic-projects-2026-10",
       "evt-cn-mofcom-72-2025",
-      "evt-cn-mofcom-59-2026"
+      "evt-cn-mofcom-59-2026",
+      "evt-cn-dual-use-list-2024"
     ],
     "sourceIds": [
       "src-iea-critical-minerals",
@@ -529,7 +531,8 @@
       "evt-us-dow-usac-antimony-2026",
       "evt-us-doe-byproduct-pilots-selections-2026",
       "evt-cn-mofcom-72-2025",
-      "evt-cn-mofcom-59-2026"
+      "evt-cn-mofcom-59-2026",
+      "evt-cn-dual-use-list-2024"
     ],
     "sourceIds": [
       "src-iea-critical-minerals",

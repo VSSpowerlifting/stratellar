@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function ComparePage() {
   const { jurisdictions, rows, columnTotals } = getControlMatrix();
-  const control = getControlMeasureById("ctl-cn-gage-2023-export-licensing");
+  const control = getControlMeasureById("ctl-cn-list-2024-gallium-germanium-licensing");
   const support = getFinancialCommitmentById(
     "fin-au-alcoa-sojitz-gallium-2025-equity",
   );

@@ -390,7 +390,7 @@ test("live cutoff audit exposes precisely the targeted revision without advancin
   const current=currentSeeds();
   const frozen=liveSeeds();
   assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+current[seed].length,0));
-  assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+frozen[seed].length,0)+8);
+  assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+frozen[seed].length,0)+11);
   assert.equal(parsed.countNewlyIncludedDatedFields,0);
   const expected=[
     ...["evt-cn-mofcom-72-2025","evt-cn-mofcom-59-2026","evt-cn-dual-use-list-2024"].map(recordId=>({seed:"events",recordId,field:"lifecycle.verifiedAt",date:"2026-11-30"})),
