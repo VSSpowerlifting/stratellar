@@ -2633,7 +2633,7 @@
     ],
     "materialAttribution": "tracked_only",
     "untrackedMaterialsAsStated": [],
-    "productScopeAsStated": "Antimony-related items in 3C003.a-f (ore and raw materials, metal and products, oxides of 99.99% purity or more, organic antimony compounds and hydrides above 99.999%, and indium antimonide meeting the stated criteria) and gold-antimony smelting and separation technology in 3E003.",
+    "productScopeAsStated": "Antimony-related items in 3C003: (a) antimony ore and raw materials; (b) antimony metal and products; (c) antimony oxides of 99.99% purity or more; (d) trimethylantimony, triethylantimony and other organic antimony compounds of more than 99.999% purity on an inorganic-element basis (无机元素基准); (e) antimony hydrides of more than 99.999% purity, including hydrides diluted in inert gas or hydrogen; and (f) indium antimonide with all of the following characteristics (具有以下所有特性): a single crystal with a dislocation density below 50 per square centimetre, and a polycrystal of more than 99.99999% purity. Items (a)–(c) and (f) include, but are not limited to, the forms the List names. Gold-antimony smelting and separation technology in 3E003.",
     "productCodes": [
       {
         "system": "cn_control_number",
@@ -2913,7 +2913,7 @@
       "人造金刚石单晶 (synthetic diamond single crystal)",
       "立方氮化硼单晶 (cubic boron nitride single crystal)"
     ],
-    "productScopeAsStated": "Key parts for six-sided presses in 2A901; MPCVD equipment with microwave power above 10 kW at 915 or 2450 MHz in 2B005; six-sided press equipment with cylinder bore of 500 mm or more or design pressure of 5 GPa or more in 2B901; curved and specified flat diamond window material in 2C901; and technology for the production (生产, defined in the List as all production stages) of six-sided press equipment, and process technology for synthesising synthetic-diamond or cubic-boron-nitride single crystals on six-sided presses, in 2E901.",
+    "productScopeAsStated": "Key parts dedicated to six-sided presses (六面顶压机专用) in 2A901: hinge beams, anvils, and high-pressure control systems with a synthesis pressure above 5 GPa. MPCVD equipment specially designed or manufactured (专门设计或制造, 专门设计 being a defined term in the List) with both of the following in 2B005: microwave power above 10 kW and a microwave frequency of 915 or 2450 MHz. Six-sided press equipment with X/Y/Z three-axis synchronous pressing, specially designed or manufactured, with either of the following in 2B901: a cylinder bore of 500 mm or more, or a design pressure of 5 GPa or more. Diamond window material in 2C901: curved diamond window material, and flat diamond window material with all of the following: single-crystal or polycrystalline material 3 inches or more in diameter, and visible-light transmittance of 65% or more. Technology in 2E901: technology for the production (生产, defined in the List as all production stages) of six-sided press equipment, and process technology for synthesising synthetic-diamond or cubic-boron-nitride single crystals on six-sided presses.",
     "productCodes": [
       {
         "system": "cn_control_number",

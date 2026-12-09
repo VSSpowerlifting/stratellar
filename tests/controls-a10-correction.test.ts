@@ -10,6 +10,7 @@ import { APPROVED_CLAUSE_LABELS, APPROVED_LOCATORS } from "@/lib/controls-feed-r
 import { controlStatusOn } from "@/lib/capital-control";
 import { getAllControlMeasures, getControlMeasureById, getEventById, getMaterialBySlug } from "@/lib/data";
 import { buildLatticeModel, type LatticeControl } from "@/lib/lattice";
+import { buildDataset, controlMeasuresCsv } from "@/lib/export";
 import { site } from "@/lib/site";
 
 const issued = readControlsArchive("2026-11-12");
@@ -147,6 +148,41 @@ test("dating: 15 November kept, 12 November gazette disclosed, no signing date a
   assert.equal(e.date, "2024-11-15");
   assert.match(e.analyticalSignificance ?? "", /15 November 2024.*中国对外经济贸易文告 12 November 2024; the record uses 15 November\./);
   assert.doesNotMatch(JSON.stringify(e), /sign(ed|ing|ature)/i);
+  assert.match(e.analyticalSignificance ?? "", /three earlier announcements \(Nos\. 23 and 39 of 2023 and No\. 33 of 2024\)/);
+  assert.doesNotMatch(e.analyticalSignificance ?? "", /four/);
+});
+
+const QUALIFIERS: Record<string, string[]> = {
+  "ctl-cn-list-2024-antimony-licensing": [
+    "inorganic-element basis (无机元素基准)",
+    "trimethylantimony, triethylantimony and other organic antimony compounds",
+    "including hydrides diluted in inert gas or hydrogen",
+    "antimony oxides of 99.99% purity or more",
+    "more than 99.99999% purity",
+    "dislocation density below 50 per square centimetre",
+  ],
+  "ctl-cn-list-2024-superhard-licensing": [
+    "dedicated to six-sided presses (六面顶压机专用)",
+    "synthesis pressure above 5 GPa",
+    "specially designed or manufactured (专门设计或制造",
+    "microwave power above 10 kW",
+    "X/Y/Z three-axis synchronous pressing, specially designed or manufactured",
+    "3 inches or more in diameter",
+    "visible-light transmittance of 65% or more",
+  ],
+};
+
+test("antimony and superhard successor scopes keep the List's qualifiers in the record and in the exports", () => {
+  const csv = controlMeasuresCsv();
+  const dataset = JSON.stringify(buildDataset());
+  for (const [id, phrases] of Object.entries(QUALIFIERS)) {
+    const scope = must(getControlMeasureById(id), id).productScopeAsStated ?? "";
+    for (const phrase of phrases) {
+      assert.ok(scope.includes(phrase), `${id} scope: ${phrase}`);
+      assert.ok(csv.includes(phrase), `${id} CSV: ${phrase}`);
+      assert.ok(dataset.includes(phrase), `${id} dataset: ${phrase}`);
+    }
+  }
 });
 
 test("option A: the List successors carry no stage, so stage views show only the revoked predecessors", () => {
