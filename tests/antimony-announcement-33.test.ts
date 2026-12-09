@@ -54,6 +54,15 @@ test("Announcement No. 33 remains tied to the registered official primary", () =
   assert.equal(source.datePublished, "2024-08-15");
   assert.equal(source.confidence, "primary");
   assert.equal(source.sourceType, "official");
-  assert.equal(exportControl().statusHistory.at(-1)?.date, "2024-09-15");
-  assert.equal(superhardControl().statusHistory.at(-1)?.date, "2024-09-15");
+  for (const row of [exportControl(), superhardControl()]) {
+    const inForce = row.statusHistory.find((h) => h.status === "in_force");
+    assert.equal(inForce?.date, "2024-09-15");
+    assert.equal(inForce?.sourceId, "src-mofcom-33");
+    const last = row.statusHistory.at(-1)!;
+    assert.equal(last.status, "revoked");
+    assert.equal(last.date, "2024-12-01");
+    assert.equal(last.sourceId, "src-mofcom-2024-51-annex-2");
+    const repeal = row.evidence.find((e) => e.sourceId === "src-mofcom-2024-51-annex-2");
+    assert.equal(repeal?.locator?.startsWith("Annex 2, item XI"), true);
+  }
 });

@@ -52,7 +52,7 @@ export const site = {
    */
   legalStatusAsOf: "2026-11-12",
   /** Separately reviewed Controls cohort; not a new global legal-status cutoff. */
-  controlsTargetedRevision: { date: "2026-11-30", sourceCheckedOn: "2026-11-27", scope: "China: No. 72/59 paragraph-2 suspension and 1C108.b–c graphite crosswalk" },
+  controlsTargetedRevision: { date: "2026-12-08", sourceCheckedOn: "2026-11-27", scope: "China: the suspension of paragraph 2 under Announcements No. 72 and No. 59, and the graphite, gallium, germanium, antimony and superhard-materials licensing controls carried into the 2024 Dual-Use Items Export Control List, as of the 12 November 2026 cutoff" },
   /**
    * Date of the last curated site research/legal revision, distinct from source
    * access dates and individual record-review timestamps.

@@ -227,7 +227,7 @@ test("consumer: verifies the real representation against the record index and ru
   const v = c.verify(clone(), ri);
   assert.deepEqual(v.errors, []);
   assert.deepEqual(v.warnings, []);
-  assert.deepEqual(v.recordIndex, { indexedRecords: 876, nodesMatched: 876 });
+  assert.deepEqual(v.recordIndex, { indexedRecords: 879, nodesMatched: 879 });
   const w = c.projectWorkflow(clone(), "prj-us-usar-stillwater-magnet");
   assert.equal(w.found, true);
   assert.ok(w.financing.length >= 1 && w.financing.every((f: { providers: unknown[] }) => f.providers.length >= 1));

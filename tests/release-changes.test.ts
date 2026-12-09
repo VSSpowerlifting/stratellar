@@ -60,7 +60,7 @@ test("the current corpus compared with itself is unchanged and passes", () => {
   const r = compareReleases(head, head, registry);
   assert.equal(r.ok, true);
   assert.equal(r.records.length, 0);
-  assert.equal(r.counts.unchanged, 876);
+  assert.equal(r.counts.unchanged, 879);
 });
 
 // --- changedFieldPaths ----------------------------------------------------------------------

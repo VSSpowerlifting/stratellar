@@ -24,7 +24,7 @@ import {
 import { normalizeResearchQuery, researchQueryHref, researchQueryResult, QUERY_KINDS, type ResearchQuery } from "@/lib/research-query";
 import type { SupplyChainStage } from "@/lib/types";
 import { AreaKey, CellMarks, KindSwatch, type MarkKind } from "./marks";
-import { NotOnLatticeStats, ControlGapNotice, NotPlacedSentence } from "./not-on-lattice";
+import { NotOnLatticeStats, ControlGapNotice, NotPlacedSentence, CN_LIST_2024_UNSTAGED_IDS } from "./not-on-lattice";
 
 type Selection = { materialId: string; stage: SupplyChainStage };
 type Preferred = { slug: string; stage: SupplyChainStage };
@@ -579,7 +579,10 @@ export function LatticeCompare({ model, preferred }: { model: LatticeModel; pref
     <>
       <section className="border-b border-border bg-background">
         <div className="mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
-          <ControlGapNotice gaps={model.gaps} />
+          <ControlGapNotice
+            gaps={model.gaps}
+            listInForce={Object.values(model.unstaged).some(u => u.controls.some(cid => (CN_LIST_2024_UNSTAGED_IDS as readonly string[]).includes(cid) && (model.records[cid] as LatticeControl | undefined)?.statusKey === "in_force"))}
+          />
 
           <div className="mt-6"><QueryControls model={model} query={query} update={update} /><QueryIssues query={query} /></div>
           <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem] xl:grid-cols-[1fr_24rem]">

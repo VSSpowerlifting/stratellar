@@ -398,6 +398,12 @@ export default function MethodologyPage() {
                   separation stage; it does not mean the clause restricts separation
                   itself. End-use restrictions, customs enforcement, divestiture orders
                   and suspensions define no items of their own and carry neither.
+                  China&apos;s licensing controls under its 2024 Dual-Use Items Export
+                  Control List record no stage, so stage views show the earlier gallium,
+                  germanium, antimony, superhard-materials and graphite controls they
+                  replaced, revoked from 1 December 2024. Other clauses record no stage
+                  where the covered items fall outside the tracked materials or are listed
+                  only in an annex that has not been coded.
                 </li>
                 <li>
                   · Whether money stays at home or goes abroad is read from the funded
@@ -450,6 +456,10 @@ export default function MethodologyPage() {
               translation where the issuing body does not publish its own. Every
               source is labelled with its provenance and a confidence level — the
               four tiers set out above — so the basis for each entry is visible.
+            </p>
+            <p>
+              Stratellar combines language-model-assisted research with primary-source
+              verification and human editorial oversight.
             </p>
             <p>
               Coverage is multi-actor by design: it follows the whole contest across

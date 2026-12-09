@@ -120,7 +120,7 @@ export default async function ControlPage({ params }: { params: Promise<{ id: st
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-12">
-          <Section title="What it covers" description="In the instrument's own words.">
+          <Section title="Scope of control">
             <div className="border-y border-border-strong py-4">
               {m.productScopeAsStated ? (
                 <p lang={hasCjk(m.productScopeAsStated) ? "zh" : "en"} className="text-pretty text-lg leading-relaxed">
@@ -179,7 +179,7 @@ export default async function ControlPage({ params }: { params: Promise<{ id: st
                       <span className="mt-1 block text-muted">
                         {m.controlledStages.length
                           ? `Covered items belong to: ${m.controlledStages.map((s) => supplyChainStageLabels[s].toLowerCase()).join(", ")}`
-                          : "No stage coded: the covered items are listed in an unread annex or sit outside the tracked materials."}
+                          : "No supply-chain stage recorded for this clause."}
                       </span>
                       <span className="mt-1 block font-display text-xs text-faint">
                         The supply-chain stage of the covered items; any restriction effect is recorded separately.
