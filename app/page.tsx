@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   // `absolute`: the root layout's title template does not reach the page of its own segment.
   title: { absolute: `${site.name}: ${site.descriptor}` },
   description:
-    "Stratellar documents export controls, public financing, and industrial projects in strategic materials, with licensed data, published research, and scoped advisory work.",
+    "Stratellar documents export controls, public financing, and industrial projects in strategic materials, with licensed data, published studies, and commissioned research.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const services: Capability[] = [
   { name: "Intelligence", href: "/intelligence#licensing", description: "Source-linked data on policy, capital, and industrial development.", action: "Records and licensing" },
   { name: "Research", href: "/research", description: "Independent analysis of markets, policy, and project economics.", action: "Published studies" },
-  { name: "Advisory", href: "/advisory", description: "A sourced answer on regulatory exposure, project finance, a competitor, or a supply disruption, scoped to your decision.", action: "Scoped work" },
+  { name: "Advisory", href: "/advisory", description: "Commissioned research and financial analysis for organizations evaluating markets, industrial investments, and the commercial implications of strategic materials policy.", action: "Explore commissioned research" },
 ];
 
 const studies = [

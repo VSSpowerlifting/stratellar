@@ -130,7 +130,7 @@ test("the homepage presents service destinations before the dated selected work"
   assert.ok(heading >= 0 && heading < capabilities && capabilities < selected);
   const links = [...view.slice(capabilities, selected).matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
   assert.deepEqual(links.map((link) => link[1]), ["/intelligence#licensing", "/research", "/advisory"]);
-  for (const [index, action] of ["Records and licensing", "Published studies", "Scoped work"].entries())
+  for (const [index, action] of ["Records and licensing", "Published studies", "Explore commissioned research"].entries())
     assert.ok(links[index][2].includes(action));
   for (const href of ["/research/mp-materials-10x-financing", "/research/second-source-traction-magnets", "/research/china-export-control-suspension-extension"]) {
     assert.ok(view.slice(selected).includes(`href="${href}"`), href);

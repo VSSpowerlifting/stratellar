@@ -5,19 +5,24 @@ import { FirmHead } from "@/components/firm/firm-head";
 import { StrataBand } from "@/components/ui/brand";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { InquiryLink } from "@/components/inquiry-link";
+import { inquiryHref, researchInquiryHref } from "@/lib/site";
 import { jsonLdScript, organizationJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Write to Stratellar about a commercial data license, an advisory brief, or a research question or correction.",
+    "Write to Stratellar about a commercial data license, commissioned research, or a research question or correction.",
   alternates: { canonical: "/contact" },
 };
 
-/** The three email pathways. `kind` selects the subject line in `lib/site.ts`; the key spelling is fixed there. */
+/**
+ * The three email pathways. `href` is the prepared `mailto:` link: the standing subject lines live in
+ * `lib/site.ts`, and commissioned research opens the same prefilled inquiry as the Advisory page.
+ */
 const pathways = [
   {
     kind: "licence",
+    href: inquiryHref("licence"),
     title: "License the data",
     note: "For an organization that needs a signed agreement covering its use of Stratellar records inside a product or service. Name the dataset you need, where it would be used, and who would sign. Controls is the first dataset available. Public use under CC BY 4.0 needs no agreement.",
     label: "Ask about a license",
@@ -25,13 +30,15 @@ const pathways = [
   },
   {
     kind: "advisory",
-    title: "Commission advisory work",
-    note: "For a decision that turns on policy, public financing, or project execution in strategic materials. Describe the decision, the materials and jurisdictions involved, and when you need an answer. Each engagement is scoped individually and accepted selectively.",
-    label: "Send a brief",
-    more: { href: "/advisory", label: "How advisory work is scoped" },
+    href: researchInquiryHref(),
+    title: "Commission research",
+    note: "For an organization commissioning research or financial analysis on a market, an industrial investment, or a change in strategic materials policy. Describe the research question, its commercial context, and when you need the work. Each engagement is scoped individually and accepted selectively.",
+    label: "Request a proposal",
+    more: { href: "/advisory#deliverables", label: "Research deliverables" },
   },
   {
     kind: "research",
+    href: inquiryHref("research"),
     title: "Research and corrections",
     note: "Questions about a study or a record, a source worth reading, or an error. To report an error, name the record or page and send the source that shows it.",
     label: "Write about research",
@@ -62,7 +69,7 @@ export default function ContactPage() {
               </div>
               <div className="min-w-0">
                 <p className="sec-body">{p.note}</p>
-                <InquiryLink kind={p.kind} label={p.label} className="mt-5" primary={i === 0} />
+                <InquiryLink href={p.href} label={p.label} className="mt-5" primary={i === 0} />
               </div>
             </li>
           ))}

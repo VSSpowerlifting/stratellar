@@ -49,10 +49,10 @@ test("the work index distinguishes the commercial delivery and the illustrative 
   assert.match(html, /href="\/research\/second-source-traction-magnets"/);
 });
 
-test("each Advisory engagement carries one web-native example from a published study", () => {
+test("Advisory shows each web-native example from a published study and says the research is independent", () => {
   const html = renderToStaticMarkup(createElement(Advisory));
   for (const e of examples) assert.ok(html.includes(`href="${e.study}"`), `${e.study} is linked from Advisory`);
   assert.ok(!html.includes(".pdf#page="), "the examples no longer open archival PDF pages");
   assert.ok(!html.includes("/images/work-examples/"));
-  assert.match(html, /The questions below are illustrative/);
+  assert.ok(html.includes("Selected publications from Stratellar’s independent research portfolio."));
 });
