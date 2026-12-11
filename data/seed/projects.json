@@ -1,5 +1,52 @@
 [
   {
+    "id": "prj-ao-longonjo-rare-earth",
+    "name": "Longonjo rare earth mine and refining facility",
+    "sponsorOrgIds": [
+      "org-pensana"
+    ],
+    "locations": [
+      {
+        "countryCode": "AO",
+        "subnational": "Huambo",
+        "asStated": "Longonjo, Angola"
+      }
+    ],
+    "stages": [
+      "mining",
+      "processing"
+    ],
+    "materialIds": [
+      "rare-earth-elements"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-pensana-rns-dfc-ta-grant-2024-09",
+        "supports": [
+          "name",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "First bullet: 'Longonjo Processing plant in Huambo, Angola'",
+        "note": null
+      },
+      {
+        "sourceId": "src-pensana-rns-dfc-ta-grant-2024-09",
+        "supports": [
+          "sponsors"
+        ],
+        "evidence": "explicit",
+        "locator": "About Longonjo: 'Pensana owns one of the world's largest undeveloped rare earth mines'",
+        "note": null
+      }
+    ],
+    "notes": "Sponsor not recorded in this pass."
+  },
+  {
     "id": "prj-au-alcoa-sojitz-gallium",
     "name": "Alcoa-Sojitz Gallium Recovery Project",
     "sponsorOrgIds": [],
@@ -3268,6 +3315,52 @@
     "notes": "One component of the unsplit Lynas growth plan financed by JARE's AUD 200 million equity subscription; no amount is allocated to this project."
   },
   {
+    "id": "prj-mg-ampasindava",
+    "name": "Ampasindava Ionic Clay Rare Earth Project",
+    "sponsorOrgIds": [
+      "org-harena-rare-earths"
+    ],
+    "locations": [
+      {
+        "countryCode": "MG",
+        "subnational": null,
+        "asStated": "northwest Madagascar"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "materialIds": [
+      "rare-earth-elements"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-pis-harena-ampasindava",
+        "supports": [
+          "name",
+          "sponsors",
+          "location",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Project Description",
+        "note": null
+      },
+      {
+        "sourceId": "src-dfc-pis-harena-ampasindava",
+        "supports": [
+          "stages"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Project Description",
+        "note": "\"near-surface ionic clay rare earth development\"; stage inferred."
+      }
+    ],
+    "notes": null
+  },
+  {
     "id": "prj-mg-maniry",
     "name": "Maniry Graphite Mine Project",
     "sponsorOrgIds": [
@@ -3353,8 +3446,57 @@
           "sponsors"
         ],
         "evidence": "explicit",
-        "locator": "Article 2, row 36",
+        "locator": "Article 2, row 11",
         "note": null
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "prj-mz-balama-graphite",
+    "name": "Balama Graphite Operation",
+    "sponsorOrgIds": [
+      "org-twigg-exploration-and-mining",
+      "org-syrah-resources"
+    ],
+    "locations": [
+      {
+        "countryCode": "MZ",
+        "subnational": null,
+        "asStated": "Balama, Mozambique"
+      }
+    ],
+    "stages": [
+      "mining",
+      "processing"
+    ],
+    "materialIds": [
+      "graphite"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-dfc-conditional-2023-09",
+        "supports": [
+          "name",
+          "sponsors",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 2: Balama Graphite Operations in Mozambique",
+        "note": "Mining concession 6432C, 95% Syrah per Q3 2026 report. Province name is not read from a source cited here; set subnational to null if not confirmed."
+      },
+      {
+        "sourceId": "src-asx-syr-dfc-disbursement-2026-10",
+        "supports": [
+          "sponsors"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1",
+        "note": "Twigg identified as the borrower subsidiary operating Balama."
       }
     ],
     "notes": null
@@ -3429,6 +3571,52 @@
       }
     ],
     "notes": "The 30 July 2026 recipient release reports ongoing definitive-feasibility execution, including pilot-scale metallurgy, mineral separation testwork, engineering, environmental permitting and mine development planning. The original DFS start date is not stated. The 31 August 2026 update says implementation of the underlying project-interest transaction still requires shareholder consent and regulatory approvals, including final TSX Venture Exchange approval. A completed earn-in expenditure requirement is distinct from completion of that conditional interest transfer, and from JOGMEC's initial investment in TJ. Review on 3 October 2026 did not establish commercial mine construction, operation or a completed final investment decision."
+  },
+  {
+    "id": "prj-na-uis-lithium",
+    "name": "Uis Mine Lithium Expansion Project",
+    "sponsorOrgIds": [
+      "org-andrada-mining"
+    ],
+    "locations": [
+      {
+        "countryCode": "NA",
+        "subnational": null,
+        "asStated": "Namibia"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "materialIds": [
+      "lithium"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-ec-crma-sp-annex-2026-12",
+        "supports": [
+          "name",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Entry (16)",
+        "note": null
+      },
+      {
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "supports": [
+          "sponsors"
+        ],
+        "evidence": "explicit",
+        "locator": "Article 2, row 16",
+        "note": null
+      }
+    ],
+    "notes": null
   },
   {
     "id": "prj-nl-back-to-battery-black-mass",
@@ -4063,6 +4251,52 @@
         ],
         "evidence": "explicit",
         "locator": "Article 2, row 18",
+        "note": null
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "prj-tz-epanko-graphite",
+    "name": "Epanko Graphite Project",
+    "sponsorOrgIds": [
+      "org-ecograf"
+    ],
+    "locations": [
+      {
+        "countryCode": "TZ",
+        "subnational": null,
+        "asStated": "Tanzania"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "materialIds": [
+      "graphite"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-ec-crma-sp-annex-2026-12",
+        "supports": [
+          "name",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Entry (3)",
+        "note": null
+      },
+      {
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "supports": [
+          "sponsors"
+        ],
+        "evidence": "explicit",
+        "locator": "Article 2, row 3",
         "note": null
       }
     ],
@@ -5072,6 +5306,53 @@
     "notes": null
   },
   {
+    "id": "prj-us-vidalia-aam",
+    "name": "Vidalia Active Anode Material Facility",
+    "sponsorOrgIds": [
+      "org-syrah-technologies"
+    ],
+    "locations": [
+      {
+        "countryCode": "US",
+        "subnational": "Louisiana",
+        "asStated": "Vidalia, Louisiana"
+      }
+    ],
+    "stages": [
+      "processing"
+    ],
+    "materialIds": [
+      "graphite"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "name",
+          "sponsors",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Operations section: Vidalia 11.25ktpa AAM, ramp-up from September 2026",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "sponsors"
+        ],
+        "evidence": "explicit",
+        "locator": "Appendix 5B notes, item 7.1: 'DOE Loan to Syrah Technologies LLC, Syrah's wholly owned subsidiary'",
+        "note": null
+      }
+    ],
+    "notes": "Phase 3 (45ktpa) has no FID; the 48C credit relates to the Further Expansion."
+  },
+  {
     "id": "prj-za-zandkopsdrift",
     "name": "Zandkopsdrift",
     "sponsorOrgIds": [
@@ -5118,5 +5399,88 @@
       }
     ],
     "notes": null
+  },
+  {
+    "id": "prj-zm-kakosa-copper",
+    "name": "Kakosa green copper mining project",
+    "sponsorOrgIds": [],
+    "locations": [
+      {
+        "countryCode": "ZM",
+        "subnational": null,
+        "asStated": "Kakosa, Zambia"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "materialIds": [
+      "copper"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-lobito-pr-2024-12",
+        "supports": [
+          "name",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Chillerton grant paragraph",
+        "note": "Project name is descriptive, taken from the DFC wording."
+      }
+    ],
+    "notes": "No sponsor recorded; the release names only 'Chillerton' as grantee."
+  },
+  {
+    "id": "prj-zm-kazozu-copper-cobalt",
+    "name": "Kazozu copper-cobalt mine",
+    "sponsorOrgIds": [
+      "org-metalex-africa-zambia"
+    ],
+    "locations": [
+      {
+        "countryCode": "ZM",
+        "subnational": null,
+        "asStated": "Zambia"
+      }
+    ],
+    "stages": [
+      "mining",
+      "processing"
+    ],
+    "materialIds": [
+      "copper",
+      "cobalt"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "evidence": [
+      {
+        "sourceId": "src-ustda-metalex-2025-09",
+        "supports": [
+          "name",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 2",
+        "note": null
+      },
+      {
+        "sourceId": "src-ustda-metalex-2025-09",
+        "supports": [
+          "sponsors"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1: 'USTDA awarded funding to Metalex Africa Zambia Limited (Metalex)'",
+        "note": null
+      }
+    ],
+    "notes": "Secondary sources also spell it Kazozo and note a former name; not coded."
   }
 ]

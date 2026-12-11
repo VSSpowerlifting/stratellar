@@ -11,6 +11,9 @@ import {PHASE_III_IDS,PHASE_III_RELEASE_CUTOFF,PRE_PHASE_III_CUTOFF} from "./pha
 
 const NOVEMBER_12_RELEASE_CUTOFF="2026-11-12";
 const PRE_NOVEMBER_12_CUTOFF=PHASE_III_RELEASE_CUTOFF;
+// The 11 December 2026 release admits the approved African population and
+// advances the curated corpus date; the legal-status as-of stays at 12 November.
+const DECEMBER_11_RELEASE_CUTOFF="2026-12-11";
 
 const currentSeeds=():SeedInput=>Object.fromEntries(F5_SEED_NAMES.map(seed=>[
   seed,JSON.parse(readFileSync(join(process.cwd(),"data","seed",seed+".json"),"utf8")),
@@ -18,9 +21,14 @@ const currentSeeds=():SeedInput=>Object.fromEntries(F5_SEED_NAMES.map(seed=>[
 // Freeze the actual pre-targeted-revision corpus; the historical tests must
 // not absorb November 30 admissions. Full Git history is required (CI fetches it).
 const NOVEMBER_12_CORPUS_COMMIT="b0f52c77568be621dc73d5d01824567c08bf9000";
-const liveSeeds=():SeedInput=>Object.fromEntries(F5_SEED_NAMES.map(seed=>[
-  seed,JSON.parse(execFileSync("git",["show",NOVEMBER_12_CORPUS_COMMIT+":data/seed/"+seed+".json"],{encoding:"utf8",maxBuffer:16*1024*1024})),
+const seedsAt=(commit:string):SeedInput=>Object.fromEntries(F5_SEED_NAMES.map(seed=>[
+  seed,JSON.parse(execFileSync("git",["show",commit+":data/seed/"+seed+".json"],{encoding:"utf8",maxBuffer:16*1024*1024})),
 ]));
+const liveSeeds=():SeedInput=>seedsAt(NOVEMBER_12_CORPUS_COMMIT);
+// The corpus as published before the 11 December release (it includes the
+// 30 November targeted revision). Its audits keep describing that corpus.
+const PRE_DECEMBER_11_CORPUS_COMMIT="431e29aa31920397de11a81e3f1fcb0539aebea9";
+const preDecember11Seeds=():SeedInput=>seedsAt(PRE_DECEMBER_11_CORPUS_COMMIT);
 // Historical snapshots (17 October to 6 November 2026) predate the 8 November
 // Phase III release; remove exactly its enumerated rows so those audits keep
 // describing the corpus they froze.
@@ -246,7 +254,7 @@ test("3 November revision adds only the October 2026 EU Strategic Projects rows 
   assert.equal(r.countFutureIntervalEndFields,21);
   assert.equal(r.publicationAuthorized,false);
   assert.equal(JSON.stringify(seeds()),frozen);
-  assert.equal(site.lastUpdated,NOVEMBER_12_RELEASE_CUTOFF);
+  assert.equal(site.lastUpdated,DECEMBER_11_RELEASE_CUTOFF);
   assert.equal(PRE_NOVEMBER_12_CUTOFF,"2026-11-08", "frozen Phase III snapshot is unchanged");
 });
 
@@ -316,16 +324,18 @@ test("November 6 admission is a dated cohort separate from historical November 4
     r.recordId==="src-us-exim-minerals-roundtable-2026"&&r.field==="dateAccessed"&&r.date==="2026-11-05"));
   assert.equal(admitted.publicationAuthorized,false,
     "date sensitivity is historical evidence, not a substitute for the maintainer release gate");
-  assert.equal(site.lastUpdated,NOVEMBER_12_RELEASE_CUTOFF);
+  assert.equal(site.lastUpdated,DECEMBER_11_RELEASE_CUTOFF);
   assert.equal(PRE_NOVEMBER_12_CUTOFF,"2026-11-08", "frozen Phase III snapshot is unchanged");
 });
 
 test("November 12 source-reviewed release admits only the dated No. 55 cohort and legal continuation",()=>{
   const live=liveSeeds();
   const frozen=JSON.stringify(live);
-  assert.equal(site.lastUpdated,NOVEMBER_12_RELEASE_CUTOFF);
+  // The curated corpus and revision date have since advanced to 11 December;
+  // the legal-status as-of has not.
+  assert.equal(site.lastUpdated,DECEMBER_11_RELEASE_CUTOFF);
   assert.equal(site.legalStatusAsOf,NOVEMBER_12_RELEASE_CUTOFF);
-  assert.equal(site.revisedOn,NOVEMBER_12_RELEASE_CUTOFF);
+  assert.equal(site.revisedOn,DECEMBER_11_RELEASE_CUTOFF);
   assert.equal(PRE_NOVEMBER_12_CUTOFF,"2026-11-08");
 
   const prior=withoutNovember12Mofcom55(live);
@@ -342,8 +352,8 @@ test("November 12 source-reviewed release admits only the dated No. 55 cohort an
   assert.deepEqual(newChina.eventIds.filter(id=>!oldChina.eventIds.includes(id)),
     ["evt-cn-mofcom-55-2025"]);
 
-  const impact=auditF5CorpusCutoffImpact(live,PRE_NOVEMBER_12_CUTOFF,site.lastUpdated);
-  const olderImpact=auditF5CorpusCutoffImpact(prior,PRE_NOVEMBER_12_CUTOFF,site.lastUpdated);
+  const impact=auditF5CorpusCutoffImpact(live,PRE_NOVEMBER_12_CUTOFF,NOVEMBER_12_RELEASE_CUTOFF);
+  const olderImpact=auditF5CorpusCutoffImpact(prior,PRE_NOVEMBER_12_CUTOFF,NOVEMBER_12_RELEASE_CUTOFF);
   assert.equal(impact.currentPublishedCutoff,"2026-11-08");
   assert.equal(impact.proposedCutoff,"2026-11-12");
   // 25 No. 58 continuation metadata observations, 9 new No. 55 review/status
@@ -379,29 +389,31 @@ test("November 12 source-reviewed release admits only the dated No. 55 cohort an
   assert.equal(JSON.stringify(liveSeeds()),frozen);
 });
 
-test("live cutoff audit exposes precisely the targeted revision without advancing the corpus date",()=>{
-  const output=execFileSync(process.execPath,[
-    "--import","tsx","scripts/audit-f5-corpus-cutoff-impact.ts",
-    "--proposed-cutoff",site.lastUpdated,
-  ],{encoding:"utf8"});
-  const parsed=JSON.parse(output);
+// Until the 11 December release the live audit ran against the 12 November
+// cutoff and exposed precisely the 30 November targeted revision. The same
+// audit now runs on the corpus as it stood before that release.
+const NOVEMBER_30_TARGETED_FIELDS=[
+  ...["evt-cn-mofcom-72-2025","evt-cn-mofcom-59-2026","evt-cn-dual-use-list-2024"].map(recordId=>({seed:"events",recordId,field:"lifecycle.verifiedAt",date:"2026-11-30"})),
+  {seed:"events",recordId:"evt-cn-mofcom-59-2026",field:"date",date:"2026-11-24"},
+  {seed:"events",recordId:"evt-cn-mofcom-59-2026",field:"lifecycle.officialPublicationDate",date:"2026-11-24"},
+  ...["src-mofcom-2026-59","src-mofcom-2024-51","src-mofcom-2024-51-annex-1","src-mofcom-2024-51-annex-2"].map(recordId=>({seed:"sources",recordId,field:"dateAccessed",date:"2026-11-27"})),
+  {seed:"sources",recordId:"src-mofcom-2026-59",field:"datePublished",date:"2026-11-24"},
+  ...["ctl-cn-us-2024-gallium-germanium-antimony-denial","ctl-cn-us-2024-graphite-end-use-review"].map(recordId=>({seed:"control-measures",recordId,field:"statusHistory[2].date",date:"2026-11-28"})),
+];
+const observationKey=(x:{seed:string;recordId:string;field:string;date:string})=>[x.seed,x.recordId,x.field,x.date].join("|");
+
+test("pre-release audit exposes precisely the 30 November targeted revision against the 12 November cutoff",()=>{
+  const parsed=auditF5CorpusCutoffImpact(preDecember11Seeds(),NOVEMBER_12_RELEASE_CUTOFF,NOVEMBER_12_RELEASE_CUTOFF);
   assert.equal(parsed.proposedCutoff,NOVEMBER_12_RELEASE_CUTOFF);
   assert.equal(parsed.currentPublishedCutoff,NOVEMBER_12_RELEASE_CUTOFF);
-  const current=currentSeeds();
+  const current=preDecember11Seeds();
   const frozen=liveSeeds();
   assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+current[seed].length,0));
   assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+frozen[seed].length,0)+11);
   assert.equal(parsed.countNewlyIncludedDatedFields,0);
-  const expected=[
-    ...["evt-cn-mofcom-72-2025","evt-cn-mofcom-59-2026","evt-cn-dual-use-list-2024"].map(recordId=>({seed:"events",recordId,field:"lifecycle.verifiedAt",date:"2026-11-30"})),
-    {seed:"events",recordId:"evt-cn-mofcom-59-2026",field:"date",date:"2026-11-24"},
-    {seed:"events",recordId:"evt-cn-mofcom-59-2026",field:"lifecycle.officialPublicationDate",date:"2026-11-24"},
-    ...["src-mofcom-2026-59","src-mofcom-2024-51","src-mofcom-2024-51-annex-1","src-mofcom-2024-51-annex-2"].map(recordId=>({seed:"sources",recordId,field:"dateAccessed",date:"2026-11-27"})),
-    {seed:"sources",recordId:"src-mofcom-2026-59",field:"datePublished",date:"2026-11-24"},
-    ...["ctl-cn-us-2024-gallium-germanium-antimony-denial","ctl-cn-us-2024-graphite-end-use-review"].map(recordId=>({seed:"control-measures",recordId,field:"statusHistory[2].date",date:"2026-11-28"})),
-  ];
+  const expected=NOVEMBER_30_TARGETED_FIELDS;
   assert.equal(parsed.countOtherPostCutoffFields,expected.length);
-  const key=(x:{seed:string;recordId:string;field:string;date:string})=>[x.seed,x.recordId,x.field,x.date].join("|");
+  const key=observationKey;
   assert.deepEqual(parsed.afterProposedCutoffFields.map(key).sort(),expected.map(key).sort());
   assert.equal(parsed.countFutureIntervalEndFields,31);
   assert.deepEqual(
@@ -412,6 +424,123 @@ test("live cutoff audit exposes precisely the targeted revision without advancin
   assert.equal(parsed.publicationAuthorized,false,
     "the audit remains read-only even after an independently authorized release");
   assert.equal(parsed.maintainerReviewRequired,true);
+});
+
+// The 11 December release: 81 new rows (14 events, 36 sources, 12
+// organizations, 8 projects, 9 financial commitments and 2 designations) and
+// eleven edited rows (two jurisdictions' event links, seven materials' notes
+// and the Songwe Hill project and designation). No control measure, framing
+// claim, milestone, programme or watchlist row changes.
+const DECEMBER_11_ADDED_ROWS:Record<string,number>={
+  events:14,sources:36,organizations:12,projects:8,"financial-commitments":9,"project-designations":2,
+};
+const DECEMBER_11_EDITED_ROWS=[
+  "jurisdictions:eu","jurisdictions:us",
+  ...["cobalt","copper","graphite","lithium","nickel","rare-earth-elements","tungsten"].map(id=>"materials:"+id),
+  "project-designations:dsg-eu-crma-songwe-hill","projects:prj-mw-songwe-hill",
+].sort();
+// Company filings alone support these two events; they stay provisional.
+const DECEMBER_11_COMPANY_ONLY_EVENTS=[
+  "evt-us-dfc-balama-waiver-disbursement-2026-10","evt-us-doe-syrah-forbearance-2025-07",
+];
+
+test("11 December release admits only the approved population and keeps the legal-status as-of",()=>{
+  const live=currentSeeds();
+  const prior=preDecember11Seeds();
+  const frozen=JSON.stringify(live);
+  assert.equal(site.lastUpdated,DECEMBER_11_RELEASE_CUTOFF);
+  assert.equal(site.revisedOn,DECEMBER_11_RELEASE_CUTOFF);
+  assert.equal(site.legalStatusAsOf,NOVEMBER_12_RELEASE_CUTOFF,"no control measure is added, so the legal as-of stays");
+
+  const added=new Set<string>();
+  const edited:string[]=[];
+  const addedBySeed:Record<string,number>={};
+  for(const seed of F5_SEED_NAMES){
+    const before=new Map((prior[seed] as {id:string}[]).map(r=>[r.id,JSON.stringify(r)]));
+    for(const row of live[seed] as {id:string}[]){
+      if(!before.has(row.id)){added.add(row.id);addedBySeed[seed]=(addedBySeed[seed]??0)+1;}
+      else if(before.get(row.id)!==JSON.stringify(row))edited.push(seed+":"+row.id);
+    }
+    assert.ok((prior[seed] as {id:string}[]).every(r=>(live[seed] as {id:string}[]).some(x=>x.id===r.id)),
+      seed+": the release removes no row");
+  }
+  assert.deepEqual(addedBySeed,DECEMBER_11_ADDED_ROWS);
+  assert.equal(added.size,81);
+  assert.deepEqual(edited.sort(),DECEMBER_11_EDITED_ROWS);
+  for(const seed of ["control-measures","framing","project-milestones","programmes","watchlist"])
+    assert.equal(JSON.stringify(live[seed]),JSON.stringify(prior[seed]),seed+" is unchanged");
+
+  const impact=auditF5CorpusCutoffImpact(live,NOVEMBER_12_RELEASE_CUTOFF,DECEMBER_11_RELEASE_CUTOFF);
+  const olderImpact=auditF5CorpusCutoffImpact(prior,NOVEMBER_12_RELEASE_CUTOFF,DECEMBER_11_RELEASE_CUTOFF);
+  assert.deepEqual(impact.newlyIncludedDatedFields.filter(x=>!added.has(x.recordId)),
+    olderImpact.newlyIncludedDatedFields,
+    "the release must not re-date any existing record");
+  // Before the release the window holds the 30 November revision and the two
+  // 27 November suspension-end boundaries it set; a boundary is not a renewal.
+  assert.deepEqual(olderImpact.newlyIncludedDatedFields.filter(x=>!x.field.endsWith(".until")).map(observationKey).sort(),
+    NOVEMBER_30_TARGETED_FIELDS.map(observationKey).sort());
+  assert.deepEqual(olderImpact.newlyIncludedDatedFields.filter(x=>x.field.endsWith(".until")).map(x=>x.date),
+    ["2026-11-27","2026-11-27"]);
+
+  const admitted=impact.newlyIncludedDatedFields.filter(x=>added.has(x.recordId));
+  const byField:Record<string,number>={};
+  for(const x of admitted){const k=x.seed+"|"+x.field.replace(/\[\d+\]/g,"[]");byField[k]=(byField[k]??0)+1;}
+  assert.deepEqual(byField,{
+    "events|date":1,
+    "events|lifecycle.discoveredAt":14,
+    "events|lifecycle.officialPublicationDate":1,
+    "events|lifecycle.verifiedAt":12,
+    "financial-commitments|lifecycleReview.financialStatusCheckedAt":6,
+    "financial-commitments|lifecycleReview.implementationStatusCheckedAt":6,
+    "project-designations|statusHistory[].date":2,
+    "sources|dateAccessed":36,
+    "sources|datePublished":4,
+  });
+  // Every new event anchored in an official primary source was verified by the
+  // maintainer for this release; the two supported only by company filings were not.
+  const newEvents=(live.events as {id:string;verificationStatus:string;lifecycle?:{verifiedAt?:string|null}}[])
+    .filter(e=>added.has(e.id));
+  for(const e of newEvents){
+    if(DECEMBER_11_COMPANY_ONLY_EVENTS.includes(e.id)){
+      assert.equal(e.verificationStatus,"provisional",e.id);
+      assert.ok(!e.lifecycle?.verifiedAt,e.id);
+    }else{
+      assert.equal(e.verificationStatus,"verified",e.id);
+      assert.ok(e.lifecycle?.verifiedAt&&e.lifecycle.verifiedAt>NOVEMBER_12_RELEASE_CUTOFF&&
+        e.lifecycle.verifiedAt<=DECEMBER_11_RELEASE_CUTOFF,e.id);
+    }
+  }
+  assert.equal(impact.countOtherPostCutoffFields,0,
+    "the curated 11 December admission must contain no unexplained post-release observations");
+  assert.equal(impact.countFutureIntervalEndFields,29);
+  assert.equal(impact.publicationAuthorized,false,
+    "the date audit itself never grants editorial release authorization");
+  assert.equal(JSON.stringify(currentSeeds()),frozen);
+});
+
+test("live cutoff audit CLI is read-only at the 11 December corpus date",()=>{
+  const before=JSON.stringify(currentSeeds());
+  const output=execFileSync(process.execPath,[
+    "--import","tsx","scripts/audit-f5-corpus-cutoff-impact.ts",
+    "--proposed-cutoff",site.lastUpdated,
+  ],{encoding:"utf8"});
+  const parsed=JSON.parse(output);
+  assert.equal(parsed.proposedCutoff,DECEMBER_11_RELEASE_CUTOFF);
+  assert.equal(parsed.currentPublishedCutoff,DECEMBER_11_RELEASE_CUTOFF);
+  const current=currentSeeds();
+  assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+current[seed].length,0));
+  assert.equal(parsed.totalPublicSeedRows,F5_SEED_NAMES.reduce((n,seed)=>n+preDecember11Seeds()[seed].length,0)+81);
+  assert.equal(parsed.countNewlyIncludedDatedFields,0);
+  assert.equal(parsed.countOtherPostCutoffFields,0,"nothing in the live corpus is dated after its own cutoff");
+  assert.equal(parsed.countFutureIntervalEndFields,29);
+  assert.deepEqual(
+    Object.fromEntries([...new Set(parsed.futureIntervalEndFields.map((x:{date:string})=>x.date))].sort()
+      .map(date=>[date,parsed.futureIntervalEndFields.filter((x:{date:string})=>x.date===date).length])),
+    {"2027-01-10":27,"2027-01-27":2},
+  );
+  assert.equal(parsed.publicationAuthorized,false);
+  assert.equal(parsed.maintainerReviewRequired,true);
+  assert.equal(JSON.stringify(currentSeeds()),before,"the CLI never writes the seed files");
 });
 
 test("November 8 Phase III release admits only its enumerated milestones and Stillwater source dates",()=>{

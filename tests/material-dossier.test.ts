@@ -81,7 +81,7 @@ test("every material and stage: cards, counts and the lattice model agree", () =
 test("tungsten stats", () => {
   const p = dossier("tungsten");
   const v = (k: string) => stat(p, k).value;
-  assert.equal(v("events"), 19);
+  assert.equal(v("events"), 20);
   assert.equal(v("clauses"), 2);
   assert.equal(v("capital"), 8);
   assert.equal(stat(p, "capital").sublabel, "2 of them are parts of a package");
@@ -90,14 +90,14 @@ test("tungsten stats", () => {
   assert.equal(stat(p, "projects").sublabel, "1 with no designation");
   assert.equal(v("programmes"), 4);
   assert.equal(v("organizations"), 13);
-  assert.equal(v("sources"), 33);
+  assert.equal(v("sources"), 36);
 });
 
 test("designations, projects and projects with no designation, per material; the counts are not assumed equal", () => {
   const expected: Record<string, [number, number, number]> = {
     tungsten: [8, 9, 1],
-    "rare-earth-elements": [13, 27, 14],
-    graphite: [19, 27, 8],
+    "rare-earth-elements": [13, 29, 16], // Longonjo and Ampasindava (11 December release) carry no designation
+    graphite: [20, 30, 10], // Epanko designated on 8 December 2026; Balama and Vidalia are not designated
     "ndfeb-magnets": [0, 5, 5],
     gallium: [2, 5, 3],
     germanium: [3, 6, 3],
@@ -106,12 +106,12 @@ test("designations, projects and projects with no designation, per material; the
     antimony: [0, 6, 6],
     neodymium: [0, 0, 0],
     praseodymium: [0, 0, 0],
-    lithium: [8, 16, 8], // Thacker Pass and Rhyolite Ridge processing are separate non-designated projects
-    cobalt: [14, 16, 2],
+    lithium: [9, 17, 8], // Uis designated on 8 December 2026; Thacker Pass and Rhyolite Ridge processing are separate non-designated projects
+    cobalt: [14, 17, 3],
     nickel: [16, 19, 3],
     aluminium: [0, 3, 3],
     boron: [0, 1, 1],
-    copper: [0, 1, 1],
+    copper: [0, 3, 3], // Marathon, plus Kakosa and Kazozu from the 11 December release
     niobium: [0, 0, 0],
     palladium: [0, 1, 1],
     tantalum: [0, 0, 0],
@@ -125,14 +125,14 @@ test("designations, projects and projects with no designation, per material; the
 
 // --- AC-3: the sources definition -----------------------------------------------------------------
 
-test("sources: 33 for tungsten, 38 if registry evidence were counted, and an unrelated registry citation is excluded", () => {
+test("sources: 36 for tungsten, 41 if registry evidence were counted, and an unrelated registry citation is excluded", () => {
   const cited = sourcesCitedByMaterial("tungsten");
-  assert.equal(cited.length, 33);
+  assert.equal(cited.length, 36);
   assert.ok(cited.some((c) => c.source.id === "src-iea-critical-minerals"), "the material record's own source");
   assert.deepEqual(cited.find((c) => c.source.id === "src-iea-critical-minerals")!.citedBy.map((c) => c.kind), ["material_record"]);
   for (const c of cited) assert.ok(c.citedBy.length >= 1, c.source.id);
   const wider = sourcesCitedByMaterial("tungsten", undefined, { includeRegistry: true });
-  assert.equal(wider.length, 38);
+  assert.equal(wider.length, 41);
   assert.notEqual(cited.length, wider.length);
 
   // A fixture: a registry organization of the material cites a source no record of the material cites.
@@ -140,7 +140,7 @@ test("sources: 33 for tungsten, 38 if registry evidence were counted, and an unr
   const unrelated = data.sources.find((s) => !cited.some((c) => c.source.id === s.id) && !wider.some((c) => c.source.id === s.id))!;
   const org = data.organizations.find((o) => o.id === "org-jp-jogmec")!;
   const fixture: DossierData = { ...data, organizations: data.organizations.map((o) => (o.id === org.id ? { ...o, evidence: [...o.evidence, { sourceId: unrelated.id, supports: ["name"], evidence: "explicit" as const }] } : o)) };
-  assert.equal(sourcesCitedByMaterial("tungsten", fixture).length, 33);
+  assert.equal(sourcesCitedByMaterial("tungsten", fixture).length, 36);
   assert.ok(sourcesCitedByMaterial("tungsten", fixture, { includeRegistry: true }).some((c) => c.source.id === unrelated.id));
 });
 
@@ -392,7 +392,7 @@ test("edge fixtures: a funding option, a row with no amount, a group material, a
 
 test("every event is plotted at its event date, never its publication date", () => {
   const p = dossier("tungsten");
-  assert.equal(p.timeline.points.length, 19);
+  assert.equal(p.timeline.points.length, 20);
   const differs = seedData().events.filter((e) => e.affectedMaterialIds.includes("tungsten") && e.lifecycle.officialPublicationDate !== e.date);
   assert.ok(differs.length >= 4, "the seed has events whose two dates differ");
   for (const e of differs) assert.equal(p.timeline.points.find((x) => x.id === e.id)!.date, e.date);
@@ -488,10 +488,12 @@ test("fixture: a project whose only designation names other materials is listed 
 
 // --- Events and related ---------------------------------------------------------------------------
 
-test("tungsten: 19 events, 9 with no child row, and the legal-basis events are separate", () => {
+test("tungsten: 20 events, 10 with no child row, and the legal-basis events are separate", () => {
   const p = dossier("tungsten");
-  assert.equal(p.events.length, 19);
-  assert.equal(p.events.filter((e) => e.children.commitments + e.children.controls + e.children.designations === 0).length, 9);
+  assert.equal(p.events.length, 20);
+  // The 8 December 2026 CRMA decision codes only Epanko and Uis, neither of them tungsten,
+  // so it is the tenth tungsten event with no child row.
+  assert.equal(p.events.filter((e) => e.children.commitments + e.children.controls + e.children.designations === 0).length, 10);
   assert.equal(p.events.filter((e) => e.event.policyStatus === "superseded").length, 3);
   assert.deepEqual(p.related.legalBasis.map((b) => b.id), ["evt-cn-decree-792-2024", "evt-cn-ecl-2020"]);
   assert.ok(p.related.legalBasis.every((b) => !b.inMaterialEvents));
@@ -501,7 +503,7 @@ test("tungsten: 19 events, 9 with no child row, and the legal-basis events are s
 
 test("the lede names the oldest and latest event and claims coding, not attribution", () => {
   const p = dossier("tungsten");
-  assert.equal(p.lede, "Policy actions, financing and projects coded to Tungsten, from Final List of Critical Minerals 2018 (18 May 2018) to the latest event on 9 Oct 2026.");
+  assert.equal(p.lede, "Policy actions, financing and projects coded to Tungsten, from Final List of Critical Minerals 2018 (18 May 2018) to the latest event on 8 Dec 2026.");
   assert.ok(!p.lede.includes("every record whose source names"));
 });
 

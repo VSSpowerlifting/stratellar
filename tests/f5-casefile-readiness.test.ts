@@ -168,7 +168,7 @@ test("F5 readiness at the frozen 8 November cutoff: Stibnite gains two reviewed 
   const data = liveCorpus();
   const report = auditF5CasefileReadiness(data, PHASE_III_RELEASE_CUTOFF);
   assert.equal(PHASE_III_RELEASE_CUTOFF, "2026-11-08");
-  assert.equal(site.lastUpdated, "2026-11-12");
+  assert.equal(site.lastUpdated, "2026-12-11");
   const stibnite = report.pilots.find(p => p.projectId === "prj-us-stibnite")!;
   assert.equal(stibnite.registeredOccurredMilestones, 2);
   assert.equal(stibnite.registeredPlannedMilestones, 0);

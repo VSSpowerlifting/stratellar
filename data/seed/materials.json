@@ -59,7 +59,12 @@
       "evt-kr-motir-rare-earths-2026",
       "evt-us-doe-byproduct-pilots-selections-2026",
       "evt-au-donald-gam-financing-2026",
-      "china-rare-earth-suspension-extension-2026-11"
+      "china-rare-earth-suspension-extension-2026-11",
+      "evt-eu-crma-strategic-projects-2026-12",
+      "evt-us-dfc-pensana-longonjo-2024",
+      "evt-us-dfc-techmet-phalaborwa-2023-12",
+      "evt-us-dfc-lancaster-songwe-hill-2025-09",
+      "evt-us-dfc-harena-ampasindava-2026-07"
     ],
     "sourceIds": [
       "src-iea-critical-minerals",
@@ -323,7 +328,13 @@
       "china-rare-earth-suspension-extension-2026-11",
       "evt-cn-mofcom-72-2025",
       "evt-cn-mofcom-59-2026",
-      "evt-cn-dual-use-list-2024"
+      "evt-cn-dual-use-list-2024",
+      "evt-us-dfc-balama-loan-2024",
+      "evt-us-dfc-balama-waiver-disbursement-2026-10",
+      "evt-us-doe-vidalia-atvm-loan-2022",
+      "evt-us-doe-syrah-forbearance-2025-07",
+      "evt-us-48c-syrah-vidalia-2025",
+      "evt-eu-crma-strategic-projects-2026-12"
     ],
     "sourceIds": [
       "src-iea-critical-minerals",
@@ -373,7 +384,8 @@
       "evt-eu-crma-strategic-projects-2026-10",
       "evt-br-bndes-finep-minerals-2025",
       "evt-us-doe-battery-round3-selections-2026",
-      "china-rare-earth-suspension-extension-2026-11"
+      "china-rare-earth-suspension-extension-2026-11",
+      "evt-eu-crma-strategic-projects-2026-12"
     ],
     "sourceIds": [
       "src-iea-critical-minerals-2026",
@@ -437,7 +449,11 @@
       "evt-eu-crma-strategic-projects-2026-10",
       "evt-br-bndes-piaui-2026",
       "evt-us-doe-battery-round3-selections-2026",
-      "china-rare-earth-suspension-extension-2026-11"
+      "china-rare-earth-suspension-extension-2026-11",
+      "evt-eu-crma-strategic-projects-2026-12",
+      "evt-us-ustda-metalex-kazozu-2025",
+      "evt-eu-zambia-mou-2023",
+      "evt-us-drc-spa-2025"
     ],
     "sourceIds": [
       "src-iea-critical-minerals-2026",
@@ -481,7 +497,8 @@
       "evt-br-bndes-finep-minerals-2025",
       "evt-br-bndes-piaui-2026",
       "evt-us-doe-battery-round3-selections-2026",
-      "china-rare-earth-suspension-extension-2026-11"
+      "china-rare-earth-suspension-extension-2026-11",
+      "evt-eu-crma-strategic-projects-2026-12"
     ],
     "sourceIds": [
       "src-iea-critical-minerals-2026",
@@ -572,7 +589,8 @@
       "evt-jp-espa-almt-tungsten-2026",
       "evt-jp-espa-japan-new-metals-tungsten-2026",
       "evt-ca-nrcan-pdac-2026",
-      "evt-eu-crma-strategic-projects-2026-10"
+      "evt-eu-crma-strategic-projects-2026-10",
+      "evt-eu-crma-strategic-projects-2026-12"
     ],
     "sourceIds": [
       "src-iea-critical-minerals",
@@ -717,7 +735,12 @@
       "Transportation"
     ],
     "eventIds": [
-      "evt-ca-cgf-marathon-2026"
+      "evt-ca-cgf-marathon-2026",
+      "evt-eu-crma-strategic-projects-2026-12",
+      "evt-us-dfc-chillerton-kakosa-2024",
+      "evt-us-ustda-metalex-kazozu-2025",
+      "evt-eu-zambia-mou-2023",
+      "evt-us-drc-spa-2025"
     ],
     "sourceIds": [
       "src-cgf-marathon-2026"

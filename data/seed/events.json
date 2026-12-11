@@ -3375,5 +3375,540 @@
       "verifiedAt": "2026-11-30",
       "publishedAt": null
     }
+  },
+  {
+    "id": "evt-us-dfc-balama-loan-2024",
+    "date": "2024-10-30",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. International Development Finance Corporation",
+    "titleOriginal": "DFC US$150 million loan facility to Twigg Exploration and Mining for the Balama Graphite Operation",
+    "titleOriginalLang": "en",
+    "titleEn": "DFC US$150 million loan facility to Twigg Exploration and Mining for the Balama Graphite Operation",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding",
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "graphite"
+    ],
+    "affectedSectors": [
+      "battery",
+      "industrial"
+    ],
+    "summary": "DFC's Board approved financing of up to US$150 million on 7 September 2023 (Board Resolution BDR(23)42), which Syrah announced on 11 September 2023 as a conditional loan commitment; Twigg signed a binding loan agreement with DFC, which Syrah's later filings date to an ASX release of 30 October 2024. Facility matures May 2037 per Syrah's June 2026 quarterly. The binding agreement, its date and the facility terms are company-attributed.",
+    "analyticalSignificance": "The 2023 Board approval rests on DFC's resolution; the binding agreement, its date and the facility terms are company-attributed.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-dfc-bdr-23-42",
+      "src-asx-syr-dfc-conditional-2023-09",
+      "src-asx-syr-dfc-binding-2024-10",
+      "src-asx-syr-dfc-first-disbursement-2024-11",
+      "src-asx-syr-q3-2026-quarterly"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": null,
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-dfc-balama-waiver-disbursement-2026-10",
+    "date": "2026-10-26",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. International Development Finance Corporation",
+    "titleOriginal": "DFC temporary waiver of events of default to permit a further US$15 million disbursement to Twigg",
+    "titleOriginalLang": "en",
+    "titleEn": "DFC temporary waiver of events of default to permit a further US$15 million disbursement to Twigg",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding"
+    ],
+    "affectedMaterialIds": [
+      "graphite"
+    ],
+    "affectedSectors": [
+      "battery",
+      "industrial"
+    ],
+    "summary": "Per Syrah's ASX release of 26 October 2026, DFC temporarily waived existing events of default so that Twigg could receive a further US$15 million disbursement before 31 October 2026, and reserved all of its rights, including over further disbursements. DFC may appoint a nominee director, subject to FIRB approval, and is to be issued warrants over 5,414,036 Syrah shares. The release says total disbursements will reach US$83 million once the disbursement completes; no later source located confirms receipt. Company-attributed.",
+    "analyticalSignificance": "Events of default remain unresolved and the waiver is temporary; further disbursement is not assured.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-asx-syr-dfc-disbursement-2026-10",
+      "src-asx-syr-q3-2026-quarterly"
+    ],
+    "verificationStatus": "provisional",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2026-10-26",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": null,
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-doe-vidalia-atvm-loan-2022",
+    "date": "2022-07-27",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. Department of Energy",
+    "titleOriginal": "DOE Advanced Technology Vehicles Manufacturing loan to Syrah Technologies LLC for the Vidalia active anode material facility",
+    "titleOriginalLang": "en",
+    "titleEn": "DOE Advanced Technology Vehicles Manufacturing loan to Syrah Technologies LLC for the Vidalia active anode material facility",
+    "titleEnSource": "na",
+    "documentNumber": "DOE ATVM loan (Syrah Technologies LLC)",
+    "policyStatus": "active",
+    "mechanism": [
+      "funding",
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "graphite"
+    ],
+    "affectedSectors": [
+      "battery",
+      "industrial"
+    ],
+    "summary": "DOE announced on 27 July 2022 that it had closed a $102.1 million Advanced Technology Vehicles Manufacturing loan to Syrah Technologies LLC for the Vidalia active anode material facility. Syrah describes a US$102 million maximum including up to US$98 million in advances; a conditional commitment of US$107 million preceded it on 19 April 2022. Syrah reports the loan fully advanced to the US$98 million limit by 31 March 2025.",
+    "analyticalSignificance": "The DOE figure is the closed amount; the US$98 million advance limit is recorded as a loan term.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-doe-atvm-syrah-2022-07",
+      "src-asx-syr-doe-loan-close-2022-07",
+      "src-asx-syr-doe-conditional-2022-04",
+      "src-asx-syr-q1-2025-quarterly"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2022-07-27",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-doe-syrah-forbearance-2025-07",
+    "date": "2025-07-30",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. Department of Energy",
+    "titleOriginal": "DOE two-year forbearance on Syrah Technologies loan events of default",
+    "titleOriginalLang": "en",
+    "titleEn": "DOE two-year forbearance on Syrah Technologies loan events of default",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding"
+    ],
+    "affectedMaterialIds": [
+      "graphite"
+    ],
+    "affectedSectors": [
+      "battery",
+      "industrial"
+    ],
+    "summary": "Per Syrah, it entered a two-year forbearance agreement with DOE effective 30 July 2025 and deferral of about US$16 million of principal and interest. March 2026 non-binding proposals would extend forbearance to 20 April 2029 (previously 30 July 2027). Company-attributed.",
+    "analyticalSignificance": "Forbearance terms are not a commitment; recorded as a lifecycle event on the DOE loan.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-asx-syr-q2-2025-quarterly",
+      "src-asx-syr-q2-2026-quarterly",
+      "src-asx-syr-strategic-proposals-2026-03"
+    ],
+    "verificationStatus": "provisional",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": null,
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": null,
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-48c-syrah-vidalia-2025",
+    "date": "2025-01-13",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. Department of the Treasury / Department of Energy",
+    "titleOriginal": "Section 48C advanced energy project credit announced for Syrah Technologies Vidalia Further Expansion",
+    "titleOriginalLang": "en",
+    "titleEn": "Section 48C advanced energy project credit announced for Syrah Technologies Vidalia Further Expansion",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding"
+    ],
+    "affectedMaterialIds": [
+      "graphite"
+    ],
+    "affectedSectors": [
+      "battery",
+      "industrial"
+    ],
+    "summary": "DOE's list of applicant self-disclosed 48C projects gives Syrah Technologies LLC a $164.5 million credit allocation to produce natural graphite active anode material in Vidalia, Louisiana. DOE states that these disclosures are voluntary and made after an allocation and before certification. Syrah reports the award as a tax credit of about US$165 million under IRA Section 48C for the Vidalia Further Expansion (45ktpa), subject to certification, prevailing wage/apprenticeship and placed-in-service requirements. An allocation is neither a certification nor a realized credit. The award date and conditions are company-attributed; the Treasury/DOE allocation letter was not retrieved.",
+    "analyticalSignificance": "DOE's applicant self-disclosed list gives $164.5 million; Syrah states about US$165 million. Neither source shows certification or a realized credit. Treasury allocation letter not retrieved.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-asx-syr-48c-award-2025-01",
+      "src-doe-48c-self-disclosed",
+      "src-asx-syr-q3-2026-presentation"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": null,
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-eu-crma-strategic-projects-2026-12",
+    "date": "2026-12-08",
+    "jurisdiction": "eu",
+    "issuingBody": "European Commission",
+    "titleOriginal": "Commission Implementing Decision of 8.12.2026 recognising certain critical raw material projects located in third countries and in overseas countries or territories as Strategic Projects under Regulation (EU) 2024/1252 of the European Parliament and of the Council",
+    "titleOriginalLang": "en",
+    "titleEn": "Commission Implementing Decision recognising 19 critical raw material projects in third countries and OCTs as Strategic Projects under the Critical Raw Materials Act",
+    "titleEnSource": "na",
+    "documentNumber": "C(2026) 9950 final",
+    "policyStatus": "unclear",
+    "mechanism": [
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "rare-earth-elements",
+      "graphite",
+      "lithium",
+      "cobalt",
+      "nickel",
+      "tungsten",
+      "copper"
+    ],
+    "affectedSectors": [
+      "battery",
+      "defense",
+      "energy"
+    ],
+    "summary": "The Commission's second list of Strategic Projects outside the EU recognises 19 projects. This batch codes the two African entries on tracked materials: Epanko Graphite (Tanzania, entry 3) and the Uis lithium expansion (Namibia, entry 16). A third African entry (9, high-purity manganese sulphate, South Africa) names only manganese, which the tracker does not cover. Fifteen additional entries (1, 2, 4-8, 10-13, 15 and 17-19), not coded in this batch, also name tracked materials; entry 14 names only platinum-group metals. Press release IP/26/2712.",
+    "analyticalSignificance": "Recognition carries coordinated support and facilitated access to financing; it is not itself capital.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-ec-crma-sp-decision-2026-12",
+      "src-ec-crma-sp-annex-2026-12",
+      "src-ec-press-ip-26-2712"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2026-12-08",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-dfc-chillerton-kakosa-2024",
+    "date": "2024-12-04",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. International Development Finance Corporation",
+    "titleOriginal": "DFC technical assistance grant to Chillerton for the Kakosa green copper mining project, Zambia",
+    "titleOriginalLang": "en",
+    "titleEn": "DFC technical assistance grant to Chillerton for the Kakosa green copper mining project, Zambia",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding"
+    ],
+    "affectedMaterialIds": [
+      "copper"
+    ],
+    "affectedSectors": [
+      "industrial"
+    ],
+    "summary": "DFC's 4 December 2024 release, issued with a loan of up to $553 million to the Lobito Atlantic Railway (not coded here), says DFC committed a $3.2 million technical assistance grant to Chillerton for a green copper mining project at Kakosa, Zambia, along the Lobito Corridor.",
+    "analyticalSignificance": "Small project-specific US public grant. The railway loan is recorded in blocked.md because the schema has no rail or logistics stage.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-dfc-lobito-pr-2024-12"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2024-12-04",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-dfc-pensana-longonjo-2024",
+    "date": "2024-09-26",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. International Development Finance Corporation",
+    "titleOriginal": "DFC technical assistance grant to Pensana for Longonjo rare earth feasibility studies, Angola",
+    "titleOriginalLang": "en",
+    "titleEn": "DFC technical assistance grant to Pensana for Longonjo rare earth feasibility studies, Angola",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding"
+    ],
+    "affectedMaterialIds": [
+      "rare-earth-elements"
+    ],
+    "affectedSectors": [
+      "industrial"
+    ],
+    "summary": "Pensana announced on its LSE filing (September 2024; exact filing date unconfirmed) that it secured $3.4 million of DFC technical assistance grant funding for feasibility studies on Longonjo expansion, downstream refining in Angola and Coola test work, to be equally matched by Pensana over 27 months. DFC's 4 December 2024 Lobito Corridor release re-announced the grant; that date is a re-announcement, not the commitment date.",
+    "analyticalSignificance": "Company-attributed commitment date; DFC's own earlier record was not retrieved. Grant is explicitly earmarked for projects that may later receive DFC loan funding, contingent on feasibility results.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-pensana-rns-dfc-ta-grant-2024-09",
+      "src-dfc-lobito-pr-2024-12"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": null,
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-ustda-metalex-kazozu-2025",
+    "date": "2025-09-18",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. Trade and Development Agency",
+    "titleOriginal": "USTDA feasibility study funding for Metalex Africa Zambia Limited (Kazozu copper-cobalt mine expansion)",
+    "titleOriginalLang": "en",
+    "titleEn": "USTDA feasibility study funding for Metalex Africa Zambia Limited (Kazozu copper-cobalt mine expansion)",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding"
+    ],
+    "affectedMaterialIds": [
+      "copper",
+      "cobalt"
+    ],
+    "affectedSectors": [
+      "industrial"
+    ],
+    "summary": "USTDA announced it awarded funding to Metalex Africa Zambia Limited for a feasibility study on expanding extraction and refining at the Kazozu mine. Per USTDA's release, the study will evaluate the potential for producing up to 25,000 additional metric tons of copper and cobalt concentrates each year; USTDA's later procurement notices describe the proposed project as increasing mining and production capacity at the mine by up to 25,000 additional metric tons, with no period stated. The figure is a prospective study scope that depends on the feasibility study's findings, not an established or committed capacity. The release states no amount. USTDA's procurement notices later gave a $1,410,719 grant, raised to $3,567,000 when USTDA and Metalex amended the grant agreement.",
+    "analyticalSignificance": "Small US trade-agency study funding tied to US offtake and US-supplier opportunities.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-ustda-metalex-2025-09",
+      "src-ustda-rfp-metalex-kazozu-1",
+      "src-ustda-rfp-metalex-kazozu-2"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2025-09-18",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-eu-zambia-mou-2023",
+    "date": "2023-10-26",
+    "jurisdiction": "eu",
+    "issuingBody": "European Commission",
+    "titleOriginal": "Memorandum of Understanding on a Partnership on sustainable raw materials value chains between the European Union and the Republic of Zambia",
+    "titleOriginalLang": "en",
+    "titleEn": "Memorandum of Understanding on a Partnership on sustainable raw materials value chains between the European Union and the Republic of Zambia",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "copper",
+      "cobalt"
+    ],
+    "affectedSectors": [
+      "industrial",
+      "battery"
+    ],
+    "summary": "Non-binding MoU made on 26 October 2023 setting a partnership on strategic and critical raw materials value chains. The text states it is not intended to create legal rights or obligations and commits no financing. Copper and cobalt are named as Zambia's main mineral exports; other materials appear as examples of critical raw materials.",
+    "analyticalSignificance": "Methodology expansion: a bilateral cooperation MoU with no money, coded as an event only. Material scope is read narrowly from the Zambia-specific sentence, not from the illustrative list.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-ec-zambia-mou-2023"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2023-10-26",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-drc-spa-2025",
+    "date": "2025-12-04",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. Department of State",
+    "titleOriginal": "Strategic Partnership Agreement between the Government of the United States of America and the Government of the Democratic Republic of the Congo",
+    "titleOriginalLang": "en",
+    "titleEn": "Strategic Partnership Agreement between the Government of the United States of America and the Government of the Democratic Republic of the Congo",
+    "titleEnSource": "na",
+    "documentNumber": "TIAS 25-1204",
+    "policyStatus": "in_force",
+    "mechanism": [
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "copper",
+      "cobalt"
+    ],
+    "affectedSectors": [
+      "industrial",
+      "battery"
+    ],
+    "summary": "The United States and the Democratic Republic of the Congo signed the Strategic Partnership Agreement on 4 December 2025, and it entered into force that day (TIAS 25-1204). Provisions include access for US persons to critical minerals, a Strategic Asset Reserve with a right of first offer for US persons, a US intention to mobilize financing through US development finance and export credit institutions, a Sakania-Lobito Corridor volume intention, and a DRC commitment to notify the US of changes to cobalt export quotas or bans.",
+    "analyticalSignificance": "Article IX states volume intentions and rights of first offer, not a purchase obligation. DRC-side obligations are host-government measures and are not coded as DRC instruments.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-state-tias-25-1204",
+      "src-state-us-drc-spa-2025"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2025-12-04",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-dfc-techmet-phalaborwa-2023-12",
+    "date": "2023-12-01",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. International Development Finance Corporation",
+    "titleOriginal": "TechMet Receives further $50 Million Commitment From U.S. International Development Finance Corporation at COP28",
+    "titleOriginalLang": "en",
+    "titleEn": "DFC equity investment of up to US$50 million in TechMet, linked by DFC to the Phalaborwa Rare Earths project",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding",
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "rare-earth-elements"
+    ],
+    "affectedSectors": [
+      "industrial"
+    ],
+    "summary": "TechMet announced on 1 December 2023 a further US$50 million equity commitment from DFC, with a commitment letter to be signed at COP28. DFC's release of 29 December 2023 lists a US$50 million equity investment in TechMet, supporting the Phalaborwa Rare Earths project, among investments approved at the sub-board level; the release says many of the quarter's investments are subject to congressional notification. DFC's public information summary proposes up to US$50 million in equity in TechMet's portfolio round. TechMet says it will use the tranche to exercise its option to deploy US$50 million directly into Phalaborwa. Signing, closing and disbursement are not established.",
+    "analyticalSignificance": "One equity line into TechMet, a portfolio company; the option to deploy it into Phalaborwa is TechMet's statement, not DFC's. Not a government stake in the project.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-techmet-cop28-pr-2023-12",
+      "src-dfc-pr-q1-fy2024",
+      "src-dfc-pis-techmet-phalaborwa"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": "2023-12-29",
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-dfc-lancaster-songwe-hill-2025-09",
+    "date": "2025-09-29",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. International Development Finance Corporation",
+    "titleOriginal": "Project Development Funding Agreement with the DFC",
+    "titleOriginalLang": "en",
+    "titleEn": "DFC project development funding agreement with Lancaster Exploration for the Songwe Hill rare earth project (Malawi)",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding",
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "rare-earth-elements"
+    ],
+    "affectedSectors": [
+      "industrial"
+    ],
+    "summary": "Mkango Rare Earths Limited (formerly Lancaster Exploration Limited), a wholly owned subsidiary of Mkango Resources Ltd. (now Mkango Magnetic Materials), entered into a Project Development Funding Agreement with DFC on 29 September 2025 for about US$4.6 million of reimbursable funding for FEED and value-engineering studies at Songwe Hill, Malawi. Disbursements depend on performance milestones and approved deliverables; repayment arises only if construction financing is obtained within ten years of execution. Its financial statements show US$459,784 of grants received in advance under the agreement at 31 December 2025 and 30 June 2026. Company-attributed (Form F-4/A, 26 October 2026); DFC's project summary gives US$4,600,000 of pre-investment project development financing for a FEED study.",
+    "analyticalSignificance": "Pre-investment funding to prepare for possible DFC debt financing; not construction finance.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-sec-mkango-f4a4-2026-10",
+      "src-dfc-pis-lancaster-songwe"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": null,
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
+  },
+  {
+    "id": "evt-us-dfc-harena-ampasindava-2026-07",
+    "date": "2026-07-22",
+    "jurisdiction": "us",
+    "issuingBody": "U.S. International Development Finance Corporation",
+    "titleOriginal": "Signing of Project Development Funding Agreement with the U.S. International Development Finance Corporation",
+    "titleOriginalLang": "en",
+    "titleEn": "DFC project development funding agreement with Harena Rare Earths for the Ampasindava project (Madagascar)",
+    "titleEnSource": "na",
+    "documentNumber": null,
+    "policyStatus": "active",
+    "mechanism": [
+      "funding",
+      "supply_chain_security"
+    ],
+    "affectedMaterialIds": [
+      "rare-earth-elements"
+    ],
+    "affectedSectors": [
+      "industrial"
+    ],
+    "summary": "Harena Rare Earths plc reported signing a Project Development Funding Agreement under which DFC committed up to US$4.84 million toward project development costs at the Ampasindava ionic-clay project (Madagascar); DFC holds rights to be considered for future financing, with no figure agreed.",
+    "analyticalSignificance": "Early-stage project development funding; any equity or loan is unagreed.",
+    "supersededByEventId": null,
+    "sourceIds": [
+      "src-harena-rns-pdfa-2026-07",
+      "src-dfc-pis-harena-ampasindava"
+    ],
+    "verificationStatus": "verified",
+    "intakeMode": "backfill",
+    "lifecycle": {
+      "officialPublicationDate": null,
+      "discoveredAt": "2026-12-11",
+      "verifiedAt": "2026-12-11",
+      "publishedAt": null
+    }
   }
 ]

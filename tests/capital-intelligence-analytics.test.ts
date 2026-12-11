@@ -413,7 +413,7 @@ test("a government's designations are counted apart from its capital, at home an
   // have evidence of capital directly attributable to a designated project. UpCatalyst's
   // signed EIB venture debt is company-linked but not proven directly allocable to CO2Graphite.
   assert.equal(getFinancialCommitmentById("fin-eu-eib-2025-up-catalyst-loan")!.projectId, null);
-  assert.equal(eu.counts.projectsWithCapital, 3);
+  assert.equal(eu.counts.projectsWithCapital, 4);
 });
 
 test("the response map places designations beside capital and controls without counting them as capital", () => {

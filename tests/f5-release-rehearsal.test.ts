@@ -51,7 +51,7 @@ test("real release now has only Wagerup registered without auto-authorizing the 
   const current=getAllProjectMilestones();
   assert.deepEqual(current.map(m=>m.id),[...PUBLIC_MILESTONE_IDS_AT_PHASE_III]);
   assert.equal(PHASE_III_RELEASE_CUTOFF,"2026-11-08");
-  assert.equal(site.lastUpdated,"2026-11-12");
+  assert.equal(site.lastUpdated,"2026-12-11");
   const replay=rehearseF5Release(queue,example,{
     ...corpus(),milestones:current,
   },PHASE_III_RELEASE_CUTOFF,PHASE_III_RELEASE_CUTOFF);

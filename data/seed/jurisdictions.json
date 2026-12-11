@@ -90,7 +90,19 @@
       "evt-us-doe-battery-round3-selections-2026",
       "evt-us-doe-byproduct-pilots-selections-2026",
       "evt-us-exim-critical-minerals-2026-08",
-      "evt-us-exim-project-vault-2026"
+      "evt-us-exim-project-vault-2026",
+      "evt-us-dfc-balama-loan-2024",
+      "evt-us-dfc-balama-waiver-disbursement-2026-10",
+      "evt-us-doe-vidalia-atvm-loan-2022",
+      "evt-us-doe-syrah-forbearance-2025-07",
+      "evt-us-48c-syrah-vidalia-2025",
+      "evt-us-dfc-chillerton-kakosa-2024",
+      "evt-us-dfc-pensana-longonjo-2024",
+      "evt-us-ustda-metalex-kazozu-2025",
+      "evt-us-drc-spa-2025",
+      "evt-us-dfc-techmet-phalaborwa-2023-12",
+      "evt-us-dfc-lancaster-songwe-hill-2025-09",
+      "evt-us-dfc-harena-ampasindava-2026-07"
     ],
     "sourceIds": [
       "src-doi-press-2025",
@@ -127,7 +139,9 @@
       "evt-eu-crma-strategic-projects-2025-06",
       "evt-eu-crma-strategic-projects-2026-10",
       "evt-eu-eib-keliber-2024",
-      "evt-eu-resourceeu-2025"
+      "evt-eu-resourceeu-2025",
+      "evt-eu-crma-strategic-projects-2026-12",
+      "evt-eu-zambia-mou-2023"
     ],
     "sourceIds": [
       "src-ec-crma",

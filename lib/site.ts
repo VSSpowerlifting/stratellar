@@ -42,7 +42,7 @@ export const site = {
    * their own pinned 2026-11-08 snapshot in versioned release/test records.
    * Legal status is separately dated by `legalStatusAsOf` below.
    */
-  lastUpdated: "2026-11-12",
+  lastUpdated: "2026-12-11",
   /**
    * Date through which incorporated primary-source legal-status observations
    * are represented in controls views and exports. No. 58 of 2026 was issued
@@ -57,7 +57,7 @@ export const site = {
    * Date of the last curated site research/legal revision, distinct from source
    * access dates and individual record-review timestamps.
    */
-  revisedOn: "2026-11-12",
+  revisedOn: "2026-12-11",
   /**
    * ISO date prospective monitoring began — set only when a monitoring-capable
    * release is actually deployed. Null until then, deliberately: no timeliness

@@ -280,11 +280,11 @@ test("the 9 November legal continuation is the only post-Phase III status change
 const clockFor = (asOf: string, id: string) => controlClocks(asOf).find((c) => c.measure.id === id);
 const CLAUSE = "ctl-cn-56-2025-customs-declaration";
 
-test("date model: Phase III remains frozen at 8 Nov while the curated corpus and legal as-of advance to 12 Nov", () => {
+test("date model: Phase III remains frozen at 8 Nov, the legal as-of stays at 12 Nov and the curated corpus advances to 11 Dec", () => {
   assert.equal(PHASE_III_RELEASE_CUTOFF, "2026-11-08");
-  assert.equal(site.lastUpdated, "2026-11-12");
+  assert.equal(site.lastUpdated, "2026-12-11");
   assert.equal(site.legalStatusAsOf, "2026-11-12");
-  assert.equal(site.revisedOn, "2026-11-12");
+  assert.equal(site.revisedOn, "2026-12-11");
   assert.ok(site.legalStatusAsOf >= EXTENSION_START,
     "as-of date includes the Nov 11 effective continuation");
 });

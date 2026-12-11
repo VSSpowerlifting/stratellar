@@ -121,10 +121,12 @@ test("F5-4a milestone mode and separate clocks survive synthetic source-reviewed
   assert.deepEqual(row.nativeOccurredMilestoneIds, [...new Set([...d.milestones.filter(m=>m.projectId===p.id&&m.claimMode==="occurred").map(m=>m.id),"mil-fixture-reviewed-occurrence"])].sort());
   assert.deepEqual(row.nativePlannedMilestoneIds, []);
   assert.ok(row.structuralSourceIds.includes(src.id));
-  // The fixture lands on projects[0] (Wagerup's project), so the distinct-project
-  // count stays at the seven Phase III projects with reviewed occurred claims.
-  assert.equal(p.id, "prj-au-alcoa-sojitz-gallium");
-  assert.equal(r.counts.withNativeOccurredMilestone, 7);
+  // The fixture lands on projects[0]. Since the 11 December release that is
+  // Longonjo, which has no reviewed milestone, so the distinct-project count
+  // rises from the seven Phase III projects with reviewed occurred claims to eight.
+  assert.equal(p.id, "prj-ao-longonjo-rare-earth");
+  assert.deepEqual(d.milestones.filter(m => m.projectId === p.id), []);
+  assert.equal(r.counts.withNativeOccurredMilestone, 8);
   assert.equal(r.historicalPhysicalAsOfAuthorized, false,
     "even an earlier legal query must not backdate a reviewed milestone");
 });

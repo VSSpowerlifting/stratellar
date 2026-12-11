@@ -8394,6 +8394,778 @@
     "notes": "The release does not name the recipient of the letter of intent; it states the equity in Vulcan Elements in the next sentence. Instrument not specified beyond \"federal incentives\". Recorded as a non-binding indication, not as a commitment: a preliminary non-binding letter of intent is not a financing commitment, so it is in no sum."
   },
   {
+    "id": "fin-us-dfc-chillerton-kakosa-2024-grant",
+    "eventId": "evt-us-dfc-chillerton-kakosa-2024",
+    "relationships": [],
+    "instrument": "grant",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "3200000",
+      "currency": "USD",
+      "qualifier": "exact",
+      "amountAsStated": "$3.2 million DFC technical assistance grant",
+      "currencyBasis": "issuer_context"
+    },
+    "provider": "U.S. International Development Finance Corporation (DFC)",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-dfc"
+    ],
+    "legalAuthority": null,
+    "programmeId": null,
+    "recipient": "Chillerton",
+    "recipientOrgIds": [],
+    "project": "green copper mining project, Kakosa, Zambia",
+    "projectId": "prj-zm-kakosa-copper",
+    "facility": null,
+    "locations": [
+      {
+        "countryCode": "ZM",
+        "subnational": null,
+        "asStated": "Kakosa, Zambia"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "stageAllocation": "single_stage",
+    "materialIds": [
+      "copper"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "announced",
+        "date": "2024-12-04",
+        "sourceId": "src-dfc-lobito-pr-2024-12",
+        "note": "DFC release says it 'committed' the grant; no grant agreement, disbursement or completion evidence found through 2026-12-11."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "not_stated",
+        "date": "2024-12-04",
+        "sourceId": "src-dfc-lobito-pr-2024-12",
+        "note": "Release says support is for development of a green copper mining project."
+      }
+    ],
+    "terms": [],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-lobito-pr-2024-12",
+        "supports": [
+          "instrument",
+          "value_role",
+          "capital_source",
+          "amount",
+          "provider",
+          "recipient",
+          "project",
+          "location",
+          "stages",
+          "materials",
+          "status"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Paragraph on technical assistance grants",
+        "note": "Stage is read from 'green copper mining project'; the grant's activities are not described."
+      }
+    ],
+    "lifecycleReview": {
+      "financialStatusCheckedAt": "2026-12-11",
+      "implementationStatusCheckedAt": "2026-12-11"
+    },
+    "notes": "Recipient is named only as 'Chillerton'; no legal entity or sponsor is recorded. Technical assistance, not project capital."
+  },
+  {
+    "id": "fin-us-dfc-harena-ampasindava-2026-project-development-funding",
+    "eventId": "evt-us-dfc-harena-ampasindava-2026-07",
+    "relationships": [],
+    "instrument": "unspecified",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "4841110",
+      "currency": "USD",
+      "qualifier": "up_to",
+      "amountAsStated": "$4,841,110",
+      "currencyBasis": "issuer_context"
+    },
+    "provider": "U.S. International Development Finance Corporation",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-dfc"
+    ],
+    "legalAuthority": null,
+    "programmeId": null,
+    "recipient": "Harena Rare Earths PLC",
+    "recipientOrgIds": [
+      "org-harena-rare-earths"
+    ],
+    "project": "Ampasindava Ionic Clay Rare Earth Project",
+    "projectId": "prj-mg-ampasindava",
+    "facility": null,
+    "locations": [
+      {
+        "countryCode": "MG",
+        "subnational": null,
+        "asStated": "Madagascar"
+      }
+    ],
+    "stages": [
+      "mining",
+      "processing"
+    ],
+    "stageAllocation": "multi_stage_unallocated",
+    "materialIds": [
+      "rare-earth-elements"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "contracted",
+        "date": "2026-07-22",
+        "sourceId": "src-harena-rns-pdfa-2026-07",
+        "note": "The company RNS describes it as 'up to US$4.84 million'."
+      },
+      {
+        "status": "partially_disbursed",
+        "date": null,
+        "sourceId": "src-harena-rns-2927b-2026-11",
+        "note": "Harena reports US$0.48 million 'received to date' as at 2 November 2026 and gives no receipt date, so the entry is undated. Kept apart: a drawdown request for US$0.60 million, not yet received (the funding table dates its submission 27 October 2026; the highlights say it was submitted for draw down in November 2026), and about US$0.81 million expected in January 2027. Neither is coded as received. Company-attributed."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "feasibility",
+        "date": "2026-07-22",
+        "sourceId": "src-harena-rns-pdfa-2026-07",
+        "note": "Harena: funding 'is earmarked for permitting, environmental and social studies, and the Company's Proof-of-Concept pilot plant', toward the Definitive Feasibility Study."
+      }
+    ],
+    "terms": [
+      {
+        "kind": "other",
+        "value": null,
+        "qualifier": null,
+        "currency": null,
+        "unit": null,
+        "asStated": "DFC has also secured rights to be considered for future direct financing or investment in the Project; no figure or commitment has been agreed",
+        "sourceId": "src-harena-rns-pdfa-2026-07",
+        "note": "Future option; not an amount."
+      },
+      {
+        "kind": "other",
+        "value": null,
+        "qualifier": null,
+        "currency": null,
+        "unit": null,
+        "asStated": "The existing PDFA also provides for DFC's consideration of potential subsequent debt or equity financing currently projected at up to US$67 million",
+        "sourceId": "src-harena-rns-2927b-2026-11",
+        "note": "Potential financing under consideration, 'subject to further due diligence, appraisal and approval'. Not a commitment, not requested and not received; no amount is coded."
+      }
+    ],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-pis-harena-ampasindava",
+        "supports": [
+          "instrument",
+          "amount",
+          "provider",
+          "recipient",
+          "project",
+          "location",
+          "materials",
+          "stages"
+        ],
+        "evidence": "explicit",
+        "locator": "Project Description; DFC PD Amount: $4,841,110",
+        "note": "Stages: 'feasibility-level mining, logistics, metallurgical, engineering, environmental and social work ... proof-of-concept plant preparation activities'; read as mining and processing, split not stated."
+      },
+      {
+        "sourceId": "src-harena-rns-pdfa-2026-07",
+        "supports": [
+          "status",
+          "value_role",
+          "capital_source",
+          "terms"
+        ],
+        "evidence": "explicit",
+        "locator": "Highlights; PDFA paragraphs",
+        "note": "\"DFC has committed up to US$4.84 million towards the agreed project development budget\"."
+      },
+      {
+        "sourceId": "src-harena-rns-2927b-2026-11",
+        "supports": [
+          "status",
+          "terms"
+        ],
+        "evidence": "explicit",
+        "locator": "Opening paragraphs; Highlights; funding position table as at 02 November 2026",
+        "note": "'Received to date US$0.48 million'; requested US$0.60m 'not yet received'."
+      },
+      {
+        "sourceId": "src-harena-rns-pdfa-2026-07",
+        "supports": [
+          "amount"
+        ],
+        "evidence": "explicit",
+        "locator": "Highlights",
+        "note": "'DFC has committed up to US$4.84 million towards the agreed project development budget': the DFC figure is coded as a ceiling."
+      }
+    ],
+    "notes": "Figure from DFC's summary (undated), coded as a ceiling because Harena reports that DFC 'committed up to US$4.84 million'. All-source funding total US$20,887,221 is total cost, not public support. Per Harena's 2 November 2026 update the amounts stand apart: US$4.84m agreed (the commitment); US$0.48m received; US$0.60m submitted for drawdown, not yet received (27 October 2026 in the funding table; 'November 2026' in the highlights); about US$0.81m planned for January 2027; up to US$67m potential subsequent financing under consideration (a term, not a commitment). Only the agreed amount is the row's amount."
+  },
+  {
+    "id": "fin-us-dfc-lancaster-songwe-hill-2025-project-development-funding",
+    "eventId": "evt-us-dfc-lancaster-songwe-hill-2025-09",
+    "relationships": [],
+    "instrument": "unspecified",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "4600000",
+      "currency": "USD",
+      "qualifier": "exact",
+      "amountAsStated": "pre-investment project development financing of $4,600,000",
+      "currencyBasis": "issuer_context"
+    },
+    "provider": "U.S. International Development Finance Corporation",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-dfc"
+    ],
+    "legalAuthority": null,
+    "programmeId": null,
+    "recipient": "Lancaster Exploration Limited",
+    "recipientOrgIds": [
+      "org-mkango-rare-earths"
+    ],
+    "project": "Songwe Hill Rare Earths Project",
+    "projectId": "prj-mw-songwe-hill",
+    "facility": null,
+    "locations": [
+      {
+        "countryCode": "MW",
+        "subnational": null,
+        "asStated": "Malawi"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "stageAllocation": "single_stage",
+    "materialIds": [
+      "rare-earth-elements"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "contracted",
+        "date": "2025-09-29",
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "note": "'On September 29, 2025, the Company entered into a Project Development Funding Agreement with the U.S. International Development Finance Corporation'; the agreement, dated as of 29 September 2025, is filed as Exhibit 10.4. Disbursements are subject to performance milestones and approved deliverables. Company-attributed."
+      },
+      {
+        "status": "partially_disbursed",
+        "date": "2025-12-31",
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "note": "Note 13 of the issuer's financial statements ('Grants received in advance', under the DFC Project Development Funding Agreement) shows US$459,784 at 31 December 2025 and at 30 June 2026. That is the unapplied balance of funds received, not a cumulative disbursement total, and the filing gives no itemised disbursement dates. Company-attributed."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "feasibility",
+        "date": "2025-09-29",
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "note": "'The funding is intended to support FEED and value engineering studies'."
+      }
+    ],
+    "terms": [
+      {
+        "kind": "duration",
+        "value": "10",
+        "qualifier": "exact",
+        "currency": null,
+        "unit": "years",
+        "asStated": "repayment to the DFC is required only if, within ten years of execution, we obtain financing sufficient to initiate construction or other material implementation of the project",
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "note": "Conditional repayment window."
+      },
+      {
+        "kind": "other",
+        "value": null,
+        "qualifier": null,
+        "currency": null,
+        "unit": null,
+        "asStated": "will be matched by our contributions over an 18-month period",
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "note": "Recipient matching requirement."
+      },
+      {
+        "kind": "other",
+        "value": null,
+        "qualifier": null,
+        "currency": null,
+        "unit": null,
+        "asStated": "for a period of five years following termination of the agreement, the DFC retains the right, but not the obligation, to provide or arrange financing for the project on commercial terms substantially comparable to or better than those available in the market",
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "note": "A right, not a commitment."
+      }
+    ],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-pis-lancaster-songwe",
+        "supports": [
+          "instrument",
+          "amount",
+          "provider",
+          "recipient",
+          "project",
+          "location",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Project Description; DFC Investment Amount",
+        "note": null
+      },
+      {
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "supports": [
+          "status",
+          "terms",
+          "value_role",
+          "capital_source"
+        ],
+        "evidence": "explicit",
+        "locator": "'Project Development Funding Agreement with the DFC' paragraph; exhibit index 10.4",
+        "note": "'securing approximately $4.6 million in reimbursable funding to advance the development of Songwe Hill'. Company-attributed."
+      },
+      {
+        "sourceId": "src-dfc-pis-lancaster-songwe",
+        "supports": [
+          "stages"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Project Description",
+        "note": "A FEED study for the Songwe Hills Rare Earths Project; coded to the project's recorded stage (mining), as the tracker codes feasibility funding (fin-ca-pdac-2026-wicheeda-flmf)."
+      }
+    ],
+    "notes": "All-source funding total US$11,000,000 per DFC summary is total project-development cost, not public support. Disbursement is coded from the issuer's note 13 (grants received in advance, US$459,784 at 31 December 2025 and 30 June 2026); the amount disbursed to date is not stated. Legal authority is not stated in the sources read."
+  },
+  {
+    "id": "fin-us-dfc-pensana-longonjo-2024-grant",
+    "eventId": "evt-us-dfc-pensana-longonjo-2024",
+    "relationships": [],
+    "instrument": "grant",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "3400000",
+      "currency": "USD",
+      "qualifier": "exact",
+      "amountAsStated": "$3.4 million technical assistance grant",
+      "currencyBasis": "issuer_context"
+    },
+    "provider": "U.S. International Development Finance Corporation (DFC)",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-dfc"
+    ],
+    "legalAuthority": null,
+    "programmeId": null,
+    "recipient": "Pensana",
+    "recipientOrgIds": [
+      "org-pensana"
+    ],
+    "project": "Longonjo rare earth feasibility studies (capacity expansion, downstream refining in Angola, Coola test work)",
+    "projectId": "prj-ao-longonjo-rare-earth",
+    "facility": null,
+    "locations": [
+      {
+        "countryCode": "AO",
+        "subnational": null,
+        "asStated": "Longonjo, Angola"
+      }
+    ],
+    "stages": [
+      "mining",
+      "separation"
+    ],
+    "stageAllocation": "multi_stage_unallocated",
+    "materialIds": [
+      "rare-earth-elements"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "announced",
+        "date": "2024-09-26",
+        "sourceId": "src-pensana-rns-dfc-ta-grant-2024-09",
+        "note": "The RNS PDF is dated 26 September 2024; a reposted copy carries a 24 September 2024 timestamp. Maintainer to confirm the date."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "feasibility",
+        "date": "2024-09-26",
+        "sourceId": "src-pensana-rns-dfc-ta-grant-2024-09",
+        "note": "Grant funds feasibility studies."
+      }
+    ],
+    "terms": [
+      {
+        "kind": "other",
+        "value": null,
+        "qualifier": null,
+        "currency": null,
+        "unit": null,
+        "asStated": "The Grant Funds are to be equally matched by Pensana contributions over the next 27 months",
+        "sourceId": "src-pensana-rns-dfc-ta-grant-2024-09",
+        "note": "Recipient matching requirement."
+      }
+    ],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-pensana-rns-dfc-ta-grant-2024-09",
+        "supports": [
+          "amount",
+          "capital_source",
+          "instrument",
+          "location",
+          "materials",
+          "project",
+          "provider",
+          "recipient",
+          "stages",
+          "status",
+          "terms",
+          "value_role"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraphs 1-4 and bullet list",
+        "note": "Stages: mining and separation, per the 'REE Separation Plant' and mine-capacity study bullets."
+      },
+      {
+        "sourceId": "src-dfc-lobito-pr-2024-12",
+        "supports": [
+          "amount",
+          "provider",
+          "project"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph on the Pensana grant",
+        "note": "DFC re-announcement confirms $3.4 million and Longonjo."
+      }
+    ],
+    "lifecycleReview": {
+      "financialStatusCheckedAt": "2026-12-11",
+      "implementationStatusCheckedAt": "2026-12-11"
+    },
+    "notes": "Company filing says funds are equally matched by Pensana over 27 months (not coded as a term; no matching term kind established). Funds earmarked for projects that may later receive DFC loan funding."
+  },
+  {
+    "id": "fin-us-dfc-techmet-phalaborwa-2023-equity",
+    "eventId": "evt-us-dfc-techmet-phalaborwa-2023-12",
+    "relationships": [],
+    "instrument": "equity",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "50000000",
+      "currency": "USD",
+      "qualifier": "up_to",
+      "amountAsStated": "up to $50 million in equity",
+      "currencyBasis": "issuer_context"
+    },
+    "provider": "U.S. International Development Finance Corporation",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-dfc"
+    ],
+    "legalAuthority": null,
+    "programmeId": null,
+    "recipient": "TechMet Limited",
+    "recipientOrgIds": [
+      "org-techmet"
+    ],
+    "project": "Phalaborwa Rare Earths Project (named by DFC; the equity is in TechMet Limited)",
+    "projectId": null,
+    "facility": null,
+    "locations": [
+      {
+        "countryCode": "ZA",
+        "subnational": null,
+        "asStated": "South Africa"
+      }
+    ],
+    "stages": [
+      "processing",
+      "separation"
+    ],
+    "stageAllocation": "multi_stage_unallocated",
+    "materialIds": [
+      "rare-earth-elements"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "announced",
+        "date": "2023-12-01",
+        "sourceId": "src-techmet-cop28-pr-2023-12",
+        "note": "TechMet's release: commitment letter to be signed at COP28. Announcement by the recipient, not DFC."
+      },
+      {
+        "status": "decided",
+        "date": null,
+        "sourceId": "src-dfc-pr-q1-fy2024",
+        "note": "DFC's release of 29 December 2023 lists 'A $50 million equity investment in TechMet' among investments approved at the sub-board level in Q1 FY2024 (October-December 2023) and says many are subject to congressional notification. The release does not date the approval, so its publication date is not used. No executed investment agreement, closing or disbursement is established in any source located."
+      }
+    ],
+    "implementationStatusHistory": [],
+    "terms": [],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-pis-techmet-phalaborwa",
+        "supports": [
+          "instrument",
+          "amount",
+          "provider",
+          "recipient",
+          "location",
+          "materials",
+          "stages"
+        ],
+        "evidence": "explicit",
+        "locator": "Host Country(ies): South Africa; Name(s) of Borrower; Proposed DFC Investment: \"DFC proposes to invest up to $50 million in equity.\"",
+        "note": null
+      },
+      {
+        "sourceId": "src-dfc-pis-techmet-phalaborwa",
+        "supports": [
+          "value_role",
+          "capital_source"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Proposed DFC Investment",
+        "note": "Proposal wording; capital source read from DFC being a US government agency."
+      },
+      {
+        "sourceId": "src-techmet-cop28-pr-2023-12",
+        "supports": [
+          "status",
+          "value_role"
+        ],
+        "evidence": "explicit",
+        "locator": "Dateline and paragraphs 1-2",
+        "note": null
+      },
+      {
+        "sourceId": "src-techmet-cop28-pr-2023-12",
+        "supports": [
+          "project"
+        ],
+        "evidence": "ambiguous",
+        "locator": "'exercise the company's option to deploy $50 million directly into the Phalaborwa'",
+        "note": "Company-attributed option to deploy US$50m directly into Phalaborwa; DFC's summary describes equity in TechMet's US$300m portfolio round. The project is not allocated."
+      },
+      {
+        "sourceId": "src-dfc-pr-q1-fy2024",
+        "supports": [
+          "status",
+          "provider",
+          "instrument",
+          "amount",
+          "recipient",
+          "project"
+        ],
+        "evidence": "explicit",
+        "locator": "Sub-board approvals list",
+        "note": "'A $50 million equity investment in TechMet will support the development of the Phalaborwa Rare Earths project'. Sub-board approval; the release says many of the quarter's investments are subject to congressional notification."
+      }
+    ],
+    "notes": "Equity into TechMet Limited, which DFC's summary places in a US$300m round 'in support of its full portfolio'; TechMet says it will use the tranche to exercise its option to deploy US$50m directly into Phalaborwa (company statement). projectId is left empty because no source allocates the money to the project, so it never enters Phalaborwa's capital stack. Same money as the COP28 commitment and the DFC summary figure; counted once. Supported status: decided (sub-board approval reported 29 December 2023). Signing, closing and disbursement are not established. Phalaborwa's approx. US$317m funding need is total project cost, not public support. Project-level implementation status is not coded on this row. Stages, materials and location follow DFC's description of the Phalaborwa project the equity is meant to support; they are not an allocation of the money to the project."
+  },
+  {
+    "id": "fin-us-dfc-twigg-balama-2024-loan",
+    "eventId": "evt-us-dfc-balama-loan-2024",
+    "relationships": [],
+    "instrument": "loan",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "150000000",
+      "currency": "USD",
+      "qualifier": "up_to",
+      "amountAsStated": "US$150 million loan facility (maximum principal amount US$150 million, term up to 13 years)",
+      "currencyBasis": "stated"
+    },
+    "provider": "U.S. International Development Finance Corporation (DFC)",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-dfc"
+    ],
+    "legalAuthority": null,
+    "programmeId": null,
+    "recipient": "Twigg Exploration and Mining Limitada",
+    "recipientOrgIds": [
+      "org-twigg-exploration-and-mining"
+    ],
+    "project": "Balama Graphite Operation (working and sustaining capital, tailings storage facility expansion, vanadium feasibility)",
+    "projectId": "prj-mz-balama-graphite",
+    "facility": "Balama Graphite Operation",
+    "locations": [
+      {
+        "countryCode": "MZ",
+        "subnational": null,
+        "asStated": "Mozambique"
+      }
+    ],
+    "stages": [
+      "mining",
+      "processing"
+    ],
+    "stageAllocation": "multi_stage_unallocated",
+    "materialIds": [
+      "graphite"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "decided",
+        "date": "2023-09-07",
+        "sourceId": "src-dfc-bdr-23-42",
+        "note": "DFC Board approval; Syrah's 11 Sep 2023 release corroborates."
+      },
+      {
+        "status": "contracted",
+        "date": "2024-10-30",
+        "sourceId": "src-asx-syr-dfc-binding-2024-10",
+        "note": null
+      },
+      {
+        "status": "partially_disbursed",
+        "date": "2024-11-11",
+        "sourceId": "src-asx-syr-dfc-first-disbursement-2024-11",
+        "note": "First disbursement of US$53m."
+      },
+      {
+        "status": "partially_disbursed",
+        "date": "2025-11-20",
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "note": "Appendix 5B item 7.6: US$68 million disbursed in aggregate, on 11 November 2024, 18 August 2025 and 20 November 2025; item 7.5: US$32 million plus US$50 million unused at 30 September 2026, and 'Further disbursements from the DFC loan are subject to new conditions.' The same report's highlights and body say a further US$15 million 'will be received shortly', which would bring the total to US$83 million, while its footnote 19 says US$83 million 'have been completed'. No later Syrah release located (ASX announcements list checked 11 December 2026: the latest item, dated 28 October 2026 UTC, is the Q3 2026 quarterly report) confirms receipt, so the conflict is preserved and the US$15 million is not coded as disbursed."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "operational",
+        "date": "2026-10-29",
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "note": "Balama operating in campaign mode; 19.3kt produced in Q3 2026, 2026 guidance 60-80kt. Company-attributed."
+      }
+    ],
+    "lifecycleReview": {
+      "financialStatusCheckedAt": "2026-12-11",
+      "implementationStatusCheckedAt": "2026-12-11"
+    },
+    "terms": [],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-dfc-conditional-2023-09",
+        "supports": [
+          "instrument",
+          "value_role",
+          "capital_source",
+          "amount",
+          "provider",
+          "recipient",
+          "project",
+          "facility",
+          "location",
+          "stages",
+          "materials",
+          "status"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Highlights; paragraphs 1-3",
+        "note": "Binding company-attributed ASX release; 'maximum principal amount of US$150 million'. Stages are inferred from stated use of funds and Balama description."
+      },
+      {
+        "sourceId": "src-asx-syr-q2-2026-quarterly",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Footnote 18 to the debt table: 'DFC loan disbursements totalling US$68 million have been completed'",
+        "note": "Maturity May 2037; contract date reference to 30 October 2024 release."
+      },
+      {
+        "sourceId": "src-dfc-bdr-23-42",
+        "supports": [
+          "status",
+          "provider"
+        ],
+        "evidence": "explicit",
+        "locator": "Resolution text; approval line",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-dfc-binding-2024-10",
+        "supports": [
+          "status",
+          "instrument",
+          "amount",
+          "recipient",
+          "project"
+        ],
+        "evidence": "explicit",
+        "locator": "Headline and highlights: binding loan agreement executed; Tranche 1 US$100m, Tranche 2 US$50m",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-dfc-first-disbursement-2024-11",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Headline",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Appendix 5B items 7.5 and 7.6; 'US DFC Loan for Balama' and footnote 19",
+        "note": "Item 7.6 confirms US$68m disbursed. The body anticipates a further US$15m; footnote 19 states US$83m completed. Conflict preserved; see status note."
+      },
+      {
+        "sourceId": "src-asx-syr-dfc-disbursement-2026-10",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraphs 1-3 and 5",
+        "note": "Anticipatory: Twigg 'will receive a further US$15 million disbursement ... before 31 October 2026'. DFC 'temporarily waived existing events of default' and reserved its rights; 'no assurance that any further DFC loan disbursements will be made available'."
+      }
+    ],
+    "notes": "Disbursed: US$68m confirmed at 30 September 2026 (Q3 2026 Appendix 5B item 7.6; last disbursement 20 November 2025). Syrah's 26 October 2026 release says Twigg 'will receive' a further US$15m before 31 October 2026, which would bring the total to US$83m; footnote 19 of the Q3 report calls US$83m completed. Receipt of the US$15m is not confirmed by any later source located, so it is not coded. Unused at 30 September 2026: US$32m working capital and US$50m tailings; further disbursements are subject to new conditions. Interest and fees due 15 May 2026 were not paid and have been capitalised; several events of default on the DOE and DFC loans remain unresolved; DFC's waiver is temporary and it reserved all rights. The strategic funding proposals Syrah received from DFC, DOE and AustralianSuper in March 2026 are described as non-binding and are not coded. Implementation 'operational' is the company's description of mining operations, not DFC's."
+  },
+  {
     "id": "fin-us-dod-5n-germanium-2024",
     "eventId": "evt-us-dod-5n-germanium-2024",
     "relationships": [],
@@ -9821,6 +10593,173 @@
       "financialStatusCheckedAt": "2026-10-08",
       "implementationStatusCheckedAt": "2026-10-08"
     }
+  },
+  {
+    "id": "fin-us-doe-syrah-vidalia-2022-atvm-loan",
+    "eventId": "evt-us-doe-vidalia-atvm-loan-2022",
+    "relationships": [],
+    "instrument": "loan",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "102100000",
+      "currency": "USD",
+      "qualifier": "exact",
+      "amountAsStated": "$102.1 million loan",
+      "currencyBasis": "issuer_context"
+    },
+    "provider": "U.S. Department of Energy, ATVM Loan Program",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-doe"
+    ],
+    "legalAuthority": "Advanced Technology Vehicles Manufacturing (ATVM) Loan Program, Loan Programs Office",
+    "programmeId": null,
+    "recipient": "Syrah Technologies LLC",
+    "recipientOrgIds": [
+      "org-syrah-technologies"
+    ],
+    "project": "Vidalia Active Anode Material facility expansion",
+    "projectId": "prj-us-vidalia-aam",
+    "facility": "Vidalia AAM facility",
+    "locations": [
+      {
+        "countryCode": "US",
+        "subnational": "Louisiana",
+        "asStated": "Vidalia, Louisiana"
+      }
+    ],
+    "stages": [
+      "processing"
+    ],
+    "stageAllocation": "single_stage",
+    "materialIds": [
+      "graphite"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "decided",
+        "date": "2022-04-19",
+        "sourceId": "src-asx-syr-doe-conditional-2022-04",
+        "note": "Conditional commitment, non-binding term sheet of US$107m; differs from the closed amount."
+      },
+      {
+        "status": "contracted",
+        "date": "2022-07-27",
+        "sourceId": "src-doe-atvm-syrah-2022-07",
+        "note": "Loan closed; Syrah's 28 Jul 2022 release corroborates."
+      },
+      {
+        "status": "disbursed",
+        "date": "2025-03-31",
+        "sourceId": "src-asx-syr-q1-2025-quarterly",
+        "note": "Fully advanced to the US$98m advance limit no later than this date; not the completion date."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "operational",
+        "date": "2026-09-30",
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "note": "Vidalia began ramp-up in September 2026; first commercial AAM sales targeted Q4 2026 subject to customer qualification. 'operational' is a coarse fit for ramp-up; company-attributed."
+      }
+    ],
+    "lifecycleReview": {
+      "financialStatusCheckedAt": "2026-12-11",
+      "implementationStatusCheckedAt": "2026-12-11"
+    },
+    "terms": [
+      {
+        "kind": "other",
+        "value": "98000000",
+        "qualifier": "up_to",
+        "currency": "USD",
+        "unit": null,
+        "asStated": "US$102 million maximum loan amount, including up to US$98 million in loan advances",
+        "sourceId": "src-asx-syr-doe-loan-close-2022-07",
+        "note": "Advance sub-limit."
+      }
+    ],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-q1-2025-quarterly",
+        "supports": [
+          "instrument",
+          "amount",
+          "provider",
+          "legal_authority",
+          "recipient",
+          "project",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Debt section: 'Syrah's ATVM loan from DOE for Vidalia ... advanced up to the US$98 million limit'",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-q2-2026-quarterly",
+        "supports": [
+          "provider",
+          "recipient",
+          "status",
+          "location"
+        ],
+        "evidence": "explicit",
+        "locator": "Appendix 5B note on item 7.1",
+        "note": "Maturity 20 April 2032; two-year forbearance from 30 July 2025."
+      },
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Debt and operations sections",
+        "note": "Ramp-up and balance."
+      },
+      {
+        "sourceId": "src-doe-atvm-syrah-2022-07",
+        "supports": [
+          "instrument",
+          "value_role",
+          "capital_source",
+          "amount",
+          "provider",
+          "recipient",
+          "legal_authority",
+          "facility",
+          "location",
+          "stages",
+          "materials",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1: 'closed a $102.1 million loan to Syrah Technologies LLC'",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-doe-loan-close-2022-07",
+        "supports": [
+          "terms"
+        ],
+        "evidence": "explicit",
+        "locator": "Highlights",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-doe-conditional-2022-04",
+        "supports": [
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Headline and highlights",
+        "note": null
+      }
+    ],
+    "notes": "DOE-attributed primary (energy.gov LPO page) was not retrievable; all facts are company-attributed. Events of default not cured; DOE forbearance effective 30 July 2025 for two years (separate event). The 2022 date and the US$98m vs US$102.1m headline are flagged for review."
   },
   {
     "id": "fin-us-doe-thacker-pass-atvm-2024",
@@ -11507,5 +12446,239 @@
       }
     ],
     "notes": null
+  },
+  {
+    "id": "fin-us-treasury-syrah-vidalia-2025-48c-tax-credit",
+    "eventId": "evt-us-48c-syrah-vidalia-2025",
+    "relationships": [],
+    "instrument": "tax_credit",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "165000000",
+      "currency": "USD",
+      "qualifier": "approximately",
+      "amountAsStated": "a ~US$165 million tax credit under the IRA's Section 48C Qualifying Advanced Energy Project Tax Credit Program",
+      "currencyBasis": "stated"
+    },
+    "provider": "U.S. Department of the Treasury / Internal Revenue Service, with the Department of Energy (Section 48C program)",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-government"
+    ],
+    "legalAuthority": "Inflation Reduction Act, Section 48C Qualifying Advanced Energy Project Tax Credit Program",
+    "programmeId": null,
+    "recipient": "Syrah Technologies LLC",
+    "recipientOrgIds": [
+      "org-syrah-technologies"
+    ],
+    "project": "Vidalia Further Expansion (45ktpa AAM)",
+    "projectId": "prj-us-vidalia-aam",
+    "facility": "Vidalia Further Expansion",
+    "locations": [
+      {
+        "countryCode": "US",
+        "subnational": "Louisiana",
+        "asStated": "Vidalia, Louisiana"
+      }
+    ],
+    "stages": [
+      "processing"
+    ],
+    "stageAllocation": "single_stage",
+    "materialIds": [
+      "graphite"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "announced",
+        "date": "2025-01-13",
+        "sourceId": "src-asx-syr-48c-award-2025-01",
+        "note": "Company states Syrah Technologies 'was awarded' a ~US$165 million credit in January 2025; the allocation letter and any certification were not retrieved. Credit is conditional on certification, prevailing wage/apprenticeship and placed-in-service within two years of certification. Date is the company announcement date from the FI004 ledger."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "announced",
+        "date": "2026-10-29",
+        "sourceId": "src-asx-syr-q3-2026-presentation",
+        "note": "Phase 3 (45ktpa) needs project financing and has no FID."
+      }
+    ],
+    "lifecycleReview": {
+      "financialStatusCheckedAt": "2026-12-11",
+      "implementationStatusCheckedAt": "2026-12-11"
+    },
+    "terms": [],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-48c-award-2025-01",
+        "supports": [
+          "instrument",
+          "amount",
+          "provider",
+          "legal_authority",
+          "recipient",
+          "project",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Headline and paragraph 1",
+        "note": "Company-attributed."
+      },
+      {
+        "sourceId": "src-asx-syr-q3-2026-presentation",
+        "supports": [
+          "status",
+          "project"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Strategy slide: 'Section 48C tax credit awarded to Syrah for Vidalia expansion'",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-48c-award-2025-01",
+        "supports": [
+          "value_role",
+          "capital_source",
+          "facility",
+          "location",
+          "stages",
+          "materials"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1 (Vidalia Further Expansion, 45ktpa)",
+        "note": null
+      },
+      {
+        "sourceId": "src-doe-48c-self-disclosed",
+        "supports": [
+          "amount",
+          "recipient"
+        ],
+        "evidence": "explicit",
+        "locator": "'Syrah Technologies LLC: $164.5 million credit allocation'",
+        "note": "DOE list of applicant self-disclosed allocations; the record keeps the company's approximate figure."
+      }
+    ],
+    "notes": "A credit is a conditional entitlement, not cash; do not add to loans. Statutory 45X production credits (about US$8m received for tax year 2025, US$12m in Sept 2025) are not coded; see blocked.md."
+  },
+  {
+    "id": "fin-us-ustda-metalex-kazozu-2025-grant",
+    "eventId": "evt-us-ustda-metalex-kazozu-2025",
+    "relationships": [],
+    "instrument": "grant",
+    "valueRole": "commitment",
+    "capitalSource": "public",
+    "amount": {
+      "value": "3567000",
+      "currency": "USD",
+      "qualifier": "exact",
+      "amountAsStated": "$3,567,000 grant to Metalex from the U.S. Trade and Development Agency",
+      "currencyBasis": "issuer_context"
+    },
+    "provider": "U.S. Trade and Development Agency (USTDA)",
+    "providerJurisdiction": "us",
+    "providerOrgIds": [
+      "org-us-ustda"
+    ],
+    "legalAuthority": null,
+    "programmeId": null,
+    "recipient": "Metalex Africa Zambia Limited",
+    "recipientOrgIds": [
+      "org-metalex-africa-zambia"
+    ],
+    "project": "Kazozu copper-cobalt mine expansion feasibility study",
+    "projectId": "prj-zm-kazozu-copper-cobalt",
+    "facility": null,
+    "locations": [
+      {
+        "countryCode": "ZM",
+        "subnational": null,
+        "asStated": "Zambia"
+      }
+    ],
+    "stages": [
+      "mining",
+      "processing"
+    ],
+    "stageAllocation": "multi_stage_unallocated",
+    "materialIds": [
+      "copper",
+      "cobalt"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "financialStatusHistory": [
+      {
+        "status": "announced",
+        "date": "2025-09-18",
+        "sourceId": "src-ustda-metalex-2025-09",
+        "note": "Release says USTDA 'awarded funding'; amount not stated in the primary release."
+      },
+      {
+        "status": "contracted",
+        "date": null,
+        "sourceId": "src-ustda-rfp-metalex-kazozu-2",
+        "note": "USTDA and Metalex 'subsequently amended the grant agreement, including increasing the budget'. A grant agreement therefore exists; neither its signing date nor the amendment date is stated. The earlier notice gave a $1,410,719 grant."
+      }
+    ],
+    "implementationStatusHistory": [
+      {
+        "status": "feasibility",
+        "date": "2025-09-18",
+        "sourceId": "src-ustda-metalex-2025-09",
+        "note": "The release describes a feasibility study by a US firm; the RFP is documented in USTDA's procurement notices (see notes)."
+      }
+    ],
+    "terms": [],
+    "outcomes": [],
+    "evidence": [
+      {
+        "sourceId": "src-ustda-metalex-2025-09",
+        "supports": [
+          "instrument",
+          "value_role",
+          "capital_source",
+          "provider",
+          "recipient",
+          "project",
+          "location",
+          "stages",
+          "materials",
+          "status"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Paragraphs 1-3",
+        "note": "Instrument is read as a grant from 'awarded funding' and Metalex's 'grant' quote. Stages from 'extraction and refining operations'."
+      },
+      {
+        "sourceId": "src-ustda-rfp-metalex-kazozu-2",
+        "supports": [
+          "amount",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1; 'About the Study', paragraph 1",
+        "note": "'from a $3,567,000 grant to Metalex'; 'USTDA and Metalex subsequently amended the grant agreement, including increasing the budget'."
+      },
+      {
+        "sourceId": "src-ustda-rfp-metalex-kazozu-1",
+        "supports": [
+          "amount"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1",
+        "note": "Original amount before the amendment: 'from a $1,410,719 grant to Metalex'. Not the coded amount."
+      }
+    ],
+    "lifecycleReview": {
+      "financialStatusCheckedAt": "2026-12-11",
+      "implementationStatusCheckedAt": "2026-12-11"
+    },
+    "notes": "The coded amount is the amended grant of $3,567,000 in USTDA's re-issued notice. USTDA's first notice gave $1,410,719; the amendment raised the budget and changed the terms of reference after bidder feedback. Neither notice carries its own date, so the amendment entry is undated; the amended notice says the original notice was issued in January 2026. The first notice extended its proposal deadline to 3 March 2026; the re-issued notice (solicitation 2025-11011A) set 5 September 2026. Contractor selection and study completion are not reported in the sources read."
   }
 ]
