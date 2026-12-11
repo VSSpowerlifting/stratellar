@@ -74,7 +74,7 @@ Approved sample work products are added through one register and one folder; see
 - On the Contact page the advisory pathway now reads "Commission research" with "Request a proposal". The homepage and Contact metadata descriptions were reworded to match.
 - The earlier illustrative-question section on Advisory was removed with the old page.
 
-The supplied copy names five offerings. [docs/institution/advisory.md](../../../institution/advisory.md) lists four approved service areas, and its section "Public offerings and approved service areas" now maps each offering to the area that governs it. The acceptance requirements and exclusions in that document are unchanged and apply to all five. The mapping was drafted in the corrective pass and awaits the founder's confirmation.
+The supplied copy names five offerings. [docs/institution/advisory.md](../../../institution/advisory.md) lists four approved service areas, and its section "Public offerings and approved service areas" now maps each offering to the area that governs it. The acceptance requirements and exclusions in that document are unchanged and apply to all five. The mapping was drafted in the corrective pass. The founder confirmed it, together with the earlier-address mapping and the typography adjustments, on 11 December 2026, before the merge.
 
 ## Corrective pass, 11 December 2026
 
