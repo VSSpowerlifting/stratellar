@@ -1,6 +1,10 @@
-# SEI-001 — Editorial intelligence pilot
+# Stratellar Editorial Method (SEM) — SEI-001 pilot
 
 Status: experimental development packet, 11 December 2026. No change to adopted house style, release authority, or issued research. This directory is public-safe documentation for review, not a claim of editorial performance or endorsement by any reference author.
+
+## Invocation and access
+
+SEM is the everyday name of the SEI-001 development pilot. An explicit request to “apply SEM”, “use the Stratellar editorial method”, or “apply SEI-001” means to use the experimental repertoire selectively alongside mandatory v4. It does not authorize publication, establish a new standard, or require a coding agent. For authorized internal users, the private research workbench contains the original editorial corpus and a retrieval index at `editorial/sem/README.md` on its `docs/sem-editorial-corpus` review branch. If those private references are unavailable, use v4 and the public-safe repertoire, and disclose the missing access. Do not copy private materials into this repository.
 
 ## Objective
 
@@ -24,6 +28,6 @@ Capture material founder corrections, avoidable revision effort and factual regr
 
 ## Scope and status
 
-The pilot used the main tree at 431e29aa31920397de11a81e3f1fcb0539aebea9, including the adopted v4 guide, approved web-copy ledger, FI002 and FI003 report openings, and the regulatory article. Personal OS v0.4.1 governed the review. The initial corpus contains 12 passage-level candidate specimens and three pending full-text references. It is deliberately small. Passage inspection is not a full audit of each work. All examples are original experimental prose, not founder-approved exemplars.
+The pilot used the main tree at 431e29aa31920397de11a81e3f1fcb0539aebea9, including the adopted v4 guide, approved web-copy ledger, FI002 and FI003 report openings, and the regulatory article. Personal OS v0.4.1 governed the review. The initial corpus contains 12 passage-level candidate specimens and three pending full-text references. It is deliberately small. Passage inspection is not a full audit of each work. Public development examples remain experimental. Founder-preferred long-form candidates and calibration records are maintained privately; no independent validation or formal standard adoption is claimed.
 
 Next: apply the pilot to real drafting as optional development work; run matched independent drafting and held-out validation separately when warranted. Do not promote the repertoire based on self-authored examples or create a parallel review system. No held-out cases, client materials, private preferences or copyrighted full text belong in this public directory.
