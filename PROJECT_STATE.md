@@ -1,3 +1,15 @@
+## 2026-12-11 — Commissioned research on Advisory (feature branch, pull request for merge approval)
+
+**On `claude/exciting-bouman-ff9458`, cut from `main` `24fe4e87`. Not merged, not deployed.** Founder brief of 11 December; public copy supplied by the founder and set verbatim.
+
+- Page: `/advisory` presents five commissioned research deliverables (Targeted Intelligence Brief, Bespoke Market Assessment, Competitive & Supply Chain Intelligence, Financial Analysis & Modelling, Regulatory & Policy Assessment). Each row sets the offering beside **Representative research**: seven published studies, each shown once, with the files each study's own page already publishes. A line under the heading says the research is independent and that none of it was commissioned by a client. No prices, turnaround commitments, client names or outcome claims.
+- Commissioning: every request is a `mailto:` to the existing corporate address with an editable prefilled message (`researchInquiryHref` in `lib/site.ts`); subject `Research inquiry | Stratellar` or `Research inquiry | [Offering name]`. No form or backend. The Contact page's commissioning pathway and the homepage Advisory panel ("Explore commissioned research") were brought into line.
+- Sample deliverables: `sampleDeliverables` in `lib/commissioned-research.ts` is empty, and the page prints nothing for it. An approved file is added as one entry plus one file under `public/samples/`; procedure and approval conditions in `docs/institution/sample-deliverables.md`.
+- Tests: new `tests/commissioned-research.test.ts` (approved copy verbatim, inquiry links, study titles against the research index, every listed file against `public/` and its study page, the sample register). Two existing assertions changed deliberately: the homepage Advisory action label, and the Advisory independence statement that replaced the old illustrative-questions line.
+- Checks: validate, typecheck, lint (0 errors, 32 baseline warnings), 1,705 tests, build. Local render checks at 1440, 820 and 390 px: axe-core 0 violations on `/advisory`, `/contact` and `/`; no horizontal overflow; 32 keyboard stops with visible focus; reduced motion honoured; all internal links and 14 files return 200. Record and screenshots in `docs/design/reviews/commissioned-research/`.
+- Not changed: research pages, `docs/institution/advisory.md` (its four internal service areas differ from the five public offering names in the supplied copy), data, API responses.
+- Limits: no screen-reader or real-device pass; no human editorial review recorded. Open: founder review of the departures listed in the review record, and merge approval.
+
 ## 2026-12-08 — Controls Release II: A10 correction (feature branch, pull request for merge approval)
 
 **On `claude/controls-release-ii-a10-correction`, cut from `main` `4b0ff84a`. Not merged, not deployed.** Founder decisions and editorial approval of 8 December applied; record in `docs/analysis/controls-release-ii-a10-correction-decision-2026-12-08.md`.

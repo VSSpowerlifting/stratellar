@@ -233,6 +233,34 @@ export const contact = {
 export const inquiryHref = (kind: keyof typeof contact.subjects) =>
   `mailto:${contact.email}?subject=${encodeURIComponent(contact.subjects[kind])}`;
 
+/**
+ * The message a research inquiry opens with. Every line is a prompt the sender may answer, change or delete;
+ * none is required. Mail clients expect CRLF line breaks in a `mailto:` body.
+ */
+export const researchInquiryBody = [
+  "Dear Stratellar,",
+  "",
+  "I would be interested in commissioning research on the following:",
+  "",
+  "Research question:",
+  "",
+  "Commercial context:",
+  "",
+  "Preferred delivery date:",
+  "",
+  "Additional information:",
+  "",
+  "Best regards,",
+  "",
+].join("\r\n");
+
+/** Subject line of a research inquiry: the offering it concerns, or the company name for a general one. */
+export const researchInquirySubject = (offering?: string) => `Research inquiry | ${offering ?? "Stratellar"}`;
+
+/** A `mailto:` link that opens a research inquiry, for one named offering or in general. */
+export const researchInquiryHref = (offering?: string) =>
+  `mailto:${contact.email}?subject=${encodeURIComponent(researchInquirySubject(offering))}&body=${encodeURIComponent(researchInquiryBody)}`;
+
 /** The journey that explains where claims come from. It sits under About; the other four sit under Explore. */
 export const EVIDENCE_JOURNEY_HREF = "/sources";
 
