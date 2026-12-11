@@ -7,6 +7,7 @@ import { SeamSlot } from "@/components/firm/material";
 import { FirmPlate } from "@/components/firm/firm-plate";
 import { ArrowUpRight } from "@/components/home/arrow";
 import { InquiryLink } from "@/components/inquiry-link";
+import { legacyAnchors } from "@/lib/commissioned-research";
 import { researchInquiryHref } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,6 +16,11 @@ export const metadata: Metadata = {
     "Commissioned research and financial analysis for organizations evaluating markets, industrial investments, and the commercial implications of strategic materials policy.",
   alternates: { canonical: "/advisory" },
 };
+
+/** Zero-height targets for the previous page's fragment identifiers, set at the top of the section that replaced them. */
+function LegacyAnchors({ ids }: { ids: ReadonlyArray<string> }) {
+  return ids.map((id) => <span key={id} id={id} className="block h-0 scroll-mt-24" />);
+}
 
 /*
  * Advisory: commissioned research. The public copy on this page is founder-approved and set verbatim; the
@@ -42,18 +48,16 @@ export default function AdvisoryPage() {
       />
 
       <section id="deliverables" aria-labelledby="deliverables-heading" className="scroll-mt-24">
+        <LegacyAnchors ids={legacyAnchors.deliverables} />
         <Container width="wide" className="sec">
           <div className="sec-head">
             <h2 id="deliverables-heading">Research deliverables</h2>
-            <p>
-              The representative research is Stratellar’s independent published work. None of it was commissioned by a
-              client.
-            </p>
+            <p>Selected publications from Stratellar’s independent research portfolio.</p>
           </div>
 
           <Deliverables />
 
-          <p className="m-0 border-t border-border-strong pt-4">
+          <p className="m-0 border-t border-border-strong pt-4 text-[clamp(1.0625rem,.96rem+.45vw,1.125rem)]">
             <Link href="/research" className="onward">
               All research <ArrowUpRight className="home-arrow" />
             </Link>
@@ -66,6 +70,7 @@ export default function AdvisoryPage() {
       </Container>
 
       <section id="commission" aria-labelledby="commission-heading" className="on-seam slate-step scroll-mt-24" data-step="left">
+        <LegacyAnchors ids={legacyAnchors.commission} />
         <Container
           width="wide"
           className="grid gap-8 pb-16 pt-[calc(var(--throw)+4rem)] sm:pb-24 sm:pt-[calc(var(--throw)+6rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-x-[clamp(2rem,6vw,6rem)]"
@@ -82,6 +87,9 @@ export default function AdvisoryPage() {
               of each engagement agreed in writing before work begins.
             </p>
             <InquiryLink href={researchInquiryHref()} label="Request a proposal" primary tone="seam" className="mt-6" />
+            <p className="seam-quiet mt-4 max-w-md font-display text-sm leading-6">
+              Please omit confidential information from your initial inquiry.
+            </p>
           </div>
         </Container>
       </section>

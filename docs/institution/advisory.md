@@ -28,3 +28,19 @@ Agree during discovery how interests are disclosed and who can approve release. 
 | Bespoke strategic research | Decide whether to pursue, stage, defer or further investigate an industrial option. Require decision rights, alternatives, dates, objectives, operational assumptions and evidence access. | Use the decision workplan and the applicable specialist methods. Deliver decision memo, model or briefing with dependencies and triggers. | Review claims, alternatives, model and intended reliance. Claims and recommendations remain within demonstrated expertise and stated case assumptions. | General decision patterns, model tests and assumption documentation. |
 
 Legal opinions, regulated investment advice, engineering assurance, lobbying and transaction execution are outside this delivery model. A research project may identify a question for an appropriately qualified specialist. Ongoing coverage commitments, client-facing hosted monitoring and broader proprietary datasets require demonstrated operations, permissions and founder approval before sale.
+
+## Public offerings and approved service areas
+
+The Advisory page (`/advisory`) presents commissioned research under five offering names. Each name describes the form a commissioned study takes and the kind of question it answers. The names add no service area and do not widen the approval stated at the top of this page. Qualify, scope, and review every inquiry under the approved service area that governs its subject, whichever offering the client names.
+
+| Public offering | Governing approved service area | Qualification note |
+| --- | --- | --- |
+| Targeted Intelligence Brief | The area that matches the subject of the question. Bespoke strategic research applies where the question spans areas or matches none of the other three. | The offering is a short format, and the subject decides the area. The governing brief sets the required inputs, evidence, and review. |
+| Bespoke Market Assessment | Market and competitive intelligence. | Use the Public capital and industrial policy brief for any section that depends on public financing or programme terms. |
+| Competitive & Supply Chain Intelligence | Market and competitive intelligence. | Company and project profiles that report financing, permits, or milestones also follow the Public capital and industrial policy brief. |
+| Financial Analysis & Modelling | Public capital and industrial policy for the financing, terms, and milestones of a named project or programme. Bespoke strategic research for project economics, scenarios, and models that support a decision. | The [Applied Strategy Standard](../research/SMPT_APPLIED_STRATEGY_STANDARD.md) governs every model. Assumptions and scenarios stay labeled and apart from evidence. Regulated investment advice and transaction execution remain excluded. |
+| Regulatory & Policy Assessment | Policy and regulatory intelligence. Public capital and industrial policy applies where the question concerns government financing or an industrial-policy programme. | Legal opinions and compliance reliance remain with qualified counsel. |
+
+An offering name on the public page does not establish capability for a proposed scope. The acceptance requirements at the top of this page, the founder-led workflow, and the exclusions in the service briefs apply to all five offerings without change. A request that fits an offering name but falls outside the four approved service areas is declined, narrowed, or referred to the founder for a decision.
+
+The offering copy is founder-approved and lives in [`lib/commissioned-research.ts`](../../lib/commissioned-research.ts). A change to an offering name, or a sixth offering, needs the founder's approval and a matching row in this table. [Sample deliverables](sample-deliverables.md) follow their own approval steps.

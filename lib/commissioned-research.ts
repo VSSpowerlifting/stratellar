@@ -192,3 +192,17 @@ export const sampleDeliverablesFor = (
   offering: OfferingId,
   register: ReadonlyArray<SampleDeliverable> = sampleDeliverables,
 ) => register.filter((item) => item.offering === offering);
+
+/**
+ * Fragment identifiers the previous Advisory page published, keyed by the part of this page that now covers the
+ * same ground: an offering, the list of offerings (`deliverables`) or the commissioning section (`commission`).
+ * Each still resolves, so a link or bookmark made before the page changed keeps working. Remove none of them.
+ */
+export const legacyAnchors: Readonly<Record<"deliverables" | "commission", ReadonlyArray<string>>> &
+  Readonly<Partial<Record<OfferingId, ReadonlyArray<string>>>> = {
+  deliverables: ["engagements", "research-support", "studies"],
+  commission: ["scoping", "boundaries", "advisory-call"],
+  "regulatory-policy-assessment": ["regulatory"],
+  "financial-analysis-modelling": ["capital"],
+  "competitive-supply-chain-intelligence": ["competitive", "disruption"],
+};

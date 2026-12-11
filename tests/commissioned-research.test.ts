@@ -7,6 +7,7 @@ import Advisory from "@/app/advisory/page";
 import Contact from "@/app/contact/page";
 import { Deliverables } from "@/components/advisory/deliverables";
 import {
+  legacyAnchors,
   offerings,
   sampleDeliverables,
   sampleDeliverablesFor,
@@ -95,6 +96,43 @@ test("Advisory links one general inquiry at each end and one inquiry per offerin
   assert.ok(advisory.includes('href="#deliverables"') && advisory.includes('id="deliverables"'));
 });
 
+test("the commissioning action asks the reader to leave confidential information out of a first message", () => {
+  const note = "Please omit confidential information from your initial inquiry.";
+  assert.equal(advisory.split(note).length - 1, 1);
+  const section = advisory.slice(advisory.indexOf('id="commission"'));
+  const action = section.indexOf(`href="${researchInquiryHref()}"`);
+  assert.ok(action > -1 && section.indexOf(note) > action, "the note follows the commissioning action");
+});
+
+test("every fragment identifier the previous Advisory page published still resolves", () => {
+  const previous = [
+    "engagements",
+    "research-support",
+    "regulatory",
+    "capital",
+    "competitive",
+    "disruption",
+    "studies",
+    "scoping",
+    "boundaries",
+    "advisory-call",
+  ];
+  assert.deepEqual(Object.values(legacyAnchors).flat().sort(), [...previous].sort());
+  for (const id of previous) assert.equal(advisory.split(`id="${id}"`).length - 1, 1, `#${id} resolves once`);
+  const ids = [...advisory.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, "no id is used twice");
+  const within = (id: string, from: string, to: string) => {
+    const at = advisory.indexOf(`id="${id}"`);
+    return at > advisory.indexOf(`id="${from}"`) && at < advisory.indexOf(to);
+  };
+  assert.ok(within("regulatory", "regulatory-policy-assessment", 'id="commission"'));
+  assert.ok(within("capital", "financial-analysis-modelling", 'id="regulatory-policy-assessment"'));
+  assert.ok(within("competitive", "competitive-supply-chain-intelligence", 'id="financial-analysis-modelling"'));
+  assert.ok(within("disruption", "competitive-supply-chain-intelligence", 'id="financial-analysis-modelling"'));
+  for (const id of legacyAnchors.deliverables) assert.ok(within(id, "deliverables", 'id="deliverables-heading"'), id);
+  for (const id of legacyAnchors.commission) assert.ok(within(id, "commission", 'id="commission-heading"'), id);
+});
+
 test("the contact page's commissioning pathway opens the same research inquiry", () => {
   const html = unescape(renderToStaticMarkup(createElement(Contact)));
   assert.ok(html.includes(`href="${researchInquiryHref()}"`));
@@ -133,7 +171,7 @@ test("every listed file is a public artifact its own study already publishes", (
 
 test("published research is labeled as such and never as client work or a sample", () => {
   assert.equal(advisory.split("Representative research").length - 1, offerings.length);
-  assert.match(advisory, /independent published work\. None of it was commissioned by a client\./);
+  assert.ok(advisory.includes("<p>Selected publications from Stratellar’s independent research portfolio.</p>"));
   assert.match(advisory, /Illustrative · hypothetical buyer/);
   for (const unwanted of [/coming soon/i, /available on request/i, /\bdisabled\b/, /aria-disabled/, /placeholder/i])
     assert.doesNotMatch(advisory, unwanted);

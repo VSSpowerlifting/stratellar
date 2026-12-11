@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AntimonyCard, HemerdonCard, SuspensionCard, TungstenCard } from "@/components/editorial/evidence-card";
 import { ResearchCover } from "@/components/editorial/research-cover";
 import {
+  legacyAnchors,
   offerings,
   sampleDeliverables,
   sampleDeliverablesFor,
@@ -89,7 +90,12 @@ export function Deliverables({ samples = sampleDeliverables }: { samples?: Reado
       {offerings.map((offering) => {
         const own = sampleDeliverablesFor(offering.id, samples);
         return (
-          <article key={offering.id} id={offering.id} aria-labelledby={`${offering.id}-title`} className="scroll-mt-24">
+          <article
+            key={offering.id}
+            id={offering.id}
+            aria-labelledby={`${offering.id}-title`}
+            className="relative scroll-mt-24"
+          >
             <div className="min-w-0">
               <h3 id={`${offering.id}-title`} className="row-title">
                 {offering.name}
@@ -126,6 +132,11 @@ export function Deliverables({ samples = sampleDeliverables }: { samples?: Reado
                 </div>
               </section>
             </div>
+            {/* The previous page's fragment identifiers. Out of flow and last, so they add no grid row and the
+                pinned first column stays the first child. */}
+            {legacyAnchors[offering.id]?.map((id) => (
+              <span key={id} id={id} className="absolute left-0 top-0 h-0 w-0 scroll-mt-24" />
+            ))}
           </article>
         );
       })}

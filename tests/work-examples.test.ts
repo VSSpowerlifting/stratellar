@@ -54,5 +54,5 @@ test("Advisory shows each web-native example from a published study and says the
   for (const e of examples) assert.ok(html.includes(`href="${e.study}"`), `${e.study} is linked from Advisory`);
   assert.ok(!html.includes(".pdf#page="), "the examples no longer open archival PDF pages");
   assert.ok(!html.includes("/images/work-examples/"));
-  assert.match(html, /None of it was commissioned by a client\./);
+  assert.ok(html.includes("Selected publications from Stratellar’s independent research portfolio."));
 });
