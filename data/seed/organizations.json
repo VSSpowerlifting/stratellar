@@ -206,6 +206,30 @@
     "notes": null
   },
   {
+    "id": "org-andrada-mining",
+    "name": "Andrada Mining Limited",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "company",
+    "countryCode": "ZA",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "supports": [
+          "name",
+          "kind",
+          "country"
+        ],
+        "evidence": "explicit",
+        "locator": "Article 2, row 16",
+        "note": "Country read from promoter's address (Johannesburg)."
+      }
+    ],
+    "notes": "Country taken from the promoter address in the Commission decision."
+  },
+  {
     "id": "org-arafura-rare-earths",
     "name": "Arafura Rare Earths Limited",
     "nameOriginal": null,
@@ -944,6 +968,30 @@
     "notes": null
   },
   {
+    "id": "org-ecograf",
+    "name": "EcoGraf Limited",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "company",
+    "countryCode": "AU",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "supports": [
+          "name",
+          "kind",
+          "country"
+        ],
+        "evidence": "explicit",
+        "locator": "Article 2, row 3",
+        "note": "Country read from promoter's address (West Perth, Australia)."
+      }
+    ],
+    "notes": null
+  },
+  {
     "id": "org-emme",
     "name": "ELECTRO MOBILITY MATERIALS EUROPE (EMME)",
     "nameOriginal": null,
@@ -1255,6 +1303,31 @@
         "evidence": "explicit",
         "locator": "Article 2, row 3",
         "note": "Named as a project promoter to which the decision is addressed; the country is read from the promoter's address."
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-harena-rare-earths",
+    "name": "Harena Rare Earths PLC",
+    "nameOriginal": null,
+    "aliases": [
+      "Harena Rare Earths plc"
+    ],
+    "kind": "company",
+    "countryCode": null,
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-pis-harena-ampasindava",
+        "supports": [
+          "name",
+          "kind"
+        ],
+        "evidence": "explicit",
+        "locator": "Name of Issuer (Sponsor); Project Description",
+        "note": "\"critical minerals developer focused on its wholly owned Ampasindava Ionic Clay Rare Earth deposit\". Country not stated."
       }
     ],
     "notes": null
@@ -1831,6 +1904,31 @@
     "notes": null
   },
   {
+    "id": "org-metalex-africa-zambia",
+    "name": "Metalex Africa Zambia Limited",
+    "nameOriginal": null,
+    "aliases": [
+      "Metalex"
+    ],
+    "kind": "company",
+    "countryCode": null,
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-ustda-metalex-2025-09",
+        "supports": [
+          "name",
+          "kind"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1: 'USTDA awarded funding to Metalex Africa Zambia Limited (Metalex)'",
+        "note": null
+      }
+    ],
+    "notes": "USTDA describes it as a subsidiary of Metalex Commodities Inc.; the parent is not minted in this batch."
+  },
+  {
     "id": "org-metlen",
     "name": "Metlen Energy and Metals",
     "nameOriginal": null,
@@ -1879,6 +1977,58 @@
       }
     ],
     "notes": null
+  },
+  {
+    "id": "org-mkango-rare-earths",
+    "name": "Mkango Rare Earths Limited",
+    "nameOriginal": null,
+    "aliases": [
+      "Lancaster Exploration Limited"
+    ],
+    "kind": "project_company",
+    "countryCode": null,
+    "actor": null,
+    "parents": [
+      {
+        "organizationId": "org-mkango-resources",
+        "relationship": "part_of",
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "locator": "Business Combination Agreement recital; 'Directors and Executive Officers'",
+        "note": "'a direct, wholly owned subsidiary of Mkango Resources Ltd.'; Mkango Resources Ltd. is 'now Mkango Magnetic Materials', described as the Company's sole shareholder before the business combination."
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-pis-lancaster-songwe",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit",
+        "locator": "Name of Counterparty/Issuer: Lancaster Exploration",
+        "note": null
+      },
+      {
+        "sourceId": "src-sec-mkango-425-2026-11",
+        "supports": [
+          "name"
+        ],
+        "evidence": "explicit",
+        "locator": "Announcement of 26 November 2026, opening paragraph",
+        "note": null
+      },
+      {
+        "sourceId": "src-sec-mkango-f4a4-2026-10",
+        "supports": [
+          "name",
+          "kind",
+          "parents"
+        ],
+        "evidence": "explicit",
+        "locator": "Definitions ('Company'); Business Combination Agreement recital",
+        "note": "'Mkango Rare Earths Limited (formerly Lancaster Exploration Limited), a British Virgin Islands business company'."
+      }
+    ],
+    "notes": "Named Lancaster Exploration Limited in the DFC summary and renamed Mkango Rare Earths Limited. Its parent, Mkango Resources Ltd., is now named Mkango Magnetic Materials (Form F-4/A). The business combination with CPTK was pending when the filing was made; after closing the parent relationship may change."
   },
   {
     "id": "org-mkango-resources",
@@ -2310,6 +2460,31 @@
       }
     ],
     "notes": null
+  },
+  {
+    "id": "org-pensana",
+    "name": "Pensana Plc",
+    "nameOriginal": null,
+    "aliases": [
+      "Pensana"
+    ],
+    "kind": "company",
+    "countryCode": null,
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-pensana-rns-dfc-ta-grant-2024-09",
+        "supports": [
+          "name",
+          "kind"
+        ],
+        "evidence": "explicit",
+        "locator": "Header; 'About Longonjo'",
+        "note": null
+      }
+    ],
+    "notes": "Country of incorporation not read from a cited source."
   },
   {
     "id": "org-perpetua-resources-corp",
@@ -2759,6 +2934,71 @@
     "notes": null
   },
   {
+    "id": "org-syrah-resources",
+    "name": "Syrah Resources Limited",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "company",
+    "countryCode": "AU",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "name",
+          "kind",
+          "country"
+        ],
+        "evidence": "explicit",
+        "locator": "Cover; About Syrah",
+        "note": null
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-syrah-technologies",
+    "name": "Syrah Technologies LLC",
+    "nameOriginal": null,
+    "aliases": [],
+    "kind": "project_company",
+    "countryCode": "US",
+    "actor": null,
+    "parents": [
+      {
+        "organizationId": "org-syrah-resources",
+        "relationship": "part_of",
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "locator": "Appendix 5B notes, item 7.1: 'Syrah Technologies LLC, Syrah's wholly owned subsidiary'",
+        "note": null
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "name",
+          "kind",
+          "parents"
+        ],
+        "evidence": "explicit",
+        "locator": "Appendix 5B notes, item 7.1: 'Syrah Technologies LLC, Syrah's wholly owned subsidiary'",
+        "note": null
+      },
+      {
+        "sourceId": "src-doe-atvm-syrah-2022-07",
+        "supports": [
+          "country"
+        ],
+        "evidence": "ambiguous",
+        "locator": "Paragraph 1",
+        "note": "US inferred from the LLC form and the Vidalia, Louisiana facility; not stated as incorporation."
+      }
+    ],
+    "notes": null
+  },
+  {
     "id": "org-talga",
     "name": "Talga AB",
     "nameOriginal": null,
@@ -2802,6 +3042,32 @@
         "evidence": "explicit",
         "locator": "Article 2, row 42",
         "note": "Named as a project promoter to which the decision is addressed; the country is read from the promoter's address (\"Spokojna 1, 05-555, Rembertów, Poland\")."
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-techmet",
+    "name": "TechMet Limited",
+    "nameOriginal": null,
+    "aliases": [
+      "TechMet"
+    ],
+    "kind": "company",
+    "countryCode": "IE",
+    "actor": null,
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-pis-techmet-phalaborwa",
+        "supports": [
+          "name",
+          "kind",
+          "country"
+        ],
+        "evidence": "explicit",
+        "locator": "Project Description, first sentence",
+        "note": "\"an Irish private company limited by shares that invests in companies that mine and process various critical minerals\""
       }
     ],
     "notes": null
@@ -3025,6 +3291,57 @@
       }
     ],
     "notes": "Named by NRCan as a United Kingdom project collaborator; jurisdiction of incorporation is not separately asserted."
+  },
+  {
+    "id": "org-twigg-exploration-and-mining",
+    "name": "Twigg Exploration and Mining Limitada",
+    "nameOriginal": null,
+    "aliases": [
+      "Twigg Exploration and Mining Ltd"
+    ],
+    "kind": "project_company",
+    "countryCode": "MZ",
+    "actor": null,
+    "parents": [
+      {
+        "organizationId": "org-syrah-resources",
+        "relationship": "part_of",
+        "sourceId": "src-asx-syr-dfc-conditional-2023-09",
+        "locator": "Paragraph 1: 'the Company's wholly-owned subsidiary, Twigg Exploration and Mining Ltd'",
+        "note": null
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "name",
+          "kind"
+        ],
+        "evidence": "explicit",
+        "locator": "US DFC Loan for Balama: 'Syrah's subsidiary, Twigg Exploration and Mining Limitada'",
+        "note": null
+      },
+      {
+        "sourceId": "src-asx-syr-q3-2026-quarterly",
+        "supports": [
+          "country"
+        ],
+        "evidence": "ambiguous",
+        "locator": "US DFC Loan for Balama",
+        "note": "Mozambique inferred from the 'Limitada' company form and its operation of Balama; not stated as incorporation."
+      },
+      {
+        "sourceId": "src-asx-syr-dfc-conditional-2023-09",
+        "supports": [
+          "parents"
+        ],
+        "evidence": "explicit",
+        "locator": "Paragraph 1: 'the Company's wholly-owned subsidiary, Twigg Exploration and Mining Ltd'",
+        "note": null
+      }
+    ],
+    "notes": null
   },
   {
     "id": "org-ucore-rare-metals",
@@ -3282,6 +3599,45 @@
     "notes": null
   },
   {
+    "id": "org-us-dfc",
+    "name": "U.S. International Development Finance Corporation",
+    "nameOriginal": null,
+    "aliases": [
+      "DFC"
+    ],
+    "kind": "public_financier",
+    "countryCode": "US",
+    "actor": "us",
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-dfc-lobito-pr-2024-12",
+        "supports": [
+          "name",
+          "kind",
+          "country",
+          "actor"
+        ],
+        "evidence": "explicit",
+        "locator": "Release header and body",
+        "note": "Press release issued by DFC, a US government agency."
+      },
+      {
+        "sourceId": "src-dfc-pis-techmet-phalaborwa",
+        "supports": [
+          "name",
+          "kind",
+          "country",
+          "actor"
+        ],
+        "evidence": "explicit",
+        "locator": "Header; \"DFC proposes to invest up to $50 million in equity\"",
+        "note": "Public Information Summary issued by DFC; US federal development finance institution per Mkango release (\"the U.S. government's development finance institution\")."
+      }
+    ],
+    "notes": null
+  },
+  {
     "id": "org-us-dod",
     "name": "U.S. Department of Defense",
     "nameOriginal": null,
@@ -3444,6 +3800,33 @@
         "evidence": "explicit",
         "locator": "History list: \"Secretary of Defense Establishes Office of Strategic Capital\"",
         "note": "\"SECDEF establishes the Office of Strategic Capital (OSC) as a finance organization within the Department of Defense\""
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "org-us-ustda",
+    "name": "U.S. Trade and Development Agency",
+    "nameOriginal": null,
+    "aliases": [
+      "USTDA"
+    ],
+    "kind": "government",
+    "countryCode": "US",
+    "actor": "us",
+    "parents": [],
+    "evidence": [
+      {
+        "sourceId": "src-ustda-metalex-2025-09",
+        "supports": [
+          "name",
+          "kind",
+          "country",
+          "actor"
+        ],
+        "evidence": "explicit",
+        "locator": "Release header; 'An official website of the United States government'",
+        "note": null
       }
     ],
     "notes": null

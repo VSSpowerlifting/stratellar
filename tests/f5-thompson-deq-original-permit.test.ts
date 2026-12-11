@@ -130,7 +130,7 @@ test("original-source edges cannot turn regulatory authorization into audited ph
   assert.equal(permit.sourceEvidenceEdges[1].doesNotSupport,"all_nine_operating_together_or_nameplate_tonnage");
   assert.equal(permit.sourceEvidenceEdges[2].doesNotSupport,"exact_commissioning_day_or_full_capacity");
   assert.equal(PHASE_III_RELEASE_CUTOFF,"2026-11-08");
-  assert.equal(site.lastUpdated,"2026-11-12");
+  assert.equal(site.lastUpdated,"2026-12-11");
   assert.deepEqual(getAllProjectMilestones().map(x=>x.id),[...PUBLIC_MILESTONE_IDS_AT_PHASE_III]);
 });
 

@@ -17,6 +17,44 @@
         "approvedBy": "Benjamin Yang",
         "approvedOn": "2026-12-05"
       }
+    },
+    {
+      "kind": "corrected",
+      "collection": "projectDesignations",
+      "id": "dsg-eu-crma-songwe-hill",
+      "fromDigest": "82773d30557272f5b3e98fe2826c5be5fabbc31bd067ceeee69252d3d99b6423",
+      "toDigest": "b9f4fac932af0e1f4bd2d0a9065998cb1d325ca69b38a7981b7be0396a211185",
+      "fields": [
+        "evidence[].locator"
+      ],
+      "publicationActionOn": "2026-12-11",
+      "note": "Citation locator corrected: Commission Decision C(2025) 3491 lists the Songwe Hill project in row 11 of the Article 2 table, not row 36. The designation, its holders and its status are unchanged.",
+      "review": {
+        "status": "approved",
+        "basis": "source_review",
+        "preparedBy": "ai_assisted",
+        "approvedBy": "Benjamin Yang",
+        "approvedOn": "2026-12-11"
+      }
+    },
+    {
+      "kind": "corrected",
+      "collection": "projects",
+      "id": "prj-mw-songwe-hill",
+      "fromDigest": "f8b6dbbbb85242676c5af23e710fecd49ae67577ca25ac68e6b0d788d4d63b31",
+      "toDigest": "68c270d9de8547278e8a339d1b42473f4cd4dd92f5eb0c887f0838f7fc1fe71e",
+      "fields": [
+        "evidence[].locator"
+      ],
+      "publicationActionOn": "2026-12-11",
+      "note": "Citation locator corrected: Commission Decision C(2025) 3491 names Mkango Resources as the promoter of Songwe Hill in row 11 of the Article 2 table, not row 36. The project's name, sponsor, location, stages and materials are unchanged.",
+      "review": {
+        "status": "approved",
+        "basis": "source_review",
+        "preparedBy": "ai_assisted",
+        "approvedBy": "Benjamin Yang",
+        "approvedOn": "2026-12-11"
+      }
     }
   ]
 }

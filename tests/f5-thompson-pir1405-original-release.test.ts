@@ -165,7 +165,7 @@ test("submitted source-test request and draft inspection followup avoid duplicat
  assert.equal(request.publicMilestoneAuthorized,false);
  assert.equal(request.humanReviewCompleted,false);
  assert.equal(PHASE_III_RELEASE_CUTOFF,"2026-11-08");
- assert.equal(site.lastUpdated,"2026-11-12");
+ assert.equal(site.lastUpdated,"2026-12-11");
  assert.ok(decisions.every(x=>x.verdict==="pending"));
  assert.deepEqual(getAllProjectMilestones().map(x=>x.id),[...PUBLIC_MILESTONE_IDS_AT_PHASE_III]);
 });

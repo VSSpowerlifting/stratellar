@@ -89,11 +89,14 @@ test("live corpus capital-to-execution counts", () => {
   // Stillwater from the 8 November 2026 Phase III release.
   assert.equal(r.tierCounts.reviewed_milestone, 7);
   // P3-02 moved Thompson Falls to construction_or_later.
-  assert.equal(r.executionGaps.length, 13);
-  assert.equal(r.fundedGaps.length, 3);
+  assert.equal(r.executionGaps.length, 16);
+  // The 11 December release adds Ampasindava (Harena FEED funding) and Songwe Hill
+  // (Lancaster FEED funding) to Lofdal, Mountain Pass samarium and 5N Plus.
+  assert.equal(r.fundedGaps.length, 5);
   assert.equal(r.aheadOfBinding.length, 2);
-  assert.equal(r.conditional.length, 35);
-  assert.equal(r.conditionalProjects, 27);
+  // Plus the Chillerton and Pensana DFC grants and the Syrah Vidalia 48C credit.
+  assert.equal(r.conditional.length, 38);
+  assert.equal(r.conditionalProjects, 30);
   for (const g of r.conditionalGroups) assert.ok(FINANCIAL_STATUSES.includes(g.status));
   for (const c of r.conditional) assert.ok(!["contracted", "partially_disbursed", "disbursed"].includes(c.status));
   for (const row of r.rows) assert.ok(row.observations.length <= row.physicalEvidence.length);

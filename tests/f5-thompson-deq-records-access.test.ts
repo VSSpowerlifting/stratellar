@@ -155,7 +155,7 @@ test("private source intake and no public mutation survive a deterministic offli
   assert.match(handoff.nextUseOfRecords.reviewer,/existing M3 original-source human adjudication/);
   assert.match(handoff.nextUseOfRecords.publication,/No automatic project-milestone seed/);
   assert.equal(PHASE_III_RELEASE_CUTOFF,"2026-11-08");
-  assert.equal(site.lastUpdated,"2026-11-12");
+  assert.equal(site.lastUpdated,"2026-12-11");
   assert.deepEqual(getAllProjectMilestones().map(x=>x.id),[...PUBLIC_MILESTONE_IDS_AT_PHASE_III]);
   assert.ok(decisions.every(x=>x.verdict==="pending" && x.reviewedBy===null && x.reviewedAt===null));
   const input=current(),before=JSON.stringify(input);

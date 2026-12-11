@@ -225,7 +225,7 @@ test("the exhibit renders the latest reading with dated steps, the latest presse
   assert.doesNotMatch(text, /\bChanged\b/);
   assert.doesNotMatch(text, /Also drawn at earlier dates/);
   assert.match(markup, /<p class="sr-only" aria-live="polite"><\/p>/);
-  assert.ok(text.includes("Status of each line as of 12 November 2026"));
+  assert.ok(text.includes("Status of each line as of 11 December 2026"));
   // The dates come before the drawing they change.
   assert.ok(markup.indexOf("Status by date") < markup.indexOf("capflow-diagram"));
   // The site-wide entrance stays off the exhibit; its lines have their own draw.
@@ -259,7 +259,7 @@ test("the date bar tags reported dates and explains the tag; notes and the spoke
   const last = timeline.steps.at(-1)!;
   assert.equal(
     stepAnnouncement(last, timeline.steps.length - 1, changeNotes(last, { [EQUITY]: "Equity" })),
-    "Status as of 12 November 2026. Changed: Equity: Disbursed, date not stated (reported on 7 Aug 2026).",
+    "Status as of 11 December 2026. Changed: Equity: Disbursed, date not stated (reported on 7 Aug 2026).",
   );
   assert.equal(
     stepAnnouncement(samarium, 1, changeNotes(samarium, { [SAMARIUM]: "Samarium loan" })),

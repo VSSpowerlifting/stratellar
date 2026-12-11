@@ -830,6 +830,65 @@
     "notes": "The annex calls it an integrated project without naming its components, so no stage is coded. The Commission's announcement counts three integrated extraction-and-processing and five processing-and-recycling projects but does not say which is which."
   },
   {
+    "id": "dsg-eu-crma-epanko-graphite",
+    "eventId": "evt-eu-crma-strategic-projects-2026-12",
+    "programmeId": "prg-eu-crma-strategic-projects",
+    "projectId": "prj-tz-epanko-graphite",
+    "projectNameAsStated": "Epanko Graphite Project",
+    "holderOrgIds": [
+      "org-ecograf"
+    ],
+    "locations": [
+      {
+        "countryCode": "TZ",
+        "subnational": null,
+        "asStated": "Tanzania"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "materialIds": [
+      "graphite"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "statusHistory": [
+      {
+        "status": "recognized",
+        "date": "2026-12-08",
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "note": "Article 1: \"The projects listed in the Annex are recognised as Strategic Projects.\""
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-ec-crma-sp-annex-2026-12",
+        "supports": [
+          "project",
+          "location",
+          "materials",
+          "stages"
+        ],
+        "evidence": "explicit",
+        "locator": "Entry (3)",
+        "note": null
+      },
+      {
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "supports": [
+          "programme",
+          "holders",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Article 1; Article 2, row 3",
+        "note": null
+      }
+    ],
+    "notes": null
+  },
+  {
     "id": "dsg-eu-crma-eu-apt-tungsten-plant",
     "eventId": "evt-eu-crma-strategic-projects-2026-10",
     "programmeId": "prg-eu-crma-strategic-projects",
@@ -2896,7 +2955,7 @@
           "status"
         ],
         "evidence": "explicit",
-        "locator": "Article 1; Article 2, row 36",
+        "locator": "Article 1; Article 2, row 11",
         "note": null
       }
     ],
@@ -3140,6 +3199,65 @@
         ],
         "evidence": "explicit",
         "locator": "Article 1; Article 2, row 12",
+        "note": null
+      }
+    ],
+    "notes": null
+  },
+  {
+    "id": "dsg-eu-crma-uis-lithium",
+    "eventId": "evt-eu-crma-strategic-projects-2026-12",
+    "programmeId": "prg-eu-crma-strategic-projects",
+    "projectId": "prj-na-uis-lithium",
+    "projectNameAsStated": "Uis Mine Lithium Expansion Project",
+    "holderOrgIds": [
+      "org-andrada-mining"
+    ],
+    "locations": [
+      {
+        "countryCode": "NA",
+        "subnational": null,
+        "asStated": "Namibia"
+      }
+    ],
+    "stages": [
+      "mining"
+    ],
+    "materialIds": [
+      "lithium"
+    ],
+    "materialAttribution": "tracked_only",
+    "untrackedMaterialsAsStated": [],
+    "statusHistory": [
+      {
+        "status": "recognized",
+        "date": "2026-12-08",
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "note": "Article 1: \"The projects listed in the Annex are recognised as Strategic Projects.\""
+      }
+    ],
+    "evidence": [
+      {
+        "sourceId": "src-ec-crma-sp-annex-2026-12",
+        "supports": [
+          "project",
+          "location",
+          "materials",
+          "stages"
+        ],
+        "evidence": "explicit",
+        "locator": "Entry (16)",
+        "note": null
+      },
+      {
+        "sourceId": "src-ec-crma-sp-decision-2026-12",
+        "supports": [
+          "programme",
+          "holders",
+          "status"
+        ],
+        "evidence": "explicit",
+        "locator": "Article 1; Article 2, row 16",
         "note": null
       }
     ],

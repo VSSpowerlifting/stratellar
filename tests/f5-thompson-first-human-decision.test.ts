@@ -51,7 +51,7 @@ test("no fake human review, source-body proof, digest, milestone ID or public mi
     x.reviewedAt===null && x.reviewInputDigestSha256===null));
   assert.equal(PHASE_III_RELEASE_CUTOFF,"2026-11-08",
     "the original adjudication date remains frozen across later releases");
-  assert.equal(site.lastUpdated,"2026-11-12");
+  assert.equal(site.lastUpdated,"2026-12-11");
 });
 
 test("original SEC Note 9/16 anchors have correct period, filing and registry clocks",()=>{

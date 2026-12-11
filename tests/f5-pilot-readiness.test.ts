@@ -45,7 +45,7 @@ test("F5-1: original M3 adjudication remains canonical; four F5 pilots are all u
   assert.ok(report.cases.every(x=>!x.releaseBlockers.includes("curated_corpus_cutoff_requires_separate_approval")),
     "the reviewed corpus cutoff proposal in this PR is 2026-10-09; and it does not authorize other candidate signoffs");
   assert.equal(PHASE_III_RELEASE_CUTOFF,"2026-11-08");
-  assert.equal(site.lastUpdated,"2026-11-12");
+  assert.equal(site.lastUpdated,"2026-12-11");
   assert.deepEqual(getAllProjectMilestones().map(x=>x.id),[...PUBLIC_MILESTONE_IDS_AT_PHASE_III]);
 });
 
