@@ -1,0 +1,399 @@
+{
+  "$comment": "Every figure in the LinkedIn intelligence-coverage visual and its copy, derived by export-data.ts from the published graph and seed. Material counts are records tagged with a material and overlap; never sum them. No money is read or totalled.",
+  "commit": "d34e8265263c95ba5d13b2b8f6f4889f97d4bce0",
+  "graph": {
+    "schema": "stratellar-intelligence-graph/0.2",
+    "corpusDigest": "86b841ac9e8cc4ad1deaa4a5315b6fe04c7b387bceb1c4966ff6f3af86758e54",
+    "corpusVersion": "v0.6-capital-intelligence",
+    "corpusReleasedOn": "2026-12-11",
+    "legalStatusAsOf": "2026-11-12",
+    "graphDigest": "3d3f505afd7474638e89391d0bc03be8a6f2c2435fca153db6756d85536197b6",
+    "nodes": 960,
+    "nodesByType": {
+      "event": 96,
+      "framing_claim": 60,
+      "material": 20,
+      "jurisdiction": 10,
+      "source": 250,
+      "financial_commitment": 118,
+      "control_measure": 57,
+      "organization": 146,
+      "project": 118,
+      "programme": 16,
+      "project_designation": 61,
+      "project_milestone": 8
+    },
+    "records": 710,
+    "edges": 1992,
+    "relationshipTypes": 29,
+    "edgesByEvidenceClass": {
+      "evidenced_relationship": 1600,
+      "structural_reference": 392
+    },
+    "edgesByAttestation": {
+      "recorded_field": 1864,
+      "quoted_official_framing": 120,
+      "publisher_statement_reviewed": 8
+    },
+    "edgesWithoutCitation": 0,
+    "edgesCausalEffectNotAsserted": 1992,
+    "citations": 2919,
+    "sourcesCitedByEdges": 240,
+    "distinctSourceRecordPairs": 2209,
+    "components": {
+      "allEdgesExcludingSources": {
+        "count": 2,
+        "largest": 703,
+        "records": 710
+      },
+      "evidencedOnlyExcludingSources": {
+        "count": 20,
+        "largest": 625,
+        "top": [
+          625,
+          21,
+          19,
+          7,
+          5,
+          5
+        ]
+      },
+      "evidencedOnlyExcludingSourcesMaterialsJurisdictions": {
+        "count": 175,
+        "largest": 235,
+        "top": [
+          235,
+          87,
+          68,
+          45,
+          31,
+          22,
+          5,
+          5
+        ],
+        "singletons": 160
+      }
+    },
+    "firstEvidenced": {
+      "dated": 930,
+      "byBasis": {
+        "source_published": 745,
+        "source_accessed": 185
+      },
+      "range": [
+        "2018-05-18",
+        "2026-12-11"
+      ]
+    }
+  },
+  "sources": {
+    "count": 250,
+    "publishers": 118,
+    "byLanguage": {
+      "en": 212,
+      "zh": 24,
+      "ja": 5,
+      "other": 4,
+      "et": 3,
+      "bilingual": 2
+    },
+    "bySourceType": {
+      "official": 164,
+      "other": 68,
+      "dataset": 9,
+      "news": 5,
+      "government_media": 2,
+      "think_tank": 2
+    },
+    "byConfidence": {
+      "primary": 232,
+      "secondary": 12,
+      "official_translation": 4,
+      "government_media": 2
+    }
+  },
+  "events": {
+    "count": 96,
+    "byJurisdiction": {
+      "us": 36,
+      "china": 21,
+      "canada": 12,
+      "eu": 8,
+      "japan": 7,
+      "australia": 4,
+      "uk": 4,
+      "brazil": 2,
+      "india": 1,
+      "korea": 1
+    },
+    "jurisdictions": 10,
+    "byYear": {
+      "2018": 1,
+      "2020": 2,
+      "2022": 7,
+      "2023": 6,
+      "2024": 14,
+      "2025": 35,
+      "2026": 31
+    }
+  },
+  "framing": {
+    "count": 60,
+    "byActor": {
+      "us": 20,
+      "china": 18,
+      "canada": 6,
+      "eu": 4,
+      "japan": 4,
+      "uk": 4,
+      "australia": 3,
+      "india": 1
+    }
+  },
+  "controls": {
+    "count": 57
+  },
+  "commitments": {
+    "count": 118,
+    "providerJurisdictions": {
+      "us": 49,
+      "canada": 31,
+      "australia": 12,
+      "japan": 7,
+      "not_stated": 6,
+      "uk": 6,
+      "eu": 4,
+      "india": 2,
+      "brazil": 1
+    }
+  },
+  "organizations": {
+    "count": 146
+  },
+  "projects": {
+    "count": 118,
+    "withARecordedCountry": 110,
+    "locationCountries": 32,
+    "byCountry": {
+      "CA": 19,
+      "US": 19,
+      "FR": 10,
+      "DE": 8,
+      "FI": 7,
+      "JP": 4,
+      "AU": 3,
+      "BE": 3,
+      "EE": 3,
+      "ES": 3,
+      "IT": 3,
+      "NA": 3,
+      "PL": 3,
+      "SE": 3,
+      "MG": 2,
+      "NL": 2,
+      "RO": 2,
+      "ZM": 2,
+      "AO": 1,
+      "BR": 1,
+      "GB": 1,
+      "GL": 1,
+      "GR": 1,
+      "KZ": 1,
+      "MW": 1,
+      "MZ": 1,
+      "NO": 1,
+      "PT": 1,
+      "SK": 1,
+      "TZ": 1,
+      "UA": 1,
+      "ZA": 1
+    }
+  },
+  "programmes": {
+    "count": 16
+  },
+  "designations": {
+    "count": 61,
+    "byProgramme": {
+      "prg-eu-crma-strategic-projects": 57,
+      "prg-jp-espa-critical-minerals-certification": 4
+    }
+  },
+  "milestones": {
+    "count": 8,
+    "projects": 7,
+    "byKind": {
+      "construction_started": 4,
+      "commissioning_started": 1,
+      "construction_progress_reported": 1,
+      "groundbreaking_reported": 1,
+      "production_reported": 1
+    },
+    "dated": 3
+  },
+  "materials": {
+    "count": 20,
+    "recordsTagged": {
+      "aluminium": {
+        "name": "Aluminium (aluminum)",
+        "events": 1,
+        "controls": 0,
+        "commitments": 2,
+        "projects": 3,
+        "designations": 0
+      },
+      "antimony": {
+        "name": "Antimony",
+        "events": 24,
+        "controls": 4,
+        "commitments": 10,
+        "projects": 6,
+        "designations": 0
+      },
+      "boron": {
+        "name": "Boron",
+        "events": 1,
+        "controls": 0,
+        "commitments": 1,
+        "projects": 1,
+        "designations": 0
+      },
+      "cobalt": {
+        "name": "Cobalt",
+        "events": 23,
+        "controls": 1,
+        "commitments": 5,
+        "projects": 17,
+        "designations": 14
+      },
+      "copper": {
+        "name": "Copper",
+        "events": 6,
+        "controls": 0,
+        "commitments": 4,
+        "projects": 3,
+        "designations": 0
+      },
+      "dysprosium": {
+        "name": "Dysprosium",
+        "events": 11,
+        "controls": 3,
+        "commitments": 8,
+        "projects": 3,
+        "designations": 0
+      },
+      "gallium": {
+        "name": "Gallium",
+        "events": 23,
+        "controls": 5,
+        "commitments": 10,
+        "projects": 5,
+        "designations": 2
+      },
+      "germanium": {
+        "name": "Germanium",
+        "events": 21,
+        "controls": 4,
+        "commitments": 4,
+        "projects": 6,
+        "designations": 3
+      },
+      "graphite": {
+        "name": "Graphite",
+        "events": 35,
+        "controls": 8,
+        "commitments": 19,
+        "projects": 30,
+        "designations": 20
+      },
+      "lithium": {
+        "name": "Lithium",
+        "events": 28,
+        "controls": 4,
+        "commitments": 10,
+        "projects": 17,
+        "designations": 9
+      },
+      "neodymium": {
+        "name": "Neodymium",
+        "events": 8,
+        "controls": 1,
+        "commitments": 2,
+        "projects": 0,
+        "designations": 0
+      },
+      "nickel": {
+        "name": "Nickel",
+        "events": 19,
+        "controls": 1,
+        "commitments": 5,
+        "projects": 19,
+        "designations": 16
+      },
+      "niobium": {
+        "name": "Niobium",
+        "events": 1,
+        "controls": 0,
+        "commitments": 1,
+        "projects": 0,
+        "designations": 0
+      },
+      "palladium": {
+        "name": "Palladium",
+        "events": 1,
+        "controls": 0,
+        "commitments": 2,
+        "projects": 1,
+        "designations": 0
+      },
+      "praseodymium": {
+        "name": "Praseodymium",
+        "events": 9,
+        "controls": 1,
+        "commitments": 2,
+        "projects": 0,
+        "designations": 0
+      },
+      "rare-earth-elements": {
+        "name": "Rare earth elements (grouped)",
+        "events": 49,
+        "controls": 25,
+        "commitments": 38,
+        "projects": 29,
+        "designations": 13
+      },
+      "ndfeb-magnets": {
+        "name": "Rare-earth permanent magnets (NdFeB)",
+        "events": 14,
+        "controls": 12,
+        "commitments": 14,
+        "projects": 5,
+        "designations": 0
+      },
+      "tantalum": {
+        "name": "Tantalum",
+        "events": 2,
+        "controls": 0,
+        "commitments": 2,
+        "projects": 0,
+        "designations": 0
+      },
+      "terbium": {
+        "name": "Terbium",
+        "events": 12,
+        "controls": 3,
+        "commitments": 8,
+        "projects": 3,
+        "designations": 0
+      },
+      "tungsten": {
+        "name": "Tungsten",
+        "events": 20,
+        "controls": 2,
+        "commitments": 8,
+        "projects": 9,
+        "designations": 8
+      }
+    }
+  }
+}

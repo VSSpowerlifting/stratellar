@@ -65,3 +65,7 @@ Reviewed 1 December 2026. PDF numbers are viewer pages unless a printed page is 
 [Slideworks' BCG deck index](https://slideworks.io/resources/54-real-bcg-presentations) is a discovery aid. Its entries include various years, publishers, and public-access conditions. Only sources listed with their inspected locators above were used in this visual review. Record future observations against the accessible original and the exact page.
 
 Apply these observations with the [presentation field guide](../../design/presentations/PRESENTATION_FIELD_GUIDE.md) and [executive deck worksheet](../../design/presentations/templates/executive-deck-worksheet.md).
+
+## Social image references
+
+Recorded 12 December 2026 for the [intelligence coverage image](../../../brand/social/linkedin-intelligence-coverage/README.md). Its brief described McKinsey Global Institute references as attached, as a bar for sophistication. None were attached, no other external image was consulted, and none is stored or reproduced. The image draws only on Stratellar's published graph and brand system. The register's MGI entries (M07 and M09) are publisher indexes, not visual references for this image. If the referenced MGI exhibits are supplied later, record each here against its accessible original and exact page before any comparison, and store no copy.

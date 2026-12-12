@@ -1,0 +1,26 @@
+[
+  {
+    "id": "a-section-seam",
+    "label": "A. Section (Seam ground)"
+  },
+  {
+    "id": "a-section-paper",
+    "label": "A. Section (Paper ground)"
+  },
+  {
+    "id": "b-citation-loom",
+    "label": "B. Citation loom"
+  },
+  {
+    "id": "c-core-logs",
+    "label": "C. Core logs"
+  },
+  {
+    "id": "d-plan",
+    "label": "D. Plan of the schema"
+  },
+  {
+    "id": "e-register",
+    "label": "E. Register of publishers"
+  }
+]
