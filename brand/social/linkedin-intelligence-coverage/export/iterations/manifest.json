@@ -1,0 +1,42 @@
+[
+  {
+    "id": "i1-plate-roots",
+    "label": "1. Plate ground, citation roots"
+  },
+  {
+    "id": "i2-plate-full",
+    "label": "2. Plate ground, full citation lines"
+  },
+  {
+    "id": "i3-seam-roots",
+    "label": "3. Seam ground, citation roots"
+  },
+  {
+    "id": "i4-split-roots",
+    "label": "4. Seam cover over plate exhibit"
+  },
+  {
+    "id": "i5-split-rise",
+    "label": "5. Split, rising citations, callouts"
+  },
+  {
+    "id": "i6-split-zone-callouts",
+    "label": "6. Split, citation roots, callouts"
+  },
+  {
+    "id": "i7-seam-rise",
+    "label": "7. Seam, rising citations, callouts"
+  },
+  {
+    "id": "i8-plate-rise",
+    "label": "8. Plate, rising citations, callouts"
+  },
+  {
+    "id": "i9-final-candidate",
+    "label": "9. Split, threads named in the subtitle"
+  },
+  {
+    "id": "i10-seam-alternate",
+    "label": "10. Seam alternate, threads named"
+  }
+]

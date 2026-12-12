@@ -122,6 +122,8 @@ Keep the existing editorial composition, registered photography and analytical e
 
 For an institutional brand announcement rather than a research edition, use the [Introducing Stratellar launch carousel](../../brand/social/launch-carousel/README.md) (approved 1 December 2026) as the reference. Reuse its photographic, typographic and attribution system, and adapt the layout to the content. Its layouts are not required for research publications, and its numeral-over-photograph overlap was an exception for that carousel only.
 
+For a single social image built from the published data, use the [intelligence coverage image](../../brand/social/linkedin-intelligence-coverage/README.md) (selected 12 December 2026; not yet posted) as the reference. Read every figure from the published graph at build time, check it against a committed evidence record, and keep the corpus version, release date, and counting rules in the image's README. Its all-Seam ground departs from the plate-ground rule for exhibits and was approved for that image only.
+
 ## Presentation storyboard
 
 ~~~text
