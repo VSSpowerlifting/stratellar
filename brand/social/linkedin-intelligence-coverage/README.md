@@ -121,15 +121,19 @@ The post says "cited", never "verified" or "sourced individually", because most 
 
 ## Alt text
 
-LinkedIn's help page on alt text ([answer 100983](https://www.linkedin.com/help/linkedin/answer/100983)) describes the steps but, as reported in search results reviewed on 12 December 2026, gives no character limit. Reported figures conflict. A university accessibility guide gives 120 characters ([CSUSM](https://www.csusm.edu/accessibility/guides/socialmedia/linkedin.html)), a scheduling tool's LinkedIn integration caps it at 256 ([Khoros](https://community.khoros.com/blog/release-notes/now-available-alt-text-support-for-linkedin/713433)), and a publishing platform lists 4,086 for the API field ([Emplifi](https://docs.emplifi.io/platform/latest/home/linkedin-publishing)). These figures come from search-result summaries; the pages were not opened. Paste the short version and check that LinkedIn keeps it whole. If it is cut, use the minimal version.
+LinkedIn's help page on alt text ([answer 100983](https://www.linkedin.com/help/linkedin/answer/100983)) describes the steps but, as reported in search results reviewed on 12 December 2026, gives no character limit. Reported figures conflict. A university accessibility guide gives 120 characters ([CSUSM](https://www.csusm.edu/accessibility/guides/socialmedia/linkedin.html)), a scheduling tool's LinkedIn integration caps it at 256 ([Khoros](https://community.khoros.com/blog/release-notes/now-available-alt-text-support-for-linkedin/713433)), and a publishing platform lists 4,086 for the API field ([Emplifi](https://docs.emplifi.io/platform/latest/home/linkedin-publishing)). These figures come from search-result summaries; the pages were not opened. The short version fits the 256-character cap and the minimal version fits 120. Paste the short version and check that LinkedIn keeps it whole. If it is cut, use the minimal version.
 
-**Short (546 characters), for LinkedIn's alt-text field:**
+**Short (221 characters), for LinkedIn's alt-text field:**
 
-> A section drawn from Stratellar's intelligence graph, titled "1,992 relationships. Each one cited." Eleven layers of records sit above a layer of 240 cited sources, each scaled by its count: 8 project milestones, 118 projects, 61 project designations, 16 programmes, 146 organizations, 118 financial commitments, 20 materials, 57 control clauses, 96 policy events, 60 official framing claims, and 10 jurisdictions. Lines connect related records; green lines mark the 694 tied to a material. Horizontal position shows no time, geography, or value.
+> Section diagram titled "1,992 relationships. Each one cited." 710 Stratellar records of 11 kinds sit in layers above 240 cited sources, joined by lines for their relationships; green lines mark the 694 tied to a material.
 
 **Minimal (105 characters):**
 
 > Section diagram: 710 Stratellar records of 11 kinds, joined by 1,992 relationships that cite 240 sources.
+
+**Extended (546 characters), where a field keeps longer text whole:**
+
+> A section drawn from Stratellar's intelligence graph, titled "1,992 relationships. Each one cited." Eleven layers of records sit above a layer of 240 cited sources, each scaled by its count: 8 project milestones, 118 projects, 61 project designations, 16 programmes, 146 organizations, 118 financial commitments, 20 materials, 57 control clauses, 96 policy events, 60 official framing claims, and 10 jurisdictions. Lines connect related records; green lines mark the 694 tied to a material. Horizontal position shows no time, geography, or value.
 
 **Full description, for the record or a document edition:**
 
@@ -166,7 +170,7 @@ LinkedIn's help page on alt text ([answer 100983](https://www.linkedin.com/help/
 
 By attestation: 1,864 recorded fields, 120 quoted official framing, and 8 publisher statements reviewed. Every edge has `causalEffect: "not_asserted"`. The graph has no "independently verified" attestation, and the image and post claim none.
 
-**Assertions.** `final.mjs` stops the build if any drawn figure differs from `evidence.json`: sources cited by relationships, record–source pairs, relationships, records, source grains, record grains, citation roots drawn, material relationships drawn, and relationships drawn. The evidence guard in `build.mjs` stops it if the published graph no longer matches `evidence.json`.
+**Assertions.** `final.mjs` stops the build if any drawn figure differs from `evidence.json`: sources cited by relationships, record–source pairs, relationships, records, source grains, record grains, citation roots drawn, material relationships drawn, and relationships drawn. When the data export reruns (`source/.render/data.json` or `evidence.json` missing), the evidence guard in `build.mjs` stops it if the published graph no longer matches `evidence.json`.
 
 **Not shown, by design.** No money amount, total, or ratio is read or drawn. No date or time axis. No country comparison. Per-material record counts are in `evidence.json` but overlap (a record can name several materials) and must never be summed.
 
@@ -204,5 +208,5 @@ Every file in the folder was hashed with SHA-256 before and after the archival c
 
 - [x] Founder selects the image: the Seam edition, 12 December 2026, with the plate-ground exception.
 - [ ] Founder edits and approves the post text and alt text.
-- [ ] Before posting, rerun `node build.mjs`; the evidence guard stops the build if the published graph has changed since `evidence.json` was recorded.
+- [ ] Before posting, delete `source/.render/` and rerun `node build.mjs`. The export then reruns, and the evidence guard stops the build if the published graph has changed since `evidence.json` was recorded. With `source/.render/data.json` present, the build reuses it and does not check the live graph.
 - [ ] Founder posts the image, pastes the short alt text into LinkedIn's alt-text field, and checks that it is kept whole; if it is cut, the minimal version replaces it.
