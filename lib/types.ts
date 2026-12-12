@@ -969,8 +969,9 @@ export type ControlMeasure = {
 //                                  a government body, public financier,
 //                                  joint vehicle, company or bank.
 //   Project             "prj-..."  one physical undertaking (a mine, a
-//                                  refinery, a magnet plant) that capital or
-//                                  a designation is aimed at.
+//                                  refinery, a magnet plant). The current corpus
+//                                  links each to capital or a designation. Independent
+//                                  admission is a proposed methodology extension.
 //   Programme           "prg-..."  a named scheme that awards, lends,
 //                                  credits, reserves or designates.
 //   ProjectDesignation  "dsg-..."  non-monetary support: a project recognized
@@ -1155,9 +1156,10 @@ export type ProjectMilestone = {
 };
 
 /**
- * One physical undertaking capital or a designation is aimed at. It holds
- * what the undertaking is, not what was paid for it: money stays on the
- * financial rows that point here.
+ * One physical undertaking. It holds what the undertaking is, not what was
+ * paid for it: money stays on the financial rows that point here. The proposed
+ * evidence-led admission method would permit projects with no such links;
+ * the governing methodology and human approval determine admission.
  */
 export type Project = {
   /** "prj-..." */

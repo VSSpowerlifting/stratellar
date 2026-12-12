@@ -1256,6 +1256,18 @@ test("a registry record nothing points to warns, and a parent of a linked organi
   ]);
 });
 
+test("a source-evidenced project without a capital or designation link remains a review warning, not a structural error", () => {
+  const result = validate([], [], {
+    registries: { organizations: [ORG_MINERALS], projects: [PROJECT], programmes: [], projectDesignations: [] },
+  });
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.counts.projects, 1);
+  assert.equal(result.counts.financialCommitments, 0);
+  assert.equal(result.counts.projectDesignations, 0);
+  assert.deepEqual(result.warnings.map(key), ["unreferenced_record@prj-alpha-plant:id"]);
+  assert.match(result.warnings[0].message, /review the project admission basis/);
+});
+
 test("registry references resolve wherever a row, project, programme or designation names one", () => {
   assertErrors(
     validate(

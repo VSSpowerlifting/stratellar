@@ -29,6 +29,10 @@ Real candidate content is git-ignored so pre-publication drafts and reviewer
 notes are never committed or deployed by accident. Add more private files as
 `*.local.json` if you want (also ignored).
 
+## Proposed project-first intake (not yet adopted)
+
+The [candidate Evidence-Led Intelligence Methodology](../../docs/institution/evidence-led-intelligence-methodology.md) would admit projects without a preceding policy event. Its experiment uses the existing private structured-research corpus outside the repository, as required by the [distribution contract](../../docs/engineering/distribution/README.md). Do not stage real project-first records in this legacy event-oriented workflow or invent policy events to fit the shape. Existing approval and publication gates remain in force.
+
 ## Record shape
 
 See `CandidateRecord` in `lib/types.ts`. Key parts:

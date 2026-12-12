@@ -1814,7 +1814,9 @@ export function validateCapitalControl(input: CapitalControlInput): CapitalContr
   for (const [kind, collection, why] of UNREFERENCED)
     for (const { id, r } of checked[collection])
       if (id !== null && r.sound && !referenced[kind].has(id))
-        r.warn("unreferenced_record", "id", `${why}; link it or remove it`);
+        r.warn("unreferenced_record", "id", kind === "projects"
+          ? `${why}; review the project admission basis; do not fabricate a financing or designation link`
+          : `${why}; link it or remove it`);
 
   const report = (graph: keyof typeof edges, collection: CapitalControlCollection, field: string, why: string) => {
     const index = new Map(checked[collection].flatMap(({ id, index }) => (id === null ? [] : [[id, index] as const])));

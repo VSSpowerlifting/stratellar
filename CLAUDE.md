@@ -46,6 +46,8 @@ classifications, or final analytical claims. For any of those, retrieve and read
 
 ## Methodology rules
 
+- **Candidate amendment (not yet adopted):** [Evidence-Led Intelligence Methodology v1.0](docs/institution/evidence-led-intelligence-methodology.md) proposes admitting independently evidenced industrial projects without an instrument or designation. Its validation and founder-adoption gates must be satisfied before the existing admission rules change. No live data or publication is authorized by this proposal.
+
 - Preserve the existing taxonomy (the `as const` label arrays in `lib/types.ts`) unless
   the maintainer explicitly approves a change. Do not create a category to fit one record.
 - Do not infer legal effect beyond the official text; keep political framing separate from

@@ -18,6 +18,10 @@ Stratellar studies how policy and capital change what industrial projects can de
 | Quality assurance | [Evidence and review](publication-and-review.md#evidence-and-review) and the [review record](templates.md#final-review-record). |
 | Starting an AI workspace | [Portable context](portable-context.md). Open only the route that applies to the assignment. |
 
+## Candidate methodological amendments
+
+[Evidence-Led Intelligence Methodology v1.0](evidence-led-intelligence-methodology.md) — proposed independent industrial project admission; subject to validation and founder adoption. The current rules remain in force.
+
 ## First assignment
 
 For decision analysis, start with the [Applied Strategy Standard](../research/SMPT_APPLIED_STRATEGY_STANDARD.md#2-applied-strategy-product-mandate) and its [brief, workplan and shared record](templates.md#research-brief-and-workplan). The [AS001 and FI002 walkthroughs](examples/applied-strategy-walkthroughs.md) trace issues from planning through handoff. See the [Escondida worked packet](examples/fi002.md) for supporting calculations and an exhibit.
